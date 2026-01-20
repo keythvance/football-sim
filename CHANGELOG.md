@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [v2.4] - January 20, 2026
+
+### Added - AD Photo Selection & Team Logo Display
+
+**Staff Setup Improvements**
+- Added Athletic Director photo selection matching coach setup style
+- Implemented compact photo selector with modal (12 photo options)
+- Single clickable photo preview replaces 8-photo grid
+- Added random name button for AD
+
+**Team Logo Display Fixes**
+- Fixed team logo display on dashboard and sidebar
+- Added debug logging to track logo loading issues
+- Made logo display code more robust for missing logoUrl
+
+**Campus Background**
+- Added team logo as subtle watermark on campus stage
+- Logo displays at 8% opacity with grayscale filter
+- Added `updateCampusTeamLogo()` function in campus.js
+
+---
+
 ## [v2.3] - January 20, 2026
 
 ### Added - Track/Recovery & Practice Fields Integration
