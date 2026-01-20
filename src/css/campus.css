@@ -1032,6 +1032,194 @@
     color: var(--text-muted);
 }
 
+/* Track / Recovery Preview Section */
+.track-recovery-preview-section {
+    margin-bottom: 16px;
+}
+
+.track-recovery-preview {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--bg-darker);
+}
+
+.track-recovery-preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.track-recovery-preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    display: flex;
+    justify-content: flex-end;
+}
+
+.track-recovery-tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.track-recovery-tier-badge.tier-1 { color: #a0aec0; }
+.track-recovery-tier-badge.tier-2 { color: #68d391; }
+.track-recovery-tier-badge.tier-3 { color: #4299e1; }
+.track-recovery-tier-badge.tier-4 { color: #9f7aea; }
+.track-recovery-tier-badge.tier-5 { color: #ffd700; }
+
+/* Track / Recovery Bonuses List */
+.track-recovery-bonuses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.track-recovery-bonus {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+}
+
+.track-recovery-bonus i {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.track-recovery-bonus .bonus-name {
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+.track-recovery-bonus .bonus-value {
+    font-weight: 600;
+}
+
+.track-recovery-bonus.positive .bonus-value {
+    color: #48bb78;
+}
+
+.track-recovery-bonus.negative .bonus-value {
+    color: #f56565;
+}
+
+.track-recovery-bonus.neutral .bonus-value {
+    color: var(--text-muted);
+}
+
+/* Practice Fields Preview Section */
+.practice-fields-preview-section {
+    margin-bottom: 16px;
+}
+
+.practice-fields-preview {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--bg-darker);
+}
+
+.practice-fields-preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.practice-fields-preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    display: flex;
+    justify-content: flex-end;
+}
+
+.practice-fields-tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.practice-fields-tier-badge.tier-1 { color: #a0aec0; }
+.practice-fields-tier-badge.tier-2 { color: #68d391; }
+.practice-fields-tier-badge.tier-3 { color: #4299e1; }
+.practice-fields-tier-badge.tier-4 { color: #9f7aea; }
+.practice-fields-tier-badge.tier-5 { color: #ffd700; }
+
+/* Practice Fields Bonuses List */
+.practice-fields-bonuses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.practice-fields-bonus {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+}
+
+.practice-fields-bonus i {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.practice-fields-bonus .bonus-name {
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+.practice-fields-bonus .bonus-value {
+    font-weight: 600;
+}
+
+.practice-fields-bonus.positive .bonus-value {
+    color: #48bb78;
+}
+
+.practice-fields-bonus.negative .bonus-value {
+    color: #f56565;
+}
+
+.practice-fields-bonus.neutral .bonus-value {
+    color: var(--text-muted);
+}
+
 /* Customization Section (Stadium only) */
 .customization-grid {
     display: grid;

@@ -533,6 +533,12 @@ function updateInspector(facilityId) {
     // Update weight room preview (weight room only)
     updateWeightRoomPreview(facilityId);
 
+    // Update track/recovery preview (track_recovery only)
+    updateTrackRecoveryPreview(facilityId);
+
+    // Update practice fields preview (practice_fields only)
+    updatePracticeFieldsPreview(facilityId);
+
     // Update effects
     const effectsEl = document.querySelector('.effects-chips');
     if (effectsEl && manifest.effects) {
@@ -966,6 +972,162 @@ function updateWeightRoomPreview(facilityId) {
 }
 
 /**
+ * Update track/recovery preview image based on tier
+ */
+function updateTrackRecoveryPreview(facilityId) {
+    const previewSection = document.getElementById('track-recovery-preview-section');
+    const previewImg = document.getElementById('track-recovery-preview-img');
+    const tierBadge = document.getElementById('track-recovery-tier-badge');
+    const bonusList = document.getElementById('track-recovery-bonuses');
+
+    if (!previewSection || !previewImg) return;
+
+    // Only show for track_recovery
+    if (facilityId !== 'track_recovery') {
+        previewSection.style.display = 'none';
+        return;
+    }
+
+    previewSection.style.display = 'block';
+
+    // Get track/recovery tier from level
+    const state = CampusState.facilities.track_recovery;
+    const tier = levelToTier(state.level);
+
+    // Use TRACK_RECOVERY_CONFIG to get the asset if available
+    if (window.TRACK_RECOVERY_CONFIG) {
+        const info = window.TRACK_RECOVERY_CONFIG.getTrackRecoveryInfo(state.level);
+        previewImg.src = info.assetPath;
+        previewImg.alt = `Tier ${tier} ${info.tierName} Track / Recovery`;
+
+        // Update tier badge
+        if (tierBadge) {
+            tierBadge.textContent = info.tierName;
+            tierBadge.className = `track-recovery-tier-badge tier-${tier}`;
+        }
+
+        // Update bonuses list - show key bonuses
+        if (bonusList) {
+            const bonuses = info.bonuses;
+            const keyBonuses = [
+                { key: 'injuryRecovery', name: 'Recovery', icon: 'fas fa-band-aid' },
+                { key: 'fatigueRecovery', name: 'Fatigue', icon: 'fas fa-battery-half' },
+                { key: 'speedDev', name: 'Speed', icon: 'fas fa-bolt' },
+                { key: 'availability', name: 'Availability', icon: 'fas fa-user-check' }
+            ];
+
+            bonusList.innerHTML = keyBonuses.map(({ key, name, icon }) => {
+                const value = bonuses[key];
+                const valueClass = value > 0 ? 'positive' : value < 0 ? 'negative' : 'neutral';
+                const valueStr = value > 0 ? `+${value}%` : value < 0 ? `${value}%` : '0%';
+                return `
+                    <div class="track-recovery-bonus ${valueClass}">
+                        <i class="${icon}"></i>
+                        <span class="bonus-name">${name}</span>
+                        <span class="bonus-value">${valueStr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+    } else {
+        // Fallback if TRACK_RECOVERY_CONFIG not loaded
+        previewImg.src = `assets/track-recovery/track-recovery-tier${tier}.png`;
+        previewImg.alt = `Tier ${tier} Track / Recovery`;
+    }
+
+    // Add error handler for missing images
+    previewImg.onerror = function() {
+        console.warn(`Track/Recovery image not found: ${this.src}`);
+        this.style.display = 'none';
+    };
+
+    previewImg.onload = function() {
+        this.style.display = 'block';
+    };
+
+    // Apply condition-based filter
+    previewImg.style.filter = conditionToFilter(state.condition);
+}
+
+/**
+ * Update practice fields preview image based on tier
+ */
+function updatePracticeFieldsPreview(facilityId) {
+    const previewSection = document.getElementById('practice-fields-preview-section');
+    const previewImg = document.getElementById('practice-fields-preview-img');
+    const tierBadge = document.getElementById('practice-fields-tier-badge');
+    const bonusList = document.getElementById('practice-fields-bonuses');
+
+    if (!previewSection || !previewImg) return;
+
+    // Only show for practice_fields
+    if (facilityId !== 'practice_fields') {
+        previewSection.style.display = 'none';
+        return;
+    }
+
+    previewSection.style.display = 'block';
+
+    // Get practice fields tier from level
+    const state = CampusState.facilities.practice_fields;
+    const tier = levelToTier(state.level);
+
+    // Use PRACTICE_FIELDS_CONFIG to get the asset if available
+    if (window.PRACTICE_FIELDS_CONFIG) {
+        const info = window.PRACTICE_FIELDS_CONFIG.getPracticeFieldsInfo(state.level);
+        previewImg.src = info.assetPath;
+        previewImg.alt = `Tier ${tier} ${info.tierName} Practice Fields`;
+
+        // Update tier badge
+        if (tierBadge) {
+            tierBadge.textContent = info.tierName;
+            tierBadge.className = `practice-fields-tier-badge tier-${tier}`;
+        }
+
+        // Update bonuses list - show key bonuses
+        if (bonusList) {
+            const bonuses = info.bonuses;
+            const keyBonuses = [
+                { key: 'playerDev', name: 'Development', icon: 'fas fa-chart-line' },
+                { key: 'practiceEfficiency', name: 'Efficiency', icon: 'fas fa-bullseye' },
+                { key: 'practiceInjuryPrev', name: 'Safety', icon: 'fas fa-shield-alt' },
+                { key: 'schemeInstall', name: 'Schemes', icon: 'fas fa-book-open' }
+            ];
+
+            bonusList.innerHTML = keyBonuses.map(({ key, name, icon }) => {
+                const value = bonuses[key];
+                const valueClass = value > 0 ? 'positive' : value < 0 ? 'negative' : 'neutral';
+                const valueStr = value > 0 ? `+${value}%` : value < 0 ? `${value}%` : '0%';
+                return `
+                    <div class="practice-fields-bonus ${valueClass}">
+                        <i class="${icon}"></i>
+                        <span class="bonus-name">${name}</span>
+                        <span class="bonus-value">${valueStr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+    } else {
+        // Fallback if PRACTICE_FIELDS_CONFIG not loaded
+        previewImg.src = `assets/practice-fields/practice-fields-tier${tier}.png`;
+        previewImg.alt = `Tier ${tier} Practice Fields`;
+    }
+
+    // Add error handler for missing images
+    previewImg.onerror = function() {
+        console.warn(`Practice fields image not found: ${this.src}`);
+        this.style.display = 'none';
+    };
+
+    previewImg.onload = function() {
+        this.style.display = 'block';
+    };
+
+    // Apply condition-based filter
+    previewImg.style.filter = conditionToFilter(state.condition);
+}
+
+/**
  * Update upgrade section for selected facility
  */
 function updateUpgradeSection(facilityId) {
@@ -1255,3 +1417,5 @@ window.updateFilmRoomPreview = updateFilmRoomPreview;
 window.updateCampusPreview = updateCampusPreview;
 window.updateLockerRoomPreview = updateLockerRoomPreview;
 window.updateWeightRoomPreview = updateWeightRoomPreview;
+window.updateTrackRecoveryPreview = updateTrackRecoveryPreview;
+window.updatePracticeFieldsPreview = updatePracticeFieldsPreview;

@@ -260,7 +260,7 @@
                 <p>Customize your coaching staff before starting your dynasty.</p>
             </div>
 
-            <!-- Athletic Director Section (No Photo) -->
+            <!-- Athletic Director Section (With Photo) -->
             <div class="staff-section ad-section">
                 <div class="staff-section-header">
                     <div class="staff-icon ad-icon">
@@ -271,9 +271,24 @@
                         <p>You manage the program's finances, facilities, and hiring decisions.</p>
                     </div>
                 </div>
-                <div class="staff-form-group">
-                    <label class="staff-label">Your Name</label>
-                    <input type="text" class="staff-input" id="setup-ad-name" value="Keith Morton" placeholder="Enter your name..." maxlength="30">
+                <div class="staff-form-row">
+                    <div class="staff-photo-selector">
+                        <label class="staff-label">Your Photo</label>
+                        <div class="photo-select-single" id="ad-photo-select" onclick="openPhotoModal('ad')">
+                            <img id="ad-photo-preview" src="" alt="AD Photo">
+                            <div class="photo-change-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Change</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-form-group">
+                        <label class="staff-label">Your Name</label>
+                        <input type="text" class="staff-input" id="setup-ad-name" value="Keith Morton" placeholder="Enter your name..." maxlength="30">
+                        <button class="btn-random-name" id="btn-random-ad-name" title="Random Name">
+                            <i class="fas fa-dice"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -295,8 +310,12 @@
                 <div class="staff-form-row">
                     <div class="staff-photo-selector">
                         <label class="staff-label">Coach Photo</label>
-                        <div class="photo-grid" id="hc-photo-grid">
-                            <!-- Coach photos injected by JS -->
+                        <div class="photo-select-single" id="hc-photo-select" onclick="openPhotoModal('hc')">
+                            <img id="hc-photo-preview" src="" alt="Head Coach Photo">
+                            <div class="photo-change-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Change</span>
+                            </div>
                         </div>
                     </div>
                     <div class="staff-form-group">
@@ -330,8 +349,12 @@
                 <div class="staff-form-row">
                     <div class="staff-photo-selector">
                         <label class="staff-label">Coach Photo</label>
-                        <div class="photo-grid" id="ac-photo-grid">
-                            <!-- Coach photos injected by JS -->
+                        <div class="photo-select-single" id="ac-photo-select" onclick="openPhotoModal('ac')">
+                            <img id="ac-photo-preview" src="" alt="Assistant Coach Photo">
+                            <div class="photo-change-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Change</span>
+                            </div>
                         </div>
                     </div>
                     <div class="staff-form-group">
@@ -365,8 +388,12 @@
                 <div class="staff-form-row">
                     <div class="staff-photo-selector">
                         <label class="staff-label">Coach Photo</label>
-                        <div class="photo-grid" id="oc-photo-grid">
-                            <!-- Coach photos injected by JS -->
+                        <div class="photo-select-single" id="oc-photo-select" onclick="openPhotoModal('oc')">
+                            <img id="oc-photo-preview" src="" alt="OC Photo">
+                            <div class="photo-change-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Change</span>
+                            </div>
                         </div>
                     </div>
                     <div class="staff-form-group">
@@ -953,6 +980,32 @@
                                             </div>
                                         </div>
                                         <div class="weight-room-bonuses" id="weight-room-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Track / Recovery Preview (Track/Recovery only) -->
+                                    <div class="inspector-section track-recovery-preview-section" id="track-recovery-preview-section" style="display: none;">
+                                        <div class="track-recovery-preview">
+                                            <img id="track-recovery-preview-img" src="" alt="Track / Recovery Preview" class="track-recovery-preview-img">
+                                            <div class="track-recovery-preview-overlay">
+                                                <span class="track-recovery-tier-badge" id="track-recovery-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="track-recovery-bonuses" id="track-recovery-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Practice Fields Preview (Practice Fields only) -->
+                                    <div class="inspector-section practice-fields-preview-section" id="practice-fields-preview-section" style="display: none;">
+                                        <div class="practice-fields-preview">
+                                            <img id="practice-fields-preview-img" src="" alt="Practice Fields Preview" class="practice-fields-preview-img">
+                                            <div class="practice-fields-preview-overlay">
+                                                <span class="practice-fields-tier-badge" id="practice-fields-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="practice-fields-bonuses" id="practice-fields-bonuses">
                                             <!-- Bonuses populated by JS -->
                                         </div>
                                     </div>
@@ -1812,6 +1865,23 @@
         </footer>
     </div>
 
+    <!-- Photo Selection Modal -->
+    <div class="photo-modal-overlay" id="photo-modal-overlay" onclick="closePhotoModal()">
+        <div class="photo-modal" onclick="event.stopPropagation()">
+            <div class="photo-modal-header">
+                <h3><i class="fas fa-camera"></i> Select Photo</h3>
+                <button class="photo-modal-close" onclick="closePhotoModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="photo-modal-body">
+                <div class="photo-modal-grid" id="photo-modal-grid">
+                    <!-- Photos injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Core Configuration (load first) -->
     <script src="src/js/config.js?v=2.1"></script>
     <script src="src/js/stadium-config.js?v=2.0"></script>
@@ -1819,6 +1889,8 @@
     <script src="src/js/campus-config.js?v=1.0"></script>
     <script src="src/js/locker-room-config.js?v=1.0"></script>
     <script src="src/js/weight-room-config.js?v=1.0"></script>
+    <script src="src/js/track-recovery-config.js?v=1.0"></script>
+    <script src="src/js/practice-fields-config.js?v=1.0"></script>
 
     <!-- Data Layer -->
     <script src="src/js/schools.js?v=2.1"></script>

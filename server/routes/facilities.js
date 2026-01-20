@@ -8,8 +8,8 @@
  * - locker_room: Locker room (affects morale, chemistry, recovery)
  * - weight_room: Weight room (affects player development)
  * - film_room: Film room (affects coaching effectiveness)
- * - training_room: Training/medical (affects injury recovery)
- * - practice_field: Practice field (affects practice quality)
+ * - track_recovery: Track/Training room (affects injury recovery, speed development)
+ * - practice_fields: Practice fields (affects practice quality, player development)
  * - equipment: Equipment quality (affects player performance)
  */
 
@@ -56,19 +56,19 @@ const FACILITY_TYPES = {
         maxLevel: 10,
         affects: ['gameplan', 'adjustments', 'scouting']
     },
-    training_room: {
-        name: 'Training Room',
-        icon: 'fa-medkit',
-        description: 'Medical facility - affects injury recovery',
+    track_recovery: {
+        name: 'Track / Recovery',
+        icon: 'fa-running',
+        description: 'Track and training facility - affects injury recovery and speed development',
         maxLevel: 10,
-        affects: ['injury_recovery', 'prevention', 'durability']
+        affects: ['injury_recovery', 'fatigue_recovery', 'speed_development', 'availability']
     },
-    practice_field: {
-        name: 'Practice Field',
+    practice_fields: {
+        name: 'Practice Fields',
         icon: 'fa-football-ball',
-        description: 'Practice facilities - affects practice quality',
+        description: 'Practice facilities - affects practice quality and player development',
         maxLevel: 10,
-        affects: ['practice_quality', 'conditioning', 'skill_development']
+        affects: ['practice_quality', 'player_development', 'scheme_installation', 'injury_prevention']
     },
     equipment: {
         name: 'Equipment',
@@ -511,10 +511,11 @@ router.get('/:schoolId/bonuses', (req, res) => {
         // Calculate combined bonuses (simplified - real calculation would use config files)
         const bonuses = {
             recruiting_appeal: calculateBonus(levels.stadium, levels.campus, levels.locker_room),
-            player_development: calculateBonus(levels.weight_room, levels.practice_field, levels.equipment),
-            game_day: calculateBonus(levels.stadium, levels.locker_room, levels.training_room),
-            coaching_effectiveness: calculateBonus(levels.film_room, levels.practice_field),
-            injury_prevention: calculateBonus(levels.training_room, levels.weight_room, levels.equipment),
+            player_development: calculateBonus(levels.weight_room, levels.practice_fields, levels.equipment),
+            game_day: calculateBonus(levels.stadium, levels.locker_room, levels.track_recovery),
+            coaching_effectiveness: calculateBonus(levels.film_room, levels.practice_fields),
+            injury_prevention: calculateBonus(levels.track_recovery, levels.weight_room, levels.equipment),
+            speed_development: calculateBonus(levels.track_recovery, levels.practice_fields, levels.weight_room),
             revenue_multiplier: 1 + (levels.stadium - 1) * 0.15
         };
 

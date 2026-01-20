@@ -18,9 +18,18 @@ All notable changes to this project are documented in this file.
 **Facility Management**
 - `school_facilities` table - tracks current level (1-10) for each facility per school
 - All schools start at Level 1 for ALL facilities
-- 8 facility types: Stadium, Locker Room, Weight Room, Film Room, Training Room, Practice Field, Campus, Equipment
+- 8 facility types with full config files and visual previews:
+  - **Stadium** - Revenue, home field advantage, prestige
+  - **Campus** - Recruiting appeal, booster engagement
+  - **Locker Room** - Team morale, chemistry, halftime recovery
+  - **Weight Room** - Strength/conditioning development, durability
+  - **Film Room** - Coaching effectiveness, gameplan quality
+  - **Track/Recovery** - Injury recovery, fatigue recovery, speed development
+  - **Practice Fields** - Player development, scheme installation, practice quality
+  - **Equipment** - Safety, performance, recruit impression
 - Facility upgrades tied to economic funds
 - AI teams also upgrade based on their success
+- Visual tier previews (Tier 1-5) with bonus displays in Campus inspector
 
 **Financial Earnings Structure**
 - Regular season win: $2,000
