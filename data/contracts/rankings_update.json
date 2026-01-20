@@ -1,0 +1,287 @@
+{
+  "description": "Rankings Update Contract - Weekly poll updates, movers, composite rankings",
+  "version": "1.0",
+
+  "weeklyUpdateSchema": {
+    "updateId": {"type": "string", "format": "YYYY_WXX_poll_name"},
+    "season": {"type": "number", "required": true},
+    "week": {"type": "number", "required": true},
+    "pollDate": {"type": "string", "format": "YYYY-MM-DD"},
+    "pollId": {"type": "string", "enum": ["usa_today", "maxpreps", "espn", "on3", "composite", "state"]},
+    "pollName": {"type": "string"},
+    "scope": {"type": "string", "enum": ["national", "state", "section", "division"]},
+    "state": {"type": "string", "nullable": true, "description": "For state polls"},
+
+    "rankings": {
+      "type": "array",
+      "items": {
+        "rank": {"type": "number", "required": true},
+        "previousRank": {"type": "number", "nullable": true},
+        "change": {"type": "number", "computed": true},
+        "trend": {"type": "string", "enum": ["up", "down", "same", "new", "dropped"]},
+        "schoolId": {"type": "string", "required": true},
+        "schoolName": {"type": "string"},
+        "state": {"type": "string"},
+        "record": {"type": "string", "format": "W-L"},
+        "points": {"type": "number", "nullable": true},
+        "firstPlaceVotes": {"type": "number", "nullable": true},
+        "lastWeekResult": {"type": "string", "description": "W vs Opponent or L vs Opponent"}
+      }
+    },
+
+    "droppedOut": {
+      "type": "array",
+      "items": {
+        "schoolId": {"type": "string"},
+        "schoolName": {"type": "string"},
+        "previousRank": {"type": "number"},
+        "reason": {"type": "string", "description": "Loss or explanation"}
+      }
+    },
+
+    "receivingVotes": {
+      "type": "array",
+      "description": "Teams receiving votes but not ranked",
+      "items": {
+        "schoolId": {"type": "string"},
+        "schoolName": {"type": "string"},
+        "state": {"type": "string"},
+        "record": {"type": "string"},
+        "points": {"type": "number"}
+      }
+    },
+
+    "biggestMovers": {
+      "risers": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "schoolId": {"type": "string"},
+          "schoolName": {"type": "string"},
+          "from": {"type": "number"},
+          "to": {"type": "number"},
+          "change": {"type": "number"},
+          "reason": {"type": "string"}
+        }
+      },
+      "fallers": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "schoolId": {"type": "string"},
+          "schoolName": {"type": "string"},
+          "from": {"type": "number"},
+          "to": {"type": "number"},
+          "change": {"type": "number"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  },
+
+  "compositeRankingSchema": {
+    "description": "Weighted combination of all polls",
+    "calculation": {
+      "method": "weighted_average",
+      "weights": {
+        "usa_today": 0.30,
+        "maxpreps": 0.30,
+        "espn": 0.20,
+        "on3": 0.20
+      },
+      "formula": "Sum of (1 / poll_rank * poll_weight) normalized"
+    },
+    "rankings": {
+      "type": "array",
+      "items": {
+        "rank": {"type": "number"},
+        "schoolId": {"type": "string"},
+        "schoolName": {"type": "string"},
+        "state": {"type": "string"},
+        "record": {"type": "string"},
+        "compositeScore": {"type": "number"},
+        "pollRankings": {
+          "usa_today": {"type": "number", "nullable": true},
+          "maxpreps": {"type": "number", "nullable": true},
+          "espn": {"type": "number", "nullable": true},
+          "on3": {"type": "number", "nullable": true}
+        },
+        "highestRank": {"type": "number"},
+        "lowestRank": {"type": "number"},
+        "rankVariance": {"type": "number"}
+      }
+    }
+  },
+
+  "stateRankingSchema": {
+    "state": {"type": "string", "required": true},
+    "season": {"type": "number"},
+    "week": {"type": "number"},
+    "overallRankings": {
+      "description": "Best teams in state regardless of class",
+      "type": "array",
+      "maxItems": 25
+    },
+    "classRankings": {
+      "description": "Rankings by classification/division",
+      "type": "object",
+      "additionalProperties": {
+        "className": {"type": "string"},
+        "rankings": {"type": "array", "maxItems": 10}
+      }
+    }
+  },
+
+  "divisionStandings": {
+    "description": "League/division standings",
+    "schema": {
+      "divisionId": {"type": "string"},
+      "divisionName": {"type": "string"},
+      "season": {"type": "number"},
+      "week": {"type": "number"},
+      "standings": {
+        "type": "array",
+        "items": {
+          "position": {"type": "number"},
+          "schoolId": {"type": "string"},
+          "schoolName": {"type": "string"},
+          "leagueRecord": {"type": "string"},
+          "overallRecord": {"type": "string"},
+          "pointsFor": {"type": "number"},
+          "pointsAgainst": {"type": "number"},
+          "streak": {"type": "string"},
+          "playoffPosition": {"type": "string", "enum": ["clinched", "contending", "eliminated"]}
+        }
+      },
+      "tiebreakers": {"type": "array", "description": "Applied tiebreakers"}
+    }
+  },
+
+  "playoffBracket": {
+    "description": "Playoff bracket structure",
+    "schema": {
+      "bracketId": {"type": "string"},
+      "state": {"type": "string"},
+      "division": {"type": "string"},
+      "season": {"type": "number"},
+      "format": {"type": "string", "enum": ["single_elimination", "seeded_bracket"]},
+      "teams": {"type": "number"},
+      "rounds": {
+        "type": "array",
+        "items": {
+          "roundName": {"type": "string"},
+          "roundNumber": {"type": "number"},
+          "games": {
+            "type": "array",
+            "items": {
+              "gameNumber": {"type": "number"},
+              "seed1": {"type": "number"},
+              "team1": {"type": "string", "nullable": true},
+              "seed2": {"type": "number"},
+              "team2": {"type": "string", "nullable": true},
+              "score1": {"type": "number", "nullable": true},
+              "score2": {"type": "number", "nullable": true},
+              "winner": {"type": "string", "nullable": true},
+              "completed": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "csvColumns": [
+    "season", "week", "poll_id", "scope", "state",
+    "rank", "prev_rank", "change", "trend",
+    "school_id", "school_name", "school_state", "record",
+    "points", "first_place_votes", "last_result"
+  ],
+
+  "examples": {
+    "weeklyPollUpdate": {
+      "updateId": "2025_W10_usa_today",
+      "season": 2025,
+      "week": 10,
+      "pollDate": "2025-11-03",
+      "pollId": "usa_today",
+      "pollName": "USA Today Super 25",
+      "scope": "national",
+      "rankings": [
+        {"rank": 1, "previousRank": 1, "change": 0, "trend": "same", "schoolId": "fl_fort_lauderdale_st_thomas_aquinas", "schoolName": "St. Thomas Aquinas", "state": "FL", "record": "10-0", "points": 625, "firstPlaceVotes": 25, "lastWeekResult": "W 42-7 vs Cardinal Gibbons"},
+        {"rank": 2, "previousRank": 3, "change": 1, "trend": "up", "schoolId": "ca_santa_ana_mater_dei", "schoolName": "Mater Dei", "state": "CA", "record": "9-0", "points": 598, "firstPlaceVotes": 0, "lastWeekResult": "W 35-21 vs Orange Lutheran"},
+        {"rank": 3, "previousRank": 2, "change": -1, "trend": "down", "schoolId": "ca_bellflower_st_john_bosco", "schoolName": "St. John Bosco", "state": "CA", "record": "8-1", "points": 575, "firstPlaceVotes": 0, "lastWeekResult": "L 28-35 vs Mater Dei"},
+        {"rank": 4, "previousRank": 4, "change": 0, "trend": "same", "schoolId": "ga_buford_buford", "schoolName": "Buford", "state": "GA", "record": "10-0", "points": 552, "lastWeekResult": "W 49-14 vs Flowery Branch"},
+        {"rank": 5, "previousRank": 7, "change": 2, "trend": "up", "schoolId": "tx_fort_worth_north_crowley", "schoolName": "North Crowley", "state": "TX", "record": "10-0", "points": 528, "lastWeekResult": "W 38-17 vs Byron Nelson"}
+      ],
+      "droppedOut": [
+        {"schoolId": "nv_las_vegas_bishop_gorman", "schoolName": "Bishop Gorman", "previousRank": 22, "reason": "Lost to Liberty 21-28"}
+      ],
+      "receivingVotes": [
+        {"schoolId": "pa_philadelphia_st_josephs_prep", "schoolName": "St. Joseph's Prep", "state": "PA", "record": "9-1", "points": 45}
+      ],
+      "biggestMovers": {
+        "risers": [
+          {"schoolId": "oh_cleveland_st_edward", "schoolName": "St. Edward", "from": 18, "to": 12, "change": 6, "reason": "Dominant win over rival St. Ignatius"}
+        ],
+        "fallers": [
+          {"schoolId": "ca_bellflower_st_john_bosco", "schoolName": "St. John Bosco", "from": 2, "to": 3, "change": -1, "reason": "Loss to Mater Dei in Trinity League showdown"}
+        ]
+      }
+    },
+    "compositeRanking": {
+      "season": 2025,
+      "week": 10,
+      "rankings": [
+        {
+          "rank": 1,
+          "schoolId": "fl_fort_lauderdale_st_thomas_aquinas",
+          "schoolName": "St. Thomas Aquinas",
+          "state": "FL",
+          "record": "10-0",
+          "compositeScore": 99.2,
+          "pollRankings": {"usa_today": 1, "maxpreps": 1, "espn": 2, "on3": 1},
+          "highestRank": 1,
+          "lowestRank": 2,
+          "rankVariance": 0.5
+        },
+        {
+          "rank": 2,
+          "schoolId": "ca_santa_ana_mater_dei",
+          "schoolName": "Mater Dei",
+          "state": "CA",
+          "record": "9-0",
+          "compositeScore": 97.8,
+          "pollRankings": {"usa_today": 2, "maxpreps": 2, "espn": 1, "on3": 3},
+          "highestRank": 1,
+          "lowestRank": 3,
+          "rankVariance": 1.0
+        }
+      ]
+    },
+    "stateRanking": {
+      "state": "TX",
+      "season": 2025,
+      "week": 10,
+      "overallRankings": [
+        {"rank": 1, "schoolId": "tx_fort_worth_north_crowley", "schoolName": "North Crowley", "record": "10-0", "division": "6A D1"},
+        {"rank": 2, "schoolId": "tx_duncanville_duncanville", "schoolName": "Duncanville", "record": "9-1", "division": "6A D1"},
+        {"rank": 3, "schoolId": "tx_aledo_aledo", "schoolName": "Aledo", "record": "10-0", "division": "5A D1"}
+      ],
+      "classRankings": {
+        "6a_d1": {
+          "className": "6A Division I",
+          "rankings": [
+            {"rank": 1, "schoolId": "tx_fort_worth_north_crowley", "schoolName": "North Crowley", "record": "10-0"},
+            {"rank": 2, "schoolId": "tx_duncanville_duncanville", "schoolName": "Duncanville", "record": "9-1"}
+          ]
+        },
+        "5a_d1": {
+          "className": "5A Division I",
+          "rankings": [
+            {"rank": 1, "schoolId": "tx_aledo_aledo", "schoolName": "Aledo", "record": "10-0"}
+          ]
+        }
+      }
+    }
+  }
+}

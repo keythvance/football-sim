@@ -1,0 +1,551 @@
+/**
+ * Inbox & Email System Styles (v2.1)
+ * Handles email alerts, inbox page, and email details
+ */
+
+/* ============================================
+   EMAIL ALERT BUTTON (Top Nav)
+   ============================================ */
+.email-alert-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary, #a0aec0);
+    font-size: 1.25rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    margin-right: 0.5rem;
+}
+
+.email-alert-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary, #fff);
+}
+
+.email-alert-btn.has-unread {
+    color: var(--accent, #4299e1);
+}
+
+.email-alert-btn.has-urgent {
+    animation: pulse-urgent 2s infinite;
+}
+
+@keyframes pulse-urgent {
+    0%, 100% { color: #ef4444; }
+    50% { color: #fca5a5; }
+}
+
+/* Email Badge */
+.email-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.urgent-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Nav Badge (Sidebar) */
+.nav-badge {
+    background: #ef4444;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: auto;
+}
+
+/* ============================================
+   INBOX PAGE
+   ============================================ */
+.inbox-page {
+    padding: 1.5rem;
+}
+
+/* Inbox Stats Bar */
+.inbox-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.inbox-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--card-bg, #1a1f2e);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #a0aec0);
+}
+
+.inbox-stat.urgent {
+    border-left: 3px solid #ef4444;
+}
+
+.inbox-stat.urgent i {
+    color: #ef4444;
+}
+
+.inbox-stat.important {
+    border-left: 3px solid #f59e0b;
+}
+
+.inbox-stat.important i {
+    color: #f59e0b;
+}
+
+.inbox-stat.normal {
+    border-left: 3px solid #4299e1;
+}
+
+.inbox-stat.normal i {
+    color: #4299e1;
+}
+
+.inbox-stat.fyi {
+    border-left: 3px solid #9ca3af;
+}
+
+.inbox-stat.fyi i {
+    color: #9ca3af;
+}
+
+/* Filter Tabs */
+.inbox-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border, #2d3748);
+    padding-bottom: 1rem;
+}
+
+.inbox-filter {
+    background: transparent;
+    border: 1px solid var(--border, #2d3748);
+    color: var(--text-secondary, #a0aec0);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.inbox-filter:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #fff);
+}
+
+.inbox-filter.active {
+    background: var(--accent, #4299e1);
+    border-color: var(--accent, #4299e1);
+    color: white;
+}
+
+/* Inbox Container */
+.inbox-container {
+    display: flex;
+    gap: 1.5rem;
+    min-height: 500px;
+}
+
+/* Email List */
+.email-list {
+    flex: 1;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 350px);
+}
+
+.email-loading {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary, #a0aec0);
+}
+
+.email-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary, #a0aec0);
+}
+
+.email-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Email Item */
+.email-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--card-bg, #1a1f2e);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.email-item:hover {
+    background: var(--card-hover, #252b3b);
+    border-color: var(--border, #2d3748);
+}
+
+.email-item.unread {
+    border-left: 3px solid var(--accent, #4299e1);
+}
+
+.email-item.urgent {
+    border-left: 3px solid #ef4444;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.email-item.important {
+    border-left: 3px solid #f59e0b;
+}
+
+.email-item.selected {
+    background: var(--accent-dark, #2b6cb0);
+    border-color: var(--accent, #4299e1);
+}
+
+.email-priority-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.email-priority-indicator.urgent {
+    background: #ef4444;
+}
+
+.email-priority-indicator.important {
+    background: #f59e0b;
+}
+
+.email-priority-indicator.normal {
+    background: #4299e1;
+}
+
+.email-priority-indicator.fyi {
+    background: #9ca3af;
+}
+
+.email-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.email-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.email-from-name {
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    font-size: 0.9rem;
+}
+
+.email-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #a0aec0);
+}
+
+.email-subject {
+    font-size: 0.875rem;
+    color: var(--text-primary, #fff);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.25rem;
+}
+
+.email-preview {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #a0aec0);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.email-deadline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.email-deadline-badge.overdue {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.email-deadline-badge.soon {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+/* Email Detail Panel */
+.email-detail {
+    flex: 2;
+    background: var(--card-bg, #1a1f2e);
+    border-radius: 12px;
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 350px);
+}
+
+.email-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-back-list {
+    background: transparent;
+    border: 1px solid var(--border, #2d3748);
+    color: var(--text-secondary, #a0aec0);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.btn-back-list:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #fff);
+}
+
+.email-priority-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.email-priority-badge.urgent {
+    background: #ef4444;
+    color: white;
+}
+
+.email-priority-badge.important {
+    background: #f59e0b;
+    color: white;
+}
+
+.email-priority-badge.normal {
+    background: #4299e1;
+    color: white;
+}
+
+.email-priority-badge.fyi {
+    background: #6b7280;
+    color: white;
+}
+
+.email-detail-subject {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary, #fff);
+    margin-bottom: 1rem;
+}
+
+.email-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border, #2d3748);
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary, #a0aec0);
+    font-size: 0.875rem;
+}
+
+.email-detail-meta i {
+    margin-right: 0.5rem;
+}
+
+.email-role {
+    opacity: 0.7;
+    margin-left: 0.5rem;
+}
+
+.email-deadline {
+    color: #f59e0b;
+}
+
+.email-detail-body {
+    line-height: 1.7;
+    color: var(--text-primary, #fff);
+    margin-bottom: 2rem;
+}
+
+/* Email Choices */
+.email-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.email-choice {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    background: var(--bg-secondary, #252b3b);
+    border: 2px solid var(--border, #2d3748);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.email-choice:hover {
+    border-color: var(--accent, #4299e1);
+    background: rgba(66, 153, 225, 0.1);
+}
+
+.email-choice.selected {
+    border-color: var(--accent, #4299e1);
+    background: rgba(66, 153, 225, 0.15);
+}
+
+.choice-label {
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    margin-bottom: 0.25rem;
+}
+
+.choice-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #a0aec0);
+}
+
+.choice-effects {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.effect-positive {
+    color: #48bb78;
+}
+
+.effect-negative {
+    color: #f56565;
+}
+
+/* Email Actions */
+.email-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-archive {
+    background: var(--bg-secondary, #252b3b);
+    border: 1px solid var(--border, #2d3748);
+    color: var(--text-secondary, #a0aec0);
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.btn-archive:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #fff);
+}
+
+/* Blocking Warning */
+.inbox-warning {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    color: #fca5a5;
+    margin-top: 1rem;
+}
+
+.inbox-warning i {
+    color: #ef4444;
+    font-size: 1.25rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+    .inbox-container {
+        flex-direction: column;
+    }
+
+    .email-list {
+        max-width: none;
+        max-height: 300px;
+    }
+
+    .email-detail {
+        max-height: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .inbox-stats {
+        flex-wrap: wrap;
+    }
+
+    .inbox-stat {
+        flex: 1 1 45%;
+    }
+
+    .inbox-filters {
+        flex-wrap: wrap;
+    }
+}

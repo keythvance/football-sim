@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "name": "Signing Day Events System",
+    "description": "Early Signing Day and National Signing Day ceremonies and news",
+    "version": "1.0"
+  },
+
+  "early_signing_day": {
+    "timing": {
+      "month": "December",
+      "week": "Week 15 (3rd Wednesday)",
+      "duration": "3 days (Wed-Fri)"
+    },
+    "description": "First opportunity for seniors to sign binding National Letter of Intent",
+    "percentage_of_commits": "70-80% of committed players sign early",
+    "events": {
+      "morning_ceremony": {
+        "name": "Signing Day Ceremony",
+        "location": "School Gym/Auditorium",
+        "attendees": "Family, coaches, media, teammates",
+        "activities": [
+          "Players seated at table with school hats",
+          "Each player announces (or already committed)",
+          "Hat selection moment",
+          "Photo opportunity",
+          "Interviews"
+        ]
+      },
+      "hat_ceremony": {
+        "description": "Uncommitted players choose from schools that offered",
+        "ui_elements": [
+          "Table with 2-5 college hats",
+          "Player picks up chosen hat",
+          "Puts on hat for reveal",
+          "Confetti/celebration animation"
+        ],
+        "drama_possibilities": [
+          "Surprise choice (picks unexpected school)",
+          "Last-minute flip (decommits and picks different school)",
+          "No drama (picks school everyone expected)"
+        ]
+      }
+    },
+    "news_coverage": {
+      "before": [
+        "SIGNING DAY PREVIEW: Which {your_school} stars are signing tomorrow?",
+        "5 players to watch on Early Signing Day in {state}",
+        "Will {player} stay committed to {college}? Decision coming Wednesday"
+      ],
+      "during": [
+        "IT'S OFFICIAL: {player} signs with {college}!",
+        "BREAKING: {player} flips from {college1} to {college2} on signing day!",
+        "{school} sends {count} players to D1 on Early Signing Day",
+        "Signing Day Tracker: {state} commits so far today"
+      ],
+      "after": [
+        "Early Signing Day Recap: Where {state}'s top recruits are headed",
+        "{conference} lands {count} {state} prospects",
+        "Which {your_school} players are still uncommitted heading to February?"
+      ]
+    }
+  },
+
+  "national_signing_day": {
+    "timing": {
+      "month": "February",
+      "week": "1st Wednesday",
+      "duration": "1 day"
+    },
+    "description": "Traditional signing day - final opportunity for most recruits",
+    "percentage_of_commits": "15-20% of committed players",
+    "who_signs_now": [
+      "Players who didn't sign early",
+      "Late bloomers who got late offers",
+      "Players who decommitted",
+      "Players waiting on specific offers"
+    ],
+    "events": {
+      "similar_to_early": true,
+      "differences": [
+        "Smaller ceremony (fewer players)",
+        "More dramatic for uncommitted players",
+        "Last chance energy"
+      ]
+    },
+    "news_coverage": {
+      "focus": "Who's still unsigned and where will they land?"
+    }
+  },
+
+  "late_signing_period": {
+    "timing": {
+      "month": "April-May",
+      "duration": "Several weeks"
+    },
+    "description": "Final opportunity for stragglers",
+    "percentage_of_commits": "5% of players",
+    "who_signs_now": [
+      "Players released from LOI",
+      "Academic qualifiers who just cleared",
+      "Players whose committed school had coaching change",
+      "Walk-ons getting late scholarship offers"
+    ],
+    "no_ceremony": true,
+    "news": "Quiet announcements, no fanfare"
+  },
+
+  "your_schools_signing_class": {
+    "tracking": {
+      "display_location": "Trophy Room > Recruiting > Signing Classes",
+      "by_year": {
+        "total_signees": "number",
+        "d1_signees": "number",
+        "power_4_signees": "number",
+        "average_star_rating": "number",
+        "top_recruit": {
+          "name": "string",
+          "rating": "5-star",
+          "college": "string"
+        },
+        "signees_list": [
+          {
+            "name": "string",
+            "position": "string",
+            "stars": "number",
+            "college": "string",
+            "signed_on": "early/national/late"
+          }
+        ]
+      }
+    },
+    "class_rankings": {
+      "your_class_rank": {
+        "state": "#X in {state}",
+        "national": "#X nationally (high schools)"
+      },
+      "comparison": "vs other schools in your conference/district"
+    }
+  },
+
+  "ui_screens": {
+    "signing_day_hub": {
+      "available_on": "Early Signing Day, National Signing Day",
+      "sections": [
+        {
+          "name": "Your Signings",
+          "displays": [
+            "Players signing today from your school",
+            "Their status (signed, pending, uncommitted)"
+          ]
+        },
+        {
+          "name": "Live Feed",
+          "displays": [
+            "Real-time signing announcements across all schools",
+            "Big announcements highlighted",
+            "Your state's signings prioritized"
+          ]
+        },
+        {
+          "name": "Leaderboard",
+          "displays": [
+            "Schools with most D1 signees today",
+            "Conferences landing most players",
+            "Your school's rank"
+          ]
+        }
+      ]
+    },
+    "ceremony_screen": {
+      "triggers_when": "One of your players is about to sign",
+      "displays": [
+        "Player at table with hats",
+        "College options (if uncommitted)",
+        "Family and crowd in background"
+      ],
+      "interactive": {
+        "uncommitted_players": "Watch them choose (dramatic reveal)",
+        "committed_players": "Quick signing animation"
+      },
+      "post_signing": [
+        "Photo with signed LOI",
+        "Quote from player",
+        "Option to view their profile/college info"
+      ]
+    }
+  },
+
+  "commitment_announcements": {
+    "committed_before_signing_day": {
+      "announcement_types": [
+        {
+          "type": "social_media",
+          "description": "Player posts commitment to Twitter/Instagram",
+          "news": "{player} commits to {college}! 'Dream come true'",
+          "timing": "Anytime before signing day"
+        },
+        {
+          "type": "televised",
+          "description": "5-star players sometimes do TV reveals",
+          "news": "WATCH: {player}'s commitment announcement LIVE at 3pm",
+          "eligibility": "5-star players only"
+        },
+        {
+          "type": "quiet",
+          "description": "Simple announcement, no fanfare",
+          "news": "{player} verbally commits to {college}",
+          "timing": "Usually during camp or visit"
+        }
+      ]
+    },
+    "flips_and_decommitments": {
+      "decommit_news": "{player} decommits from {college} - recruitment re-opened",
+      "flip_news": "FLIP! {player} switches commitment from {old_college} to {new_college}!",
+      "drama_factor": "High interest stories"
+    }
+  },
+
+  "school_prestige_effects": {
+    "high_prestige_school": {
+      "effects": [
+        "Bigger signing day ceremonies",
+        "More media coverage",
+        "Players more likely to have multiple offers",
+        "Hat ceremony more dramatic"
+      ]
+    },
+    "low_prestige_school": {
+      "effects": [
+        "Smaller ceremonies",
+        "Less media attention",
+        "Players may have fewer options",
+        "Celebrations still meaningful"
+      ]
+    },
+    "building_prestige": {
+      "how": "State championships, D1 signees, NFL draft picks increase prestige",
+      "effect": "More recruits want to play for you, more college attention"
+    }
+  }
+}

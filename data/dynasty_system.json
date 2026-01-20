@@ -1,0 +1,250 @@
+{
+  "description": "Dynasty/Career mode - multi-year progression with division movement",
+
+  "divisionMovement": {
+    "evaluationCycle": 2,
+    "evaluationUnit": "years",
+    "evaluationTiming": "End of second season",
+
+    "promotionCriteria": {
+      "automatic": {
+        "description": "Guaranteed promotion to next division",
+        "conditions": [
+          {"type": "enrollment", "threshold": "exceeds next division minimum by 10%"},
+          {"type": "backToBackTitles", "value": true},
+          {"type": "enrollmentGrowth", "threshold": 0.15, "period": "2 years"}
+        ]
+      },
+      "evaluation": {
+        "description": "Reviewed for promotion",
+        "score": {
+          "enrollmentGrowth": {"weight": 0.40, "max": 40},
+          "winPercentage": {"weight": 0.25, "max": 25},
+          "playoffSuccess": {"weight": 0.20, "max": 20},
+          "facilityLevel": {"weight": 0.15, "max": 15}
+        },
+        "promotionThreshold": 70
+      }
+    },
+
+    "relegationCriteria": {
+      "automatic": {
+        "description": "Guaranteed relegation to lower division",
+        "conditions": [
+          {"type": "enrollment", "threshold": "below current division minimum"},
+          {"type": "consecutiveLosingSeasons", "value": 4}
+        ]
+      },
+      "evaluation": {
+        "description": "Reviewed for relegation",
+        "score": {
+          "enrollmentDecline": {"weight": 0.50, "penaltyThreshold": -0.05},
+          "winPercentage": {"weight": 0.30, "penaltyThreshold": 0.30},
+          "facilityDecline": {"weight": 0.20}
+        },
+        "relegationThreshold": 30
+      }
+    },
+
+    "openDivision": {
+      "description": "Special elite division - opt-in regardless of size",
+      "requirements": {
+        "minPrestige": 80,
+        "minNationalRank": 50,
+        "or": "stateChampionPreviousYear"
+      },
+      "canOptOut": true,
+      "optOutPenalty": -10
+    }
+  },
+
+  "enrollmentGrowth": {
+    "baseGrowthRate": 0.02,
+    "factors": {
+      "winning": {
+        "winningRecord": {"growth": 0.01, "description": "Above .500"},
+        "playoffAppearance": {"growth": 0.02},
+        "deepPlayoffRun": {"growth": 0.03, "definition": "semifinal+"},
+        "stateChampion": {"growth": 0.05}
+      },
+      "facilities": {
+        "eliteStadium": {"growth": 0.02},
+        "goodFacilities": {"growth": 0.01}
+      },
+      "prestige": {
+        "nationalRanking": {"growth": 0.02, "threshold": "top 50"},
+        "stateRanking": {"growth": 0.01, "threshold": "top 10"}
+      },
+      "academics": {
+        "strongAcademics": {"growth": 0.01}
+      }
+    },
+    "decline": {
+      "losingRecord": {"decline": -0.005},
+      "multipleLosingSeasonsInRow": {"decline": -0.01, "perSeason": true},
+      "facilityDecay": {"decline": -0.005},
+      "scandalOrProbation": {"decline": -0.03}
+    },
+    "maxGrowthPerYear": 0.08,
+    "maxDeclinePerYear": -0.05
+  },
+
+  "programPrestige": {
+    "description": "Overall program reputation (0-100)",
+    "startingPrestige": {
+      "byDivision": {
+        "open": 85,
+        "d1": 70,
+        "d2": 55,
+        "d3": 45,
+        "d4": 35,
+        "d5": 25,
+        "d6": 18,
+        "d7": 12
+      }
+    },
+    "prestigeGains": {
+      "winningRecord": 1,
+      "divisionTitle": 3,
+      "sectionTitle": 5,
+      "stateTitle": 10,
+      "playoffWin": 1,
+      "qualityWin": 2,
+      "nationalRankingAppearance": 3,
+      "top10Finish": 5,
+      "facilityUpgrade": 2,
+      "majorEndorsement": 3
+    },
+    "prestigeLosses": {
+      "losingRecord": -1,
+      "blowoutLoss": -1,
+      "missedPlayoffs": -2,
+      "relegation": -5,
+      "facilityDecay": -1,
+      "scandal": -10
+    },
+    "maxPrestigeByDivision": {
+      "d7": 40,
+      "d6": 50,
+      "d5": 60,
+      "d4": 70,
+      "d3": 80,
+      "d2": 90,
+      "d1": 95,
+      "open": 100
+    }
+  },
+
+  "coachingCareer": {
+    "description": "Track your coaching history",
+    "stats": [
+      "totalWins", "totalLosses", "winPercentage",
+      "playoffAppearances", "playoffWins",
+      "divisionTitles", "sectionTitles", "stateTitles",
+      "coachOfYearAwards", "yearsAtProgram", "programsCoached"
+    ],
+    "milestones": [
+      {"wins": 50, "reward": "Bronze Whistle", "bonusCash": 5000},
+      {"wins": 100, "reward": "Silver Whistle", "bonusCash": 15000},
+      {"wins": 200, "reward": "Gold Whistle", "bonusCash": 35000},
+      {"wins": 300, "reward": "Platinum Whistle", "bonusCash": 75000},
+      {"stateTitles": 1, "reward": "State Champion Ring", "prestigeBonus": 10},
+      {"stateTitles": 3, "reward": "Dynasty Builder", "prestigeBonus": 20},
+      {"consecutivePlayoffs": 10, "reward": "Mr. Consistent", "prestigeBonus": 15}
+    ],
+    "jobOffers": {
+      "description": "Higher division programs may offer you head coach position",
+      "triggerConditions": [
+        {"condition": "backToBackTitles", "offerChance": 0.8},
+        {"condition": "undefeatedSeason", "offerChance": 0.9},
+        {"condition": "top10NationalRank", "offerChance": 0.7},
+        {"condition": "consistentWinner", "offerChance": 0.4, "definition": "3+ winning seasons"}
+      ],
+      "acceptOffer": {
+        "newProgram": true,
+        "startFresh": true,
+        "keepCareerStats": true
+      },
+      "declineOffer": {
+        "loyaltyBonus": 5,
+        "prestigeBonus": 2
+      }
+    }
+  },
+
+  "seasonCalendar": {
+    "offseason": {
+      "months": ["January", "February", "March", "April", "May", "June"],
+      "activities": [
+        {"name": "Recruiting Review", "timing": "January", "description": "Evaluate incoming freshman class"},
+        {"name": "Graduation", "timing": "May", "description": "Seniors leave program"},
+        {"name": "Spring Ball", "timing": "April-May", "description": "15 practice days, position battles"},
+        {"name": "Summer Workouts", "timing": "June-July", "description": "Strength and conditioning"},
+        {"name": "7-on-7", "timing": "June-July", "description": "Passing tournaments"},
+        {"name": "Division Evaluation", "timing": "February (every 2 years)", "description": "Promotion/relegation decisions"}
+      ]
+    },
+    "preseason": {
+      "months": ["August"],
+      "activities": [
+        {"name": "Fall Camp", "timing": "Early August", "description": "Full practices begin"},
+        {"name": "Scrimmages", "timing": "Mid August", "description": "Practice games"},
+        {"name": "Depth Chart Set", "timing": "Late August", "description": "Finalize starters"}
+      ]
+    },
+    "regularSeason": {
+      "months": ["September", "October", "November"],
+      "weeks": 10,
+      "structure": {
+        "nonLeagueGames": 4,
+        "leagueGames": 5,
+        "byeWeek": 1
+      }
+    },
+    "playoffs": {
+      "months": ["November", "December"],
+      "weeks": 5,
+      "rounds": ["First Round", "Quarterfinals", "Semifinals", "Section Finals", "State Bowl"]
+    }
+  },
+
+  "achievements": {
+    "categories": {
+      "building": [
+        {"id": "first_win", "name": "First Win", "description": "Win your first game"},
+        {"id": "winning_season", "name": "Winning Season", "description": "Finish above .500"},
+        {"id": "playoff_berth", "name": "Made It", "description": "Qualify for playoffs"},
+        {"id": "playoff_win", "name": "Playoff Victory", "description": "Win a playoff game"},
+        {"id": "division_title", "name": "Division Champs", "description": "Win your division"},
+        {"id": "section_title", "name": "Section Champs", "description": "Win section championship"},
+        {"id": "state_title", "name": "State Champs", "description": "Win state championship"},
+        {"id": "perfect_season", "name": "Perfection", "description": "Go undefeated"},
+        {"id": "dynasty", "name": "Dynasty", "description": "Win 3 titles in 5 years"}
+      ],
+      "climbing": [
+        {"id": "promotion", "name": "Moving Up", "description": "Get promoted to higher division"},
+        {"id": "skip_division", "name": "Leap Frog", "description": "Skip a division in promotion"},
+        {"id": "reach_d1", "name": "Big Time", "description": "Reach Division 1"},
+        {"id": "reach_open", "name": "Elite Status", "description": "Qualify for Open Division"},
+        {"id": "rags_to_riches", "name": "Rags to Riches", "description": "Win state title starting from D7"}
+      ],
+      "national": [
+        {"id": "nationally_ranked", "name": "On the Map", "description": "Appear in national rankings"},
+        {"id": "top_10", "name": "Top 10", "description": "Reach top 10 nationally"},
+        {"id": "number_1", "name": "Number One", "description": "Reach #1 national ranking"},
+        {"id": "beat_top_10", "name": "Giant Killer", "description": "Beat a top 10 team"},
+        {"id": "national_schedule", "name": "National Stage", "description": "Play 3 out-of-state games"}
+      ],
+      "facilities": [
+        {"id": "first_upgrade", "name": "Investing", "description": "Upgrade a facility"},
+        {"id": "elite_stadium", "name": "Field of Dreams", "description": "Build an elite stadium"},
+        {"id": "full_complex", "name": "Full Package", "description": "Max out all facilities"}
+      ],
+      "financial": [
+        {"id": "first_sponsor", "name": "Sponsored", "description": "Get first endorsement deal"},
+        {"id": "nike_deal", "name": "Just Do It", "description": "Land Nike endorsement"},
+        {"id": "millionaire", "name": "Big Budget", "description": "Have $1M+ in treasury"}
+      ]
+    }
+  }
+}

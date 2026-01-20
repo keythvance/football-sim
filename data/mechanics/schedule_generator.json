@@ -1,0 +1,402 @@
+{
+  "description": "League Schedule Generator - Creates realistic 10-game seasons with league, non-league, and rivalry games",
+  "version": "1.0",
+
+  "scheduleOverview": {
+    "totalGames": 10,
+    "leagueGames": {
+      "min": 4,
+      "max": 6,
+      "typical": 5
+    },
+    "nonLeagueGames": {
+      "min": 4,
+      "max": 6,
+      "typical": 5
+    },
+    "byeWeeks": {
+      "allowed": 1,
+      "typical": 0
+    },
+    "seasonWeeks": {
+      "start": "Week 0 (late August)",
+      "end": "Week 10 (early November)",
+      "totalWeeks": 11
+    }
+  },
+
+  "scheduleStructure": {
+    "description": "Typical season layout",
+    "template": {
+      "week0": {"type": "nonLeague", "description": "Kickoff Classic / Jamboree"},
+      "week1": {"type": "nonLeague", "description": "Early season test"},
+      "week2": {"type": "nonLeague", "description": "Non-league or rivalry"},
+      "week3": {"type": "nonLeague", "description": "Non-league game"},
+      "week4": {"type": "league", "description": "League opener"},
+      "week5": {"type": "league", "description": "League game"},
+      "week6": {"type": "league", "description": "League game"},
+      "week7": {"type": "league", "description": "League game"},
+      "week8": {"type": "league", "description": "League game"},
+      "week9": {"type": "nonLeague", "description": "Rivalry week"},
+      "week10": {"type": "league", "description": "League finale / Rivalry"}
+    }
+  },
+
+  "leagueScheduling": {
+    "description": "How league games are scheduled",
+
+    "roundRobinRules": {
+      "smallLeague": {
+        "teams": {"min": 4, "max": 6},
+        "format": "full round robin",
+        "gamesPerTeam": "plays everyone once",
+        "example": "5 teams = 4 league games each"
+      },
+      "mediumLeague": {
+        "teams": {"min": 7, "max": 8},
+        "format": "full round robin",
+        "gamesPerTeam": "plays everyone once",
+        "example": "8 teams = 7 league games each"
+      },
+      "largeLeague": {
+        "teams": {"min": 9, "max": 12},
+        "format": "partial round robin or divisions",
+        "gamesPerTeam": 5,
+        "example": "10 teams split into 2 divisions, play division + crossover"
+      }
+    },
+
+    "divisionPlay": {
+      "description": "For leagues with 9+ teams",
+      "structure": {
+        "divisionalGames": 4,
+        "crossoverGames": 1,
+        "total": 5
+      },
+      "tiebreakers": [
+        "head-to-head",
+        "divisional record",
+        "common opponents",
+        "point differential (max 21 per game)",
+        "coin flip"
+      ]
+    },
+
+    "protectedRivalries": {
+      "description": "League rivalries that must be scheduled every year",
+      "rules": [
+        "Traditional rivalry games scheduled in final 2 weeks",
+        "Rivalry week typically Week 9 or 10",
+        "Some rivalries rotate home/away annually"
+      ]
+    }
+  },
+
+  "nonLeagueScheduling": {
+    "description": "How non-league games are scheduled",
+
+    "schedulingFactors": {
+      "competitiveBalance": {
+        "description": "Match teams of similar strength",
+        "weight": 0.30,
+        "calculation": "compare team ratings within ±15 points"
+      },
+      "geography": {
+        "description": "Prefer nearby opponents to reduce travel",
+        "weight": 0.25,
+        "maxDistance": "100 miles preferred"
+      },
+      "history": {
+        "description": "Consider historical matchups",
+        "weight": 0.20,
+        "factors": ["past results", "series history", "fan interest"]
+      },
+      "scheduleNeeds": {
+        "description": "Fill open dates",
+        "weight": 0.15,
+        "factors": ["bye week avoidance", "home/away balance"]
+      },
+      "prestige": {
+        "description": "Marquee matchups for exposure",
+        "weight": 0.10,
+        "factors": ["rankings", "media interest", "recruiting visibility"]
+      }
+    },
+
+    "nonLeagueTypes": {
+      "kickoffClassic": {
+        "week": 0,
+        "description": "Season opener showcase",
+        "venue": "often neutral site",
+        "scheduling": "arranged by organizers"
+      },
+      "regularNonLeague": {
+        "weeks": [1, 2, 3],
+        "description": "Standard non-league games",
+        "venue": "home/away",
+        "scheduling": "AD arranges directly"
+      },
+      "rivalryGame": {
+        "weeks": [9, 10],
+        "description": "Traditional non-league rivalry",
+        "venue": "alternates yearly",
+        "scheduling": "standing agreement"
+      },
+      "outOfState": {
+        "description": "Games vs teams from other states",
+        "frequency": "rare",
+        "scheduling": "special arrangements"
+      }
+    }
+  },
+
+  "rivalryScheduling": {
+    "description": "How rivalry games are handled",
+
+    "rivalryTypes": {
+      "leagueRivalry": {
+        "description": "Rivalry within same league",
+        "scheduling": "automatic - part of league schedule",
+        "week": "typically final league game"
+      },
+      "crossTownRivalry": {
+        "description": "Nearby schools, different leagues",
+        "scheduling": "standing non-league agreement",
+        "week": "Week 9 or 10"
+      },
+      "historicRivalry": {
+        "description": "Long-standing traditional matchup",
+        "scheduling": "multi-year contracts",
+        "week": "varies"
+      },
+      "trophyGame": {
+        "description": "Rivalry with traveling trophy",
+        "scheduling": "protected, annual",
+        "examples": ["Bell Game", "Axe Game", "Victory Bell"]
+      }
+    },
+
+    "rivalryWeekSetup": {
+      "week9": {
+        "name": "Rivalry Week",
+        "focus": "Cross-town and historic rivalries"
+      },
+      "week10": {
+        "name": "Championship Week",
+        "focus": "League title implications + final rivalries"
+      }
+    }
+  },
+
+  "scheduleGenerationAlgorithm": {
+    "description": "Step-by-step schedule generation process",
+
+    "phase1_LeagueSchedule": {
+      "step": 1,
+      "name": "Generate League Schedule",
+      "process": [
+        "Identify all teams in league",
+        "Determine round robin or division format",
+        "Generate matchups ensuring each team plays required league games",
+        "Assign weeks 4-8 and 10 for league games",
+        "Designate rivalry games for final weeks",
+        "Balance home/away games"
+      ]
+    },
+
+    "phase2_RivalryGames": {
+      "step": 2,
+      "name": "Schedule Rivalry Games",
+      "process": [
+        "Identify all rivalry matchups for each team",
+        "Separate league rivalries (already scheduled) from non-league",
+        "Assign non-league rivalries to weeks 9-10",
+        "Check for conflicts with league schedule",
+        "Alternate home/away from previous year"
+      ]
+    },
+
+    "phase3_NonLeagueGames": {
+      "step": 3,
+      "name": "Fill Non-League Slots",
+      "process": [
+        "Identify remaining open weeks (typically 0-3)",
+        "For each team, find suitable opponents based on factors",
+        "Match teams with similar ratings and geographic proximity",
+        "Ensure home/away balance across full schedule",
+        "Schedule Week 0 kickoff classics if applicable"
+      ]
+    },
+
+    "phase4_Validation": {
+      "step": 4,
+      "name": "Validate Schedule",
+      "checks": [
+        "Each team has exactly 10 games",
+        "No team plays same opponent twice (except rare cases)",
+        "Home/away balance (4-6 home, 4-6 away)",
+        "No scheduling conflicts (team playing two games same week)",
+        "All league games scheduled",
+        "All protected rivalries scheduled"
+      ]
+    },
+
+    "phase5_Adjustments": {
+      "step": 5,
+      "name": "Make Adjustments",
+      "triggers": [
+        "Validation failures",
+        "Schedule conflicts",
+        "Team requests",
+        "Unforeseen circumstances"
+      ],
+      "solutions": [
+        "Swap home/away designations",
+        "Move game to different week",
+        "Find replacement opponent",
+        "Add bye week if necessary"
+      ]
+    }
+  },
+
+  "homeAwayBalancing": {
+    "description": "Ensuring fair home/away distribution",
+
+    "rules": {
+      "targetHomeGames": 5,
+      "targetAwayGames": 5,
+      "minimumHome": 4,
+      "maximumHome": 6,
+      "alternatingRivalries": "flip home/away annually"
+    },
+
+    "factors": {
+      "facilityQuality": {
+        "description": "Better facilities may host more games",
+        "homeBonus": "elite facilities +1 home game"
+      },
+      "travelDistance": {
+        "description": "Consider cumulative travel",
+        "balance": "avoid consecutive long road trips"
+      },
+      "rivalryTraditions": {
+        "description": "Some games always at specific venue",
+        "examples": ["neutral site games", "traditional host"]
+      }
+    }
+  },
+
+  "scheduleConflicts": {
+    "description": "How to resolve scheduling conflicts",
+
+    "conflictTypes": {
+      "dateConflict": {
+        "description": "Two games scheduled same week",
+        "resolution": "move one game to open week or bye"
+      },
+      "opponentConflict": {
+        "description": "Team scheduled to play twice",
+        "resolution": "replace one game with different opponent"
+      },
+      "venueConflict": {
+        "description": "Shared stadium double-booked",
+        "resolution": "move game time or swap home/away"
+      },
+      "rivalryConflict": {
+        "description": "Rival already has game that week",
+        "resolution": "coordinate with rival's AD"
+      }
+    },
+
+    "resolutionPriority": [
+      "protect league games first",
+      "protect rivalry games second",
+      "adjust non-league games as needed",
+      "add bye week as last resort"
+    ]
+  },
+
+  "scheduleOutput": {
+    "description": "Format of generated schedule",
+
+    "teamSchedule": {
+      "format": {
+        "week": "number",
+        "date": "YYYY-MM-DD",
+        "opponent": "team object",
+        "location": "home/away/neutral",
+        "gameType": "league/nonLeague/rivalry/playoff",
+        "time": "7:00 PM typical",
+        "result": "null until played"
+      }
+    },
+
+    "exampleSchedule": {
+      "team": "Mater Dei",
+      "season": 2024,
+      "games": [
+        {"week": 0, "date": "2024-08-23", "opponent": "Bishop Gorman", "location": "neutral", "gameType": "nonLeague", "time": "7:00 PM"},
+        {"week": 1, "date": "2024-08-30", "opponent": "De La Salle", "location": "home", "gameType": "nonLeague", "time": "7:00 PM"},
+        {"week": 2, "date": "2024-09-06", "opponent": "Centennial (Corona)", "location": "away", "gameType": "nonLeague", "time": "7:00 PM"},
+        {"week": 3, "date": "2024-09-13", "opponent": "Mission Viejo", "location": "home", "gameType": "nonLeague", "time": "7:00 PM"},
+        {"week": 4, "date": "2024-09-20", "opponent": "Santa Margarita", "location": "home", "gameType": "league", "time": "7:00 PM"},
+        {"week": 5, "date": "2024-09-27", "opponent": "JSerra", "location": "away", "gameType": "league", "time": "7:00 PM"},
+        {"week": 6, "date": "2024-10-04", "opponent": "Orange Lutheran", "location": "home", "gameType": "league", "time": "7:00 PM"},
+        {"week": 7, "date": "2024-10-11", "opponent": "St. John Bosco", "location": "away", "gameType": "league", "time": "7:00 PM"},
+        {"week": 8, "date": "2024-10-18", "opponent": "Servite", "location": "home", "gameType": "league", "time": "7:00 PM"},
+        {"week": 9, "date": "2024-10-25", "opponent": "BYE", "location": "n/a", "gameType": "bye", "time": "n/a"},
+        {"week": 10, "date": "2024-11-01", "opponent": "St. John Bosco", "location": "home", "gameType": "rivalry", "time": "7:00 PM"}
+      ]
+    }
+  },
+
+  "seasonDates": {
+    "description": "Calculating game dates for each season",
+
+    "dateCalculation": {
+      "week0Start": "Last Friday of August",
+      "subsequentWeeks": "Each Friday thereafter",
+      "playoffsStart": "First or second Friday of November"
+    },
+
+    "specialDates": {
+      "laborDayWeekend": {
+        "week": 1,
+        "note": "Some games moved to Thursday or Saturday"
+      },
+      "homecomingWeek": {
+        "typical": "Week 5 or 6",
+        "preference": "schedule winnable home game"
+      },
+      "seniorNight": {
+        "typical": "Final home game",
+        "preference": "league game or rivalry"
+      }
+    }
+  },
+
+  "multiYearScheduling": {
+    "description": "Scheduling across multiple seasons",
+
+    "contracts": {
+      "leagueGames": {
+        "duration": "automatic each year",
+        "renegotiation": "when leagues realign"
+      },
+      "rivalryGames": {
+        "duration": "2-4 year agreements",
+        "homeAwayRotation": "annual"
+      },
+      "nonLeagueGames": {
+        "duration": "1-2 year agreements",
+        "flexibility": "can change annually"
+      }
+    },
+
+    "futureScheduling": {
+      "required": "next season must be complete by spring",
+      "recommended": "2-3 years out for marquee games",
+      "maximum": "5 years out"
+    }
+  }
+}

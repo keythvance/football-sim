@@ -1,0 +1,310 @@
+{
+  "description": "News & Events Contract - Tag-driven news generation, events, narrative tracking",
+  "version": "1.0",
+
+  "newsItemSchema": {
+    "newsId": {"type": "string", "format": "YYYY_WXX_type_identifier"},
+    "season": {"type": "number", "required": true},
+    "week": {"type": "number", "required": true},
+    "date": {"type": "string", "format": "YYYY-MM-DD"},
+    "category": {"type": "string", "enum": ["game_recap", "injury", "recruiting", "coaching", "rankings", "awards", "milestone", "controversy", "community", "preview"]},
+    "priority": {"type": "number", "min": 1, "max": 10, "description": "Display priority"},
+    "scope": {"type": "string", "enum": ["national", "state", "section", "league", "school"]},
+
+    "headline": {"type": "string", "maxLength": 100},
+    "subheadline": {"type": "string", "maxLength": 150, "nullable": true},
+    "body": {"type": "string"},
+
+    "tags": {
+      "type": "array",
+      "description": "Tags for filtering and categorization",
+      "items": {"type": "string"}
+    },
+
+    "entities": {
+      "schools": {"type": "array", "items": "string"},
+      "players": {"type": "array", "items": "string"},
+      "coaches": {"type": "array", "items": "string"},
+      "games": {"type": "array", "items": "string"}
+    },
+
+    "relatedNews": {"type": "array", "items": "string", "description": "IDs of related news items"}
+  },
+
+  "newsTags": {
+    "gameOutcome": [
+      "upset", "blowout", "comeback", "shootout", "defensive_battle",
+      "overtime", "rivalry", "playoff", "championship", "perfect_season_intact",
+      "first_loss", "elimination", "clinch_playoff", "clinch_division"
+    ],
+    "playerPerformance": [
+      "career_high", "record_breaking", "milestone", "multi_td_game",
+      "shutout_performance", "100_yard_game", "200_yard_game", "300_yard_game",
+      "pick_six", "defensive_td", "special_teams_td"
+    ],
+    "injury": [
+      "season_ending", "key_player_out", "return_from_injury", "questionable",
+      "concussion_protocol", "multiple_injuries"
+    ],
+    "recruiting": [
+      "commitment", "decommitment", "offer", "5_star", "4_star",
+      "all_american_invite", "camp_standout", "official_visit",
+      "early_enrollee", "signing_day"
+    ],
+    "coaching": [
+      "hire", "fire", "resignation", "poaching", "extension",
+      "hot_seat", "coach_of_year", "milestone_win"
+    ],
+    "rankings": [
+      "enters_rankings", "drops_from_rankings", "big_mover",
+      "new_number_1", "preseason_rankings", "final_rankings"
+    ],
+    "program": [
+      "facility_upgrade", "booster_donation", "community_event",
+      "alumni_return", "controversy", "discipline_issue"
+    ]
+  },
+
+  "newsTemplates": {
+    "description": "Templates for generating news based on tags",
+
+    "game_recap_upset": {
+      "tags": ["upset"],
+      "headlines": [
+        "{loser} Stunned by {winner} in Shocking Upset",
+        "Unranked {winner} Knocks Off #{loserRank} {loser}",
+        "{winner} Pulls Off Upset of the Year Against {loser}"
+      ],
+      "bodyTemplate": "{winner} delivered one of the biggest upsets of the season, defeating #{loserRank} {loser} {winnerScore}-{loserScore} on {day}. {keyPlay}. {starPlayer} led the way with {statLine}."
+    },
+
+    "game_recap_blowout": {
+      "tags": ["blowout"],
+      "headlines": [
+        "{winner} Dominates {loser} in Lopsided Victory",
+        "{winner} Cruises Past {loser}, {winnerScore}-{loserScore}",
+        "{loser} No Match for {winner} in Blowout Loss"
+      ],
+      "bodyTemplate": "{winner} was never challenged in a {winnerScore}-{loserScore} rout of {loser}. The {winnerMascot} led {halftimeScore} at halftime and never looked back. {starPlayer} had an efficient night with {statLine}."
+    },
+
+    "game_recap_comeback": {
+      "tags": ["comeback"],
+      "headlines": [
+        "{winner} Rallies from {deficit} Deficit to Stun {loser}",
+        "{winner} Completes Epic Comeback Against {loser}",
+        "Never Say Die: {winner} Overcomes {deficit}-Point Hole"
+      ],
+      "bodyTemplate": "Down {deficit} points in the {quarter}, {winner} mounted a furious rally to defeat {loser} {winnerScore}-{loserScore}. {keyPlay}. {starPlayer} was instrumental in the comeback with {statLine}."
+    },
+
+    "game_recap_rivalry": {
+      "tags": ["rivalry"],
+      "headlines": [
+        "{winner} Claims Bragging Rights Over {loser}",
+        "{winner} Wins {rivalryName} {winnerScore}-{loserScore}",
+        "{winner} Edges {loser} in Instant Classic"
+      ],
+      "bodyTemplate": "In one of the most anticipated matchups of the season, {winner} emerged victorious over rival {loser} {winnerScore}-{loserScore}. The {rivalryName} lived up to its billing with {gameDescription}."
+    },
+
+    "injury_key_player": {
+      "tags": ["key_player_out"],
+      "headlines": [
+        "{school} Loses {player} to {injury}",
+        "Star {position} {player} Sidelined with {injury}",
+        "{school}'s {player} Out {duration} with {injury}"
+      ],
+      "bodyTemplate": "{school} will be without star {position} {player} for {duration} after he suffered a {injury} during {context}. {impactStatement}. {backupStatement}."
+    },
+
+    "recruiting_commitment": {
+      "tags": ["commitment"],
+      "headlines": [
+        "{stars}-Star {player} Commits to {college}",
+        "{school}'s {player} Announces {college} Commitment",
+        "{college} Lands {school} {position} {player}"
+      ],
+      "bodyTemplate": "{player}, a {stars}-star {position} from {school}, announced his commitment to {college} on {date}. {player} chose the {collegeMascot} over offers from {otherSchools}. {quote}."
+    },
+
+    "rankings_new_number_1": {
+      "tags": ["new_number_1"],
+      "headlines": [
+        "{school} Rises to #1 in {poll}",
+        "{school} Takes Over Top Spot After {prevNum1} Falls",
+        "New Era: {school} Ascends to #1 Ranking"
+      ],
+      "bodyTemplate": "{school} claimed the #1 spot in the {poll} this week after {reason}. The {mascot} are {record} on the season and {scheduleNote}."
+    },
+
+    "milestone_career_win": {
+      "tags": ["milestone_win"],
+      "headlines": [
+        "Coach {coach} Earns {number}th Career Win",
+        "{school}'s {coach} Reaches {number} Career Victories",
+        "Milestone Night for {coach} with Win #{number}"
+      ],
+      "bodyTemplate": "{school} head coach {coach} earned his {number}th career victory with a {score} win over {opponent}. {coachQuote}. {careerSummary}."
+    },
+
+    "coaching_fire": {
+      "tags": ["fire"],
+      "headlines": [
+        "{school} Parts Ways with Coach {coach}",
+        "{coach} Out at {school} After {years} Seasons",
+        "{school} Fires {coach}, Begins Coaching Search"
+      ],
+      "bodyTemplate": "{school} announced the dismissal of head coach {coach} on {date}. {coach} compiled a {record} record in {years} seasons with the {mascot}. {adQuote}. The search for a replacement is underway."
+    }
+  },
+
+  "eventTypes": {
+    "description": "Discrete events that trigger news generation",
+    "types": [
+      {
+        "type": "game_completed",
+        "triggers": ["game_recap", "player_performance", "milestone"],
+        "data": ["gameId", "winner", "loser", "score", "tags", "playerOfGame"]
+      },
+      {
+        "type": "injury_reported",
+        "triggers": ["injury_news"],
+        "data": ["injuryId", "playerId", "severity", "duration"]
+      },
+      {
+        "type": "ranking_update",
+        "triggers": ["rankings_news", "mover_spotlight"],
+        "data": ["pollId", "week", "bigMovers", "newRankings"]
+      },
+      {
+        "type": "recruitment_event",
+        "triggers": ["recruiting_news"],
+        "data": ["eventType", "playerId", "college", "stars"]
+      },
+      {
+        "type": "coaching_change",
+        "triggers": ["coaching_news"],
+        "data": ["changeType", "coachId", "schoolId", "reason"]
+      },
+      {
+        "type": "season_milestone",
+        "triggers": ["milestone_news"],
+        "data": ["milestoneType", "entityId", "value"]
+      }
+    ]
+  },
+
+  "narrativeTracking": {
+    "description": "Track ongoing storylines across the season",
+    "storylineTypes": [
+      {
+        "type": "perfect_season_watch",
+        "trigger": "undefeated_team_exists",
+        "escalation": ["early_mention", "midseason_spotlight", "late_season_pressure", "championship_game"],
+        "resolution": ["completed_perfect_season", "first_loss_heartbreak"]
+      },
+      {
+        "type": "championship_rematch",
+        "trigger": "teams_that_met_in_last_championship_both_contending",
+        "buildup": ["early_rankings", "potential_collision", "playoff_bracket_reveal"]
+      },
+      {
+        "type": "coach_hot_seat",
+        "trigger": "losing_record_with_expectations",
+        "escalation": ["fan_grumbling", "booster_pressure", "speculation_intensifies"],
+        "resolution": ["saved_by_late_run", "fired_midseason", "fired_postseason"]
+      },
+      {
+        "type": "transfer_impact",
+        "trigger": "high_profile_transfer_joins_team",
+        "tracking": ["debut_performance", "integration", "season_impact"]
+      },
+      {
+        "type": "recruitment_battle",
+        "trigger": "multiple_powers_recruiting_same_player",
+        "buildup": ["visits", "narrowing_list", "commitment_announcement"]
+      },
+      {
+        "type": "dynasty_continuation",
+        "trigger": "multi_year_champion_still_contending",
+        "narrative": ["can_they_three_peat", "target_on_their_back", "dynasty_under_pressure"]
+      }
+    ]
+  },
+
+  "newsFeed": {
+    "description": "How news is presented to player",
+    "feeds": {
+      "national": {"scope": "national", "maxItems": 10, "priority": "highest_priority"},
+      "state": {"scope": "state", "filter": "player_state", "maxItems": 15},
+      "myTeam": {"scope": "school", "filter": "player_school", "maxItems": 20},
+      "league": {"scope": "league", "filter": "player_league", "maxItems": 10},
+      "recruiting": {"category": "recruiting", "filter": "relevant_to_player", "maxItems": 10}
+    },
+    "notifications": {
+      "highPriority": {"minPriority": 8, "alert": true},
+      "normal": {"minPriority": 5, "alert": false}
+    }
+  },
+
+  "csvColumns": [
+    "news_id", "season", "week", "date", "category", "priority", "scope",
+    "headline", "tags", "schools", "players", "coaches", "games"
+  ],
+
+  "examples": [
+    {
+      "newsId": "2025_W10_game_duncanville_desoto",
+      "season": 2025,
+      "week": 10,
+      "date": "2025-11-01",
+      "category": "game_recap",
+      "priority": 8,
+      "scope": "state",
+      "headline": "Duncanville Edges DeSoto 42-35 in Best Southwest Showdown",
+      "subheadline": "Williams throws 4 TDs as Panthers remain unbeaten",
+      "body": "In one of the most anticipated matchups of the season, Duncanville emerged victorious over rival DeSoto 42-35 in the Best Southwest Championship. Marcus Williams was spectacular, completing 22-of-31 passes for 285 yards and 4 touchdowns. The Panthers improved to 10-0 and clinched the district title, while DeSoto fell to 8-2.",
+      "tags": ["rivalry", "shootout", "district_clinch", "qb_duel"],
+      "entities": {
+        "schools": ["tx_duncanville_duncanville", "tx_desoto_desoto"],
+        "players": ["tx_duncanville_qb_williams"],
+        "games": ["2025_W10_duncanville_desoto"]
+      }
+    },
+    {
+      "newsId": "2025_W10_injury_sta_lb_jones",
+      "season": 2025,
+      "week": 10,
+      "date": "2025-10-30",
+      "category": "injury",
+      "priority": 7,
+      "scope": "state",
+      "headline": "St. Thomas Aquinas Star LB Jones Cleared to Return",
+      "subheadline": "Senior linebacker passed concussion protocol ahead of playoff push",
+      "body": "Good news for the Raiders: senior linebacker DeShawn Jones has been cleared from concussion protocol and is expected to play Friday against American Heritage. Jones, a 4-star recruit committed to Florida State, missed two games after suffering a concussion against Columbus.",
+      "tags": ["return_from_injury", "concussion_protocol", "playoff_push"],
+      "entities": {
+        "schools": ["fl_fort_lauderdale_st_thomas_aquinas"],
+        "players": ["fl_sta_lb_jones"]
+      }
+    },
+    {
+      "newsId": "2025_W10_commit_williams",
+      "season": 2025,
+      "week": 10,
+      "date": "2025-10-29",
+      "category": "recruiting",
+      "priority": 9,
+      "scope": "national",
+      "headline": "5-Star WR Jaylen Williams Commits to Georgia",
+      "subheadline": "Nation's #3 receiver picks Bulldogs over Alabama, Ohio State",
+      "body": "Jaylen Williams, the 5-star wide receiver from St. Thomas Aquinas, announced his commitment to Georgia on Tuesday. Williams, ranked as the #3 receiver and #12 overall prospect in the 2026 class, chose the Bulldogs over finalists Alabama and Ohio State. 'The family atmosphere and the way Coach Smart develops receivers made this an easy decision,' Williams said.",
+      "tags": ["commitment", "5_star", "national_recruit"],
+      "entities": {
+        "schools": ["fl_fort_lauderdale_st_thomas_aquinas"],
+        "players": ["fl_sta_wr_williams"]
+      }
+    }
+  ]
+}

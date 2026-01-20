@@ -1,0 +1,285 @@
+{
+  "description": "Complete Coach System - Attributes, Skill Badges, Game Plans, Coaching Tree (Based on CFB25)",
+  "version": "2.0",
+
+  "coachCard": {
+    "description": "Coach card display information",
+    "fields": {
+      "portrait": "coach avatar/image",
+      "position": "HC, OC, DC",
+      "name": "full name",
+      "archetype": "Pure CEO, Offensive Motivator, Defensive Recruiter, etc.",
+      "level": "1-50",
+      "age": "25-75",
+      "offensiveScheme": "Balanced / Pass First / Run Heavy / etc.",
+      "defensiveScheme": "4-3 / 3-4 / 4-4 Split / etc.",
+      "playcallStyle": "Aggressive Man / Zone / Balanced Man / etc.",
+      "hometown": "City, State"
+    },
+    "tabs": ["Career", "Attributes", "Coaching Tree"]
+  },
+
+  "coachAttributes": {
+    "description": "Four main attribute categories (1-10 scale each)",
+
+    "offense": {
+      "name": "Offense",
+      "color": "#22c55e",
+      "icon": "pencil",
+      "description": "Affects offensive player development and play effectiveness",
+      "maxLevel": 10,
+      "effects": {
+        "level1": "+2% offensive player development",
+        "level5": "+10% offensive player development",
+        "level10": "+20% offensive player development, unlock elite plays"
+      }
+    },
+
+    "defense": {
+      "name": "Defense",
+      "color": "#3b82f6",
+      "icon": "shield",
+      "description": "Affects defensive player development and scheme effectiveness",
+      "maxLevel": 10,
+      "effects": {
+        "level1": "+2% defensive player development",
+        "level5": "+10% defensive player development",
+        "level10": "+20% defensive player development, unlock elite schemes"
+      }
+    },
+
+    "training": {
+      "name": "Training",
+      "color": "#eab308",
+      "icon": "whistle",
+      "description": "Affects overall player development speed and practice efficiency",
+      "maxLevel": 10,
+      "effects": {
+        "level1": "+2% practice effectiveness",
+        "level5": "+10% practice effectiveness",
+        "level10": "+20% practice effectiveness, extra training sessions"
+      }
+    },
+
+    "recruiting": {
+      "name": "Recruiting",
+      "color": "#ef4444",
+      "icon": "phone",
+      "description": "Affects recruiting pitch effectiveness and scouting accuracy",
+      "maxLevel": 10,
+      "effects": {
+        "level1": "+5 recruiting points per pitch",
+        "level5": "+25 recruiting points per pitch",
+        "level10": "+50 recruiting points per pitch, unlock elite pitches"
+      }
+    }
+  },
+
+  "coachLeveling": {
+    "description": "XP and leveling system",
+    "maxLevel": 50,
+    "xpPerLevel": {
+      "formula": "level * 1400",
+      "examples": {
+        "level1to2": 1400,
+        "level10to11": 14000,
+        "level29to30": 40600,
+        "level49to50": 68600
+      }
+    },
+    "xpSources": {
+      "win": 500,
+      "loss": 200,
+      "playoffWin": 1000,
+      "leagueChampionship": 2500,
+      "stateChampionship": 5000,
+      "playerDeveloped": 100,
+      "playerToCollege": 250,
+      "coachOfYear": 1500
+    },
+    "attributePointsPerLevel": 1,
+    "totalAttributePoints": 50,
+    "attributeDistribution": "player choice on level up"
+  },
+
+  "coachArchetypes": {
+    "description": "Coach specialization archetypes",
+
+    "headCoach": [
+      {
+        "name": "Pure CEO",
+        "description": "Balanced leader who excels at program management",
+        "bonuses": {
+          "allAttributes": "+5%",
+          "staffMorale": "+10%",
+          "boosterRelations": "+15%"
+        }
+      },
+      {
+        "name": "Offensive Genius",
+        "description": "Offensive-minded HC who calls plays",
+        "bonuses": {
+          "offense": "+20%",
+          "offensivePlaycalling": "+2 levels",
+          "defense": "-10%"
+        }
+      },
+      {
+        "name": "Defensive Mastermind",
+        "description": "Defensive-minded HC who calls plays",
+        "bonuses": {
+          "defense": "+20%",
+          "defensivePlaycalling": "+2 levels",
+          "offense": "-10%"
+        }
+      },
+      {
+        "name": "Recruiter Elite",
+        "description": "Top-tier recruiter who lands elite talent",
+        "bonuses": {
+          "recruiting": "+25%",
+          "trainingCamp": "+10%",
+          "gamePlanning": "-10%"
+        }
+      },
+      {
+        "name": "Player Developer",
+        "description": "Maximizes player potential through training",
+        "bonuses": {
+          "training": "+25%",
+          "playerDevelopment": "+15%",
+          "recruiting": "-10%"
+        }
+      }
+    ],
+
+    "offensiveCoordinator": [
+      {
+        "name": "Offensive Motivator",
+        "description": "Inspires offensive players to peak performance",
+        "bonuses": {
+          "offensiveMorale": "+15%",
+          "clutchPerformance": "+10%"
+        }
+      },
+      {
+        "name": "Scheme Innovator",
+        "description": "Creative play designer",
+        "bonuses": {
+          "playDesign": "+20%",
+          "formationVariety": "+15%"
+        }
+      },
+      {
+        "name": "QB Guru",
+        "description": "Specializes in quarterback development",
+        "bonuses": {
+          "qbDevelopment": "+25%",
+          "passingGame": "+15%"
+        }
+      },
+      {
+        "name": "Ground Game Specialist",
+        "description": "Expert in running game",
+        "bonuses": {
+          "rbDevelopment": "+20%",
+          "runBlocking": "+15%",
+          "rushingYards": "+10%"
+        }
+      }
+    ],
+
+    "defensiveCoordinator": [
+      {
+        "name": "Defensive Recruiter",
+        "description": "Excels at landing defensive talent",
+        "bonuses": {
+          "defensiveRecruiting": "+25%",
+          "scoutingAccuracy": "+15%"
+        }
+      },
+      {
+        "name": "Pressure Specialist",
+        "description": "Aggressive blitz packages",
+        "bonuses": {
+          "sackRate": "+20%",
+          "blitzEffectiveness": "+15%",
+          "coverageBusts": "+10%"
+        }
+      },
+      {
+        "name": "Coverage Master",
+        "description": "Lockdown secondary coach",
+        "bonuses": {
+          "dbDevelopment": "+20%",
+          "interceptionRate": "+15%",
+          "passDefense": "+10%"
+        }
+      },
+      {
+        "name": "Run Stuffer",
+        "description": "Dominant against the run",
+        "bonuses": {
+          "dlDevelopment": "+20%",
+          "runDefense": "+20%",
+          "passRush": "-5%"
+        }
+      }
+    ]
+  },
+
+  "skillBadges": {
+    "description": "Unlockable skill badges that provide bonuses",
+    "maxBadges": 6,
+    "unlockLevels": [5, 10, 15, 20, 25, 30],
+    "nextBadgeDisplay": "Next badge: Level X",
+
+    "developmentBadges": [
+      {"name": "DL Developer", "effect": "+7% increase to DL development in the offseason", "icon": "shield", "color": "blue"},
+      {"name": "OL Developer", "effect": "+7% increase to OL development in the offseason", "icon": "pencil", "color": "green"},
+      {"name": "QB Whisperer", "effect": "QBs get +2 Arm Strength and Accuracy in games", "icon": "pencil", "color": "green"},
+      {"name": "RB Developer", "effect": "+7% increase to RB development in the offseason", "icon": "pencil", "color": "green"},
+      {"name": "WR Developer", "effect": "+7% increase to WR development in the offseason", "icon": "pencil", "color": "green"},
+      {"name": "LB Developer", "effect": "+7% increase to LB development in the offseason", "icon": "shield", "color": "blue"},
+      {"name": "DB Developer", "effect": "+7% increase to DB development in the offseason", "icon": "shield", "color": "blue"},
+      {"name": "Lockdown Corners", "effect": "CBs get +2 Man Coverage in games", "icon": "shield", "color": "blue"}
+    ],
+
+    "recruitingBadges": [
+      {"name": "Army of Scouts", "effect": "Gain an extra 4 scouts per week when recruiting", "icon": "phone", "color": "red"},
+      {"name": "OL Recruiter", "effect": "Recruiting pitches to OL yield 50 extra points", "icon": "phone", "color": "red"},
+      {"name": "CB Recruiter", "effect": "Recruiting pitches to CB yield 50 extra points", "icon": "phone", "color": "red"},
+      {"name": "Run Stopper Recruiter", "effect": "Recruiting pitches to players with Run Stopper archetype yield 100 extra points", "icon": "phone", "color": "red"},
+      {"name": "Pass Rusher Recruiter", "effect": "Recruiting pitches to players with Pass Rusher archetype yield 100 extra points", "icon": "phone", "color": "red"},
+      {"name": "Elite Evaluator", "effect": "+15% scouting accuracy for hidden gems", "icon": "phone", "color": "red"}
+    ],
+
+    "trainingBadges": [
+      {"name": "Expert Trainer", "effect": "Has an extra HC training in preseason", "icon": "whistle", "color": "yellow"},
+      {"name": "Durability", "effect": "All players have 15% less chance to sustain an injury", "icon": "whistle", "color": "yellow"},
+      {"name": "QB Miracle Worker", "effect": "All QB injuries are shortened by 2 weeks (min 1 week)", "icon": "pencil", "color": "green"},
+      {"name": "Iron Man", "effect": "Starting players fatigue 20% slower", "icon": "whistle", "color": "yellow"},
+      {"name": "Conditioning Guru", "effect": "+10% stamina for all players", "icon": "whistle", "color": "yellow"}
+    ],
+
+    "schemeBadges": [
+      {"name": "Professor", "effect": "Offensive practice focus bonuses are 20% more effective, and gain +1 audible per quarter", "icon": "pencil", "color": "green"},
+      {"name": "Dominate Blocks", "effect": "All defensive players get +1 Block Shedding in games", "icon": "shield", "color": "blue"},
+      {"name": "Set the Tone", "effect": "+3 momentum boost for first score of the game", "icon": "shield", "color": "blue"},
+      {"name": "Halftime Adjustments", "effect": "+5% effectiveness in second half", "icon": "whistle", "color": "yellow"}
+    ]
+  },
+
+  "coachAttributeHistory": {
+    "description": "Track coach attribute progression over seasons",
+    "tracked": ["offense", "defense", "training", "recruiting", "totalLevel"],
+    "displayFormat": "line graph",
+    "colors": {
+      "offense": "#22c55e",
+      "defense": "#3b82f6",
+      "training": "#eab308",
+      "recruiting": "#ef4444",
+      "totalLevel": "#ffffff"
+    }
+  }
+}

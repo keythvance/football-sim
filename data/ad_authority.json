@@ -1,0 +1,343 @@
+{
+  "description": "AD Authority System - Resolves the AD vs Coach identity conflict",
+  "version": "1.0",
+
+  "identity": {
+    "officialRole": "Athletic Director",
+    "fantasyRole": "AD with Football Control",
+    "explanation": "You are the Athletic Director who also has the authority to make football decisions. Think of it as an AD who was a former coach and maintains direct involvement in football operations."
+  },
+
+  "authorityLevels": {
+    "description": "Player can choose their management style at game start or adjust mid-season",
+    "levels": [
+      {
+        "id": "hands_off",
+        "name": "Hands-Off Executive",
+        "description": "Traditional AD role - focus on business, let coaches coach",
+        "adControls": [
+          "budget_allocation",
+          "facility_upgrades",
+          "coach_hiring_firing",
+          "contract_negotiations",
+          "booster_relations",
+          "scheduling",
+          "ticket_pricing",
+          "marketing"
+        ],
+        "coachControls": [
+          "depth_chart",
+          "game_plan",
+          "play_calling",
+          "practice_focus",
+          "player_development_priority",
+          "scheme_decisions"
+        ],
+        "effects": {
+          "coachMorale": "+15",
+          "coachDevelopment": "+10%",
+          "coachRetention": "+20%",
+          "adWorkload": "low",
+          "gameOutcomeVariance": "high",
+          "description": "Coaches have freedom and develop faster, but you have less control over results"
+        },
+        "overrideOption": {
+          "available": true,
+          "consequences": {
+            "coachMorale": -20,
+            "publicRelations": -10,
+            "description": "You CAN override coach decisions, but it damages relationships"
+          }
+        }
+      },
+      {
+        "id": "collaborative",
+        "name": "Collaborative Leadership",
+        "description": "Partner with coaches - they propose, you approve",
+        "adControls": [
+          "budget_allocation",
+          "facility_upgrades",
+          "coach_hiring_firing",
+          "contract_negotiations",
+          "booster_relations",
+          "scheduling",
+          "ticket_pricing",
+          "marketing",
+          "high_level_directives"
+        ],
+        "coachControls": [
+          "depth_chart",
+          "game_plan",
+          "play_calling",
+          "practice_focus",
+          "player_development_priority"
+        ],
+        "adInputs": {
+          "description": "You set high-level directives that coaches implement",
+          "directives": [
+            {
+              "id": "offensive_identity",
+              "name": "Offensive Identity",
+              "options": ["balanced", "run_heavy", "pass_heavy", "up_tempo", "ball_control"],
+              "coachCompliance": "attempts_to_follow",
+              "overrideImpact": "coach_may_adjust_based_on_personnel"
+            },
+            {
+              "id": "defensive_identity",
+              "name": "Defensive Identity",
+              "options": ["aggressive", "bend_dont_break", "turnover_focused", "run_stop_first"],
+              "coachCompliance": "attempts_to_follow"
+            },
+            {
+              "id": "player_usage",
+              "name": "Player Usage Priority",
+              "options": ["develop_young_players", "win_now_veterans", "balanced"],
+              "coachCompliance": "factors_into_decisions"
+            },
+            {
+              "id": "practice_intensity",
+              "name": "Practice Intensity",
+              "options": ["player_safety_first", "balanced", "push_hard"],
+              "effects": {
+                "player_safety_first": {"injuryRisk": -15, "development": -10},
+                "balanced": {"injuryRisk": 0, "development": 0},
+                "push_hard": {"injuryRisk": +20, "development": +15}
+              }
+            }
+          ]
+        },
+        "effects": {
+          "coachMorale": "+5",
+          "coachDevelopment": "+5%",
+          "adWorkload": "medium",
+          "gameOutcomeVariance": "medium",
+          "description": "Balanced approach - some control, coaches still have autonomy"
+        }
+      },
+      {
+        "id": "control_freak",
+        "name": "Control Freak",
+        "description": "You ARE the coach in everything but name - full football control",
+        "adControls": [
+          "budget_allocation",
+          "facility_upgrades",
+          "coach_hiring_firing",
+          "contract_negotiations",
+          "booster_relations",
+          "scheduling",
+          "ticket_pricing",
+          "marketing",
+          "depth_chart",
+          "game_plan",
+          "play_calling_style",
+          "practice_focus",
+          "player_development_priority",
+          "scheme_decisions"
+        ],
+        "coachControls": [
+          "in_game_adjustments",
+          "player_technique",
+          "position_specific_coaching"
+        ],
+        "effects": {
+          "coachMorale": "-10",
+          "coachDevelopment": "-20%",
+          "coachRetention": "-30%",
+          "coachPoachRisk": "+25%",
+          "adWorkload": "high",
+          "gameOutcomeVariance": "low",
+          "description": "Maximum control but coaches feel undermined and may leave"
+        },
+        "risks": {
+          "coachResignation": {
+            "chance": "moderate",
+            "trigger": "prolonged_micromanagement",
+            "consequence": "coach_leaves_midseason"
+          },
+          "playerConfusion": {
+            "chance": "low",
+            "trigger": "conflicting_messages",
+            "consequence": "chemistry_penalty"
+          },
+          "mediaScrutiny": {
+            "chance": "high_if_losing",
+            "consequence": "pressure_on_ad"
+          }
+        }
+      }
+    ]
+  },
+
+  "weeklyDecisions": {
+    "description": "What decisions you make each week based on authority level",
+
+    "adDecisions": {
+      "description": "Decisions available at all authority levels",
+      "always": [
+        {
+          "id": "budget_review",
+          "name": "Budget Review",
+          "frequency": "weekly",
+          "description": "Review spending and adjust allocations if needed"
+        },
+        {
+          "id": "booster_meetings",
+          "name": "Booster Meetings",
+          "frequency": "as_needed",
+          "description": "Meet with boosters, handle requests"
+        },
+        {
+          "id": "media_obligations",
+          "name": "Media Obligations",
+          "frequency": "weekly",
+          "description": "Press conferences, interviews"
+        },
+        {
+          "id": "facility_status",
+          "name": "Facility Status",
+          "frequency": "weekly",
+          "description": "Check facility conditions, approve maintenance"
+        }
+      ]
+    },
+
+    "footballDecisions": {
+      "description": "Football decisions - availability depends on authority level",
+
+      "depthChart": {
+        "name": "Depth Chart",
+        "hands_off": "coach_decides",
+        "collaborative": "coach_proposes_you_can_suggest",
+        "control_freak": "you_decide"
+      },
+
+      "gamePlan": {
+        "name": "Weekly Game Plan",
+        "hands_off": "coach_decides",
+        "collaborative": "you_set_identity_coach_implements",
+        "control_freak": "you_decide"
+      },
+
+      "practiceFocus": {
+        "name": "Practice Focus",
+        "options": ["fundamentals", "conditioning", "scheme_install", "game_prep", "recovery"],
+        "hands_off": "coach_decides",
+        "collaborative": "coach_proposes_you_approve",
+        "control_freak": "you_decide"
+      },
+
+      "playCallingStyle": {
+        "name": "Play Calling Approach",
+        "options": ["conservative", "balanced", "aggressive", "situational"],
+        "hands_off": "coach_decides",
+        "collaborative": "you_set_philosophy",
+        "control_freak": "you_decide"
+      },
+
+      "injuryManagement": {
+        "name": "Injury Return Decisions",
+        "hands_off": "coach_and_trainer_decide",
+        "collaborative": "you_have_input_on_stars",
+        "control_freak": "you_have_final_say",
+        "risks": "rushing_back_injuries_can_backfire"
+      }
+    }
+  },
+
+  "coachRelationship": {
+    "description": "How your authority level affects coach relationships",
+
+    "satisfactionFactors": [
+      {
+        "factor": "autonomy",
+        "description": "How much freedom coach has",
+        "weight": 0.3,
+        "impact": {
+          "hands_off": "+20",
+          "collaborative": "+5",
+          "control_freak": "-15"
+        }
+      },
+      {
+        "factor": "resources",
+        "description": "Budget and facilities provided",
+        "weight": 0.25,
+        "impact": "based_on_budget_allocation"
+      },
+      {
+        "factor": "support",
+        "description": "AD backing during tough times",
+        "weight": 0.2,
+        "impact": "based_on_decisions"
+      },
+      {
+        "factor": "winning",
+        "description": "Team success",
+        "weight": 0.15,
+        "impact": "based_on_record"
+      },
+      {
+        "factor": "compensation",
+        "description": "Salary relative to market",
+        "weight": 0.1,
+        "impact": "based_on_contract"
+      }
+    ],
+
+    "thresholds": {
+      "happy": {"min": 75, "effect": "no_poach_interest"},
+      "content": {"min": 50, "effect": "normal_operations"},
+      "frustrated": {"min": 25, "effect": "exploring_options"},
+      "miserable": {"max": 25, "effect": "actively_looking_to_leave"}
+    }
+  },
+
+  "consequenceSystem": {
+    "description": "Consequences of authority choices",
+
+    "controlFreakRisks": [
+      {
+        "event": "coach_challenges_publicly",
+        "trigger": "coach_satisfaction_low_and_losing",
+        "consequence": "media_circus",
+        "resolution_options": ["back_down", "fire_coach", "double_down"]
+      },
+      {
+        "event": "coach_resigns",
+        "trigger": "coach_satisfaction_critical",
+        "consequence": "midseason_coaching_search"
+      },
+      {
+        "event": "players_side_with_coach",
+        "trigger": "conflict_visible_to_team",
+        "consequence": "chemistry_penalty_morale_drop"
+      }
+    ],
+
+    "handsOffRisks": [
+      {
+        "event": "coach_makes_bad_decision",
+        "trigger": "random_or_coach_rating_low",
+        "consequence": "blame_falls_on_ad_for_hiring",
+        "resolution_options": ["defend_coach", "criticize_privately", "fire_coach"]
+      },
+      {
+        "event": "boosters_demand_involvement",
+        "trigger": "losing_record",
+        "consequence": "pressure_to_intervene"
+      }
+    ]
+  },
+
+  "tutorialExplanation": {
+    "title": "Your Role as Athletic Director",
+    "text": "As Athletic Director, you oversee the entire football program. You control the budget, facilities, coaching staff, and program direction. But here's the thing - you used to be a coach yourself, and old habits die hard.\n\nChoose your management style:\n\n• HANDS-OFF: Trust your coaches. They make football decisions, you handle the business. Good coaches thrive, but you're at the mercy of their choices.\n\n• COLLABORATIVE: Set the vision, let coaches execute. You determine the program's identity (run-heavy, aggressive defense, develop young players), and your staff figures out how to make it happen.\n\n• CONTROL FREAK: You're basically the coach with a bigger office. Set the depth chart, call the plays, run the practices. Maximum control, but don't be surprised if your staff gets frustrated.\n\nYou can adjust your style anytime, but changing suddenly has consequences. Coaches who had freedom won't appreciate suddenly being micromanaged, and coaches used to direction may flounder without it."
+  },
+
+  "defaultSettings": {
+    "newGame": "collaborative",
+    "canChangeLevel": true,
+    "changeCooldown": "2_weeks",
+    "changeConsequence": "temporary_morale_penalty"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "name": "Player Generator System",
+    "description": "Generate realistic players using names and zip code data",
+    "version": "1.0",
+    "data_sources": {
+      "names": "data/rcg/names.json (from RCG.rar)",
+      "zip_codes": "data/rcg/us_zip_codes.csv (from RCG.rar)"
+    }
+  },
+
+  "player_generation": {
+    "description": "How we generate new players for rosters",
+
+    "name_generation": {
+      "source": "names.json",
+      "logic": {
+        "first_name": "Random pick from first_names array",
+        "last_name": "Random pick from last_names array"
+      },
+      "regional_variation": {
+        "description": "Optionally weight names by region/ethnicity distribution",
+        "texas": {"hispanic_names_weight": 0.35},
+        "california": {"hispanic_names_weight": 0.40, "asian_names_weight": 0.15},
+        "florida": {"hispanic_names_weight": 0.25}
+      }
+    },
+
+    "hometown_generation": {
+      "source": "us_zip_codes.csv",
+      "logic": {
+        "step_1": "Filter zip codes by state (TX, CA, FL, etc.)",
+        "step_2": "Weight by population (bigger cities = more players)",
+        "step_3": "Assign random zip from weighted pool",
+        "step_4": "Look up city name from zip code"
+      },
+      "fields_used": ["zip", "city", "state", "latitude", "longitude", "population"],
+      "output": {
+        "hometown": "Houston, TX",
+        "zipcode": "77001",
+        "latitude": 29.7604,
+        "longitude": -95.3698
+      }
+    }
+  },
+
+  "recruiting_distance_calculation": {
+    "description": "Calculate distance between player hometown and colleges",
+    "formula": "Haversine formula using lat/long",
+    "use_cases": [
+      "Determine 'local' schools (within 100 miles)",
+      "Determine 'regional' schools (within 500 miles)",
+      "Weight college interest by distance (closer = more likely to recruit)"
+    ],
+    "example": {
+      "player_hometown": {"city": "Aledo, TX", "lat": 32.6960, "long": -97.6022},
+      "college": {"name": "TCU", "lat": 32.7096, "long": -97.3633},
+      "distance_miles": 15,
+      "classification": "local"
+    }
+  },
+
+  "expected_data_formats": {
+    "names_json": {
+      "description": "Expected structure of names.json",
+      "schema": {
+        "first_names": {
+          "male": ["Marcus", "DeAndre", "Jaylen", "Tyler", "Chris", "..."],
+          "female": ["..."]
+        },
+        "last_names": ["Johnson", "Williams", "Smith", "Brown", "Davis", "..."]
+      },
+      "alternative_schema": {
+        "names": [
+          {"first": "Marcus", "gender": "M", "origin": "latin"},
+          {"first": "DeAndre", "gender": "M", "origin": "african_american"}
+        ],
+        "surnames": [
+          {"last": "Johnson", "origin": "english"},
+          {"last": "Garcia", "origin": "hispanic"}
+        ]
+      }
+    },
+
+    "zip_codes_csv": {
+      "description": "Expected columns in us_zip_codes.csv",
+      "columns": [
+        "zip (string, 5 digits)",
+        "city (string)",
+        "state (string, 2-letter code)",
+        "latitude (float)",
+        "longitude (float)",
+        "population (int, optional)",
+        "county (string, optional)"
+      ],
+      "example_row": "77001,Houston,TX,29.7604,-95.3698,25000,Harris"
+    }
+  },
+
+  "integration_with_game": {
+    "on_new_season": {
+      "incoming_freshmen": {
+        "step_1": "Determine class size based on school prestige",
+        "step_2": "For each new player, generate name from names.json",
+        "step_3": "Generate hometown from zip_codes.csv (weighted by school's state)",
+        "step_4": "Generate attributes based on school prestige + randomization",
+        "step_5": "Add to freshman roster"
+      }
+    },
+    "on_roster_view": {
+      "display": "Show player's hometown (City, ST) in profile"
+    },
+    "on_send_tape": {
+      "local_schools": "Filter colleges within 100mi of player's hometown lat/long",
+      "regional_schools": "Filter colleges within 500mi"
+    }
+  },
+
+  "sample_generated_player": {
+    "id": "generated_001",
+    "first_name": "Jalen",
+    "last_name": "Thompson",
+    "name_source": "names.json",
+    "position": "WR",
+    "class": "Freshman",
+    "hometown": {
+      "city": "Katy",
+      "state": "TX",
+      "zipcode": "77494",
+      "latitude": 29.7858,
+      "longitude": -95.8245,
+      "source": "us_zip_codes.csv"
+    },
+    "attributes": {
+      "overall": 68,
+      "speed": 85,
+      "potential": "A"
+    },
+    "recruiting": {
+      "star_rating": 0,
+      "offers": [],
+      "note": "Freshman - not yet eligible for recruiting"
+    }
+  }
+}

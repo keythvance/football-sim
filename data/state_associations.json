@@ -1,0 +1,204 @@
+{
+  "associations": [
+    {
+      "state": "CA",
+      "stateName": "California",
+      "association": "CIF",
+      "fullName": "California Interscholastic Federation",
+      "teamsInHSFA300": 28,
+      "allAmericanSelections": 233,
+      "tier": "elite",
+      "notableFeature": "10 sections, Open Division playoffs"
+    },
+    {
+      "state": "TX",
+      "stateName": "Texas",
+      "association": "UIL",
+      "fullName": "University Interscholastic League",
+      "teamsInHSFA300": 42,
+      "allAmericanSelections": 236,
+      "tier": "elite",
+      "notableFeature": "Uses NCAA rules (only state), massive stadiums"
+    },
+    {
+      "state": "FL",
+      "stateName": "Florida",
+      "association": "FHSAA",
+      "fullName": "Florida High School Athletic Association",
+      "teamsInHSFA300": 56,
+      "allAmericanSelections": 218,
+      "tier": "elite",
+      "notableFeature": "Most teams in HSFA 300, year-round warm weather"
+    },
+    {
+      "state": "GA",
+      "stateName": "Georgia",
+      "association": "GHSA",
+      "fullName": "Georgia High School Association",
+      "teamsInHSFA300": 27,
+      "allAmericanSelections": 185,
+      "tier": "elite",
+      "notableFeature": "SEC pipeline, strong 5A/6A programs"
+    },
+    {
+      "state": "AL",
+      "stateName": "Alabama",
+      "association": "AHSAA",
+      "fullName": "Alabama High School Athletic Association",
+      "teamsInHSFA300": 12,
+      "allAmericanSelections": 89,
+      "tier": "strong",
+      "notableFeature": "Deep football tradition"
+    },
+    {
+      "state": "OH",
+      "stateName": "Ohio",
+      "association": "OHSAA",
+      "fullName": "Ohio High School Athletic Association",
+      "teamsInHSFA300": 8,
+      "allAmericanSelections": 65,
+      "tier": "strong",
+      "notableFeature": "Storied programs, Friday Night Lights culture"
+    },
+    {
+      "state": "PA",
+      "stateName": "Pennsylvania",
+      "association": "PIAA",
+      "fullName": "Pennsylvania Interscholastic Athletic Association",
+      "teamsInHSFA300": 6,
+      "allAmericanSelections": 52,
+      "tier": "strong",
+      "notableFeature": "Eastern powerhouse"
+    },
+    {
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "association": "NJSIAA",
+      "fullName": "New Jersey State Interscholastic Athletic Association",
+      "teamsInHSFA300": 5,
+      "allAmericanSelections": 48,
+      "tier": "competitive",
+      "notableFeature": "Don Bosco Prep, Bergen Catholic"
+    },
+    {
+      "state": "LA",
+      "stateName": "Louisiana",
+      "association": "LHSAA",
+      "fullName": "Louisiana High School Athletic Association",
+      "teamsInHSFA300": 10,
+      "allAmericanSelections": 72,
+      "tier": "strong",
+      "notableFeature": "LSU pipeline"
+    },
+    {
+      "state": "MS",
+      "stateName": "Mississippi",
+      "association": "MHSAA",
+      "fullName": "Mississippi High School Activities Association",
+      "teamsInHSFA300": 6,
+      "allAmericanSelections": 45,
+      "tier": "competitive",
+      "notableFeature": "SEC country"
+    },
+    {
+      "state": "SC",
+      "stateName": "South Carolina",
+      "association": "SCHSL",
+      "fullName": "South Carolina High School League",
+      "teamsInHSFA300": 5,
+      "allAmericanSelections": 38,
+      "tier": "competitive",
+      "notableFeature": "Growing talent base"
+    },
+    {
+      "state": "NC",
+      "stateName": "North Carolina",
+      "association": "NCHSAA",
+      "fullName": "North Carolina High School Athletic Association",
+      "teamsInHSFA300": 4,
+      "allAmericanSelections": 35,
+      "tier": "competitive",
+      "notableFeature": "ACC territory"
+    },
+    {
+      "state": "AZ",
+      "stateName": "Arizona",
+      "association": "AIA",
+      "fullName": "Arizona Interscholastic Association",
+      "teamsInHSFA300": 7,
+      "allAmericanSelections": 42,
+      "tier": "competitive",
+      "notableFeature": "Chandler, Hamilton powerhouses"
+    },
+    {
+      "state": "NV",
+      "stateName": "Nevada",
+      "association": "NIAA",
+      "fullName": "Nevada Interscholastic Activities Association",
+      "teamsInHSFA300": 2,
+      "allAmericanSelections": 28,
+      "tier": "competitive",
+      "notableFeature": "Bishop Gorman dominance"
+    },
+    {
+      "state": "MD",
+      "stateName": "Maryland",
+      "association": "MPSSAA",
+      "fullName": "Maryland Public Secondary Schools Athletic Association",
+      "teamsInHSFA300": 3,
+      "allAmericanSelections": 32,
+      "tier": "competitive",
+      "notableFeature": "St. Frances Academy, DeMatha"
+    },
+    {
+      "state": "VA",
+      "stateName": "Virginia",
+      "association": "VHSL",
+      "fullName": "Virginia High School League",
+      "teamsInHSFA300": 4,
+      "allAmericanSelections": 30,
+      "tier": "competitive",
+      "notableFeature": "D.C. metro talent"
+    },
+    {
+      "state": "TN",
+      "stateName": "Tennessee",
+      "association": "TSSAA",
+      "fullName": "Tennessee Secondary School Athletic Association",
+      "teamsInHSFA300": 5,
+      "allAmericanSelections": 40,
+      "tier": "competitive",
+      "notableFeature": "Memphis powerhouses"
+    },
+    {
+      "state": "MI",
+      "stateName": "Michigan",
+      "association": "MHSAA",
+      "fullName": "Michigan High School Athletic Association",
+      "teamsInHSFA300": 3,
+      "allAmericanSelections": 28,
+      "tier": "competitive",
+      "notableFeature": "Big Ten territory"
+    },
+    {
+      "state": "WA",
+      "stateName": "Washington",
+      "association": "WIAA",
+      "fullName": "Washington Interscholastic Activities Association",
+      "teamsInHSFA300": 2,
+      "allAmericanSelections": 18,
+      "tier": "developing",
+      "notableFeature": "Growing West Coast presence"
+    },
+    {
+      "state": "HI",
+      "stateName": "Hawaii",
+      "association": "HHSAA",
+      "fullName": "Hawaii High School Athletic Association",
+      "teamsInHSFA300": 1,
+      "allAmericanSelections": 22,
+      "tier": "developing",
+      "notableFeature": "Island football culture, Polynesian talent"
+    }
+  ]
+}

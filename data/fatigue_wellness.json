@@ -1,0 +1,356 @@
+{
+  "description": "Fatigue & Wellness System - Physical, mental, academic fatigue tracking",
+  "version": "1.0",
+
+  "overview": {
+    "reality": "High school kids aren't machines. They get tired - physically, mentally, academically. Overwork them and they break down, get hurt, burn out, or quit.",
+    "yourRole": "Balance development with rest. Push too hard = injuries and burnout. Too soft = underdeveloped team.",
+    "philosophy": "These are 14-18 year olds with school, social lives, family obligations, and developing bodies."
+  },
+
+  "fatigueTypes": {
+    "physical": {
+      "description": "Body fatigue from practice, games, lifting",
+      "scale": {"min": 0, "max": 100, "optimal": "below 50"},
+      "sources": {
+        "practice": "+8-15 per session depending on intensity",
+        "game": "+25-40 depending on snaps",
+        "twoWayPlayer": "+50% additional fatigue",
+        "weightRoom": "+5-12 depending on intensity",
+        "conditioning": "+10-18 depending on type"
+      },
+      "recovery": {
+        "sleepPerNight": "-8 to -12 (if good sleep)",
+        "restDay": "-15 to -20",
+        "activeRecovery": "-10 to -15",
+        "weekendOff": "-25 to -35"
+      },
+      "effects": {
+        "50-69": {"label": "Tired", "performancePenalty": -3, "injuryRisk": "+10%"},
+        "70-84": {"label": "Exhausted", "performancePenalty": -8, "injuryRisk": "+30%", "developmentPenalty": -15},
+        "85-100": {"label": "Broken Down", "performancePenalty": -15, "injuryRisk": "+60%", "developmentPenalty": -30}
+      }
+    },
+
+    "mental": {
+      "description": "Psychological fatigue - stress, pressure, burnout",
+      "scale": {"min": 0, "max": 100, "optimal": "below 40"},
+      "sources": {
+        "bigGamePressure": "+10-20",
+        "losingStreak": "+5 per loss",
+        "mediaAttention": "+5-15",
+        "recruitingPressure": "+10-20 for juniors/seniors",
+        "coachCriticism": "+5-15 depending on intensity",
+        "parentPressure": "+5-20",
+        "teamConflict": "+10-15",
+        "personalIssues": "+15-30"
+      },
+      "recovery": {
+        "win": "-10 to -15",
+        "dayOff": "-5 to -10",
+        "positiveCoaching": "-5 to -10",
+        "teamBonding": "-8 to -12",
+        "weekOff": "-20 to -30"
+      },
+      "effects": {
+        "40-59": {"label": "Stressed", "focusPenalty": -3, "mistakeRisk": "+10%"},
+        "60-79": {"label": "Overwhelmed", "focusPenalty": -8, "mistakeRisk": "+25%", "quitRisk": "+5%"},
+        "80-100": {"label": "Burnout", "focusPenalty": -15, "mistakeRisk": "+40%", "quitRisk": "+15%"}
+      }
+    },
+
+    "academic": {
+      "description": "Mental drain from schoolwork and studying",
+      "scale": {"min": 0, "max": 100, "optimal": "below 50"},
+      "sources": {
+        "regularClasses": "+3-5 per day",
+        "apHonorsClasses": "+5-8 per day",
+        "examWeek": "+20-30",
+        "majorProject": "+10-20",
+        "tutoring": "+5-10",
+        "studyHall": "+3-5"
+      },
+      "recovery": {
+        "weekend": "-15 to -25",
+        "schoolBreak": "-30 to -50",
+        "summerStart": "Reset to 20"
+      },
+      "effects": {
+        "50-69": {"label": "Struggling", "gpaPenalty": -0.1, "physicalFatiguePlus": "+5"},
+        "70-84": {"label": "Overwhelmed", "gpaPenalty": -0.3, "physicalFatiguePlus": "+10", "focusPenalty": -5},
+        "85-100": {"label": "Breaking Point", "gpaPenalty": -0.5, "physicalFatiguePlus": "+15, considerDropping": true}
+      }
+    }
+  },
+
+  "totalFatigue": {
+    "description": "Combined fatigue score",
+    "formula": "(Physical * 0.45) + (Mental * 0.30) + (Academic * 0.25)",
+    "thresholds": {
+      "fresh": {"max": 30, "effect": "Peak performance"},
+      "normal": {"max": 50, "effect": "Standard performance"},
+      "tired": {"max": 65, "effect": "-5% performance, +15% injury risk"},
+      "exhausted": {"max": 80, "effect": "-12% performance, +35% injury risk, development halted"},
+      "critical": {"min": 80, "effect": "-20% performance, +60% injury risk, burnout imminent"}
+    }
+  },
+
+  "twoWayPlayerFatigue": {
+    "description": "Special fatigue rules for players playing both ways",
+
+    "inGameFatigue": {
+      "offenseSnap": 1.0,
+      "defenseSnap": 1.2,
+      "specialTeamsSnap": 0.5,
+      "twoWayMultiplier": 1.8
+    },
+
+    "weeklyFatigue": {
+      "twoWayStarter": "+40% weekly fatigue vs one-way",
+      "mustManage": "Cannot sustain all season without rest"
+    },
+
+    "managementOptions": {
+      "fullTwoWay": {
+        "description": "Play both ways all game",
+        "fatigue": "Very high",
+        "risk": "Injury and late-game dropoff",
+        "when": "Only for elite athletes in big games"
+      },
+      "situationalTwoWay": {
+        "description": "Play one way primarily, situational other",
+        "fatigue": "Moderate",
+        "risk": "Manageable",
+        "example": "Starting RB who plays nickel in passing situations"
+      },
+      "oneWayOnly": {
+        "description": "Pick a side",
+        "fatigue": "Normal",
+        "tradeoff": "Lose their production on one side"
+      }
+    },
+
+    "restRotation": {
+      "description": "Give two-way players rest during game",
+      "strategy": "Script rest series for key players",
+      "effect": "Sustain performance in 4th quarter"
+    }
+  },
+
+  "seasonalFatigue": {
+    "description": "Fatigue accumulates over the season",
+
+    "seasonProgression": {
+      "preseason": {
+        "physicalFatigue": "Builds quickly (camp)",
+        "mentalFatigue": "Low (excitement)",
+        "focus": "Survive camp, manage early fatigue"
+      },
+      "earlyseason": {
+        "physicalFatigue": "Stabilizing",
+        "mentalFatigue": "Low-medium",
+        "focus": "Build rhythm, manage academics"
+      },
+      "midseason": {
+        "physicalFatigue": "Accumulating",
+        "mentalFatigue": "Rising (pressure building)",
+        "academicFatigue": "Midterms spike",
+        "focus": "Balance, possibly schedule rest"
+      },
+      "lateseason": {
+        "physicalFatigue": "High",
+        "mentalFatigue": "High (playoff push)",
+        "academicFatigue": "Finals approaching",
+        "focus": "Manage to finish line"
+      },
+      "playoffs": {
+        "physicalFatigue": "Very high",
+        "mentalFatigue": "Very high",
+        "adrenaline": "Can temporarily mask fatigue",
+        "focus": "Win or go home motivation"
+      }
+    },
+
+    "byeWeek": {
+      "if_available": "Huge opportunity to recover",
+      "effects": {
+        "physicalFatigue": "-30 to -40",
+        "mentalFatigue": "-20 to -30"
+      },
+      "note": "Not all schedules have bye weeks in HS"
+    }
+  },
+
+  "practiceIntensity": {
+    "description": "You control practice intensity",
+
+    "levels": {
+      "light": {
+        "description": "Walk-throughs, film, light conditioning",
+        "physicalFatigue": "+5",
+        "development": "50%",
+        "when": "Day before game, recovery day"
+      },
+      "moderate": {
+        "description": "Standard practice, some contact",
+        "physicalFatigue": "+10",
+        "development": "100%",
+        "when": "Normal practice day"
+      },
+      "intense": {
+        "description": "Full pads, heavy contact, competition",
+        "physicalFatigue": "+18",
+        "development": "130%",
+        "injuryRisk": "+15%",
+        "when": "Early week, need intensity"
+      },
+      "gameSpeed": {
+        "description": "Scrimmage conditions",
+        "physicalFatigue": "+25",
+        "development": "140%",
+        "injuryRisk": "+25%",
+        "when": "Rarely - preseason only"
+      }
+    },
+
+    "weeklySchedule": {
+      "example": {
+        "sunday": "Off",
+        "monday": "Light (recovery from game)",
+        "tuesday": "Intense",
+        "wednesday": "Moderate",
+        "thursday": "Light",
+        "friday": "Game",
+        "saturday": "Off"
+      }
+    }
+  },
+
+  "recoveryMethods": {
+    "description": "Ways to accelerate recovery",
+
+    "facilitiesBased": {
+      "trainingRoom": {
+        "level5Plus": "-5% faster recovery",
+        "level8Plus": "-10% faster recovery",
+        "services": ["ice_baths", "stretching", "treatment"]
+      },
+      "recoveryEquipment": {
+        "cost": "Part of facilities budget",
+        "effect": "Better recovery quality"
+      }
+    },
+
+    "schedulingBased": {
+      "restDays": {
+        "effect": "Best recovery, but lose development time",
+        "frequency": "At least 1 per week mandatory"
+      },
+      "activeRecovery": {
+        "description": "Light movement, stretching, swimming",
+        "effect": "Better than full rest for some",
+        "fatigue": "+2 (net -8 to -13 recovery)"
+      },
+      "reducedPractice": {
+        "description": "Shorter or less intense practice",
+        "effect": "Balance development and recovery"
+      }
+    },
+
+    "individualBased": {
+      "sleep": {
+        "critical": true,
+        "recommendation": "8+ hours for high schoolers",
+        "monitorable": "Can't really control this",
+        "tip": "Educate players on importance"
+      },
+      "nutrition": {
+        "effect": "+/- 10% recovery rate",
+        "investment": "Nutrition program in facilities"
+      },
+      "hydration": {
+        "effect": "Affects fatigue accumulation rate"
+      }
+    }
+  },
+
+  "warningSignsAndEvents": {
+    "description": "Events that indicate player fatigue issues",
+
+    "physicalSigns": [
+      {"sign": "Drop in performance", "fatigue": 60},
+      {"sign": "Slower in drills", "fatigue": 65},
+      {"sign": "Soft tissue injuries (pulls, strains)", "fatigue": 70},
+      {"sign": "Getting beat on plays they usually win", "fatigue": 75},
+      {"sign": "Major injury risk", "fatigue": 85}
+    ],
+
+    "mentalSigns": [
+      {"sign": "Withdrawn in meetings", "fatigue": 50},
+      {"sign": "Short temper, conflicts", "fatigue": 60},
+      {"sign": "Missing extra work", "fatigue": 65},
+      {"sign": "Talking about quitting", "fatigue": 75},
+      {"sign": "Actually quits", "fatigue": 90}
+    ],
+
+    "academicSigns": [
+      {"sign": "Falling asleep in class", "fatigue": 60},
+      {"sign": "Missing assignments", "fatigue": 65},
+      {"sign": "Failing a class", "fatigue": 75},
+      {"sign": "Academic ineligibility", "fatigue": 85}
+    ]
+  },
+
+  "quitPrevention": {
+    "description": "Players can quit if fatigue is mismanaged",
+
+    "quitRiskFactors": {
+      "totalFatigue": "+1% per point above 70",
+      "losingRecord": "+5%",
+      "notPlaying": "+10%",
+      "coachConflict": "+15%",
+      "parentPressure": "+10%",
+      "academicStruggles": "+10%",
+      "socialIssues": "+10%"
+    },
+
+    "preventionMethods": [
+      "Reduce practice intensity",
+      "Positive reinforcement",
+      "Playing time discussion",
+      "Parent meeting",
+      "Reduced role (less pressure)",
+      "Mental health resources"
+    ],
+
+    "whenPlayerQuits": {
+      "immediate": "Lose roster spot",
+      "depth": "May create depth issues",
+      "morale": "Can affect team morale",
+      "community": "-3 prestige if star player",
+      "recovery": "Some players return after break"
+    }
+  },
+
+  "seasonLongManagement": {
+    "description": "Strategic fatigue management across season",
+
+    "freshmenSophomores": {
+      "tolerance": "Lower - bodies still developing",
+      "recommendation": "Lighter loads, more JV time",
+      "benefit": "Long-term development over short-term production"
+    },
+
+    "juniorsSeniors": {
+      "tolerance": "Higher - more mature",
+      "seniorRisk": "May push through pain, hiding injuries",
+      "recommendation": "Monitor closely, they won't tell you they're tired"
+    },
+
+    "starPlayers": {
+      "temptation": "Play them every snap",
+      "reality": "Need rest to perform when it matters",
+      "strategy": "Script rest series in blowouts"
+    }
+  }
+}

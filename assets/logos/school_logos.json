@@ -1,0 +1,413 @@
+{
+  "description": "High School Football Logos - Image URLs from MaxPreps",
+  "version": "1.0",
+  "totalSchools": 50,
+
+  "logos": [
+    {
+      "rank": 1,
+      "school": "Buford",
+      "mascot": "Wolves",
+      "state": "GA",
+      "city": "Buford",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/6/d/0/6d00b044-607e-4dee-aa9b-e1fc2c6a87bc.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ga/buford/buford-wolves/football/"
+    },
+    {
+      "rank": 2,
+      "school": "St. Frances Academy",
+      "mascot": "Panthers",
+      "state": "MD",
+      "city": "Baltimore",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/c/1/7/c1783fb0-c965-42a0-abe3-41fbe7641303.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/md/baltimore/st-frances-academy-panthers/football/"
+    },
+    {
+      "rank": 3,
+      "school": "Bishop Gorman",
+      "mascot": "Gaels",
+      "state": "NV",
+      "city": "Las Vegas",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/0/3/c/03c125d3-5255-4e5d-8991-5e543fe741d2.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/nv/las-vegas/bishop-gorman-gaels/football/"
+    },
+    {
+      "rank": 4,
+      "school": "Santa Margarita",
+      "mascot": "Eagles",
+      "state": "CA",
+      "city": "Rancho Santa Margarita",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/f/f/4/ff429903-681b-4ad1-abd7-356a7492395e.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/rancho-santa-margarita/santa-margarita-eagles/football/"
+    },
+    {
+      "rank": 5,
+      "school": "Carrollton",
+      "mascot": "Trojans",
+      "state": "GA",
+      "city": "Carrollton",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/2/c/6/2c66e977-fcec-48c5-9f86-062a506b700c.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ga/carrollton/carrollton-trojans/football/"
+    },
+    {
+      "rank": 6,
+      "school": "Edna Karr",
+      "mascot": "Cougars",
+      "state": "LA",
+      "city": "New Orleans",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/3/d/b/3dbf5a43-de1f-4696-b9a6-cf3fee0ab234.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/la/new-orleans/edna-karr-cougars/football/"
+    },
+    {
+      "rank": 7,
+      "school": "IMG Academy",
+      "mascot": "Ascenders",
+      "state": "FL",
+      "city": "Bradenton",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/b/d/7bdc339f-7cbf-4728-b0c8-ed898929cf68.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/fl/bradenton/img-academy-ascenders/football/"
+    },
+    {
+      "rank": 8,
+      "school": "Centennial",
+      "mascot": "Huskies",
+      "state": "CA",
+      "city": "Corona",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/b/7/0/b700374b-e564-4aee-a01b-f5d363d642b9.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/corona/centennial-huskies/football/"
+    },
+    {
+      "rank": 9,
+      "school": "Mater Dei",
+      "mascot": "Monarchs",
+      "state": "CA",
+      "city": "Santa Ana",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/2/b/6/2b6b45d3-4465-4750-ba48-a273b674e37c.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/santa-ana/mater-dei-monarchs/football/"
+    },
+    {
+      "rank": 10,
+      "school": "St. Thomas Aquinas",
+      "mascot": "Raiders",
+      "state": "FL",
+      "city": "Fort Lauderdale",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/b/d/1/bd12f619-3d60-413e-a9ef-5742cd4a21bb.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/fl/fort-lauderdale/st-thomas-aquinas-raiders/football/"
+    },
+    {
+      "rank": 11,
+      "school": "Thomas County Central",
+      "mascot": "Yellow Jackets",
+      "state": "GA",
+      "city": "Thomasville",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/a/1/e/a1ebf8be-9abc-48be-a64f-f29630826189.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ga/thomasville/thomas-county-central-yellow-jackets/football/"
+    },
+    {
+      "rank": 12,
+      "school": "Grimsley",
+      "mascot": "Whirlies",
+      "state": "NC",
+      "city": "Greensboro",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/8/6/c/86cd69cb-275e-450e-82b6-e3c0a3746382.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/nc/greensboro/grimsley-whirlies/football/"
+    },
+    {
+      "rank": 13,
+      "school": "Grayson",
+      "mascot": "Rams",
+      "state": "GA",
+      "city": "Loganville",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/f/1/b/f1bb5b85-e938-4368-b146-6d7ae5cfd51f.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ga/loganville/grayson-rams/football/"
+    },
+    {
+      "rank": 14,
+      "school": "DeMatha",
+      "mascot": "Stags",
+      "state": "MD",
+      "city": "Hyattsville",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/f/0/d/f0d82e69-dabf-44e0-a131-32581fac97dc.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/md/hyattsville/dematha-stags/football/"
+    },
+    {
+      "rank": 15,
+      "school": "Bixby",
+      "mascot": "Spartans",
+      "state": "OK",
+      "city": "Bixby",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/5/d/2/5d2fd0ac-98d4-4a9d-8b67-3721b7af6e99.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ok/bixby/bixby-spartans/football/"
+    },
+    {
+      "rank": 16,
+      "school": "Baylor",
+      "mascot": "Red Raiders",
+      "state": "TN",
+      "city": "Chattanooga",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/5/f/2/5f2d9046-3d33-4dfc-8628-1abcfb96d21a.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/tn/chattanooga/baylor-red-raiders/football/"
+    },
+    {
+      "rank": 17,
+      "school": "Sierra Canyon",
+      "mascot": "Trailblazers",
+      "state": "CA",
+      "city": "Chatsworth",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/3/e/6/3e6d32d9-9a21-4391-aba1-d59804bf82e6.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/chatsworth/sierra-canyon-trailblazers/football/"
+    },
+    {
+      "rank": 18,
+      "school": "St. John Bosco",
+      "mascot": "Braves",
+      "state": "CA",
+      "city": "Bellflower",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/2/2/9/229cf8e5-737c-418e-8f4e-f3ac3d566af4.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/bellflower/st-john-bosco-braves/football/"
+    },
+    {
+      "rank": 19,
+      "school": "Creekside",
+      "mascot": "Seminoles",
+      "state": "GA",
+      "city": "Fairburn",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/8/2/7/827f16df-20c0-4157-99da-c39633b66ae9.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ga/fairburn/creekside-seminoles/football/"
+    },
+    {
+      "rank": 20,
+      "school": "Clay-Chalkville",
+      "mascot": "Cougars",
+      "state": "AL",
+      "city": "Pinson",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/d/1/0/d10ba1be-e353-4009-bd7b-99311091eeb0.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/al/pinson/clay-chalkville-cougars/football/"
+    },
+    {
+      "rank": 21,
+      "school": "South Oak Cliff",
+      "mascot": "Bears",
+      "state": "TX",
+      "city": "Dallas",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/c/b/7cb7e6a9-f837-4204-8c37-f9cb9dd17ce8.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/tx/dallas/south-oak-cliff-bears/football/"
+    },
+    {
+      "rank": 22,
+      "school": "Brownsburg",
+      "mascot": "Bulldogs",
+      "state": "IN",
+      "city": "Brownsburg",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/f/f/f/fffd75cb-8399-40ed-91b3-96f77700c51d.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/in/brownsburg/brownsburg-bulldogs/football/"
+    },
+    {
+      "rank": 23,
+      "school": "DeSoto",
+      "mascot": "Eagles",
+      "state": "TX",
+      "city": "DeSoto",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/9/a/0/9a075e03-96fb-4f90-9768-1541d5385443.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/tx/desoto/desoto-eagles/football/"
+    },
+    {
+      "rank": 24,
+      "school": "Basha",
+      "mascot": "Bears",
+      "state": "AZ",
+      "city": "Chandler",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/a/9/4/a9439e73-249d-4e8c-872b-f8f4ffe9252a.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/az/chandler/basha-bears/football/"
+    },
+    {
+      "rank": 25,
+      "school": "Raines",
+      "mascot": "Vikings",
+      "state": "FL",
+      "city": "Jacksonville",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/7/4/774c9f71-2a64-4e55-a5b5-a072c71a9c8a.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/fl/jacksonville/raines-vikings/football/"
+    },
+    {
+      "rank": 26,
+      "school": "De La Salle",
+      "mascot": "Spartans",
+      "state": "CA",
+      "city": "Concord",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/c/5/1/c510b298-3a73-4bcf-8855-96c998d8e26e.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/concord/de-la-salle-spartans/football/"
+    },
+    {
+      "rank": 27,
+      "school": "Folsom",
+      "mascot": "Bulldogs",
+      "state": "CA",
+      "city": "Folsom",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/f/6/0/f609f271-97c9-4af9-bda1-b4250bb3f146.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/folsom/folsom-bulldogs/football/"
+    },
+    {
+      "rank": 28,
+      "school": "Orange Lutheran",
+      "mascot": "Lancers",
+      "state": "CA",
+      "city": "Orange",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/0/9/8/098e1491-1717-4088-b7a0-55e47c8e1d17.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/orange/orange-lutheran-lancers/football/"
+    },
+    {
+      "rank": 29,
+      "school": "Mission Viejo",
+      "mascot": "Diablos",
+      "state": "CA",
+      "city": "Mission Viejo",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/3/d/8/3d826abe-7d55-4a8e-a911-c11f4990aa07.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/mission-viejo/mission-viejo-diablos/football/"
+    },
+    {
+      "rank": 30,
+      "school": "Archbishop Riordan",
+      "mascot": "Crusaders",
+      "state": "CA",
+      "city": "San Francisco",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/e/a/8/ea81d3e5-b4ae-4673-afda-207b10865ffe.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/san-francisco/archbishop-riordan-crusaders/football/"
+    },
+    {
+      "rank": 31,
+      "school": "Cathedral Catholic",
+      "mascot": "Dons",
+      "state": "CA",
+      "city": "San Diego",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/1/5/c/15c34e49-1a29-4298-8a84-00a2ec6ae36b.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/san-diego/cathedral-catholic-dons/football/"
+    },
+    {
+      "rank": 32,
+      "school": "Central East",
+      "mascot": "Bengals",
+      "state": "CA",
+      "city": "Fresno",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/6/a/6/6a60da72-1f39-4e93-b1ee-8784d933457e.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/fresno/central-east-bengals/football/"
+    },
+    {
+      "rank": 33,
+      "school": "Granite Hills",
+      "mascot": "Eagles",
+      "state": "CA",
+      "city": "El Cajon",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/a/a/2/aa2f89a2-0150-4223-89b4-ac73cbf343e9.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/el-cajon/granite-hills-eagles/football/"
+    },
+    {
+      "rank": 34,
+      "school": "Los Alamitos",
+      "mascot": "Griffins",
+      "state": "CA",
+      "city": "Los Alamitos",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/8/9/c/89c3c2f2-7adc-4b39-9391-7b73ec069794.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/los-alamitos/los-alamitos-griffins/football/"
+    },
+    {
+      "rank": 35,
+      "school": "Mission Hills",
+      "mascot": "Grizzlies",
+      "state": "CA",
+      "city": "San Marcos",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/6/4/3/643a8f19-47aa-42a2-b5a4-0f52421f80b9.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/san-marcos/mission-hills-grizzlies/football/"
+    },
+    {
+      "rank": 36,
+      "school": "Servite",
+      "mascot": "Friars",
+      "state": "CA",
+      "city": "Anaheim",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/c/0/1/c012507d-edac-46bd-93c2-7661a61b96b2.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/anaheim/servite-friars/football/"
+    },
+    {
+      "rank": 37,
+      "school": "Carlsbad",
+      "mascot": "Lancers",
+      "state": "CA",
+      "city": "Carlsbad",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/4/d/a/4da93598-1256-4435-a5ff-9977bc572ea9.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/carlsbad/carlsbad-lancers/football/"
+    },
+    {
+      "rank": 38,
+      "school": "San Clemente",
+      "mascot": "Tritons",
+      "state": "CA",
+      "city": "San Clemente",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/e/9/2/e920cde1-f829-4482-87c4-916697aa30a1.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/san-clemente/san-clemente-tritons/football/"
+    },
+    {
+      "rank": 39,
+      "school": "La Costa Canyon",
+      "mascot": "Mavericks",
+      "state": "CA",
+      "city": "Carlsbad",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/8/a/78ad824a-61a0-462b-aa6f-1d5f6fb1bd5f.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/carlsbad/la-costa-canyon-mavericks/football/"
+    },
+    {
+      "rank": 40,
+      "school": "Murrieta Valley",
+      "mascot": "Nighthawks",
+      "state": "CA",
+      "city": "Murrieta",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/2/5/4/2547be44-91f7-4130-8c5b-7f96492657a6.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/murrieta/murrieta-valley-nighthawks/football/"
+    },
+    {
+      "rank": 41,
+      "school": "Pittsburg",
+      "mascot": "Pirates",
+      "state": "CA",
+      "city": "Pittsburg",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/c/e/a/ceae31e6-bcbb-4762-8063-3f569621e5b2.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/pittsburg/pittsburg-pirates/football/"
+    },
+    {
+      "rank": 42,
+      "school": "St. Mary's",
+      "mascot": "Rams",
+      "state": "CA",
+      "city": "Stockton",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/e/d/b/edb194cb-a04d-44bf-a09f-fc78a93e8c6f.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/stockton/st-marys-rams/football/"
+    },
+    {
+      "rank": 43,
+      "school": "Oak Ridge",
+      "mascot": "Trojans",
+      "state": "CA",
+      "city": "El Dorado Hills",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/4/c/74c1621c-e0cf-4821-b5e1-3c8170c8125a.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/el-dorado-hills/oak-ridge-trojans/football/"
+    },
+    {
+      "rank": 44,
+      "school": "Lincoln",
+      "mascot": "Hornets",
+      "state": "CA",
+      "city": "San Diego",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/0/7/8/07859ad1-be4e-4969-be8b-28c0871933b0.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/san-diego/lincoln-hornets/football/"
+    },
+    {
+      "rank": 45,
+      "school": "Pacifica",
+      "mascot": "Tritons",
+      "state": "CA",
+      "city": "Oxnard",
+      "logoUrl": "https://image.maxpreps.io/school-mascot/7/d/a/7da6a8ac-6b3f-42bf-ba86-3081e7baad00.gif",
+      "maxprepsUrl": "https://www.maxpreps.com/ca/oxnard/pacifica-tritons/football/"
+    }
+  ]
+}

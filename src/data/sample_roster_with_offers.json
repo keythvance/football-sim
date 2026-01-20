@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "name": "Sample Roster with College Offers",
+    "description": "Example roster where every junior/senior has at least a Fresno State offer",
+    "school": "Aledo Bearcats",
+    "state": "Texas",
+    "conference": "5A D1",
+    "version": "1.0"
+  },
+
+  "school_info": {
+    "id": "aledo_bearcats_tx",
+    "name": "Aledo",
+    "mascot": "Bearcats",
+    "city": "Aledo",
+    "state": "TX",
+    "conference": "5A D1",
+    "region": 1,
+    "prestige": 9,
+    "colors": {
+      "primary": "#FFC72C",
+      "secondary": "#000000"
+    }
+  },
+
+  "roster": [
+    {
+      "id": "player_001",
+      "jersey_number": 7,
+      "first_name": "Marcus",
+      "last_name": "Johnson",
+      "position": "QB",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'2\"",
+      "weight": 195,
+      "overall": 88,
+      "potential": "A",
+      "archetype": "Dual-Threat",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 156,
+        "position_rank": 12,
+        "state_rank": 8,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "TTU",
+            "college_name": "Texas Tech",
+            "college_abbreviation": "TTU",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-07-15",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "TCU",
+            "college_name": "TCU",
+            "college_abbreviation": "TCU",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-08-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 3,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_002",
+      "jersey_number": 22,
+      "first_name": "DeAndre",
+      "last_name": "Williams",
+      "position": "RB",
+      "class": "Senior",
+      "grade": 12,
+      "height": "5'10\"",
+      "weight": 205,
+      "overall": 92,
+      "potential": "A+",
+      "archetype": "Power Back",
+      "hometown": "Fort Worth, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 89,
+        "position_rank": 6,
+        "state_rank": 4,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-04-15",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "TAMU",
+            "college_name": "Texas A&M",
+            "college_abbreviation": "TAMU",
+            "conference": "SEC",
+            "prestige": 10,
+            "offer_date": "2024-06-20",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "TEX",
+            "college_name": "Texas",
+            "college_abbreviation": "TEX",
+            "conference": "SEC",
+            "prestige": 10,
+            "offer_date": "2024-07-01",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "OU",
+            "college_name": "Oklahoma",
+            "college_abbreviation": "OU",
+            "conference": "SEC",
+            "prestige": 10,
+            "offer_date": "2024-07-10",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "BAY",
+            "college_name": "Baylor",
+            "college_abbreviation": "BAY",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-05-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 5,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_003",
+      "jersey_number": 1,
+      "first_name": "Jaylen",
+      "last_name": "Carter",
+      "position": "WR",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'1\"",
+      "weight": 185,
+      "overall": 85,
+      "potential": "A-",
+      "archetype": "Deep Threat",
+      "hometown": "Weatherford, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 210,
+        "position_rank": 28,
+        "state_rank": 15,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "SMU",
+            "college_name": "SMU",
+            "college_abbreviation": "SMU",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-06-15",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 2,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_004",
+      "jersey_number": 55,
+      "first_name": "Tyler",
+      "last_name": "Morrison",
+      "position": "OL",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'5\"",
+      "weight": 295,
+      "overall": 82,
+      "potential": "B+",
+      "archetype": "Road Grader",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 3,
+        "national_rank": 412,
+        "position_rank": 35,
+        "state_rank": 28,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 1,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_005",
+      "jersey_number": 44,
+      "first_name": "Chris",
+      "last_name": "Thompson",
+      "position": "LB",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'2\"",
+      "weight": 225,
+      "overall": 86,
+      "potential": "A",
+      "archetype": "Run Stopper",
+      "hometown": "Benbrook, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 178,
+        "position_rank": 14,
+        "state_rank": 10,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-05-15",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "HOU",
+            "college_name": "Houston",
+            "college_abbreviation": "HOU",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-06-20",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "OKST",
+            "college_name": "Oklahoma State",
+            "college_abbreviation": "OKST",
+            "conference": "Big 12",
+            "prestige": 8,
+            "offer_date": "2024-07-05",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 3,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_006",
+      "jersey_number": 8,
+      "first_name": "Davion",
+      "last_name": "Brooks",
+      "position": "CB",
+      "class": "Junior",
+      "grade": 11,
+      "height": "5'11\"",
+      "weight": 175,
+      "overall": 84,
+      "potential": "A+",
+      "archetype": "Lockdown",
+      "hometown": "Arlington, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 195,
+        "position_rank": 18,
+        "state_rank": 12,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "LSU",
+            "college_name": "LSU",
+            "college_abbreviation": "LSU",
+            "conference": "SEC",
+            "prestige": 10,
+            "offer_date": "2024-08-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 2,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_007",
+      "jersey_number": 11,
+      "first_name": "Jordan",
+      "last_name": "Mitchell",
+      "position": "WR",
+      "class": "Junior",
+      "grade": 11,
+      "height": "6'0\"",
+      "weight": 180,
+      "overall": 79,
+      "potential": "A",
+      "archetype": "Route Runner",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 3,
+        "national_rank": 520,
+        "position_rank": 68,
+        "state_rank": 42,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 1,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_008",
+      "jersey_number": 33,
+      "first_name": "Antonio",
+      "last_name": "Garcia",
+      "position": "RB",
+      "class": "Junior",
+      "grade": 11,
+      "height": "5'9\"",
+      "weight": 190,
+      "overall": 81,
+      "potential": "A-",
+      "archetype": "Elusive Back",
+      "hometown": "Granbury, TX",
+      "recruiting": {
+        "star_rating": 4,
+        "national_rank": 245,
+        "position_rank": 18,
+        "state_rank": 16,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 1,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_009",
+      "jersey_number": 24,
+      "first_name": "Malik",
+      "last_name": "Robinson",
+      "position": "S",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'1\"",
+      "weight": 195,
+      "overall": 83,
+      "potential": "B+",
+      "archetype": "Ball Hawk",
+      "hometown": "Willow Park, TX",
+      "recruiting": {
+        "star_rating": 3,
+        "national_rank": 380,
+        "position_rank": 28,
+        "state_rank": 25,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          },
+          {
+            "college_id": "UNT",
+            "college_name": "North Texas",
+            "college_abbreviation": "UNT",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-07-15",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 2,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_010",
+      "jersey_number": 99,
+      "first_name": "Brandon",
+      "last_name": "Davis",
+      "position": "DL",
+      "class": "Senior",
+      "grade": 12,
+      "height": "6'3\"",
+      "weight": 265,
+      "overall": 80,
+      "potential": "B+",
+      "archetype": "Pass Rusher",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 3,
+        "national_rank": 450,
+        "position_rank": 40,
+        "state_rank": 32,
+        "offers": [
+          {
+            "college_id": "FRES",
+            "college_name": "Fresno State",
+            "college_abbreviation": "FRES",
+            "conference": "Pac-12",
+            "prestige": 6,
+            "offer_date": "2024-06-01",
+            "scholarship_type": "full",
+            "status": "active"
+          }
+        ],
+        "total_offers": 1,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+    {
+      "id": "player_011",
+      "jersey_number": 15,
+      "first_name": "Ethan",
+      "last_name": "Parker",
+      "position": "QB",
+      "class": "Sophomore",
+      "grade": 10,
+      "height": "6'1\"",
+      "weight": 180,
+      "overall": 72,
+      "potential": "A",
+      "archetype": "Pocket Passer",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 3,
+        "national_rank": null,
+        "position_rank": null,
+        "state_rank": null,
+        "offers": [],
+        "total_offers": 0,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      },
+      "note": "Sophomore - too early for offers, but showing promise"
+    },
+    {
+      "id": "player_012",
+      "jersey_number": 28,
+      "first_name": "Isaiah",
+      "last_name": "Turner",
+      "position": "RB",
+      "class": "Freshman",
+      "grade": 9,
+      "height": "5'8\"",
+      "weight": 165,
+      "overall": 65,
+      "potential": "A+",
+      "archetype": "Scat Back",
+      "hometown": "Aledo, TX",
+      "recruiting": {
+        "star_rating": 0,
+        "national_rank": null,
+        "position_rank": null,
+        "state_rank": null,
+        "offers": [],
+        "total_offers": 0,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      },
+      "note": "Freshman - ineligible for recruiting, but high potential"
+    }
+  ],
+
+  "roster_summary": {
+    "total_players": 12,
+    "seniors": 6,
+    "juniors": 3,
+    "sophomores": 1,
+    "freshmen": 1,
+    "players_with_offers": 10,
+    "total_offers_received": 22,
+    "highest_rated": {
+      "player": "DeAndre Williams",
+      "overall": 92,
+      "offers": 5
+    }
+  },
+
+  "game_logic": {
+    "offer_initialization": {
+      "description": "When a new game starts or roster is generated",
+      "rules": [
+        {
+          "condition": "player.class in ['Senior', 'Junior']",
+          "action": "Add Fresno State offer as default",
+          "minimum_overall": 60
+        },
+        {
+          "condition": "player.class in ['Sophomore', 'Freshman']",
+          "action": "No offers (too early per NCAA rules)"
+        }
+      ]
+    },
+    "additional_offers_based_on_rating": {
+      "description": "Higher rated players get more offers automatically",
+      "tiers": [
+        {"overall_range": [90, 99], "additional_offers": "5-10 from Power 4"},
+        {"overall_range": [85, 89], "additional_offers": "3-6 from Power 4 + G5"},
+        {"overall_range": [80, 84], "additional_offers": "1-4 from Big 12 + G5"},
+        {"overall_range": [75, 79], "additional_offers": "0-2 from G5"},
+        {"overall_range": [60, 74], "additional_offers": "Fresno State only (default)"}
+      ]
+    }
+  }
+}

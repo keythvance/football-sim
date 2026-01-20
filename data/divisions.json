@@ -1,0 +1,320 @@
+{
+  "lastUpdated": "2025-12",
+  "description": "Division/Classification system - teams move up every 2 years based on enrollment growth",
+  "states": {
+    "CA": {
+      "system": "CIF",
+      "divisions": [
+        {
+          "id": "open",
+          "name": "Open Division",
+          "tier": 1,
+          "description": "Elite programs regardless of size - voluntary opt-in",
+          "minEnrollment": null,
+          "maxEnrollment": null,
+          "competitionLevel": 100,
+          "baseRevenue": 500000,
+          "prestige": 100
+        },
+        {
+          "id": "d1",
+          "name": "Division 1",
+          "tier": 2,
+          "description": "Largest schools, highest competition",
+          "minEnrollment": 2200,
+          "maxEnrollment": null,
+          "competitionLevel": 90,
+          "baseRevenue": 350000,
+          "prestige": 85
+        },
+        {
+          "id": "d2",
+          "name": "Division 2",
+          "tier": 3,
+          "minEnrollment": 1800,
+          "maxEnrollment": 2199,
+          "competitionLevel": 80,
+          "baseRevenue": 275000,
+          "prestige": 70
+        },
+        {
+          "id": "d3",
+          "name": "Division 3",
+          "tier": 4,
+          "minEnrollment": 1400,
+          "maxEnrollment": 1799,
+          "competitionLevel": 70,
+          "baseRevenue": 200000,
+          "prestige": 55
+        },
+        {
+          "id": "d4",
+          "name": "Division 4",
+          "tier": 5,
+          "minEnrollment": 1000,
+          "maxEnrollment": 1399,
+          "competitionLevel": 60,
+          "baseRevenue": 150000,
+          "prestige": 45
+        },
+        {
+          "id": "d5",
+          "name": "Division 5",
+          "tier": 6,
+          "minEnrollment": 700,
+          "maxEnrollment": 999,
+          "competitionLevel": 50,
+          "baseRevenue": 100000,
+          "prestige": 35
+        },
+        {
+          "id": "d6",
+          "name": "Division 6",
+          "tier": 7,
+          "minEnrollment": 450,
+          "maxEnrollment": 699,
+          "competitionLevel": 40,
+          "baseRevenue": 75000,
+          "prestige": 25
+        },
+        {
+          "id": "d7",
+          "name": "Division 7",
+          "tier": 8,
+          "minEnrollment": 0,
+          "maxEnrollment": 449,
+          "competitionLevel": 30,
+          "baseRevenue": 50000,
+          "prestige": 15
+        }
+      ]
+    },
+    "TX": {
+      "system": "UIL",
+      "divisions": [
+        {
+          "id": "6a_d1",
+          "name": "6A Division I",
+          "tier": 1,
+          "minEnrollment": 2225,
+          "competitionLevel": 100,
+          "baseRevenue": 600000,
+          "prestige": 100
+        },
+        {
+          "id": "6a_d2",
+          "name": "6A Division II",
+          "tier": 2,
+          "minEnrollment": 2225,
+          "competitionLevel": 95,
+          "baseRevenue": 500000,
+          "prestige": 90
+        },
+        {
+          "id": "5a_d1",
+          "name": "5A Division I",
+          "tier": 3,
+          "minEnrollment": 1300,
+          "maxEnrollment": 2224,
+          "competitionLevel": 85,
+          "baseRevenue": 350000,
+          "prestige": 75
+        },
+        {
+          "id": "5a_d2",
+          "name": "5A Division II",
+          "tier": 4,
+          "minEnrollment": 1300,
+          "maxEnrollment": 2224,
+          "competitionLevel": 80,
+          "baseRevenue": 300000,
+          "prestige": 65
+        },
+        {
+          "id": "4a_d1",
+          "name": "4A Division I",
+          "tier": 5,
+          "minEnrollment": 545,
+          "maxEnrollment": 1299,
+          "competitionLevel": 70,
+          "baseRevenue": 200000,
+          "prestige": 50
+        },
+        {
+          "id": "4a_d2",
+          "name": "4A Division II",
+          "tier": 6,
+          "minEnrollment": 545,
+          "maxEnrollment": 1299,
+          "competitionLevel": 65,
+          "baseRevenue": 150000,
+          "prestige": 40
+        },
+        {
+          "id": "3a_d1",
+          "name": "3A Division I",
+          "tier": 7,
+          "minEnrollment": 250,
+          "maxEnrollment": 544,
+          "competitionLevel": 55,
+          "baseRevenue": 100000,
+          "prestige": 30
+        },
+        {
+          "id": "3a_d2",
+          "name": "3A Division II",
+          "tier": 8,
+          "minEnrollment": 250,
+          "maxEnrollment": 544,
+          "competitionLevel": 50,
+          "baseRevenue": 75000,
+          "prestige": 25
+        },
+        {
+          "id": "2a_d1",
+          "name": "2A Division I",
+          "tier": 9,
+          "minEnrollment": 105,
+          "maxEnrollment": 249,
+          "competitionLevel": 40,
+          "baseRevenue": 50000,
+          "prestige": 20
+        },
+        {
+          "id": "1a_6man",
+          "name": "1A Six-Man",
+          "tier": 10,
+          "minEnrollment": 0,
+          "maxEnrollment": 104,
+          "competitionLevel": 25,
+          "baseRevenue": 25000,
+          "prestige": 10
+        }
+      ]
+    },
+    "FL": {
+      "system": "FHSAA",
+      "divisions": [
+        {
+          "id": "4a",
+          "name": "Class 4A",
+          "tier": 1,
+          "minEnrollment": 2200,
+          "competitionLevel": 95,
+          "baseRevenue": 400000,
+          "prestige": 90
+        },
+        {
+          "id": "3a",
+          "name": "Class 3A",
+          "tier": 2,
+          "minEnrollment": 1500,
+          "competitionLevel": 100,
+          "notes": "St. Thomas Aquinas class - most competitive",
+          "baseRevenue": 450000,
+          "prestige": 100
+        },
+        {
+          "id": "2a",
+          "name": "Class 2A",
+          "tier": 3,
+          "minEnrollment": 900,
+          "competitionLevel": 80,
+          "baseRevenue": 250000,
+          "prestige": 70
+        },
+        {
+          "id": "1a",
+          "name": "Class 1A",
+          "tier": 4,
+          "minEnrollment": 0,
+          "competitionLevel": 85,
+          "notes": "Chaminade-Madonna, Raines class",
+          "baseRevenue": 200000,
+          "prestige": 75
+        }
+      ]
+    },
+    "GA": {
+      "system": "GHSA",
+      "divisions": [
+        {
+          "id": "7a",
+          "name": "Class 7A",
+          "tier": 1,
+          "minEnrollment": 2500,
+          "competitionLevel": 95,
+          "baseRevenue": 400000,
+          "prestige": 90
+        },
+        {
+          "id": "6a",
+          "name": "Class 6A",
+          "tier": 2,
+          "minEnrollment": 2000,
+          "competitionLevel": 100,
+          "notes": "Buford, Grayson class",
+          "baseRevenue": 450000,
+          "prestige": 100
+        },
+        {
+          "id": "5a",
+          "name": "Class 5A",
+          "tier": 3,
+          "minEnrollment": 1500,
+          "competitionLevel": 90,
+          "notes": "Milton class",
+          "baseRevenue": 350000,
+          "prestige": 85
+        },
+        {
+          "id": "4a",
+          "name": "Class 4A",
+          "tier": 4,
+          "minEnrollment": 1000,
+          "competitionLevel": 75,
+          "baseRevenue": 250000,
+          "prestige": 65
+        },
+        {
+          "id": "3a",
+          "name": "Class 3A",
+          "tier": 5,
+          "minEnrollment": 650,
+          "competitionLevel": 60,
+          "baseRevenue": 150000,
+          "prestige": 50
+        },
+        {
+          "id": "2a",
+          "name": "Class 2A",
+          "tier": 6,
+          "minEnrollment": 350,
+          "competitionLevel": 45,
+          "baseRevenue": 100000,
+          "prestige": 35
+        },
+        {
+          "id": "1a_d1",
+          "name": "Class A Division I",
+          "tier": 7,
+          "minEnrollment": 0,
+          "competitionLevel": 30,
+          "baseRevenue": 50000,
+          "prestige": 20
+        }
+      ]
+    }
+  },
+  "promotionSystem": {
+    "evaluationPeriod": 2,
+    "evaluationUnit": "years",
+    "factors": [
+      {"name": "enrollment", "weight": 0.5, "description": "Campus enrollment growth"},
+      {"name": "performance", "weight": 0.3, "description": "Win percentage over 2 years"},
+      {"name": "facilities", "weight": 0.2, "description": "Stadium and facility upgrades"}
+    ],
+    "promotionThreshold": 75,
+    "relegationThreshold": 25
+  }
+}

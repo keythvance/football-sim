@@ -1,0 +1,260 @@
+{
+  "description": "School attributes system - 5 categories that level up with booster donations",
+
+  "schoolInfo": {
+    "header": {
+      "conference": "string",
+      "ranking": "number",
+      "name": "string",
+      "record": "string (W-L)",
+      "conferenceRecord": "string (W-L)",
+      "location": "string",
+      "divisionalRival": "object"
+    },
+    "heroCards": {
+      "prestige": {"min": 1, "max": 10, "icon": "star"},
+      "budget": {"display": "currency", "label": "Program Budget"}
+    },
+    "quickStats": [
+      {"id": "conferencePrestige", "name": "Conference Prestige", "icon": "conference_logo"},
+      {"id": "enrollment", "name": "Enrollment", "format": "number"},
+      {"id": "fanbasePassion", "name": "Fanbase Passion", "grades": ["A+", "A", "B", "C", "D", "F"], "volatilityTags": ["Volatile", "Stable", "Apathetic"]}
+    ]
+  },
+
+  "schoolTypes": {
+    "description": "Different school archetypes with different bonus structures",
+    "types": [
+      {
+        "id": "football_first",
+        "name": "Football First",
+        "description": "Football is the priority",
+        "bonuses": {
+          "recruiting": 3,
+          "facilities": 2,
+          "fanbase": 3,
+          "academics": -1,
+          "collegeLife": 0
+        }
+      },
+      {
+        "id": "academic_powerhouse",
+        "name": "Academic Powerhouse",
+        "description": "Strong academics help recruiting smart players",
+        "bonuses": {
+          "recruiting": 1,
+          "facilities": 0,
+          "fanbase": 0,
+          "academics": 5,
+          "collegeLife": 2
+        }
+      },
+      {
+        "id": "football_agnostic",
+        "name": "Football Agnostic",
+        "description": "Balanced approach, no strong football culture",
+        "bonuses": {
+          "recruiting": 0,
+          "facilities": 1,
+          "fanbase": 0,
+          "academics": 3,
+          "collegeLife": 3
+        }
+      },
+      {
+        "id": "blue_collar",
+        "name": "Blue Collar",
+        "description": "Working class school, tough players",
+        "bonuses": {
+          "recruiting": 0,
+          "facilities": -1,
+          "fanbase": 2,
+          "academics": 0,
+          "collegeLife": 0
+        },
+        "playerBonus": {"strength": 3, "toughness": 3}
+      },
+      {
+        "id": "private_elite",
+        "name": "Private Elite",
+        "description": "Well-funded private school",
+        "bonuses": {
+          "recruiting": 2,
+          "facilities": 3,
+          "fanbase": 1,
+          "academics": 3,
+          "collegeLife": 2
+        }
+      },
+      {
+        "id": "inner_city",
+        "name": "Inner City",
+        "description": "Urban school with raw athletic talent",
+        "bonuses": {
+          "recruiting": -1,
+          "facilities": -2,
+          "fanbase": 1,
+          "academics": -1,
+          "collegeLife": 0
+        },
+        "playerBonus": {"speed": 3, "evasion": 2}
+      }
+    ]
+  },
+
+  "schoolAttributes": {
+    "description": "5 attributes that can be leveled up with booster donations",
+
+    "stadium": {
+      "id": "stadium",
+      "name": "Stadium",
+      "icon": "stadium",
+      "maxLevel": 10,
+      "effects": {
+        "perLevel": {
+          "homeFieldAdvantage": 0.5,
+          "ticketRevenue": 0.10,
+          "recruiting": 0.5,
+          "prestige": 0.3
+        }
+      },
+      "levels": [
+        {"level": 1, "name": "Practice Field", "capacity": 500, "features": []},
+        {"level": 2, "name": "Small Bleachers", "capacity": 1500, "features": ["bleachers"]},
+        {"level": 3, "name": "Home Field", "capacity": 3000, "features": ["bleachers", "scoreboard"]},
+        {"level": 4, "name": "Community Stadium", "capacity": 5000, "features": ["grandstand", "pressbox", "lights"]},
+        {"level": 5, "name": "District Stadium", "capacity": 8000, "features": ["turf", "video_board", "concessions"]},
+        {"level": 6, "name": "Regional Venue", "capacity": 12000, "features": ["enclosed", "club_seats", "pro_sound"]},
+        {"level": 7, "name": "Showcase Stadium", "capacity": 15000, "features": ["jumbotron", "suites", "broadcast"]},
+        {"level": 8, "name": "Elite Complex", "capacity": 18000, "features": ["full_bowl", "hall_of_fame"]},
+        {"level": 9, "name": "Premier Stadium", "capacity": 22000, "features": ["dual_screens", "premium_club"]},
+        {"level": 10, "name": "Legendary Venue", "capacity": 25000, "features": ["nfl_caliber", "national_destination"]}
+      ],
+      "upgradeCosts": [0, 150000, 500000, 1500000, 4000000, 8000000, 15000000, 30000000, 50000000, 100000000],
+      "maintenanceCosts": [2000, 8000, 20000, 45000, 100000, 200000, 400000, 600000, 900000, 1500000]
+    },
+
+    "facilities": {
+      "id": "facilities",
+      "name": "Facilities",
+      "icon": "building",
+      "maxLevel": 10,
+      "effects": {
+        "perLevel": {
+          "playerDevelopment": 0.5,
+          "injuryPrevention": 0.3,
+          "recruiting": 0.4
+        }
+      },
+      "includes": ["Weight Room", "Locker Room", "Training Room", "Film Room", "Practice Fields"],
+      "upgradeCosts": [0, 75000, 200000, 500000, 1000000, 2500000, 5000000, 10000000, 20000000, 40000000],
+      "maintenanceCosts": [1000, 5000, 15000, 35000, 75000, 150000, 300000, 500000, 800000, 1200000]
+    },
+
+    "collegeLife": {
+      "id": "collegeLife",
+      "name": "College Life",
+      "icon": "graduation_cap",
+      "maxLevel": 10,
+      "description": "Campus amenities and student life quality",
+      "effects": {
+        "perLevel": {
+          "recruiting": 0.3,
+          "playerMorale": 0.5,
+          "transferAttraction": 0.4
+        }
+      },
+      "note": "For HS version: represents School Life / Campus Quality",
+      "upgradeCosts": [0, 50000, 150000, 400000, 800000, 1500000, 3000000, 6000000, 12000000, 25000000],
+      "maintenanceCosts": [500, 3000, 10000, 25000, 50000, 100000, 200000, 350000, 550000, 800000]
+    },
+
+    "marketing": {
+      "id": "marketing",
+      "name": "Marketing",
+      "icon": "megaphone",
+      "maxLevel": 10,
+      "effects": {
+        "perLevel": {
+          "nationalExposure": 0.5,
+          "boosterDonations": 0.05,
+          "merchandiseRevenue": 0.10,
+          "recruiting": 0.3
+        }
+      },
+      "upgradeCosts": [0, 25000, 75000, 200000, 500000, 1000000, 2000000, 4000000, 8000000, 15000000],
+      "maintenanceCosts": [500, 2000, 6000, 15000, 30000, 60000, 120000, 200000, 350000, 500000]
+    },
+
+    "academics": {
+      "id": "academics",
+      "name": "Academics",
+      "icon": "book",
+      "maxLevel": 10,
+      "effects": {
+        "perLevel": {
+          "eligibilityRate": 0.02,
+          "academicRecruiting": 0.5,
+          "playerIntelligence": 0.3,
+          "prestige": 0.2
+        }
+      },
+      "upgradeCosts": [0, 30000, 100000, 250000, 600000, 1200000, 2500000, 5000000, 10000000, 20000000],
+      "maintenanceCosts": [1000, 4000, 12000, 30000, 60000, 120000, 240000, 400000, 650000, 1000000]
+    }
+  },
+
+  "boosters": {
+    "description": "Booster donors who fund the program",
+
+    "donorTiers": [
+      {"tier": "Bronze Donor", "minDonation": 1000, "color": "#cd7f32"},
+      {"tier": "Silver Donor", "minDonation": 10000, "color": "#c0c0c0"},
+      {"tier": "Gold Donor", "minDonation": 50000, "color": "#ffd700"},
+      {"tier": "Platinum Donor", "minDonation": 250000, "color": "#e5e4e2"},
+      {"tier": "Diamond Donor", "minDonation": 1000000, "color": "#b9f2ff"}
+    ],
+
+    "donorCard": {
+      "fields": ["name", "age", "industry", "baseDonation", "bonusDonation", "bonusObjective", "bonusDifficulty"]
+    },
+
+    "bonusObjectives": {
+      "description": "Donors give bonus donations for meeting objectives",
+      "difficulties": ["Easy", "Medium", "Hard"],
+      "examples": [
+        {"objective": "Win 8+ games", "difficulty": "Medium", "bonusMultiplier": 0.35},
+        {"objective": "Make playoffs", "difficulty": "Medium", "bonusMultiplier": 0.40},
+        {"objective": "Win division", "difficulty": "Hard", "bonusMultiplier": 0.50},
+        {"objective": "Beat rival", "difficulty": "Easy", "bonusMultiplier": 0.25},
+        {"objective": "Have a player with 1100+ receiving yards", "difficulty": "Hard", "bonusMultiplier": 0.45},
+        {"objective": "Hold opponents to less than 325 yards per game", "difficulty": "Medium", "bonusMultiplier": 0.35},
+        {"objective": "Hold at least one opponent to 7 points or fewer", "difficulty": "Easy", "bonusMultiplier": 0.20},
+        {"objective": "Send 3+ players to D1", "difficulty": "Hard", "bonusMultiplier": 0.50}
+      ]
+    },
+
+    "totalDonations": {
+      "display": {
+        "baseDonations": "sum of all base donations",
+        "bonusDonations": "sum of earned bonuses"
+      }
+    }
+  },
+
+  "progressDisplay": {
+    "attributeCard": {
+      "showLevel": true,
+      "showProgressBar": true,
+      "showCurrentCost": true,
+      "showNextLevelCost": true,
+      "showMaintenanceCost": true,
+      "showLevelBonus": "+X"
+    },
+    "progressBar": {
+      "currentLevelColor": "#48bb78",
+      "nextLevelColor": "#4a5568",
+      "showPercentage": false
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "description": "Player Game Logs Contract - Individual player stats per game",
+  "version": "1.0",
+
+  "schema": {
+    "playerId": {"type": "string", "format": "state_school_pos_lastname", "required": true},
+    "gameId": {"type": "string", "required": true},
+    "schoolId": {"type": "string", "required": true},
+    "week": {"type": "number", "required": true},
+    "season": {"type": "number", "required": true},
+    "opponent": {"type": "string"},
+    "homeAway": {"type": "string", "enum": ["home", "away"]},
+    "result": {"type": "string", "enum": ["W", "L"]},
+    "started": {"type": "boolean"},
+    "snapsOffense": {"type": "number"},
+    "snapsDefense": {"type": "number"},
+    "snapsSpecialTeams": {"type": "number"},
+
+    "passingStats": {
+      "description": "QB passing stats",
+      "completions": {"type": "number"},
+      "attempts": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "sacks": {"type": "number"},
+      "sackYardsLost": {"type": "number"},
+      "longestPass": {"type": "number"},
+      "qbRating": {"type": "number", "computed": true}
+    },
+
+    "rushingStats": {
+      "description": "RB/QB rushing stats",
+      "carries": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "fumbles": {"type": "number"},
+      "fumblesLost": {"type": "number"},
+      "longestRush": {"type": "number"},
+      "yardsAfterContact": {"type": "number", "optional": true}
+    },
+
+    "receivingStats": {
+      "description": "WR/TE/RB receiving stats",
+      "targets": {"type": "number"},
+      "receptions": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "drops": {"type": "number"},
+      "yardsAfterCatch": {"type": "number", "optional": true},
+      "longestReception": {"type": "number"}
+    },
+
+    "blockingStats": {
+      "description": "OL stats (can be unit-level abstraction)",
+      "pancakes": {"type": "number"},
+      "sacksAllowed": {"type": "number"},
+      "pressuresAllowed": {"type": "number"},
+      "penalties": {"type": "number"},
+      "grade": {"type": "number", "min": 0, "max": 100, "description": "Blocking grade"}
+    },
+
+    "defensiveStats": {
+      "description": "All defensive player stats",
+      "tackles": {"type": "number"},
+      "tacklesForLoss": {"type": "number"},
+      "sacks": {"type": "number"},
+      "qbHits": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "intReturnYards": {"type": "number"},
+      "intTouchdowns": {"type": "number"},
+      "passesDefended": {"type": "number"},
+      "forcedFumbles": {"type": "number"},
+      "fumbleRecoveries": {"type": "number"},
+      "fumbleReturnYards": {"type": "number"},
+      "fumbleTouchdowns": {"type": "number"},
+      "safeties": {"type": "number"}
+    },
+
+    "kickingStats": {
+      "description": "Kicker stats",
+      "fgAttempts": {"type": "number"},
+      "fgMade": {"type": "number"},
+      "fgLong": {"type": "number"},
+      "fgBlocked": {"type": "number"},
+      "xpAttempts": {"type": "number"},
+      "xpMade": {"type": "number"},
+      "kickoffs": {"type": "number"},
+      "touchbacks": {"type": "number"}
+    },
+
+    "puntingStats": {
+      "description": "Punter stats",
+      "punts": {"type": "number"},
+      "puntYards": {"type": "number"},
+      "puntAverage": {"type": "number", "computed": true},
+      "puntLong": {"type": "number"},
+      "puntsInside20": {"type": "number"},
+      "touchbacks": {"type": "number"},
+      "puntsBlocked": {"type": "number"}
+    },
+
+    "returnStats": {
+      "description": "Return specialist stats",
+      "kickReturns": {"type": "number"},
+      "kickReturnYards": {"type": "number"},
+      "kickReturnTouchdowns": {"type": "number"},
+      "kickReturnLong": {"type": "number"},
+      "puntReturns": {"type": "number"},
+      "puntReturnYards": {"type": "number"},
+      "puntReturnTouchdowns": {"type": "number"},
+      "puntReturnLong": {"type": "number"},
+      "fairCatches": {"type": "number"}
+    },
+
+    "twoWayStats": {
+      "description": "For players playing both ways (common in HS)",
+      "playedBothWays": {"type": "boolean"},
+      "fatigueLevel": {"type": "number", "min": 0, "max": 100},
+      "fatigueImpact": {"type": "number", "description": "Performance degradation %"}
+    },
+
+    "gameGrade": {
+      "description": "Overall game performance grade",
+      "overall": {"type": "number", "min": 0, "max": 100},
+      "offense": {"type": "number", "min": 0, "max": 100, "nullable": true},
+      "defense": {"type": "number", "min": 0, "max": 100, "nullable": true},
+      "specialTeams": {"type": "number", "min": 0, "max": 100, "nullable": true}
+    }
+  },
+
+  "csvColumns": [
+    "playerId", "gameId", "schoolId", "week", "season", "opponent", "homeAway", "result", "started",
+    "pass_cmp", "pass_att", "pass_yds", "pass_td", "pass_int", "sacks",
+    "rush_att", "rush_yds", "rush_td", "fumbles_lost",
+    "targets", "rec", "rec_yds", "rec_td", "drops",
+    "tackles", "tfl", "sacks_def", "int", "pd", "ff", "fr",
+    "fg_made", "fg_att", "xp_made", "xp_att",
+    "punt_num", "punt_avg",
+    "kr_yds", "kr_td", "pr_yds", "pr_td",
+    "grade"
+  ],
+
+  "examples": [
+    {
+      "playerId": "tx_duncanville_qb_williams",
+      "gameId": "2025_W10_duncanville_desoto",
+      "schoolId": "tx_duncanville_duncanville",
+      "week": 10,
+      "season": 2025,
+      "opponent": "DeSoto",
+      "homeAway": "away",
+      "result": "W",
+      "started": true,
+      "snapsOffense": 58,
+      "snapsDefense": 0,
+      "passingStats": {
+        "completions": 22,
+        "attempts": 31,
+        "yards": 285,
+        "touchdowns": 4,
+        "interceptions": 0,
+        "sacks": 2,
+        "sackYardsLost": 14,
+        "longestPass": 52,
+        "qbRating": 142.5
+      },
+      "rushingStats": {
+        "carries": 8,
+        "yards": 45,
+        "touchdowns": 1,
+        "fumbles": 0,
+        "fumblesLost": 0,
+        "longestRush": 18
+      },
+      "gameGrade": {
+        "overall": 94,
+        "offense": 94
+      }
+    },
+    {
+      "playerId": "tx_duncanville_rb_johnson",
+      "gameId": "2025_W10_duncanville_desoto",
+      "schoolId": "tx_duncanville_duncanville",
+      "week": 10,
+      "season": 2025,
+      "opponent": "DeSoto",
+      "homeAway": "away",
+      "result": "W",
+      "started": true,
+      "snapsOffense": 42,
+      "snapsDefense": 0,
+      "rushingStats": {
+        "carries": 17,
+        "yards": 95,
+        "touchdowns": 1,
+        "fumbles": 1,
+        "fumblesLost": 1,
+        "longestRush": 24,
+        "yardsAfterContact": 52
+      },
+      "receivingStats": {
+        "targets": 5,
+        "receptions": 4,
+        "yards": 32,
+        "touchdowns": 0,
+        "drops": 0,
+        "longestReception": 15
+      },
+      "gameGrade": {
+        "overall": 78,
+        "offense": 78
+      }
+    },
+    {
+      "playerId": "tx_duncanville_lb_davis",
+      "gameId": "2025_W10_duncanville_desoto",
+      "schoolId": "tx_duncanville_duncanville",
+      "week": 10,
+      "season": 2025,
+      "opponent": "DeSoto",
+      "homeAway": "away",
+      "result": "W",
+      "started": true,
+      "snapsOffense": 0,
+      "snapsDefense": 55,
+      "defensiveStats": {
+        "tackles": 11,
+        "tacklesForLoss": 2,
+        "sacks": 1,
+        "qbHits": 3,
+        "interceptions": 0,
+        "passesDefended": 1,
+        "forcedFumbles": 0,
+        "fumbleRecoveries": 0
+      },
+      "gameGrade": {
+        "overall": 88,
+        "defense": 88
+      }
+    },
+    {
+      "playerId": "tx_desoto_ath_smith",
+      "gameId": "2025_W10_duncanville_desoto",
+      "schoolId": "tx_desoto_desoto",
+      "week": 10,
+      "season": 2025,
+      "opponent": "Duncanville",
+      "homeAway": "home",
+      "result": "L",
+      "started": true,
+      "snapsOffense": 45,
+      "snapsDefense": 38,
+      "rushingStats": {
+        "carries": 12,
+        "yards": 78,
+        "touchdowns": 1,
+        "fumblesLost": 0,
+        "longestRush": 22
+      },
+      "defensiveStats": {
+        "tackles": 5,
+        "tacklesForLoss": 1,
+        "interceptions": 0,
+        "passesDefended": 2
+      },
+      "twoWayStats": {
+        "playedBothWays": true,
+        "fatigueLevel": 72,
+        "fatigueImpact": 8
+      },
+      "gameGrade": {
+        "overall": 82,
+        "offense": 85,
+        "defense": 78
+      }
+    }
+  ]
+}

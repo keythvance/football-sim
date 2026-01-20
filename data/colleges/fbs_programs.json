@@ -1,0 +1,223 @@
+{
+  "description": "FBS (Division 1-A) Football Programs - All 134 programs",
+  "version": "1.0",
+  "scholarshipsPerYear": 25,
+  "totalScholarships": 85,
+
+  "conferences": {
+    "SEC": {
+      "name": "Southeastern Conference",
+      "tier": "P5",
+      "schools": [
+        {"id": "alabama", "name": "Alabama", "mascot": "Crimson Tide", "city": "Tuscaloosa", "state": "AL", "prestige": 99},
+        {"id": "auburn", "name": "Auburn", "mascot": "Tigers", "city": "Auburn", "state": "AL", "prestige": 88},
+        {"id": "arkansas", "name": "Arkansas", "mascot": "Razorbacks", "city": "Fayetteville", "state": "AR", "prestige": 75},
+        {"id": "florida", "name": "Florida", "mascot": "Gators", "city": "Gainesville", "state": "FL", "prestige": 90},
+        {"id": "georgia", "name": "Georgia", "mascot": "Bulldogs", "city": "Athens", "state": "GA", "prestige": 98},
+        {"id": "kentucky", "name": "Kentucky", "mascot": "Wildcats", "city": "Lexington", "state": "KY", "prestige": 72},
+        {"id": "lsu", "name": "LSU", "mascot": "Tigers", "city": "Baton Rouge", "state": "LA", "prestige": 92},
+        {"id": "mississippi_state", "name": "Mississippi State", "mascot": "Bulldogs", "city": "Starkville", "state": "MS", "prestige": 70},
+        {"id": "missouri", "name": "Missouri", "mascot": "Tigers", "city": "Columbia", "state": "MO", "prestige": 68},
+        {"id": "ole_miss", "name": "Ole Miss", "mascot": "Rebels", "city": "Oxford", "state": "MS", "prestige": 82},
+        {"id": "south_carolina", "name": "South Carolina", "mascot": "Gamecocks", "city": "Columbia", "state": "SC", "prestige": 74},
+        {"id": "tennessee", "name": "Tennessee", "mascot": "Volunteers", "city": "Knoxville", "state": "TN", "prestige": 85},
+        {"id": "texas_am", "name": "Texas A&M", "mascot": "Aggies", "city": "College Station", "state": "TX", "prestige": 88},
+        {"id": "vanderbilt", "name": "Vanderbilt", "mascot": "Commodores", "city": "Nashville", "state": "TN", "prestige": 55},
+        {"id": "oklahoma", "name": "Oklahoma", "mascot": "Sooners", "city": "Norman", "state": "OK", "prestige": 95},
+        {"id": "texas", "name": "Texas", "mascot": "Longhorns", "city": "Austin", "state": "TX", "prestige": 94}
+      ]
+    },
+
+    "Big Ten": {
+      "name": "Big Ten Conference",
+      "tier": "P5",
+      "schools": [
+        {"id": "illinois", "name": "Illinois", "mascot": "Fighting Illini", "city": "Champaign", "state": "IL", "prestige": 62},
+        {"id": "indiana", "name": "Indiana", "mascot": "Hoosiers", "city": "Bloomington", "state": "IN", "prestige": 58},
+        {"id": "iowa", "name": "Iowa", "mascot": "Hawkeyes", "city": "Iowa City", "state": "IA", "prestige": 78},
+        {"id": "maryland", "name": "Maryland", "mascot": "Terrapins", "city": "College Park", "state": "MD", "prestige": 65},
+        {"id": "michigan", "name": "Michigan", "mascot": "Wolverines", "city": "Ann Arbor", "state": "MI", "prestige": 96},
+        {"id": "michigan_state", "name": "Michigan State", "mascot": "Spartans", "city": "East Lansing", "state": "MI", "prestige": 80},
+        {"id": "minnesota", "name": "Minnesota", "mascot": "Golden Gophers", "city": "Minneapolis", "state": "MN", "prestige": 68},
+        {"id": "nebraska", "name": "Nebraska", "mascot": "Cornhuskers", "city": "Lincoln", "state": "NE", "prestige": 82},
+        {"id": "northwestern", "name": "Northwestern", "mascot": "Wildcats", "city": "Evanston", "state": "IL", "prestige": 70},
+        {"id": "ohio_state", "name": "Ohio State", "mascot": "Buckeyes", "city": "Columbus", "state": "OH", "prestige": 98},
+        {"id": "penn_state", "name": "Penn State", "mascot": "Nittany Lions", "city": "State College", "state": "PA", "prestige": 92},
+        {"id": "purdue", "name": "Purdue", "mascot": "Boilermakers", "city": "West Lafayette", "state": "IN", "prestige": 66},
+        {"id": "rutgers", "name": "Rutgers", "mascot": "Scarlet Knights", "city": "Piscataway", "state": "NJ", "prestige": 55},
+        {"id": "wisconsin", "name": "Wisconsin", "mascot": "Badgers", "city": "Madison", "state": "WI", "prestige": 84},
+        {"id": "usc", "name": "USC", "mascot": "Trojans", "city": "Los Angeles", "state": "CA", "prestige": 92},
+        {"id": "ucla", "name": "UCLA", "mascot": "Bruins", "city": "Los Angeles", "state": "CA", "prestige": 78},
+        {"id": "oregon", "name": "Oregon", "mascot": "Ducks", "city": "Eugene", "state": "OR", "prestige": 88},
+        {"id": "washington", "name": "Washington", "mascot": "Huskies", "city": "Seattle", "state": "WA", "prestige": 82}
+      ]
+    },
+
+    "Big 12": {
+      "name": "Big 12 Conference",
+      "tier": "P5",
+      "schools": [
+        {"id": "baylor", "name": "Baylor", "mascot": "Bears", "city": "Waco", "state": "TX", "prestige": 76},
+        {"id": "byu", "name": "BYU", "mascot": "Cougars", "city": "Provo", "state": "UT", "prestige": 75},
+        {"id": "cincinnati", "name": "Cincinnati", "mascot": "Bearcats", "city": "Cincinnati", "state": "OH", "prestige": 74},
+        {"id": "colorado", "name": "Colorado", "mascot": "Buffaloes", "city": "Boulder", "state": "CO", "prestige": 72},
+        {"id": "houston", "name": "Houston", "mascot": "Cougars", "city": "Houston", "state": "TX", "prestige": 72},
+        {"id": "iowa_state", "name": "Iowa State", "mascot": "Cyclones", "city": "Ames", "state": "IA", "prestige": 70},
+        {"id": "kansas", "name": "Kansas", "mascot": "Jayhawks", "city": "Lawrence", "state": "KS", "prestige": 58},
+        {"id": "kansas_state", "name": "Kansas State", "mascot": "Wildcats", "city": "Manhattan", "state": "KS", "prestige": 76},
+        {"id": "oklahoma_state", "name": "Oklahoma State", "mascot": "Cowboys", "city": "Stillwater", "state": "OK", "prestige": 78},
+        {"id": "tcu", "name": "TCU", "mascot": "Horned Frogs", "city": "Fort Worth", "state": "TX", "prestige": 80},
+        {"id": "texas_tech", "name": "Texas Tech", "mascot": "Red Raiders", "city": "Lubbock", "state": "TX", "prestige": 72},
+        {"id": "ucf", "name": "UCF", "mascot": "Knights", "city": "Orlando", "state": "FL", "prestige": 72},
+        {"id": "west_virginia", "name": "West Virginia", "mascot": "Mountaineers", "city": "Morgantown", "state": "WV", "prestige": 74},
+        {"id": "arizona", "name": "Arizona", "mascot": "Wildcats", "city": "Tucson", "state": "AZ", "prestige": 68},
+        {"id": "arizona_state", "name": "Arizona State", "mascot": "Sun Devils", "city": "Tempe", "state": "AZ", "prestige": 72},
+        {"id": "utah", "name": "Utah", "mascot": "Utes", "city": "Salt Lake City", "state": "UT", "prestige": 80}
+      ]
+    },
+
+    "ACC": {
+      "name": "Atlantic Coast Conference",
+      "tier": "P5",
+      "schools": [
+        {"id": "boston_college", "name": "Boston College", "mascot": "Eagles", "city": "Chestnut Hill", "state": "MA", "prestige": 62},
+        {"id": "clemson", "name": "Clemson", "mascot": "Tigers", "city": "Clemson", "state": "SC", "prestige": 94},
+        {"id": "duke", "name": "Duke", "mascot": "Blue Devils", "city": "Durham", "state": "NC", "prestige": 60},
+        {"id": "florida_state", "name": "Florida State", "mascot": "Seminoles", "city": "Tallahassee", "state": "FL", "prestige": 88},
+        {"id": "georgia_tech", "name": "Georgia Tech", "mascot": "Yellow Jackets", "city": "Atlanta", "state": "GA", "prestige": 68},
+        {"id": "louisville", "name": "Louisville", "mascot": "Cardinals", "city": "Louisville", "state": "KY", "prestige": 74},
+        {"id": "miami_fl", "name": "Miami", "mascot": "Hurricanes", "city": "Miami", "state": "FL", "prestige": 85},
+        {"id": "nc_state", "name": "NC State", "mascot": "Wolfpack", "city": "Raleigh", "state": "NC", "prestige": 70},
+        {"id": "north_carolina", "name": "North Carolina", "mascot": "Tar Heels", "city": "Chapel Hill", "state": "NC", "prestige": 72},
+        {"id": "pittsburgh", "name": "Pittsburgh", "mascot": "Panthers", "city": "Pittsburgh", "state": "PA", "prestige": 72},
+        {"id": "syracuse", "name": "Syracuse", "mascot": "Orange", "city": "Syracuse", "state": "NY", "prestige": 68},
+        {"id": "virginia", "name": "Virginia", "mascot": "Cavaliers", "city": "Charlottesville", "state": "VA", "prestige": 65},
+        {"id": "virginia_tech", "name": "Virginia Tech", "mascot": "Hokies", "city": "Blacksburg", "state": "VA", "prestige": 78},
+        {"id": "wake_forest", "name": "Wake Forest", "mascot": "Demon Deacons", "city": "Winston-Salem", "state": "NC", "prestige": 65},
+        {"id": "cal", "name": "California", "mascot": "Golden Bears", "city": "Berkeley", "state": "CA", "prestige": 65},
+        {"id": "stanford", "name": "Stanford", "mascot": "Cardinal", "city": "Stanford", "state": "CA", "prestige": 78},
+        {"id": "smu", "name": "SMU", "mascot": "Mustangs", "city": "Dallas", "state": "TX", "prestige": 70}
+      ]
+    },
+
+    "AAC": {
+      "name": "American Athletic Conference",
+      "tier": "G5",
+      "schools": [
+        {"id": "army", "name": "Army", "mascot": "Black Knights", "city": "West Point", "state": "NY", "prestige": 72},
+        {"id": "charlotte", "name": "Charlotte", "mascot": "49ers", "city": "Charlotte", "state": "NC", "prestige": 45},
+        {"id": "east_carolina", "name": "East Carolina", "mascot": "Pirates", "city": "Greenville", "state": "NC", "prestige": 58},
+        {"id": "fau", "name": "FAU", "mascot": "Owls", "city": "Boca Raton", "state": "FL", "prestige": 52},
+        {"id": "memphis", "name": "Memphis", "mascot": "Tigers", "city": "Memphis", "state": "TN", "prestige": 65},
+        {"id": "navy", "name": "Navy", "mascot": "Midshipmen", "city": "Annapolis", "state": "MD", "prestige": 70},
+        {"id": "north_texas", "name": "North Texas", "mascot": "Mean Green", "city": "Denton", "state": "TX", "prestige": 48},
+        {"id": "rice", "name": "Rice", "mascot": "Owls", "city": "Houston", "state": "TX", "prestige": 50},
+        {"id": "south_florida", "name": "South Florida", "mascot": "Bulls", "city": "Tampa", "state": "FL", "prestige": 55},
+        {"id": "temple", "name": "Temple", "mascot": "Owls", "city": "Philadelphia", "state": "PA", "prestige": 52},
+        {"id": "tulane", "name": "Tulane", "mascot": "Green Wave", "city": "New Orleans", "state": "LA", "prestige": 62},
+        {"id": "tulsa", "name": "Tulsa", "mascot": "Golden Hurricane", "city": "Tulsa", "state": "OK", "prestige": 55},
+        {"id": "uab", "name": "UAB", "mascot": "Blazers", "city": "Birmingham", "state": "AL", "prestige": 55},
+        {"id": "utsa", "name": "UTSA", "mascot": "Roadrunners", "city": "San Antonio", "state": "TX", "prestige": 52}
+      ]
+    },
+
+    "Mountain West": {
+      "name": "Mountain West Conference",
+      "tier": "G5",
+      "schools": [
+        {"id": "air_force", "name": "Air Force", "mascot": "Falcons", "city": "Colorado Springs", "state": "CO", "prestige": 68},
+        {"id": "boise_state", "name": "Boise State", "mascot": "Broncos", "city": "Boise", "state": "ID", "prestige": 78},
+        {"id": "colorado_state", "name": "Colorado State", "mascot": "Rams", "city": "Fort Collins", "state": "CO", "prestige": 55},
+        {"id": "fresno_state", "name": "Fresno State", "mascot": "Bulldogs", "city": "Fresno", "state": "CA", "prestige": 62},
+        {"id": "hawaii", "name": "Hawaii", "mascot": "Rainbow Warriors", "city": "Honolulu", "state": "HI", "prestige": 52},
+        {"id": "nevada", "name": "Nevada", "mascot": "Wolf Pack", "city": "Reno", "state": "NV", "prestige": 55},
+        {"id": "new_mexico", "name": "New Mexico", "mascot": "Lobos", "city": "Albuquerque", "state": "NM", "prestige": 48},
+        {"id": "san_diego_state", "name": "San Diego State", "mascot": "Aztecs", "city": "San Diego", "state": "CA", "prestige": 65},
+        {"id": "san_jose_state", "name": "San Jose State", "mascot": "Spartans", "city": "San Jose", "state": "CA", "prestige": 52},
+        {"id": "unlv", "name": "UNLV", "mascot": "Rebels", "city": "Las Vegas", "state": "NV", "prestige": 52},
+        {"id": "utah_state", "name": "Utah State", "mascot": "Aggies", "city": "Logan", "state": "UT", "prestige": 55},
+        {"id": "wyoming", "name": "Wyoming", "mascot": "Cowboys", "city": "Laramie", "state": "WY", "prestige": 52}
+      ]
+    },
+
+    "Sun Belt": {
+      "name": "Sun Belt Conference",
+      "tier": "G5",
+      "schools": [
+        {"id": "app_state", "name": "Appalachian State", "mascot": "Mountaineers", "city": "Boone", "state": "NC", "prestige": 68},
+        {"id": "arkansas_state", "name": "Arkansas State", "mascot": "Red Wolves", "city": "Jonesboro", "state": "AR", "prestige": 52},
+        {"id": "coastal_carolina", "name": "Coastal Carolina", "mascot": "Chanticleers", "city": "Conway", "state": "SC", "prestige": 58},
+        {"id": "georgia_southern", "name": "Georgia Southern", "mascot": "Eagles", "city": "Statesboro", "state": "GA", "prestige": 55},
+        {"id": "georgia_state", "name": "Georgia State", "mascot": "Panthers", "city": "Atlanta", "state": "GA", "prestige": 48},
+        {"id": "james_madison", "name": "James Madison", "mascot": "Dukes", "city": "Harrisonburg", "state": "VA", "prestige": 62},
+        {"id": "louisiana", "name": "Louisiana", "mascot": "Ragin' Cajuns", "city": "Lafayette", "state": "LA", "prestige": 62},
+        {"id": "marshall", "name": "Marshall", "mascot": "Thundering Herd", "city": "Huntington", "state": "WV", "prestige": 60},
+        {"id": "old_dominion", "name": "Old Dominion", "mascot": "Monarchs", "city": "Norfolk", "state": "VA", "prestige": 45},
+        {"id": "south_alabama", "name": "South Alabama", "mascot": "Jaguars", "city": "Mobile", "state": "AL", "prestige": 48},
+        {"id": "southern_miss", "name": "Southern Miss", "mascot": "Golden Eagles", "city": "Hattiesburg", "state": "MS", "prestige": 55},
+        {"id": "texas_state", "name": "Texas State", "mascot": "Bobcats", "city": "San Marcos", "state": "TX", "prestige": 48},
+        {"id": "troy", "name": "Troy", "mascot": "Trojans", "city": "Troy", "state": "AL", "prestige": 55},
+        {"id": "ul_monroe", "name": "UL Monroe", "mascot": "Warhawks", "city": "Monroe", "state": "LA", "prestige": 45}
+      ]
+    },
+
+    "MAC": {
+      "name": "Mid-American Conference",
+      "tier": "G5",
+      "schools": [
+        {"id": "akron", "name": "Akron", "mascot": "Zips", "city": "Akron", "state": "OH", "prestige": 42},
+        {"id": "ball_state", "name": "Ball State", "mascot": "Cardinals", "city": "Muncie", "state": "IN", "prestige": 48},
+        {"id": "bowling_green", "name": "Bowling Green", "mascot": "Falcons", "city": "Bowling Green", "state": "OH", "prestige": 48},
+        {"id": "buffalo", "name": "Buffalo", "mascot": "Bulls", "city": "Buffalo", "state": "NY", "prestige": 52},
+        {"id": "central_michigan", "name": "Central Michigan", "mascot": "Chippewas", "city": "Mt. Pleasant", "state": "MI", "prestige": 50},
+        {"id": "eastern_michigan", "name": "Eastern Michigan", "mascot": "Eagles", "city": "Ypsilanti", "state": "MI", "prestige": 42},
+        {"id": "kent_state", "name": "Kent State", "mascot": "Golden Flashes", "city": "Kent", "state": "OH", "prestige": 45},
+        {"id": "miami_oh", "name": "Miami (OH)", "mascot": "RedHawks", "city": "Oxford", "state": "OH", "prestige": 55},
+        {"id": "northern_illinois", "name": "Northern Illinois", "mascot": "Huskies", "city": "DeKalb", "state": "IL", "prestige": 58},
+        {"id": "ohio", "name": "Ohio", "mascot": "Bobcats", "city": "Athens", "state": "OH", "prestige": 52},
+        {"id": "toledo", "name": "Toledo", "mascot": "Rockets", "city": "Toledo", "state": "OH", "prestige": 58},
+        {"id": "western_michigan", "name": "Western Michigan", "mascot": "Broncos", "city": "Kalamazoo", "state": "MI", "prestige": 55}
+      ]
+    },
+
+    "CUSA": {
+      "name": "Conference USA",
+      "tier": "G5",
+      "schools": [
+        {"id": "fiu", "name": "FIU", "mascot": "Panthers", "city": "Miami", "state": "FL", "prestige": 42},
+        {"id": "jacksonville_state", "name": "Jacksonville State", "mascot": "Gamecocks", "city": "Jacksonville", "state": "AL", "prestige": 48},
+        {"id": "kennesaw_state", "name": "Kennesaw State", "mascot": "Owls", "city": "Kennesaw", "state": "GA", "prestige": 45},
+        {"id": "liberty", "name": "Liberty", "mascot": "Flames", "city": "Lynchburg", "state": "VA", "prestige": 55},
+        {"id": "la_tech", "name": "Louisiana Tech", "mascot": "Bulldogs", "city": "Ruston", "state": "LA", "prestige": 52},
+        {"id": "middle_tennessee", "name": "Middle Tennessee", "mascot": "Blue Raiders", "city": "Murfreesboro", "state": "TN", "prestige": 52},
+        {"id": "new_mexico_state", "name": "New Mexico State", "mascot": "Aggies", "city": "Las Cruces", "state": "NM", "prestige": 42},
+        {"id": "sam_houston", "name": "Sam Houston", "mascot": "Bearkats", "city": "Huntsville", "state": "TX", "prestige": 58},
+        {"id": "utep", "name": "UTEP", "mascot": "Miners", "city": "El Paso", "state": "TX", "prestige": 45},
+        {"id": "western_kentucky", "name": "Western Kentucky", "mascot": "Hilltoppers", "city": "Bowling Green", "state": "KY", "prestige": 55}
+      ]
+    },
+
+    "Independent": {
+      "name": "FBS Independents",
+      "tier": "FBS",
+      "schools": [
+        {"id": "notre_dame", "name": "Notre Dame", "mascot": "Fighting Irish", "city": "South Bend", "state": "IN", "prestige": 95},
+        {"id": "uconn", "name": "UConn", "mascot": "Huskies", "city": "Storrs", "state": "CT", "prestige": 45},
+        {"id": "umass", "name": "UMass", "mascot": "Minutemen", "city": "Amherst", "state": "MA", "prestige": 38}
+      ]
+    }
+  },
+
+  "recruitingInfo": {
+    "description": "Standard FBS recruiting",
+    "scholarshipsPerClass": 25,
+    "signingPeriods": {
+      "early": "December",
+      "regular": "February"
+    },
+    "visitLimits": {
+      "official": 5,
+      "unofficial": "unlimited"
+    }
+  }
+}

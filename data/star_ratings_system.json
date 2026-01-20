@@ -1,0 +1,363 @@
+{
+  "description": "Star Ratings System - National rankings to star ratings conversion",
+  "version": "1.0",
+
+  "overview": {
+    "purpose": "Convert national recruiting rank to star rating",
+    "source": "Composite of recruiting services (247, Rivals, ESPN, On3)",
+    "timing": "Ratings finalize during junior/senior year"
+  },
+
+  "starBreakdown": {
+    "description": "Your specified star rating system",
+
+    "fiveStar": {
+      "stars": 5,
+      "nationalRank": {"min": 1, "max": 32},
+      "description": "Elite of the elite - future NFL players",
+      "perYear": "~32 players nationally",
+      "perState": {
+        "TX": "4-6",
+        "FL": "3-5",
+        "CA": "3-5",
+        "GA": "2-4",
+        "OH": "1-2",
+        "otherStates": "0-1"
+      },
+      "collegeDestination": "Blue blood programs only",
+      "characteristics": {
+        "minOVR": 95,
+        "typicalOVR": "98-110",
+        "potential": "A or A+",
+        "measurables": "Elite"
+      }
+    },
+
+    "fourStar": {
+      "stars": 4,
+      "nationalRank": {"min": 33, "max": 250},
+      "description": "Elite players - P5 starters",
+      "perYear": "~218 players nationally",
+      "perState": {
+        "TX": "25-35",
+        "FL": "20-30",
+        "CA": "20-28",
+        "GA": "15-22",
+        "OH": "8-12",
+        "LA": "8-12",
+        "AL": "6-10",
+        "otherStates": "2-8"
+      },
+      "collegeDestination": "P5 programs, top G5",
+      "characteristics": {
+        "minOVR": 85,
+        "typicalOVR": "88-96",
+        "potential": "A-, A, or A+",
+        "measurables": "Very good to elite"
+      }
+    },
+
+    "threeStar": {
+      "stars": 3,
+      "nationalRank": {"min": 251, "max": 600},
+      "description": "Very good players - P5 depth, G5 starters",
+      "perYear": "~350 players nationally",
+      "perState": {
+        "TX": "40-55",
+        "FL": "35-45",
+        "CA": "30-40",
+        "GA": "25-35",
+        "OH": "15-25",
+        "otherStates": "5-20"
+      },
+      "collegeDestination": "P5 depth, G5 starters, FCS stars",
+      "characteristics": {
+        "minOVR": 78,
+        "typicalOVR": "80-87",
+        "potential": "B+ to A-",
+        "measurables": "Good"
+      }
+    },
+
+    "twoStar": {
+      "stars": 2,
+      "nationalRank": {"min": 601, "max": 1000},
+      "description": "Good players - G5, FCS, D2 recruits",
+      "perYear": "~400 players nationally",
+      "collegeDestination": "G5, FCS, top D2",
+      "characteristics": {
+        "minOVR": 72,
+        "typicalOVR": "74-79",
+        "potential": "B to B+",
+        "measurables": "Average to good"
+      }
+    },
+
+    "oneStar": {
+      "stars": 1,
+      "nationalRank": {"min": 1001, "max": 2500},
+      "description": "Ranked but lower tier - FCS, D2, D3",
+      "perYear": "~1500 players nationally",
+      "collegeDestination": "FCS, D2, D3, NAIA",
+      "characteristics": {
+        "minOVR": 65,
+        "typicalOVR": "67-73",
+        "potential": "C+ to B",
+        "measurables": "Average"
+      }
+    },
+
+    "unranked": {
+      "stars": 0,
+      "nationalRank": null,
+      "description": "Not in national database",
+      "reality": "Most high school players",
+      "collegeDestination": "D3, NAIA, walk-on, or no college football",
+      "characteristics": {
+        "typicalOVR": "Below 67",
+        "note": "Can still become late bloomers"
+      }
+    }
+  },
+
+  "ratingTimeline": {
+    "description": "When and how ratings are assigned",
+
+    "sophomore": {
+      "status": "Unrated or early watch list",
+      "visibility": "Regional scouts only",
+      "stability": "Very volatile - too early"
+    },
+
+    "juniorSpring": {
+      "status": "Initial ratings assigned",
+      "visibility": "National services start tracking",
+      "events": ["spring_evaluation", "junior_day_visits"],
+      "stability": "Volatile - can change significantly"
+    },
+
+    "juniorSummer": {
+      "status": "Camp season ratings",
+      "visibility": "Full national exposure for top players",
+      "events": ["camps", "combines", "7on7"],
+      "stability": "Becoming clearer",
+      "bumps": "Big performances can jump rating"
+    },
+
+    "juniorFall": {
+      "status": "Adjusted based on senior film",
+      "visibility": "Peak recruiting attention",
+      "events": ["game_film_evaluation", "official_visits_start"],
+      "stability": "Mostly set, some movement"
+    },
+
+    "seniorPreseason": {
+      "status": "Final preseason rankings",
+      "visibility": "Full industry consensus",
+      "stability": "Minor adjustments only"
+    },
+
+    "seniorSeason": {
+      "status": "Final adjustments",
+      "visibility": "Closing arguments",
+      "events": ["all_american_selections", "signing_day"],
+      "stability": "Locked in by signing day"
+    }
+  },
+
+  "ratingFactors": {
+    "description": "What affects star rating",
+
+    "onField": {
+      "weight": 0.35,
+      "factors": [
+        "production_stats",
+        "dominance_vs_competition",
+        "big_game_performance",
+        "consistency"
+      ]
+    },
+
+    "measurables": {
+      "weight": 0.25,
+      "factors": [
+        "height_weight",
+        "forty_time",
+        "vertical_jump",
+        "shuttle",
+        "position_specific_tests"
+      ]
+    },
+
+    "film": {
+      "weight": 0.25,
+      "factors": [
+        "technique",
+        "football_iq",
+        "effort_plays",
+        "versus_quality_opponents"
+      ]
+    },
+
+    "projection": {
+      "weight": 0.15,
+      "factors": [
+        "physical_upside",
+        "room_to_grow",
+        "coachability",
+        "position_scarcity"
+      ]
+    }
+  },
+
+  "ratingBumps": {
+    "description": "Events that can change rating",
+
+    "positive": [
+      {
+        "event": "dominate_ranked_opponent",
+        "effect": "+0.5 to +1 star",
+        "example": "3-star destroys 5-star in head-to-head"
+      },
+      {
+        "event": "elite_camp_performance",
+        "effect": "+0.5 star",
+        "example": "Wins camp MVP, elite measurables"
+      },
+      {
+        "event": "all_american_game_invite",
+        "effect": "+0.5 star (validates ranking)",
+        "example": "Selected for Under Armour All-American"
+      },
+      {
+        "event": "p5_offer_wave",
+        "effect": "+0.5 star",
+        "example": "10+ P5 offers signals value"
+      },
+      {
+        "event": "senior_breakout",
+        "effect": "+0.5 to +1 star",
+        "example": "Late bloomer emerges senior year"
+      }
+    ],
+
+    "negative": [
+      {
+        "event": "injury",
+        "effect": "-0.5 to -1 star",
+        "example": "ACL tear reduces projection"
+      },
+      {
+        "event": "poor_camp_showing",
+        "effect": "-0.5 star",
+        "example": "Measurables don't match film"
+      },
+      {
+        "event": "weak_senior_film",
+        "effect": "-0.5 star",
+        "example": "Regression or plateaued"
+      },
+      {
+        "event": "off_field_issues",
+        "effect": "-0.5 to -1 star",
+        "example": "Character concerns"
+      }
+    ]
+  },
+
+  "lateBloomers": {
+    "description": "Players who rise late in process",
+
+    "causes": [
+      "Physical maturation (growth spurt)",
+      "Position change success",
+      "Coaching improvement",
+      "Competition level change",
+      "Injury recovery"
+    ],
+
+    "typicalJump": "2-star to 4-star, or unranked to 3-star",
+
+    "examples": [
+      {
+        "archetype": "Late growth spurt",
+        "story": "6'0 junior grows to 6'4 senior, suddenly elite tackle prospect"
+      },
+      {
+        "archetype": "Position switch",
+        "story": "Mediocre QB becomes elite safety"
+      },
+      {
+        "archetype": "Small school discovery",
+        "story": "Dominating at small school, finally gets exposure at camp"
+      }
+    ],
+
+    "gameplayNote": "Lower-rated players can still develop into stars if potential is high"
+  },
+
+  "smallSchoolDiscount": {
+    "description": "How competition level affects rating",
+
+    "reality": {
+      "problem": "6A Texas player gets more scouts than 1A player",
+      "effect": "Small school players often underrated initially"
+    },
+
+    "gameImplementation": {
+      "exposurePenalty": {
+        "tier1_schools": "Full exposure",
+        "tier2_schools": "-15% initial exposure",
+        "tier3_schools": "-30% initial exposure",
+        "small_schools": "-50% initial exposure"
+      },
+      "catchUp": {
+        "method": "Strong performance can overcome",
+        "events": ["camp_showing", "playoff_run", "all_star_game"]
+      }
+    },
+
+    "narrative": {
+      "storyline": "Hidden gem at small school balls out against big school",
+      "effect": "Rating bump + news story",
+      "trigger": "Lower-division player dominates higher-division opponent"
+    }
+  },
+
+  "positionScarcity": {
+    "description": "Some positions have more 5-stars than others",
+
+    "distribution": {
+      "QB": {"fiveStars": 4, "note": "Most scrutinized position"},
+      "RB": {"fiveStars": 3, "note": "Devalued in modern game"},
+      "WR": {"fiveStars": 6, "note": "Always in demand"},
+      "TE": {"fiveStars": 2, "note": "Rare elite prospects"},
+      "OT": {"fiveStars": 4, "note": "Premium position"},
+      "OG_C": {"fiveStars": 2, "note": "Less glamorous"},
+      "EDGE": {"fiveStars": 4, "note": "High value pass rushers"},
+      "DT": {"fiveStars": 2, "note": "Less common"},
+      "LB": {"fiveStars": 3, "note": "Moderate"},
+      "CB": {"fiveStars": 4, "note": "Premium in passing era"},
+      "S": {"fiveStars": 2, "note": "Less common"},
+      "ATH": {"fiveStars": 2, "note": "Position-less freaks"}
+    },
+
+    "total": "~32 five-stars per year (matches real data)"
+  },
+
+  "displayFormat": {
+    "ui": {
+      "stars": "★★★★★ (filled for rating, empty for potential)",
+      "rankDisplay": "#15 nationally, #3 QB, #2 in Texas",
+      "ratingChange": "↑ +12 spots from last month"
+    },
+
+    "playerCard": {
+      "showRank": true,
+      "showStars": true,
+      "showPositionRank": true,
+      "showStateRank": true,
+      "showTrend": true
+    }
+  }
+}

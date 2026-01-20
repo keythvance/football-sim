@@ -1,0 +1,4099 @@
+{
+    "name": "Custom College Football League",
+    "startingYear": 2024,
+    "startingMessage": "Welcome to the Custom College Football Universe!",
+    "conferences": [
+        {
+            "name": "AAC",
+            "prestigeLevel": 4,
+            "zipcode": "28223",
+            "divisions": [
+                {
+                    "name": "Central",
+                    "teams": [
+                        {
+                            "name": "UAB",
+                            "mascot": "Blazers",
+                            "abbreviation": "UAB",
+                            "rivalAbbreviation": "WKU",
+                            "primaryColor": "#1E6B52",
+                            "secondaryColor": "#CDC26C",
+                            "zipcode": "35203",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Western Kentucky",
+                            "mascot": "Hilltoppers",
+                            "abbreviation": "WKU",
+                            "rivalAbbreviation": "MEM",
+                            "primaryColor": "#B01E24",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "42101",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 6,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Memphis",
+                            "mascot": "Tigers",
+                            "abbreviation": "MEM",
+                            "rivalAbbreviation": "APSU",
+                            "primaryColor": "#004991",
+                            "secondaryColor": "#8E908F",
+                            "zipcode": "38152",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 7,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 18000
+                            }
+                        },
+                        {
+                            "name": "Austin Peay",
+                            "mascot": "Governors",
+                            "abbreviation": "APSU",
+                            "rivalAbbreviation": "MTSU",
+                            "primaryColor": "#C41E3A",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "37044",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 9000
+                            }
+                        },
+                        {
+                            "name": "Middle Tennessee",
+                            "mascot": "Blue Raiders",
+                            "abbreviation": "MTSU",
+                            "rivalAbbreviation": "UAB",
+                            "primaryColor": "#0066CC",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "37132",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 5,
+                                "academics": 2,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 19000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "VMI",
+                            "mascot": "Keydets",
+                            "abbreviation": "VMI",
+                            "rivalAbbreviation": "LIB",
+                            "primaryColor": "#FF0000",
+                            "secondaryColor": "#FFD700",
+                            "zipcode": "24450",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 4,
+                                "stadium": 2,
+                                "collegeLife": 5,
+                                "academics": 8,
+                                "marketing": 3,
+                                "fanbaseLevel": 4,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Liberty",
+                            "mascot": "Flames",
+                            "abbreviation": "LIB",
+                            "rivalAbbreviation": "MRSH",
+                            "primaryColor": "#0A254E",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "24501",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 7,
+                                "fanbaseLevel": 5,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Marshall",
+                            "mascot": "Thundering Herd",
+                            "abbreviation": "MRSH",
+                            "rivalAbbreviation": "APP",
+                            "primaryColor": "#00B140",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "25755",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 2,
+                                "marketing": 5,
+                                "fanbaseLevel": 6,
+                                "attendance": 9000
+                            }
+                        },
+                        {
+                            "name": "Appalachian State",
+                            "mascot": "Mountaineers",
+                            "abbreviation": "APP",
+                            "rivalAbbreviation": "ODU",
+                            "primaryColor": "#222222",
+                            "secondaryColor": "#FFCC00",
+                            "zipcode": "28608",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 21000
+                            }
+                        },
+                        {
+                            "name": "Old Dominion",
+                            "mascot": "Monarchs",
+                            "abbreviation": "ODU",
+                            "rivalAbbreviation": "VMI",
+                            "primaryColor": "#003767",
+                            "secondaryColor": "#95999C",
+                            "zipcode": "23529",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 6,
+                                "academics": 2,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 19000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "Charlotte",
+                            "mascot": "49ers",
+                            "abbreviation": "CHAR",
+                            "rivalAbbreviation": "CCAR",
+                            "primaryColor": "#005035",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "28223",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 9,
+                                "academics": 4,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Coastal Carolina",
+                            "mascot": "Chanticleers",
+                            "abbreviation": "CCAR",
+                            "rivalAbbreviation": "KENN",
+                            "primaryColor": "#006F71",
+                            "secondaryColor": "#A27752",
+                            "zipcode": "29526",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Kennesaw State",
+                            "mascot": "Owls",
+                            "abbreviation": "KENN",
+                            "rivalAbbreviation": "FIU",
+                            "primaryColor": "#0B1315",
+                            "secondaryColor": "#FDBB30",
+                            "zipcode": "30144",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 1,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 38000
+                            }
+                        },
+                        {
+                            "name": "Florida International",
+                            "mascot": "Panthers",
+                            "abbreviation": "FIU",
+                            "rivalAbbreviation": "TROY",
+                            "primaryColor": "#081E3F",
+                            "secondaryColor": "#B6862C",
+                            "zipcode": "33199",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 1,
+                                "attendance": 40000
+                            }
+                        },
+                        {
+                            "name": "Troy",
+                            "mascot": "Trojans",
+                            "abbreviation": "TROY",
+                            "rivalAbbreviation": "CHAR",
+                            "primaryColor": "#98002E",
+                            "secondaryColor": "#999999",
+                            "zipcode": "36082",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 6,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 18000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "UTSA",
+                            "mascot": "Roadrunners",
+                            "abbreviation": "UTSA",
+                            "rivalAbbreviation": "TULN",
+                            "primaryColor": "#0C2340",
+                            "secondaryColor": "#F15A22",
+                            "zipcode": "78249",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 8,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 29000
+                            }
+                        },
+                        {
+                            "name": "Tulane",
+                            "mascot": "Green Wave",
+                            "abbreviation": "TULN",
+                            "rivalAbbreviation": "ULL",
+                            "primaryColor": "#006548",
+                            "secondaryColor": "#3A8DDE",
+                            "zipcode": "70118",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 5,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 16000
+                            }
+                        },
+                        {
+                            "name": "Louisiana-Lafayette",
+                            "mascot": "Ragin' Cajuns",
+                            "abbreviation": "ULL",
+                            "rivalAbbreviation": "ULM",
+                            "primaryColor": "#CE181E",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "70506",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 2,
+                                "stadium": 6,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Louisiana-Monroe",
+                            "mascot": "Warhawks",
+                            "abbreviation": "ULM",
+                            "rivalAbbreviation": "LT",
+                            "primaryColor": "#862633",
+                            "secondaryColor": "#F4CE1C",
+                            "zipcode": "71209",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 8500
+                            }
+                        },
+                        {
+                            "name": "Louisiana Tech",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "LT",
+                            "rivalAbbreviation": "UTSA",
+                            "primaryColor": "#003087",
+                            "secondaryColor": "#CB333B",
+                            "zipcode": "71272",
+                            "attributes": {
+                                "prestige": 4,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 4,
+                                "academics": 2,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 10000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ACC",
+            "prestigeLevel": 7,
+            "zipcode": "2467",
+            "divisions": [
+                {
+                    "name": "Carolinas",
+                    "teams": [
+                        {
+                            "name": "East Carolina",
+                            "mascot": "Pirates",
+                            "abbreviation": "ECU",
+                            "rivalAbbreviation": "NCST",
+                            "primaryColor": "#582C83",
+                            "secondaryColor": "#FFC72C",
+                            "zipcode": "27858",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 3,
+                                "stadium": 7,
+                                "collegeLife": 7,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 26000
+                            }
+                        },
+                        {
+                            "name": "NC State",
+                            "mascot": "Wolfpack",
+                            "abbreviation": "NCST",
+                            "rivalAbbreviation": "UNC",
+                            "primaryColor": "#CC0000",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "27606",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 34000
+                            }
+                        },
+                        {
+                            "name": "North Carolina",
+                            "mascot": "Tar Heels",
+                            "abbreviation": "UNC",
+                            "rivalAbbreviation": "DUKE",
+                            "primaryColor": "#7BAFD4",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "27514",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 6,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Duke",
+                            "mascot": "Blue Devils",
+                            "abbreviation": "DUKE",
+                            "rivalAbbreviation": "WAKE",
+                            "primaryColor": "#013088",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "27708",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 7,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 8,
+                                "fanbaseLevel": 2,
+                                "attendance": 16000
+                            }
+                        },
+                        {
+                            "name": "Wake Forest",
+                            "mascot": "Demon Deacons",
+                            "abbreviation": "WAKE",
+                            "rivalAbbreviation": "ECU",
+                            "primaryColor": "#CEB888",
+                            "secondaryColor": "#2C2A29",
+                            "zipcode": "27109",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 6,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 9,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 23000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Mid-Atlantic",
+                    "teams": [
+                        {
+                            "name": "Navy",
+                            "mascot": "Midshipmen",
+                            "abbreviation": "NAVY",
+                            "rivalAbbreviation": "ARMY",
+                            "primaryColor": "#00225B",
+                            "secondaryColor": "#B5A67C",
+                            "zipcode": "21401",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 4,
+                                "stadium": 5,
+                                "collegeLife": 4,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 5000
+                            }
+                        },
+                        {
+                            "name": "Army",
+                            "mascot": "Black Knights",
+                            "abbreviation": "ARMY",
+                            "rivalAbbreviation": "TEM",
+                            "primaryColor": "#2C2A29",
+                            "secondaryColor": "#D3BC8D",
+                            "zipcode": "10928",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 1,
+                                "academics": 6,
+                                "marketing": 7,
+                                "fanbaseLevel": 4,
+                                "attendance": 4000
+                            }
+                        },
+                        {
+                            "name": "Temple",
+                            "mascot": "Owls",
+                            "abbreviation": "TEM",
+                            "rivalAbbreviation": "BUFF",
+                            "primaryColor": "#990033",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "19122",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 4,
+                                "stadium": 8,
+                                "collegeLife": 7,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 26000
+                            }
+                        },
+                        {
+                            "name": "Buffalo",
+                            "mascot": "Bulls",
+                            "abbreviation": "BUFF",
+                            "rivalAbbreviation": "JMU",
+                            "primaryColor": "#005BBB",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "14221",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 7,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 22000
+                            }
+                        },
+                        {
+                            "name": "James Madison",
+                            "mascot": "Dukes",
+                            "abbreviation": "JMU",
+                            "rivalAbbreviation": "NAVY",
+                            "primaryColor": "#450084",
+                            "secondaryColor": "#B3A369",
+                            "zipcode": "22801",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 21000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Boston College",
+                            "mascot": "Eagles",
+                            "abbreviation": "BC",
+                            "rivalAbbreviation": "CONN",
+                            "primaryColor": "#8C2232",
+                            "secondaryColor": "#DBCCA6",
+                            "zipcode": "02467",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 5,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "UConn",
+                            "mascot": "Huskies",
+                            "abbreviation": "CONN",
+                            "rivalAbbreviation": "BC",
+                            "primaryColor": "#000E2F",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "06269",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 5,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "UMass",
+                            "mascot": "Minutemen",
+                            "abbreviation": "MASS",
+                            "rivalAbbreviation": "BC",
+                            "primaryColor": "#881C1C",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "01002",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 2,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Harvard",
+                            "mascot": "Crimson",
+                            "abbreviation": "HARV",
+                            "rivalAbbreviation": "YALE",
+                            "primaryColor": "#00539F",
+                            "secondaryColor": "#FFD200",
+                            "zipcode": "02134",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 1,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 8,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Yale",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "YALE",
+                            "rivalAbbreviation": "HARV",
+                            "primaryColor": "#0A254E",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "06250",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 3,
+                                "stadium": 8,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 7,
+                                "fanbaseLevel": 5,
+                                "attendance": 15000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "Florida State",
+                            "mascot": "Seminoles",
+                            "abbreviation": "FSU",
+                            "rivalAbbreviation": "UCF",
+                            "primaryColor": "#782F40",
+                            "secondaryColor": "#CEB888",
+                            "zipcode": "32306",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 8,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 6,
+                                "fanbaseLevel": 6,
+                                "attendance": 34000
+                            }
+                        },
+                        {
+                            "name": "UCF",
+                            "mascot": "Knights",
+                            "abbreviation": "UCF",
+                            "rivalAbbreviation": "FAU",
+                            "primaryColor": "#000000",
+                            "secondaryColor": "#B7A369",
+                            "zipcode": "32816",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 5,
+                                "attendance": 40000
+                            }
+                        },
+                        {
+                            "name": "Florida Atlantic",
+                            "mascot": "Owls",
+                            "abbreviation": "FAU",
+                            "rivalAbbreviation": "USF",
+                            "primaryColor": "#003366",
+                            "secondaryColor": "#CC0000",
+                            "zipcode": "33431",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "South Florida",
+                            "mascot": "Bulls",
+                            "abbreviation": "USF",
+                            "rivalAbbreviation": "GT",
+                            "primaryColor": "#006747",
+                            "secondaryColor": "#CFC493",
+                            "zipcode": "33620",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 3,
+                                "stadium": 8,
+                                "collegeLife": 8,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 35000
+                            }
+                        },
+                        {
+                            "name": "Georgia Tech",
+                            "mascot": "Yellow Jackets",
+                            "abbreviation": "GT",
+                            "rivalAbbreviation": "FSU",
+                            "primaryColor": "#B3A369",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "30332",
+                            "attributes": {
+                                "prestige": 7,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 8,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 27000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Big 12",
+            "prestigeLevel": 8,
+            "zipcode": "40292",
+            "divisions": [
+                {
+                    "name": "Central",
+                    "teams": [
+                        {
+                            "name": "North Dakota State",
+                            "mascot": "Bison",
+                            "abbreviation": "NDSU",
+                            "rivalAbbreviation": "OKST",
+                            "primaryColor": "#0A5640",
+                            "secondaryColor": "#FFC72A",
+                            "zipcode": "58102",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 2,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Oklahoma State",
+                            "mascot": "Cowboys",
+                            "abbreviation": "OKST",
+                            "rivalAbbreviation": "KAN",
+                            "primaryColor": "#FE5C00",
+                            "secondaryColor": "#000000",
+                            "zipcode": "74075",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 21000
+                            }
+                        },
+                        {
+                            "name": "Kansas",
+                            "mascot": "Jayhawks",
+                            "abbreviation": "KAN",
+                            "rivalAbbreviation": "KSU",
+                            "primaryColor": "#E8000D",
+                            "secondaryColor": "#0051BA",
+                            "zipcode": "66045",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 6,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 19000
+                            }
+                        },
+                        {
+                            "name": "Kansas State",
+                            "mascot": "Wildcats",
+                            "abbreviation": "KSU",
+                            "rivalAbbreviation": "ISU",
+                            "primaryColor": "#330A57",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "66506",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 4,
+                                "attendance": 16000
+                            }
+                        },
+                        {
+                            "name": "Iowa State",
+                            "mascot": "Cyclones",
+                            "abbreviation": "ISU",
+                            "rivalAbbreviation": "KSU",
+                            "primaryColor": "#822433",
+                            "secondaryColor": "#FDCA2F",
+                            "zipcode": "50011",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 26000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Louisville",
+                            "mascot": "Cardinals",
+                            "abbreviation": "LOU",
+                            "rivalAbbreviation": "ILL",
+                            "primaryColor": "#C9001F",
+                            "secondaryColor": "#000000",
+                            "zipcode": "40292",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 7,
+                                "stadium": 8,
+                                "collegeLife": 8,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Illinois",
+                            "mascot": "Fighting Illini",
+                            "abbreviation": "ILL",
+                            "rivalAbbreviation": "IND",
+                            "primaryColor": "#FF5F05",
+                            "secondaryColor": "#13294B",
+                            "zipcode": "61801",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 31000
+                            }
+                        },
+                        {
+                            "name": "Indiana",
+                            "mascot": "Hoosiers",
+                            "abbreviation": "IND",
+                            "rivalAbbreviation": "WVU",
+                            "primaryColor": "#990000",
+                            "secondaryColor": "#EDEBEB",
+                            "zipcode": "47401",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 2,
+                                "attendance": 32000
+                            }
+                        },
+                        {
+                            "name": "West Virginia",
+                            "mascot": "Mountaineers",
+                            "abbreviation": "WVU",
+                            "rivalAbbreviation": "CIN",
+                            "primaryColor": "#EAAA00",
+                            "secondaryColor": "#002855",
+                            "zipcode": "26505",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 8,
+                                "academics": 4,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 20000
+                            }
+                        },
+                        {
+                            "name": "Cincinnati",
+                            "mascot": "Bearcats",
+                            "abbreviation": "CIN",
+                            "rivalAbbreviation": "LOU",
+                            "primaryColor": "#E00122",
+                            "secondaryColor": "#000000",
+                            "zipcode": "45221",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 32000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "SMU",
+                            "mascot": "Mustangs",
+                            "abbreviation": "SMU",
+                            "rivalAbbreviation": "TCU",
+                            "primaryColor": "#CC0035",
+                            "secondaryColor": "#354CA1",
+                            "zipcode": "75205",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 5,
+                                "collegeLife": 10,
+                                "academics": 8,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "TCU",
+                            "mascot": "Horned Frogs",
+                            "abbreviation": "TCU",
+                            "rivalAbbreviation": "BAY",
+                            "primaryColor": "#4D1979",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "76129",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 6,
+                                "collegeLife": 10,
+                                "academics": 7,
+                                "marketing": 6,
+                                "fanbaseLevel": 6,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Baylor",
+                            "mascot": "Bears",
+                            "abbreviation": "BAY",
+                            "rivalAbbreviation": "HOU",
+                            "primaryColor": "#154734",
+                            "secondaryColor": "#FFB81C",
+                            "zipcode": "76706",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 6,
+                                "collegeLife": 6,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 16000
+                            }
+                        },
+                        {
+                            "name": "Houston",
+                            "mascot": "Cougars",
+                            "abbreviation": "HOU",
+                            "rivalAbbreviation": "TTU",
+                            "primaryColor": "#C92A39",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "77004",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 7,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 37000
+                            }
+                        },
+                        {
+                            "name": "Texas Tech",
+                            "mascot": "Red Raiders",
+                            "abbreviation": "TTU",
+                            "rivalAbbreviation": "SMU",
+                            "primaryColor": "#CC0000",
+                            "secondaryColor": "#000000",
+                            "zipcode": "79409",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 4,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 33000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "BYU",
+                            "mascot": "Cougars",
+                            "abbreviation": "BYU",
+                            "rivalAbbreviation": "COLO",
+                            "primaryColor": "#003DA5",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "84602",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 6,
+                                "academics": 7,
+                                "marketing": 7,
+                                "fanbaseLevel": 4,
+                                "attendance": 31000
+                            }
+                        },
+                        {
+                            "name": "Colorado",
+                            "mascot": "Buffaloes",
+                            "abbreviation": "COLO",
+                            "rivalAbbreviation": "ASU",
+                            "primaryColor": "#CFB87C",
+                            "secondaryColor": "#000000",
+                            "zipcode": "80305",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 5,
+                                "fanbaseLevel": 6,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Arizona State",
+                            "mascot": "Sun Devils",
+                            "abbreviation": "ASU",
+                            "rivalAbbreviation": "UTAH",
+                            "primaryColor": "#7D2248",
+                            "secondaryColor": "#FFC72C",
+                            "zipcode": "85287",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 6,
+                                "stadium": 7,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 45000
+                            }
+                        },
+                        {
+                            "name": "Utah",
+                            "mascot": "Utes",
+                            "abbreviation": "UTAH",
+                            "rivalAbbreviation": "ARIZ",
+                            "primaryColor": "#CC0000",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "84112",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 8,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 26000
+                            }
+                        },
+                        {
+                            "name": "Arizona",
+                            "mascot": "Wildcats",
+                            "abbreviation": "ARIZ",
+                            "rivalAbbreviation": "BYU",
+                            "primaryColor": "#AB0520",
+                            "secondaryColor": "#0C234B",
+                            "zipcode": "85719",
+                            "attributes": {
+                                "prestige": 8,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 37000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Big Ten",
+            "prestigeLevel": 9,
+            "zipcode": "16801",
+            "divisions": [
+                {
+                    "name": "Central",
+                    "teams": [
+                        {
+                            "name": "Nebraska",
+                            "mascot": "Cornhuskers",
+                            "abbreviation": "NEB",
+                            "rivalAbbreviation": "MINN",
+                            "primaryColor": "#E41C38",
+                            "secondaryColor": "#FDF2D9",
+                            "zipcode": "68588",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 6,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 6,
+                                "attendance": 28000
+                            }
+                        },
+                        {
+                            "name": "Minnesota",
+                            "mascot": "Golden Gophers",
+                            "abbreviation": "MINN",
+                            "rivalAbbreviation": "WIS",
+                            "primaryColor": "#5B0013",
+                            "secondaryColor": "#FFB71E",
+                            "zipcode": "55455",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 6,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 33000
+                            }
+                        },
+                        {
+                            "name": "Wisconsin",
+                            "mascot": "Badgers",
+                            "abbreviation": "WIS",
+                            "rivalAbbreviation": "IOWA",
+                            "primaryColor": "#C5050C",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "53706",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 8,
+                                "stadium": 9,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 5,
+                                "fanbaseLevel": 5,
+                                "attendance": 38000
+                            }
+                        },
+                        {
+                            "name": "Iowa",
+                            "mascot": "Hawkeyes",
+                            "abbreviation": "IOWA",
+                            "rivalAbbreviation": "NW",
+                            "primaryColor": "#000000",
+                            "secondaryColor": "#FCD116",
+                            "zipcode": "52242",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 7,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Northwestern",
+                            "mascot": "Wildcats",
+                            "abbreviation": "NW",
+                            "rivalAbbreviation": "NEB",
+                            "primaryColor": "#4E2A84",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "60208",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 6,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 8,
+                                "fanbaseLevel": 3,
+                                "attendance": 21000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Penn State",
+                            "mascot": "Nittany Lions",
+                            "abbreviation": "PSU",
+                            "rivalAbbreviation": "UMD",
+                            "primaryColor": "#001E44",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "16801",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 8,
+                                "stadium": 10,
+                                "collegeLife": 10,
+                                "academics": 8,
+                                "marketing": 7,
+                                "fanbaseLevel": 6,
+                                "attendance": 44000
+                            }
+                        },
+                        {
+                            "name": "Maryland",
+                            "mascot": "Terrapins",
+                            "abbreviation": "UMD",
+                            "rivalAbbreviation": "RUTG",
+                            "primaryColor": "#E21833",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "20740",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 5,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 38000
+                            }
+                        },
+                        {
+                            "name": "Rutgers",
+                            "mascot": "Scarlet Knights",
+                            "abbreviation": "RUTG",
+                            "rivalAbbreviation": "PITT",
+                            "primaryColor": "#CC0033",
+                            "secondaryColor": "#6A757C",
+                            "zipcode": "08854",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 4,
+                                "stadium": 7,
+                                "collegeLife": 4,
+                                "academics": 6,
+                                "marketing": 6,
+                                "fanbaseLevel": 3,
+                                "attendance": 34000
+                            }
+                        },
+                        {
+                            "name": "Pittsburgh",
+                            "mascot": "Panthers",
+                            "abbreviation": "PITT",
+                            "rivalAbbreviation": "SYR",
+                            "primaryColor": "#003594",
+                            "secondaryColor": "#FFB81C",
+                            "zipcode": "15213",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 5,
+                                "attendance": 35000
+                            }
+                        },
+                        {
+                            "name": "Syracuse",
+                            "mascot": "Orange",
+                            "abbreviation": "SYR",
+                            "rivalAbbreviation": "PSU",
+                            "primaryColor": "#F76900",
+                            "secondaryColor": "#000E54",
+                            "zipcode": "13244",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 6,
+                                "stadium": 6,
+                                "collegeLife": 7,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 4,
+                                "attendance": 23000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Michigan",
+                            "mascot": "Wolverines",
+                            "abbreviation": "MICH",
+                            "rivalAbbreviation": "MSU",
+                            "primaryColor": "#FFCB05",
+                            "secondaryColor": "#00274C",
+                            "zipcode": "48103",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 9,
+                                "stadium": 10,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 9,
+                                "fanbaseLevel": 9,
+                                "attendance": 44000
+                            }
+                        },
+                        {
+                            "name": "Michigan State",
+                            "mascot": "Spartans",
+                            "abbreviation": "MSU",
+                            "rivalAbbreviation": "MICH",
+                            "primaryColor": "#173F35",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "48823",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 7,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 5,
+                                "attendance": 46000
+                            }
+                        },
+                        {
+                            "name": "Notre Dame",
+                            "mascot": "Fighting Irish",
+                            "abbreviation": "ND",
+                            "rivalAbbreviation": "OSU",
+                            "primaryColor": "#0C2340",
+                            "secondaryColor": "#C99700",
+                            "zipcode": "46601",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 10,
+                                "stadium": 9,
+                                "collegeLife": 8,
+                                "academics": 9,
+                                "marketing": 9,
+                                "fanbaseLevel": 9,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "Ohio State",
+                            "mascot": "Buckeyes",
+                            "abbreviation": "OSU",
+                            "rivalAbbreviation": "PUR",
+                            "primaryColor": "#BB0000",
+                            "secondaryColor": "#666666",
+                            "zipcode": "43210",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 10,
+                                "stadium": 10,
+                                "collegeLife": 10,
+                                "academics": 8,
+                                "marketing": 8,
+                                "fanbaseLevel": 8,
+                                "attendance": 48000
+                            }
+                        },
+                        {
+                            "name": "Purdue",
+                            "mascot": "Boilermakers",
+                            "abbreviation": "PUR",
+                            "rivalAbbreviation": "MICH",
+                            "primaryColor": "#CFB991",
+                            "secondaryColor": "#000000",
+                            "zipcode": "47907",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 5,
+                                "stadium": 7,
+                                "collegeLife": 7,
+                                "academics": 8,
+                                "marketing": 8,
+                                "fanbaseLevel": 4,
+                                "attendance": 36000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "UCLA",
+                            "mascot": "Bruins",
+                            "abbreviation": "UCLA",
+                            "rivalAbbreviation": "USC",
+                            "primaryColor": "#2774AE",
+                            "secondaryColor": "#F2A900",
+                            "zipcode": "96137",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 5,
+                                "stadium": 10,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 8,
+                                "fanbaseLevel": 5,
+                                "attendance": 33000
+                            }
+                        },
+                        {
+                            "name": "USC",
+                            "mascot": "Trojans",
+                            "abbreviation": "USC",
+                            "rivalAbbreviation": "UO",
+                            "primaryColor": "#9D2235",
+                            "secondaryColor": "#FFC72C",
+                            "zipcode": "90089",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 7,
+                                "stadium": 9,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 9,
+                                "fanbaseLevel": 7,
+                                "attendance": 32000
+                            }
+                        },
+                        {
+                            "name": "Oregon",
+                            "mascot": "Ducks",
+                            "abbreviation": "UO",
+                            "rivalAbbreviation": "UW",
+                            "primaryColor": "#007940",
+                            "secondaryColor": "#FBE021",
+                            "zipcode": "97403",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 10,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 20000
+                            }
+                        },
+                        {
+                            "name": "Washington",
+                            "mascot": "Huskies",
+                            "abbreviation": "UW",
+                            "rivalAbbreviation": "STAN",
+                            "primaryColor": "#33006F",
+                            "secondaryColor": "#E8D3A2",
+                            "zipcode": "98195",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 1,
+                                "stadium": 9,
+                                "collegeLife": 1,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "Stanford",
+                            "mascot": "Cardinal",
+                            "abbreviation": "STAN",
+                            "rivalAbbreviation": "UCLA",
+                            "primaryColor": "#8C1515",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "94301",
+                            "attributes": {
+                                "prestige": 9,
+                                "facilities": 7,
+                                "stadium": 7,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 10,
+                                "fanbaseLevel": 4,
+                                "attendance": 9000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Ivy League",
+            "prestigeLevel": 2,
+            "zipcode": "19104",
+            "divisions": [
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Stonehill",
+                            "mascot": "Skyhawks",
+                            "abbreviation": "STON",
+                            "rivalAbbreviation": "BRO",
+                            "primaryColor": "#2F2975",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "02357",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 1,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 2500
+                            }
+                        },
+                        {
+                            "name": "Brown",
+                            "mascot": "Bears",
+                            "abbreviation": "BRO",
+                            "rivalAbbreviation": "URI",
+                            "primaryColor": "#4E3629",
+                            "secondaryColor": "#E4002B",
+                            "zipcode": "02912",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 20000
+                            }
+                        },
+                        {
+                            "name": "Rhode Island",
+                            "mascot": "Rams",
+                            "abbreviation": "URI",
+                            "rivalAbbreviation": "BENT",
+                            "primaryColor": "#881C1C",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "02881",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 2,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Bentley",
+                            "mascot": "Falcons",
+                            "abbreviation": "BENT",
+                            "rivalAbbreviation": "MERR",
+                            "primaryColor": "#1B5FAA",
+                            "secondaryColor": "#88898A",
+                            "zipcode": "02452",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 1,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 5000
+                            }
+                        },
+                        {
+                            "name": "Merrimack",
+                            "mascot": "Warriors",
+                            "abbreviation": "MERR",
+                            "rivalAbbreviation": "STON",
+                            "primaryColor": "#0033A0",
+                            "secondaryColor": "#FFD700",
+                            "zipcode": "01845",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 1,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 4000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Dartmouth",
+                            "mascot": "Big Green",
+                            "abbreviation": "DART",
+                            "rivalAbbreviation": "MAIN",
+                            "primaryColor": "#881C1C",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "03755",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 2,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Maine",
+                            "mascot": "Bears",
+                            "abbreviation": "MAIN",
+                            "rivalAbbreviation": "UNH",
+                            "primaryColor": "#003C71",
+                            "secondaryColor": "#8A8D8F",
+                            "zipcode": "04469",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "New Hampshire",
+                            "mascot": "Wildcats",
+                            "abbreviation": "UNH",
+                            "rivalAbbreviation": "ASSU",
+                            "primaryColor": "#00B140",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "03824",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 7,
+                                "academics": 2,
+                                "marketing": 5,
+                                "fanbaseLevel": 6,
+                                "attendance": 9000
+                            }
+                        },
+                        {
+                            "name": "Assumption",
+                            "mascot": "Greyhounds",
+                            "abbreviation": "ASSU",
+                            "rivalAbbreviation": "HCU",
+                            "primaryColor": "#004B87",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "01609",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 1,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 1000
+                            }
+                        },
+                        {
+                            "name": "Holy Cross",
+                            "mascot": "Crusaders",
+                            "abbreviation": "HCU",
+                            "rivalAbbreviation": "DART",
+                            "primaryColor": "#0B1315",
+                            "secondaryColor": "#FDBB30",
+                            "zipcode": "01610",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 38000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "UPenn",
+                            "mascot": "Quakers",
+                            "abbreviation": "UPENN",
+                            "rivalAbbreviation": "W&M",
+                            "primaryColor": "#005BBB",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "19104",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 2,
+                                "stadium": 7,
+                                "collegeLife": 7,
+                                "academics": 7,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 22000
+                            }
+                        },
+                        {
+                            "name": "William & Mary",
+                            "mascot": "Tribe",
+                            "abbreviation": "W&M",
+                            "rivalAbbreviation": "VILL",
+                            "primaryColor": "#115740",
+                            "secondaryColor": "#F0B323",
+                            "zipcode": "23185",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 6,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Villanova",
+                            "mascot": "Wildcats",
+                            "abbreviation": "VILL",
+                            "rivalAbbreviation": "PRIN",
+                            "primaryColor": "#002664",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "19085",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 4,
+                                "stadium": 3,
+                                "collegeLife": 5,
+                                "academics": 8,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Princeton",
+                            "mascot": "Tigers",
+                            "abbreviation": "PRIN",
+                            "rivalAbbreviation": "JHU",
+                            "primaryColor": "#FF617F",
+                            "secondaryColor": "#6A757C",
+                            "zipcode": "08544",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 5,
+                                "stadium": 4,
+                                "collegeLife": 2,
+                                "academics": 6,
+                                "marketing": 6,
+                                "fanbaseLevel": 3,
+                                "attendance": 9500
+                            }
+                        },
+                        {
+                            "name": "Johns Hopkins",
+                            "mascot": "Blue Jays",
+                            "abbreviation": "JHU",
+                            "rivalAbbreviation": "UPENN",
+                            "primaryColor": "#002D72",
+                            "secondaryColor": "#68ACE5",
+                            "zipcode": "21218",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 1,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 8500
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "Cornell",
+                            "mascot": "Big Red",
+                            "abbreviation": "CORN",
+                            "rivalAbbreviation": "UAL",
+                            "primaryColor": "#B31B1B",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "14853",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 25500
+                            }
+                        },
+                        {
+                            "name": "Albany",
+                            "mascot": "Great Danes",
+                            "abbreviation": "UAL",
+                            "rivalAbbreviation": "COLG",
+                            "primaryColor": "#46166B",
+                            "secondaryColor": "#EEB211",
+                            "zipcode": "12222",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 4,
+                                "stadium": 2,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 17000
+                            }
+                        },
+                        {
+                            "name": "Colgate",
+                            "mascot": "Raiders ",
+                            "abbreviation": "COLG",
+                            "rivalAbbreviation": "COL",
+                            "primaryColor": "#862633",
+                            "secondaryColor": "#C8C7C7",
+                            "zipcode": "13346",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Columbia",
+                            "mascot": "Lions",
+                            "abbreviation": "COL",
+                            "rivalAbbreviation": "FORD",
+                            "primaryColor": "#C4D8E2",
+                            "secondaryColor": "#9BDDFF",
+                            "zipcode": "10027",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 17000
+                            }
+                        },
+                        {
+                            "name": "Fordham",
+                            "mascot": "Rams",
+                            "abbreviation": "FORD",
+                            "rivalAbbreviation": "CORN",
+                            "primaryColor": "#005BBB",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "10023",
+                            "attributes": {
+                                "prestige": 2,
+                                "facilities": 2,
+                                "stadium": 2,
+                                "collegeLife": 7,
+                                "academics": 7,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 22000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Mid-American",
+            "prestigeLevel": 3,
+            "zipcode": "45056",
+            "divisions": [
+                {
+                    "name": "Central",
+                    "teams": [
+                        {
+                            "name": "Toledo",
+                            "mascot": "Rockets",
+                            "abbreviation": "TOL",
+                            "rivalAbbreviation": "AKR",
+                            "primaryColor": "#003E7E",
+                            "secondaryColor": "#FFD200",
+                            "zipcode": "43606",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 4,
+                                "academics": 2,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 13000
+                            }
+                        },
+                        {
+                            "name": "Akron",
+                            "mascot": "Zips",
+                            "abbreviation": "AKR",
+                            "rivalAbbreviation": "KENT",
+                            "primaryColor": "#041E42",
+                            "secondaryColor": "#A89968",
+                            "zipcode": "44304",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 4,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Kent State",
+                            "mascot": "Golden Flashes",
+                            "abbreviation": "KENT",
+                            "rivalAbbreviation": "BGSU",
+                            "primaryColor": "#002664",
+                            "secondaryColor": "#EFAB00",
+                            "zipcode": "44240",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 20000
+                            }
+                        },
+                        {
+                            "name": "Bowling Green",
+                            "mascot": "Falcons",
+                            "abbreviation": "BGSU",
+                            "rivalAbbreviation": "YSU",
+                            "primaryColor": "#4F2C1D",
+                            "secondaryColor": "#FF7300",
+                            "zipcode": "43403",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 3,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 19000
+                            }
+                        },
+                        {
+                            "name": "Youngstown State",
+                            "mascot": "Penguins",
+                            "abbreviation": "YSU",
+                            "rivalAbbreviation": "TOL",
+                            "primaryColor": "#A71930",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "44555",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 8,
+                                "stadium": 4,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 6,
+                                "fanbaseLevel": 6,
+                                "attendance": 11000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Delaware",
+                            "mascot": "Blue Hens",
+                            "abbreviation": "DEL",
+                            "rivalAbbreviation": "HOW",
+                            "primaryColor": "#00539F",
+                            "secondaryColor": "#FFD200",
+                            "zipcode": "19716",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 8,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 24000
+                            }
+                        },
+                        {
+                            "name": "Howard",
+                            "mascot": "Bison",
+                            "abbreviation": "HOW",
+                            "rivalAbbreviation": "RICH",
+                            "primaryColor": "#003A63",
+                            "secondaryColor": "#6A808C",
+                            "zipcode": "20059",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Richmond",
+                            "mascot": "Spiders",
+                            "abbreviation": "RICH",
+                            "rivalAbbreviation": "NCAT",
+                            "primaryColor": "#C32032",
+                            "secondaryColor": "#002B5E",
+                            "zipcode": "23173",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 8500
+                            }
+                        },
+                        {
+                            "name": "North Carolina A&T",
+                            "mascot": "Aggies",
+                            "abbreviation": "NCAT",
+                            "rivalAbbreviation": "DEST",
+                            "primaryColor": "#002D72",
+                            "secondaryColor": "#FFD700",
+                            "zipcode": "27411",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 21500
+                            }
+                        },
+                        {
+                            "name": "Delaware State",
+                            "mascot": "Hornets",
+                            "abbreviation": "DEST",
+                            "rivalAbbreviation": "DEL",
+                            "primaryColor": "#E03A3E",
+                            "secondaryColor": "#0033A0",
+                            "zipcode": "19901",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 7000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Western Michigan",
+                            "mascot": "Broncos",
+                            "abbreviation": "WMU",
+                            "rivalAbbreviation": "EMU",
+                            "primaryColor": "#532E1F",
+                            "secondaryColor": "#F1C500",
+                            "zipcode": "49008",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 2,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 13000
+                            }
+                        },
+                        {
+                            "name": "Eastern Michigan",
+                            "mascot": "Eagles",
+                            "abbreviation": "EMU",
+                            "rivalAbbreviation": "CMU",
+                            "primaryColor": "#046A38",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "48197",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 2,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 13000
+                            }
+                        },
+                        {
+                            "name": "Central Michigan",
+                            "mascot": "Chippewas",
+                            "abbreviation": "CMU",
+                            "rivalAbbreviation": "NIU",
+                            "primaryColor": "#6A0032",
+                            "secondaryColor": "#FFC82E",
+                            "zipcode": "48858",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 5,
+                                "academics": 2,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "Northern Illinois",
+                            "mascot": "Huskies",
+                            "abbreviation": "NIU",
+                            "rivalAbbreviation": "ILSU",
+                            "primaryColor": "#BA0C2F",
+                            "secondaryColor": "#27251F",
+                            "zipcode": "60115",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 3,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "Illinois State",
+                            "mascot": "Huskies",
+                            "abbreviation": "ILSU",
+                            "rivalAbbreviation": "NIU",
+                            "primaryColor": "#BA0C2F",
+                            "secondaryColor": "#27251F",
+                            "zipcode": "60115",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 3,
+                                "collegeLife": 3,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 11000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "Miami (OH)",
+                            "mascot": "RedHawks",
+                            "abbreviation": "M-OH",
+                            "rivalAbbreviation": "OHIO",
+                            "primaryColor": "#B61E2E",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "45056",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 7,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 17000
+                            }
+                        },
+                        {
+                            "name": "Ohio",
+                            "mascot": "Bobcats",
+                            "abbreviation": "OHIO",
+                            "rivalAbbreviation": "BALL",
+                            "primaryColor": "#154734",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "45701",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 9,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Ball State",
+                            "mascot": "Cardinals",
+                            "abbreviation": "BALL",
+                            "rivalAbbreviation": "SILL",
+                            "primaryColor": "#BA0C2F",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "47306",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 4,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Southern Illinois",
+                            "mascot": "Salukis",
+                            "abbreviation": "SILL",
+                            "rivalAbbreviation": "UEK",
+                            "primaryColor": "#720017",
+                            "secondaryColor": "#000000",
+                            "zipcode": "62901",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Eastern Kentucky",
+                            "mascot": "Colonels",
+                            "abbreviation": "UEK",
+                            "rivalAbbreviation": "M-OH",
+                            "primaryColor": "#005BBB",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "14221",
+                            "attributes": {
+                                "prestige": 3,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 7,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 22000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Mountain West",
+            "prestigeLevel": 5,
+            "zipcode": "95112",
+            "divisions": [
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "South Dakota State",
+                            "mascot": "Jackrabbits",
+                            "abbreviation": "SDST",
+                            "rivalAbbreviation": "NOR",
+                            "primaryColor": "#FFD100",
+                            "secondaryColor": "#0033A0",
+                            "zipcode": "57006",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 2,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 11500
+                            }
+                        },
+                        {
+                            "name": "Northern Colorado",
+                            "mascot": "Bears",
+                            "abbreviation": "NOR",
+                            "rivalAbbreviation": "AFA",
+                            "primaryColor": "#002147",
+                            "secondaryColor": "#FDB827",
+                            "zipcode": "80639",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 4,
+                                "stadium": 2,
+                                "collegeLife": 6,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 8500
+                            }
+                        },
+                        {
+                            "name": "Air Force",
+                            "mascot": "Falcons",
+                            "abbreviation": "AFA",
+                            "rivalAbbreviation": "UND",
+                            "primaryColor": "#003594",
+                            "secondaryColor": "#B2B4B2",
+                            "zipcode": "80901",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 2,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 4000
+                            }
+                        },
+                        {
+                            "name": "North Dakota",
+                            "mascot": "Fighting Hawks",
+                            "abbreviation": "UND",
+                            "rivalAbbreviation": "USD",
+                            "primaryColor": "#009A44",
+                            "secondaryColor": "#AAAEAD",
+                            "zipcode": "58202",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 4,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "South Dakota",
+                            "mascot": "Coyotes",
+                            "abbreviation": "USD",
+                            "rivalAbbreviation": "SDST",
+                            "primaryColor": "#ad0000",
+                            "secondaryColor": "#b4b4b4",
+                            "zipcode": "57069",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 1,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 20000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Eastern Washington",
+                            "mascot": "Eagles",
+                            "abbreviation": "EWU",
+                            "rivalAbbreviation": "UM",
+                            "primaryColor": "#B7142E",
+                            "secondaryColor": "#000000",
+                            "zipcode": "99004",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 4,
+                                "academics": 3,
+                                "marketing": 1,
+                                "fanbaseLevel": 5,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Montana",
+                            "mascot": "Grizzlies",
+                            "abbreviation": "UM",
+                            "rivalAbbreviation": "MSU",
+                            "primaryColor": "#70002e",
+                            "secondaryColor": "#BBDDE6",
+                            "zipcode": "59812",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 4,
+                                "stadium": 4,
+                                "collegeLife": 4,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 5,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "Montana State",
+                            "mascot": "Bobcats",
+                            "abbreviation": "MSU",
+                            "rivalAbbreviation": "WYO",
+                            "primaryColor": "#00205B",
+                            "secondaryColor": "#eaaa00",
+                            "zipcode": "59715",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 2,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 17000
+                            }
+                        },
+                        {
+                            "name": "Wyoming",
+                            "mascot": "Cowboys",
+                            "abbreviation": "WYO",
+                            "rivalAbbreviation": "WBSU",
+                            "primaryColor": "#492F24",
+                            "secondaryColor": "#FFC425",
+                            "zipcode": "82071",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 6,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Weber State",
+                            "mascot": "Tigers",
+                            "abbreviation": "WBSU",
+                            "rivalAbbreviation": "WYO",
+                            "primaryColor": "#FF617F",
+                            "secondaryColor": "#6A757C",
+                            "zipcode": "84408",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 5,
+                                "stadium": 3,
+                                "collegeLife": 2,
+                                "academics": 6,
+                                "marketing": 6,
+                                "fanbaseLevel": 3,
+                                "attendance": 9500
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "New Mexico",
+                            "mascot": "Lobos",
+                            "abbreviation": "UNM",
+                            "rivalAbbreviation": "UTEP",
+                            "primaryColor": "#BA0C2F",
+                            "secondaryColor": "#A7A8AA",
+                            "zipcode": "87106",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 6,
+                                "collegeLife": 4,
+                                "academics": 4,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 19000
+                            }
+                        },
+                        {
+                            "name": "UTEP",
+                            "mascot": "Miners",
+                            "abbreviation": "UTEP",
+                            "rivalAbbreviation": "NMSU",
+                            "primaryColor": "#041E42",
+                            "secondaryColor": "#FF8200",
+                            "zipcode": "79968",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 6,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 21000
+                            }
+                        },
+                        {
+                            "name": "New Mexico State",
+                            "mascot": "Aggies",
+                            "abbreviation": "NMSU",
+                            "rivalAbbreviation": "UTAT",
+                            "primaryColor": "#891216",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "88003",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Utah Tech",
+                            "mascot": "Bison",
+                            "abbreviation": "UTAT",
+                            "rivalAbbreviation": "SUU",
+                            "primaryColor": "#002855",
+                            "secondaryColor": "#D71920",
+                            "zipcode": "84770",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 5,
+                                "stadium": 3,
+                                "collegeLife": 6,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "Southern Utah",
+                            "mascot": "Thunderbirds",
+                            "abbreviation": "SUU",
+                            "rivalAbbreviation": "UNM",
+                            "primaryColor": "#E91D2D",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "84720",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 2,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 14000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "San Jose State",
+                            "mascot": "Spartans",
+                            "abbreviation": "SJSU",
+                            "rivalAbbreviation": "HAW",
+                            "primaryColor": "#0055A2",
+                            "secondaryColor": "#E5A823",
+                            "zipcode": "95112",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 4,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 28000
+                            }
+                        },
+                        {
+                            "name": "Hawaii",
+                            "mascot": "Rainbow Warriors",
+                            "abbreviation": "HAW",
+                            "rivalAbbreviation": "CPOL",
+                            "primaryColor": "#005838",
+                            "secondaryColor": "#BCBEC0",
+                            "zipcode": "96822",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 6,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 4,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Cal Poly",
+                            "mascot": "Mustangs",
+                            "abbreviation": "CPOL",
+                            "rivalAbbreviation": "SD",
+                            "primaryColor": "#154734",
+                            "secondaryColor": "#C2A14D",
+                            "zipcode": "93407",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 4,
+                                "stadium": 3,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 11000
+                            }
+                        },
+                        {
+                            "name": "San Diego",
+                            "mascot": "Toreros",
+                            "abbreviation": "SD",
+                            "rivalAbbreviation": "NAU",
+                            "primaryColor": "#182B49",
+                            "secondaryColor": "#FFCD00",
+                            "zipcode": "92093",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 4,
+                                "stadium": 2,
+                                "collegeLife": 7,
+                                "academics": 9,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Northern Arizona",
+                            "mascot": "Lumberjacks",
+                            "abbreviation": "NAU",
+                            "rivalAbbreviation": "SJSU",
+                            "primaryColor": "#003466",
+                            "secondaryColor": "#FFD200",
+                            "zipcode": "86011",
+                            "attributes": {
+                                "prestige": 5,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 4,
+                                "academics": 4,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 28000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Pac-12",
+            "prestigeLevel": 6,
+            "zipcode": "83725",
+            "divisions": [
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Tulsa",
+                            "mascot": "Golden Hurricane",
+                            "abbreviation": "TLSA",
+                            "rivalAbbreviation": "RICE",
+                            "primaryColor": "#D0B787",
+                            "secondaryColor": "#003595",
+                            "zipcode": "74104",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 5,
+                                "collegeLife": 6,
+                                "academics": 6,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 4000
+                            }
+                        },
+                        {
+                            "name": "Rice",
+                            "mascot": "Owls",
+                            "abbreviation": "RICE",
+                            "rivalAbbreviation": "UNT",
+                            "primaryColor": "#00205B",
+                            "secondaryColor": "#C1C6C8",
+                            "zipcode": "77025",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 6,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 4,
+                                "fanbaseLevel": 2,
+                                "attendance": 4000
+                            }
+                        },
+                        {
+                            "name": "North Texas",
+                            "mascot": "Mean Green",
+                            "abbreviation": "UNT",
+                            "rivalAbbreviation": "SHSU",
+                            "primaryColor": "#00853E",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "76207",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 8,
+                                "academics": 2,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 32000
+                            }
+                        },
+                        {
+                            "name": "Sam Houston State",
+                            "mascot": "Bearkats",
+                            "abbreviation": "SHSU",
+                            "rivalAbbreviation": "TXST",
+                            "primaryColor": "#F56423",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "77320",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 1,
+                                "stadium": 3,
+                                "collegeLife": 5,
+                                "academics": 3,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 22000
+                            }
+                        },
+                        {
+                            "name": "Texas State",
+                            "mascot": "Bobcats",
+                            "abbreviation": "TXST",
+                            "rivalAbbreviation": "TLSA",
+                            "primaryColor": "#501214",
+                            "secondaryColor": "#6A5638",
+                            "zipcode": "78666",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 9,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 1,
+                                "attendance": 33000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Boise State",
+                            "mascot": "Broncos",
+                            "abbreviation": "BSU",
+                            "rivalAbbreviation": "CSU",
+                            "primaryColor": "#0033A0",
+                            "secondaryColor": "#FA4616",
+                            "zipcode": "83725",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 5,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 4,
+                                "attendance": 22000
+                            }
+                        },
+                        {
+                            "name": "Colorado State",
+                            "mascot": "Rams",
+                            "abbreviation": "CSU",
+                            "rivalAbbreviation": "USU",
+                            "primaryColor": "#1E4D2B",
+                            "secondaryColor": "#C8C372",
+                            "zipcode": "80523",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 6,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 27000
+                            }
+                        },
+                        {
+                            "name": "Utah State",
+                            "mascot": "Aggies",
+                            "abbreviation": "USU",
+                            "rivalAbbreviation": "IDA",
+                            "primaryColor": "#00263A",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "84322",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 25000
+                            }
+                        },
+                        {
+                            "name": "Idaho",
+                            "mascot": "Vandals",
+                            "abbreviation": "IDA",
+                            "rivalAbbreviation": "IDSU",
+                            "primaryColor": "#F1B300",
+                            "secondaryColor": "#808080",
+                            "zipcode": "83843",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 4,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Idaho State",
+                            "mascot": "Bengals",
+                            "abbreviation": "IDSU",
+                            "rivalAbbreviation": "BSU",
+                            "primaryColor": "#f47920",
+                            "secondaryColor": "#333333",
+                            "zipcode": "83206",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 3,
+                                "collegeLife": 3,
+                                "academics": 3,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 12000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Northwest",
+                    "teams": [
+                        {
+                            "name": "Washington State",
+                            "mascot": "Cougars",
+                            "abbreviation": "WSU",
+                            "rivalAbbreviation": "ORST",
+                            "primaryColor": "#981E32",
+                            "secondaryColor": "#53565A",
+                            "zipcode": "99163",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 6,
+                                "stadium": 5,
+                                "collegeLife": 10,
+                                "academics": 4,
+                                "marketing": 8,
+                                "fanbaseLevel": 9,
+                                "attendance": 25000
+                            }
+                        },
+                        {
+                            "name": "Oregon State",
+                            "mascot": "Beavers",
+                            "abbreviation": "ORST",
+                            "rivalAbbreviation": "SSU",
+                            "primaryColor": "#D73F09",
+                            "secondaryColor": "#000000",
+                            "zipcode": "97331",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 4,
+                                "stadium": 6,
+                                "collegeLife": 7,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 28000
+                            }
+                        },
+                        {
+                            "name": "Sacramento State",
+                            "mascot": "Hornets",
+                            "abbreviation": "SSU",
+                            "rivalAbbreviation": "UCD",
+                            "primaryColor": "#081E3F",
+                            "secondaryColor": "#B6862C",
+                            "zipcode": "95819",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 1,
+                                "attendance": 40000
+                            }
+                        },
+                        {
+                            "name": "UC-Davis",
+                            "mascot": "Aggies",
+                            "abbreviation": "UCD",
+                            "rivalAbbreviation": "POR",
+                            "primaryColor": "#002851",
+                            "secondaryColor": "#FFBF00",
+                            "zipcode": "95616",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 6,
+                                "academics": 5,
+                                "marketing": 3,
+                                "fanbaseLevel": 4,
+                                "attendance": 41000
+                            }
+                        },
+                        {
+                            "name": "Portland State",
+                            "mascot": "Vikings",
+                            "abbreviation": "POR",
+                            "rivalAbbreviation": "WSU",
+                            "primaryColor": "#154733",
+                            "secondaryColor": "#D4AF37",
+                            "zipcode": "97201",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 5,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 25000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "San Diego State",
+                            "mascot": "Aztecs",
+                            "abbreviation": "SDSU",
+                            "rivalAbbreviation": "CAL",
+                            "primaryColor": "#C41230",
+                            "secondaryColor": "#000000",
+                            "zipcode": "92182",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 5,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 3,
+                                "fanbaseLevel": 3,
+                                "attendance": 31000
+                            }
+                        },
+                        {
+                            "name": "Cal",
+                            "mascot": "Golden Bears",
+                            "abbreviation": "CAL",
+                            "rivalAbbreviation": "FRES",
+                            "primaryColor": "#041E42",
+                            "secondaryColor": "#FFC72C",
+                            "zipcode": "94720",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 7,
+                                "academics": 9,
+                                "marketing": 9,
+                                "fanbaseLevel": 6,
+                                "attendance": 32000
+                            }
+                        },
+                        {
+                            "name": "Fresno State",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "FRES",
+                            "rivalAbbreviation": "UNLV",
+                            "primaryColor": "#C41230",
+                            "secondaryColor": "#13294C",
+                            "zipcode": "93740",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 6,
+                                "collegeLife": 9,
+                                "academics": 3,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "UNLV",
+                            "mascot": "Rebels",
+                            "abbreviation": "UNLV",
+                            "rivalAbbreviation": "NEV",
+                            "primaryColor": "#CF0A2C",
+                            "secondaryColor": "#CAC8C8",
+                            "zipcode": "89154",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 3,
+                                "stadium": 8,
+                                "collegeLife": 6,
+                                "academics": 2,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 26000
+                            }
+                        },
+                        {
+                            "name": "Nevada",
+                            "mascot": "Wolfpack",
+                            "abbreviation": "NEV",
+                            "rivalAbbreviation": "SDSU",
+                            "primaryColor": "#041E42",
+                            "secondaryColor": "#74767B",
+                            "zipcode": "89557",
+                            "attributes": {
+                                "prestige": 6,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 7,
+                                "academics": 3,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 17000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "SEC",
+            "prestigeLevel": 10,
+            "zipcode": "30601",
+            "divisions": [
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Georgia",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "UGA",
+                            "rivalAbbreviation": "SCAR",
+                            "primaryColor": "#BA0C2F",
+                            "secondaryColor": "#2C2A29",
+                            "zipcode": "30601",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 9,
+                                "stadium": 10,
+                                "collegeLife": 10,
+                                "academics": 8,
+                                "marketing": 8,
+                                "fanbaseLevel": 9,
+                                "attendance": 39000
+                            }
+                        },
+                        {
+                            "name": "South Carolina",
+                            "mascot": "Gamecocks",
+                            "abbreviation": "SCAR",
+                            "rivalAbbreviation": "UF",
+                            "primaryColor": "#73000A",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "29201",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 8,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 5,
+                                "fanbaseLevel": 5,
+                                "attendance": 35000
+                            }
+                        },
+                        {
+                            "name": "Florida",
+                            "mascot": "Gators",
+                            "abbreviation": "UF",
+                            "rivalAbbreviation": "CLEM",
+                            "primaryColor": "#FA4616",
+                            "secondaryColor": "#003087",
+                            "zipcode": "32611",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 9,
+                                "stadium": 9,
+                                "collegeLife": 8,
+                                "academics": 9,
+                                "marketing": 7,
+                                "fanbaseLevel": 7,
+                                "attendance": 52000
+                            }
+                        },
+                        {
+                            "name": "Clemson",
+                            "mascot": "Tigers",
+                            "abbreviation": "CLEM",
+                            "rivalAbbreviation": "MIA",
+                            "primaryColor": "#F56600",
+                            "secondaryColor": "#522D80",
+                            "zipcode": "29634",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 7,
+                                "stadium": 9,
+                                "collegeLife": 7,
+                                "academics": 8,
+                                "marketing": 6,
+                                "fanbaseLevel": 6,
+                                "attendance": 25000
+                            }
+                        },
+                        {
+                            "name": "Miami",
+                            "mascot": "Hurricanes",
+                            "abbreviation": "MIA",
+                            "rivalAbbreviation": "UGA",
+                            "primaryColor": "#F05A00",
+                            "secondaryColor": "#005030",
+                            "zipcode": "33133",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 8,
+                                "marketing": 7,
+                                "fanbaseLevel": 6,
+                                "attendance": 19000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Tennessee",
+                            "mascot": "Volunteers",
+                            "abbreviation": "TENN",
+                            "rivalAbbreviation": "VAN",
+                            "primaryColor": "#FF8200",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "37901",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 8,
+                                "stadium": 10,
+                                "collegeLife": 7,
+                                "academics": 7,
+                                "marketing": 6,
+                                "fanbaseLevel": 8,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Vanderbilt",
+                            "mascot": "Commodores",
+                            "abbreviation": "VAN",
+                            "rivalAbbreviation": "UK",
+                            "primaryColor": "#000000",
+                            "secondaryColor": "#CFAE70",
+                            "zipcode": "37201",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 7,
+                                "stadium": 6,
+                                "collegeLife": 10,
+                                "academics": 9,
+                                "marketing": 6,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Kentucky",
+                            "mascot": "Wildcats",
+                            "abbreviation": "UK",
+                            "rivalAbbreviation": "VT",
+                            "primaryColor": "#0033A0",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "40502",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 8,
+                                "stadium": 8,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Virginia Tech",
+                            "mascot": "Hokies",
+                            "abbreviation": "VT",
+                            "rivalAbbreviation": "UVA",
+                            "primaryColor": "#861F41",
+                            "secondaryColor": "#E87722",
+                            "zipcode": "24060",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 5,
+                                "stadium": 8,
+                                "collegeLife": 10,
+                                "academics": 8,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 31000
+                            }
+                        },
+                        {
+                            "name": "Virginia",
+                            "mascot": "Cavaliers",
+                            "abbreviation": "UVA",
+                            "rivalAbbreviation": "TENN",
+                            "primaryColor": "#F84C1E",
+                            "secondaryColor": "#232D4B",
+                            "zipcode": "22903",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 6,
+                                "stadium": 8,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 5,
+                                "fanbaseLevel": 3,
+                                "attendance": 22000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "LSU",
+                            "mascot": "Tigers",
+                            "abbreviation": "LSU",
+                            "rivalAbbreviation": "BAMA",
+                            "primaryColor": "#461D7C",
+                            "secondaryColor": "#FDD023",
+                            "zipcode": "70801",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 8,
+                                "stadium": 10,
+                                "collegeLife": 6,
+                                "academics": 5,
+                                "marketing": 6,
+                                "fanbaseLevel": 7,
+                                "attendance": 32000
+                            }
+                        },
+                        {
+                            "name": "Alabama",
+                            "mascot": "Crimson Tide",
+                            "abbreviation": "BAMA",
+                            "rivalAbbreviation": "MISS",
+                            "primaryColor": "#B30838",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "35401",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 9,
+                                "stadium": 10,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 8,
+                                "fanbaseLevel": 10,
+                                "attendance": 38000
+                            }
+                        },
+                        {
+                            "name": "Ole Miss",
+                            "mascot": "Rebels",
+                            "abbreviation": "MISS",
+                            "rivalAbbreviation": "AUB",
+                            "primaryColor": "#CE1126",
+                            "secondaryColor": "#14213D",
+                            "zipcode": "38655",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 6,
+                                "stadium": 8,
+                                "collegeLife": 10,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 21000
+                            }
+                        },
+                        {
+                            "name": "Auburn",
+                            "mascot": "Tigers",
+                            "abbreviation": "AUB",
+                            "rivalAbbreviation": "MSST",
+                            "primaryColor": "#F26522",
+                            "secondaryColor": "#03244D",
+                            "zipcode": "36830",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 8,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 7,
+                                "marketing": 6,
+                                "fanbaseLevel": 6,
+                                "attendance": 30000
+                            }
+                        },
+                        {
+                            "name": "Mississippi State",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "MSST",
+                            "rivalAbbreviation": "LSU",
+                            "primaryColor": "#5D1725",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "39759",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 6,
+                                "stadium": 8,
+                                "collegeLife": 8,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 4,
+                                "attendance": 23000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "West",
+                    "teams": [
+                        {
+                            "name": "Texas A&M",
+                            "mascot": "Aggies",
+                            "abbreviation": "TAMU",
+                            "rivalAbbreviation": "TEX",
+                            "primaryColor": "#500000",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "77840",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 10,
+                                "stadium": 10,
+                                "collegeLife": 8,
+                                "academics": 8,
+                                "marketing": 8,
+                                "fanbaseLevel": 6,
+                                "attendance": 68000
+                            }
+                        },
+                        {
+                            "name": "Texas",
+                            "mascot": "Longhorns",
+                            "abbreviation": "TEX",
+                            "rivalAbbreviation": "ARK",
+                            "primaryColor": "#BF5700",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "78712",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 10,
+                                "stadium": 10,
+                                "collegeLife": 9,
+                                "academics": 9,
+                                "marketing": 8,
+                                "fanbaseLevel": 7,
+                                "attendance": 40000
+                            }
+                        },
+                        {
+                            "name": "Arkansas",
+                            "mascot": "Razorbacks",
+                            "abbreviation": "ARK",
+                            "rivalAbbreviation": "OU",
+                            "primaryColor": "#A41F35",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "72701",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 7,
+                                "stadium": 9,
+                                "collegeLife": 10,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 38000
+                            }
+                        },
+                        {
+                            "name": "Oklahoma",
+                            "mascot": "Sooners",
+                            "abbreviation": "OU",
+                            "rivalAbbreviation": "MIZ",
+                            "primaryColor": "#841617",
+                            "secondaryColor": "#DDCBA4",
+                            "zipcode": "73019",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 9,
+                                "stadium": 9,
+                                "collegeLife": 9,
+                                "academics": 6,
+                                "marketing": 5,
+                                "fanbaseLevel": 6,
+                                "attendance": 23000
+                            }
+                        },
+                        {
+                            "name": "Missouri",
+                            "mascot": "Tigers",
+                            "abbreviation": "MIZ",
+                            "rivalAbbreviation": "TAMU",
+                            "primaryColor": "#F1B82D",
+                            "secondaryColor": "#000000",
+                            "zipcode": "65211",
+                            "attributes": {
+                                "prestige": 10,
+                                "facilities": 7,
+                                "stadium": 8,
+                                "collegeLife": 10,
+                                "academics": 5,
+                                "marketing": 4,
+                                "fanbaseLevel": 5,
+                                "attendance": 31000
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Sun Belt",
+            "prestigeLevel": 1,
+            "zipcode": "39402",
+            "divisions": [
+                {
+                    "name": "Central",
+                    "teams": [
+                        {
+                            "name": "Jacksonville State",
+                            "mascot": "Gamecocks",
+                            "abbreviation": "JVST",
+                            "rivalAbbreviation": "USA",
+                            "primaryColor": "#CC0000",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "36265",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 1,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 8000
+                            }
+                        },
+                        {
+                            "name": "South Alabama",
+                            "mascot": "Jaguars",
+                            "abbreviation": "USA",
+                            "rivalAbbreviation": "NALA",
+                            "primaryColor": "#00205B",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "36688",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 1,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "North Alabama",
+                            "mascot": "Lions",
+                            "abbreviation": "NALA",
+                            "rivalAbbreviation": "ABST",
+                            "primaryColor": "#4B116F",
+                            "secondaryColor": "#F2A900",
+                            "zipcode": "35630",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Alabama State",
+                            "mascot": "Hornets",
+                            "abbreviation": "ABST",
+                            "rivalAbbreviation": "ABAM",
+                            "primaryColor": "#FDBB30",
+                            "secondaryColor": "#000000",
+                            "zipcode": "36104",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 26500
+                            }
+                        },
+                        {
+                            "name": "Alabama A&M",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "ABAM",
+                            "rivalAbbreviation": "JVST",
+                            "primaryColor": "#800000",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "35762",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 21000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "East",
+                    "teams": [
+                        {
+                            "name": "Georgia State",
+                            "mascot": "Panthers",
+                            "abbreviation": "GSU",
+                            "rivalAbbreviation": "GASO",
+                            "primaryColor": "#0039A6",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "30315",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 1,
+                                "attendance": 45000
+                            }
+                        },
+                        {
+                            "name": "Georgia Southern",
+                            "mascot": "Eagles",
+                            "abbreviation": "GASO",
+                            "rivalAbbreviation": "FLAM",
+                            "primaryColor": "#041E42",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "30458",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 2,
+                                "stadium": 4,
+                                "collegeLife": 7,
+                                "academics": 1,
+                                "marketing": 2,
+                                "fanbaseLevel": 3,
+                                "attendance": 23000
+                            }
+                        },
+                        {
+                            "name": "Florida A&M",
+                            "mascot": "Rattlers",
+                            "abbreviation": "FLAM",
+                            "rivalAbbreviation": "BETH",
+                            "primaryColor": "#008344",
+                            "secondaryColor": "#F15A22",
+                            "zipcode": "32307",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 19500
+                            }
+                        },
+                        {
+                            "name": "Bethune-Cookman",
+                            "mascot": "Wildcats",
+                            "abbreviation": "BETH",
+                            "rivalAbbreviation": "SCST",
+                            "primaryColor": "#800000",
+                            "secondaryColor": "#FFD700",
+                            "zipcode": "32114",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 10000
+                            }
+                        },
+                        {
+                            "name": "South Carolina State",
+                            "mascot": "Bulldogs",
+                            "abbreviation": "SCST",
+                            "rivalAbbreviation": "GSU",
+                            "primaryColor": "#800000",
+                            "secondaryColor": "#0033A0",
+                            "zipcode": "29115",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 22000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "North",
+                    "teams": [
+                        {
+                            "name": "Abilene Christian",
+                            "mascot": "Wildcats",
+                            "abbreviation": "ABI",
+                            "rivalAbbreviation": "ARST",
+                            "primaryColor": "#4F2C8A",
+                            "secondaryColor": "#000000",
+                            "zipcode": "79699",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Arkansas State",
+                            "mascot": "Red Wolves",
+                            "abbreviation": "ARST",
+                            "rivalAbbreviation": "TSU",
+                            "primaryColor": "#CC092F",
+                            "secondaryColor": "#000000",
+                            "zipcode": "72401",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 2,
+                                "stadium": 5,
+                                "collegeLife": 6,
+                                "academics": 2,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 9000
+                            }
+                        },
+                        {
+                            "name": "Tarleton State",
+                            "mascot": "Texans",
+                            "abbreviation": "TSU",
+                            "rivalAbbreviation": "UCA",
+                            "primaryColor": "#4F2D7F",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "76402",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 6,
+                                "academics": 2,
+                                "marketing": 2,
+                                "fanbaseLevel": 2,
+                                "attendance": 15000
+                            }
+                        },
+                        {
+                            "name": "Central Arkansas",
+                            "mascot": "Sugar Bears",
+                            "abbreviation": "UCA",
+                            "rivalAbbreviation": "UAPB",
+                            "primaryColor": "#4F2D7F",
+                            "secondaryColor": "#818A8F",
+                            "zipcode": "72035",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 2,
+                                "collegeLife": 7,
+                                "academics": 4,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 12000
+                            }
+                        },
+                        {
+                            "name": "Arkansas-Pine Bluff",
+                            "mascot": "Golden Lions",
+                            "abbreviation": "UAPB",
+                            "rivalAbbreviation": "ABI",
+                            "primaryColor": "#000000",
+                            "secondaryColor": "#EEB310",
+                            "zipcode": "71601",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 1,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 3,
+                                "marketing": 3,
+                                "fanbaseLevel": 2,
+                                "attendance": 19000
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "South",
+                    "teams": [
+                        {
+                            "name": "Southern Miss",
+                            "mascot": "Golden Eagles",
+                            "abbreviation": "USM",
+                            "rivalAbbreviation": "JKST",
+                            "primaryColor": "#000000",
+                            "secondaryColor": "#FFD046",
+                            "zipcode": "39402",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 1,
+                                "stadium": 5,
+                                "collegeLife": 8,
+                                "academics": 1,
+                                "marketing": 1,
+                                "fanbaseLevel": 2,
+                                "attendance": 14000
+                            }
+                        },
+                        {
+                            "name": "Jackson State",
+                            "mascot": "Tigers",
+                            "abbreviation": "JKST",
+                            "rivalAbbreviation": "GRAM",
+                            "primaryColor": "#002D72",
+                            "secondaryColor": "#FFFFFF",
+                            "zipcode": "39217",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 6,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 60000
+                            }
+                        },
+                        {
+                            "name": "Grambling State",
+                            "mascot": "Tigers",
+                            "abbreviation": "GRAM",
+                            "rivalAbbreviation": "ALST",
+                            "primaryColor": "#F1C500",
+                            "secondaryColor": "#000000",
+                            "zipcode": "71245",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 19500
+                            }
+                        },
+                        {
+                            "name": "Alcorn State",
+                            "mascot": "Braves",
+                            "abbreviation": "ALST",
+                            "rivalAbbreviation": "PVAM",
+                            "primaryColor": "#4B0082",
+                            "secondaryColor": "#FFD700",
+                            "zipcode": "39096",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 4,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 22500
+                            }
+                        },
+                        {
+                            "name": "Prairie View A&M",
+                            "mascot": "Panthers",
+                            "abbreviation": "PVAM",
+                            "rivalAbbreviation": "USM",
+                            "primaryColor": "#4F2C8A",
+                            "secondaryColor": "#FFC72C",
+                            "zipcode": "77446",
+                            "attributes": {
+                                "prestige": 1,
+                                "facilities": 3,
+                                "stadium": 3,
+                                "collegeLife": 8,
+                                "academics": 6,
+                                "marketing": 4,
+                                "fanbaseLevel": 3,
+                                "attendance": 15000
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "bowlGames": [
+        {
+            "name": "National Championship",
+            "zipcode": "12345"
+        },
+        {
+            "name": "Rose Bowl",
+            "zipcode": "91103"
+        },
+        {
+            "name": "Sugar Bowl",
+            "zipcode": "70112"
+        },
+        {
+            "name": "Orange Bowl",
+            "zipcode": "33133"
+        },
+        {
+            "name": "Cotton Bowl",
+            "zipcode": "75001"
+        }
+    ]
+}

@@ -1,0 +1,1173 @@
+{
+  "description": "Offensive and Defensive Schemes - Players must fit the scheme to succeed",
+  "version": "1.0",
+
+  "philosophy": {
+    "coreIdea": "Schools that win consistently have players who fit their scheme. A Wing-T team with skinny linemen will fail. A Spread team with slow receivers will struggle.",
+    "schemeProgression": "New coaches bring schemes. You must develop/recruit players to fit, or change schemes (painful transition).",
+    "transitionPenalty": "Switching schemes mid-dynasty = 1-2 year rebuild as players learn new system"
+  },
+
+  "offensiveSchemes": {
+    "description": "12 offensive schemes with distinct player requirements",
+
+    "spread": {
+      "id": "spread",
+      "name": "Spread Offense",
+      "description": "4-5 wide receivers, spread the field horizontally, quick passes and zone runs",
+      "difficulty": "medium",
+      "popularity": "very_high",
+
+      "formation": "10, 11 personnel (1 RB, 4-5 WR)",
+      "tempo": "up_tempo",
+      "runPassRatio": {"run": 40, "pass": 60},
+
+      "keyPositions": ["QB", "WR", "SLOT", "OT"],
+      "lessImportant": ["FB", "TE"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["throwAccShort", "throwAccMed", "decisionMaking", "speed"],
+          "important": ["throwOnRun", "agility"],
+          "preferred": "Dual-threat or accurate passer with mobility",
+          "minSpeed": 75,
+          "minAccuracy": 78
+        },
+        "WR": {
+          "critical": ["speed", "routeRunning", "catching"],
+          "important": ["agility", "separation"],
+          "preferred": "Speed receivers who can create separation",
+          "minSpeed": 82
+        },
+        "RB": {
+          "critical": ["vision", "speed", "catching"],
+          "important": ["elusiveness"],
+          "preferred": "Smaller, quick backs who can catch",
+          "idealWeight": {"min": 175, "max": 210}
+        },
+        "OL": {
+          "critical": ["passBlock", "agility", "footwork"],
+          "important": ["awareness"],
+          "preferred": "Athletic linemen who can move in space",
+          "idealWeight": {"min": 260, "max": 300},
+          "note": "Don't need road graders, need athletes"
+        }
+      },
+
+      "schemeBonus": {
+        "description": "Bonuses when players fit",
+        "perfectFit": "+8 offensive efficiency",
+        "goodFit": "+4 offensive efficiency",
+        "poorFit": "-6 offensive efficiency"
+      },
+
+      "playTypes": {
+        "primary": ["quick_slants", "bubble_screens", "zone_read", "inside_zone", "mesh_concepts"],
+        "secondary": ["verticals", "post_routes", "draw_plays"]
+      },
+
+      "counterStrategies": {
+        "beatenBy": ["aggressive_man_press", "4-man_rush_coverage"],
+        "struggles_against": "Physical corners who jam receivers"
+      },
+
+      "famousPrograms": ["Lincoln Riley's Oklahoma", "Art Briles Baylor", "Chip Kelly Oregon"]
+    },
+
+    "air_raid": {
+      "id": "air_raid",
+      "name": "Air Raid",
+      "description": "Pass-first, 4 WR sets, mesh/shallow cross concepts, minimal running game",
+      "difficulty": "high",
+      "popularity": "medium",
+
+      "formation": "10 personnel (4 WR, 1 RB)",
+      "tempo": "very_fast",
+      "runPassRatio": {"run": 25, "pass": 75},
+
+      "keyPositions": ["QB", "WR", "SLOT"],
+      "lessImportant": ["RB", "TE", "FB"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["throwAccShort", "throwAccMed", "throwAccDeep", "decisionMaking"],
+          "important": ["poise", "anticipation"],
+          "preferred": "Pure pocket passer, doesn't need to run",
+          "minAccuracy": 82,
+          "note": "The QB makes or breaks Air Raid"
+        },
+        "WR": {
+          "critical": ["routeRunning", "catching", "separation"],
+          "important": ["speed", "hands"],
+          "minReceivers": 5,
+          "note": "Need depth - 4 starters plus rotation"
+        },
+        "RB": {
+          "critical": ["catching", "passBlock"],
+          "preferred": "Pass-catching back, blocking ability matters more than rushing",
+          "note": "Won't get many carries"
+        },
+        "OL": {
+          "critical": ["passBlock", "passBlock", "passBlock"],
+          "note": "All that matters is pass protection"
+        }
+      },
+
+      "playTypes": {
+        "primary": ["mesh", "shallow_cross", "4_verticals", "stick_concept", "Y-cross"],
+        "secondary": ["screens", "draws"]
+      },
+
+      "risks": {
+        "description": "High variance offense",
+        "turnovers": "+15% INT risk",
+        "weatherDependent": "Struggles in rain/wind"
+      },
+
+      "famousPrograms": ["Mike Leach Washington State", "Hal Mumme Kentucky"]
+    },
+
+    "pro_style": {
+      "id": "pro_style",
+      "name": "Pro Style",
+      "description": "Balanced offense with under-center work, play action, 2 TE sets",
+      "difficulty": "high",
+      "popularity": "medium",
+
+      "formation": "21, 12, 22 personnel (multiple)",
+      "tempo": "medium",
+      "runPassRatio": {"run": 50, "pass": 50},
+
+      "keyPositions": ["QB", "TE", "OL"],
+      "lessImportant": ["SLOT"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["throwAccMed", "playAction", "presnap_reads"],
+          "important": ["pocket_presence", "arm_strength"],
+          "preferred": "Smart QB who can execute play action and audible",
+          "minFootballIQ": 80
+        },
+        "TE": {
+          "critical": ["blocking", "catching"],
+          "important": ["size", "strength"],
+          "preferred": "True Y-TE who can block DEs and catch",
+          "minWeight": 230
+        },
+        "RB": {
+          "critical": ["vision", "patience", "power"],
+          "important": ["pass_protection"],
+          "preferred": "Between-the-tackles runner"
+        },
+        "OL": {
+          "critical": ["runBlock", "passBlock", "size"],
+          "preferred": "Big, fundamentally sound linemen",
+          "idealWeight": {"min": 280, "max": 330}
+        }
+      },
+
+      "playTypes": {
+        "primary": ["play_action", "power_run", "counter", "deep_posts", "TE_seams"],
+        "secondary": ["screens", "draws", "bootlegs"]
+      },
+
+      "famousPrograms": ["Bill Walsh 49ers style", "Jon Gruden offenses"]
+    },
+
+    "power_run": {
+      "id": "power_run",
+      "name": "Power Run",
+      "description": "Smashmouth football. Fullback lead, pulling guards, physical identity",
+      "difficulty": "medium",
+      "popularity": "medium",
+
+      "formation": "21, 22 personnel (2 backs)",
+      "tempo": "slow_deliberate",
+      "runPassRatio": {"run": 65, "pass": 35},
+
+      "keyPositions": ["OL", "FB", "RB"],
+      "lessImportant": ["WR", "SLOT"],
+
+      "idealAttributes": {
+        "OL": {
+          "critical": ["runBlock", "strength", "drive_blocking"],
+          "important": ["pulling", "pancakes"],
+          "preferred": "BIG, nasty linemen who want to maul",
+          "minWeight": 290,
+          "idealWeight": {"min": 300, "max": 350},
+          "strengthMin": 85
+        },
+        "FB": {
+          "critical": ["blocking", "toughness"],
+          "important": ["short_yardage"],
+          "preferred": "Lead blocker who loves contact",
+          "essential": true
+        },
+        "RB": {
+          "critical": ["power", "breakTackle", "vision"],
+          "important": ["patience"],
+          "preferred": "Downhill runner, 210+ lbs",
+          "minWeight": 205
+        },
+        "TE": {
+          "critical": ["blocking"],
+          "important": ["size"],
+          "preferred": "Extra tackle, doesn't need to catch much"
+        },
+        "QB": {
+          "critical": ["handoff_execution", "play_action"],
+          "note": "Doesn't need to throw much, but must sell play action"
+        }
+      },
+
+      "developmentFocus": {
+        "strength_training": "+25% XP to strength",
+        "runBlock": "+20% XP to run blocking",
+        "conditioning": "Must be able to sustain physicality 4 quarters"
+      },
+
+      "playTypes": {
+        "primary": ["power", "counter", "iso", "lead_draw", "goal_line_dive"],
+        "secondary": ["play_action_deep", "bootleg"]
+      },
+
+      "timeOfPossession": "Control clock, 35+ minutes average",
+
+      "famousPrograms": ["Wisconsin", "Stanford under Harbaugh", "old-school Big Ten"]
+    },
+
+    "wing_t": {
+      "id": "wing_t",
+      "name": "Wing-T",
+      "description": "Misdirection, pulling linemen, unbalanced sets. Old school but effective at HS level",
+      "difficulty": "high",
+      "popularity": "low",
+
+      "formation": "Wing-T base, unbalanced, motion",
+      "tempo": "slow_deliberate",
+      "runPassRatio": {"run": 75, "pass": 25},
+
+      "keyPositions": ["FB", "WB", "OL"],
+      "lessImportant": ["WR", "TE"],
+
+      "idealAttributes": {
+        "FB": {
+          "critical": ["speed", "vision", "toughness"],
+          "important": ["catching", "blocking"],
+          "preferred": "Versatile player - runs, blocks, catches",
+          "essential": true
+        },
+        "WB": {
+          "critical": ["speed", "agility", "ballSecurity"],
+          "important": ["blocking"],
+          "preferred": "Wingback/jet sweep player"
+        },
+        "OL": {
+          "critical": ["pulling", "agility", "blocking"],
+          "important": ["football_iq"],
+          "preferred": "Athletic linemen who can pull and trap",
+          "note": "Technique matters more than size"
+        },
+        "QB": {
+          "critical": ["ballHandling", "fakes"],
+          "important": ["vision"],
+          "preferred": "Expert ball faker, deceptive"
+        }
+      },
+
+      "complexity": {
+        "learning_curve": "steep",
+        "mistakeRisk": "High fumble rate if execution is poor",
+        "masterBonus": "+12 efficiency when fully installed (3+ years)"
+      },
+
+      "playTypes": {
+        "primary": ["buck_sweep", "trap", "counter_criss_cross", "waggle", "jet_sweep"],
+        "secondary": ["play_action_boot", "wheel_routes"]
+      },
+
+      "famousPrograms": ["Delaware (originated)", "small school dynasties"]
+    },
+
+    "flexbone_option": {
+      "id": "flexbone_option",
+      "name": "Flexbone/Triple Option",
+      "description": "Military academy style. QB reads, pitch decisions, disciplined execution",
+      "difficulty": "very_high",
+      "popularity": "low",
+
+      "formation": "Flexbone (FB + 2 slot backs)",
+      "tempo": "rhythmic",
+      "runPassRatio": {"run": 80, "pass": 20},
+
+      "keyPositions": ["QB", "FB", "SLOTBACK", "OL"],
+      "lessImportant": ["WR", "TE"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["decision_making", "speed", "toughness", "ballHandling"],
+          "important": ["vision", "fearlessness"],
+          "preferred": "Quick-thinking athlete who can take hits",
+          "minSpeed": 78,
+          "minDecision": 82,
+          "note": "The QB will get hit. A lot."
+        },
+        "FB": {
+          "critical": ["power", "ball_security", "toughness"],
+          "important": ["short_area_burst"],
+          "preferred": "Hammer who dives into line 15+ times/game"
+        },
+        "SLOTBACK": {
+          "critical": ["speed", "pitchCatching", "perimeter_running"],
+          "important": ["blocking"],
+          "preferred": "Fast, reliable pitch players",
+          "note": "Need TWO good ones"
+        },
+        "OL": {
+          "critical": ["cutBlocking", "technique", "agility"],
+          "important": ["toughness"],
+          "preferred": "Don't need massive linemen - need technicians",
+          "idealWeight": {"min": 250, "max": 290},
+          "note": "Zone blocking, cut blocks, angle blocks"
+        }
+      },
+
+      "complexity": {
+        "installation_time": "2-3 years to fully execute",
+        "coachingRequirement": "Need coach with option experience",
+        "penalty_if_new": "-20% efficiency in year 1"
+      },
+
+      "playTypes": {
+        "primary": ["inside_veer", "outside_veer", "midline", "speed_option", "rocket_toss"],
+        "secondary": ["play_action_bomb", "sprint_out"]
+      },
+
+      "famousPrograms": ["Navy", "Army", "Georgia Tech (Paul Johnson)"]
+    },
+
+    "pistol": {
+      "id": "pistol",
+      "name": "Pistol Offense",
+      "description": "QB 4 yards deep, RB directly behind. Best of shotgun and under-center",
+      "difficulty": "medium",
+      "popularity": "medium",
+
+      "formation": "Pistol (QB 4yds, RB 3yds behind)",
+      "tempo": "medium_fast",
+      "runPassRatio": {"run": 50, "pass": 50},
+
+      "keyPositions": ["QB", "RB"],
+      "lessImportant": ["FB"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["speed", "throwOnRun", "vision", "decisionMaking"],
+          "important": ["arm_strength", "rushing"],
+          "preferred": "True dual-threat who can kill you running or throwing",
+          "minSpeed": 78,
+          "minAccuracy": 75
+        },
+        "RB": {
+          "critical": ["vision", "speed", "versatility"],
+          "important": ["catching"],
+          "preferred": "Explosive back who can hit hole fast"
+        },
+        "OL": {
+          "critical": ["zone_blocking", "athleticism"],
+          "preferred": "Mobile linemen for zone scheme"
+        }
+      },
+
+      "playTypes": {
+        "primary": ["zone_read", "power_read", "RPO", "play_action"],
+        "secondary": ["QB_draw", "boot_pass"]
+      },
+
+      "famousPrograms": ["Nevada (Chris Ault)", "Kansas State"]
+    },
+
+    "spread_option": {
+      "id": "spread_option",
+      "name": "Spread Option (RPO Heavy)",
+      "description": "Modern spread with heavy RPO usage. QB reads post-snap and decides run/pass",
+      "difficulty": "high",
+      "popularity": "high",
+
+      "formation": "10, 11 personnel, shotgun",
+      "tempo": "fast",
+      "runPassRatio": {"run": 45, "pass": 55},
+
+      "keyPositions": ["QB", "WR", "RB"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["decision_making", "throwOnRun", "speed", "vision"],
+          "important": ["arm_strength"],
+          "preferred": "Elite decision-maker who can throw on run",
+          "minDecision": 80,
+          "minSpeed": 76
+        },
+        "WR": {
+          "critical": ["blocking", "catching", "routeRunning"],
+          "important": ["speed"],
+          "note": "WRs MUST block on run plays - critical"
+        },
+        "RB": {
+          "critical": ["explosion", "zone_running"],
+          "preferred": "Quick-hitting backs"
+        },
+        "OL": {
+          "critical": ["zone_blocking", "combo_blocks"],
+          "important": ["athleticism"]
+        }
+      },
+
+      "playTypes": {
+        "primary": ["inside_zone_RPO", "bubble_RPO", "glance_RPO", "power_read"],
+        "secondary": ["QB_counter", "screens"]
+      },
+
+      "famousPrograms": ["Baylor under Rhule", "Oklahoma"]
+    },
+
+    "west_coast": {
+      "id": "west_coast",
+      "name": "West Coast Offense",
+      "description": "Short passing game as running game. Timing routes, YAC-focused",
+      "difficulty": "high",
+      "popularity": "low_medium",
+
+      "formation": "Pro-style with more spread elements",
+      "tempo": "medium",
+      "runPassRatio": {"run": 42, "pass": 58},
+
+      "keyPositions": ["QB", "RB", "TE", "SLOT"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["throwAccShort", "timing", "decision_making", "footwork"],
+          "important": ["anticipation"],
+          "preferred": "Timing-based passer, quick release",
+          "minShortAcc": 85
+        },
+        "RB": {
+          "critical": ["catching", "route_running", "YAC"],
+          "important": ["pass_protection"],
+          "preferred": "Dual-threat back who catches 50+ passes"
+        },
+        "TE": {
+          "critical": ["catching", "route_running"],
+          "important": ["YAC", "blocking"],
+          "preferred": "Move TE who wins in middle of field"
+        },
+        "WR": {
+          "critical": ["route_running", "YAC", "catching"],
+          "important": ["precise routes"],
+          "preferred": "Possession receivers over deep threats"
+        }
+      },
+
+      "playTypes": {
+        "primary": ["slant", "out_routes", "crossing_routes", "check_down", "swing_pass"],
+        "secondary": ["deep_shots", "play_action"]
+      },
+
+      "famousPrograms": ["Bill Walsh 49ers", "Mike Holmgren Packers"]
+    },
+
+    "smashmouth": {
+      "id": "smashmouth",
+      "name": "Smashmouth/Grind",
+      "description": "Pure power. Run between the tackles until they quit. Break their will.",
+      "difficulty": "low",
+      "popularity": "low_medium",
+
+      "formation": "22, 21 heavy personnel",
+      "tempo": "slow",
+      "runPassRatio": {"run": 72, "pass": 28},
+
+      "keyPositions": ["OL", "FB", "RB"],
+      "lessImportant": ["WR", "SLOT"],
+
+      "idealAttributes": {
+        "OL": {
+          "critical": ["strength", "runBlock", "nastiness"],
+          "important": ["size"],
+          "preferred": "Maulers. 300+ lbs. Mean.",
+          "minWeight": 300,
+          "minStrength": 88
+        },
+        "FB": {
+          "critical": ["blocking", "toughness"],
+          "essential": true,
+          "minWeight": 240
+        },
+        "RB": {
+          "critical": ["power", "breakTackle", "vision"],
+          "preferred": "Bruiser back, 215+ lbs",
+          "minWeight": 215,
+          "minPower": 82
+        },
+        "TE": {
+          "critical": ["blocking"],
+          "note": "Extra lineman"
+        },
+        "QB": {
+          "critical": ["game_management"],
+          "note": "Don't turn it over. Hand off. Occasional play action."
+        }
+      },
+
+      "identity": {
+        "description": "We are tougher than you. We will wear you down.",
+        "TOP_target": "38+ minutes",
+        "rushing_attempts": "45+ per game"
+      },
+
+      "famousPrograms": ["1990s Nebraska", "early 2000s Miami"]
+    },
+
+    "run_and_shoot": {
+      "id": "run_and_shoot",
+      "name": "Run and Shoot",
+      "description": "4 WR, no huddle, route adjustments based on coverage reads",
+      "difficulty": "very_high",
+      "popularity": "rare",
+
+      "formation": "10 personnel (4 WR)",
+      "tempo": "very_fast",
+      "runPassRatio": {"run": 30, "pass": 70},
+
+      "keyPositions": ["QB", "WR"],
+      "lessImportant": ["TE", "FB"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["decision_making", "presnap_reads", "throwAccShort", "throwAccMed"],
+          "important": ["poise"],
+          "minIQ": 85,
+          "note": "Must read coverages and adjust instantly"
+        },
+        "WR": {
+          "critical": ["routeRunning", "football_IQ", "speed"],
+          "important": ["option_routes"],
+          "minIQ": 80,
+          "note": "ALL 4 WRs must read coverage and adjust routes"
+        }
+      },
+
+      "complexity": {
+        "QB_WR_chemistry": "Critical - must be on same page",
+        "installation_time": "Long",
+        "mistakeRisk": "High if miscommunication"
+      },
+
+      "famousPrograms": ["Houston Cougars (June Jones)", "Detroit Lions (Mouse Davis)"]
+    },
+
+    "veer": {
+      "id": "veer",
+      "name": "Veer/Split Back",
+      "description": "Classic split-back veer. Two RBs, option principles, I-formation looks",
+      "difficulty": "medium",
+      "popularity": "low",
+
+      "formation": "Split backs, I-formation",
+      "tempo": "slow_medium",
+      "runPassRatio": {"run": 68, "pass": 32},
+
+      "keyPositions": ["QB", "RB", "FB", "OL"],
+
+      "idealAttributes": {
+        "QB": {
+          "critical": ["decision_making", "option_reads", "toughness"],
+          "important": ["speed"],
+          "preferred": "Option QB who can take hits"
+        },
+        "RB": {
+          "critical": ["speed", "vision"],
+          "preferred": "Need TWO quality backs",
+          "note": "Both backs get 10-15 carries"
+        },
+        "OL": {
+          "critical": ["zone_blocking", "technique"],
+          "important": ["pulling"]
+        }
+      },
+
+      "famousPrograms": ["Traditional high school football", "1970s college"]
+    }
+  },
+
+  "defensiveSchemes": {
+    "description": "7 defensive schemes with distinct player requirements (5 base + 2 sub-packages)",
+
+    "four_three": {
+      "id": "4-3",
+      "name": "4-3 Defense",
+      "description": "Traditional 4 down linemen, 3 linebackers. Gap control, balanced",
+      "difficulty": "medium",
+      "popularity": "high",
+
+      "personnel": {
+        "DL": 4,
+        "LB": 3,
+        "DB": 4,
+        "positions": ["DE", "DT", "DT", "DE", "WILL", "MIKE", "SAM", "CB", "CB", "FS", "SS"]
+      },
+
+      "keyPositions": ["DE", "MIKE"],
+      "lessImportant": ["NT"],
+
+      "idealAttributes": {
+        "DE": {
+          "critical": ["speed", "passRush", "length"],
+          "important": ["strength", "bend"],
+          "preferred": "Pass rushing specialists",
+          "minSpeed": 78,
+          "minHeight": "6-2"
+        },
+        "DT": {
+          "critical": ["strength", "anchor", "gap_control"],
+          "important": ["penetration"],
+          "preferred": "Space eaters who command double teams",
+          "minWeight": 275
+        },
+        "MIKE": {
+          "critical": ["tackling", "instincts", "range"],
+          "important": ["coverage"],
+          "preferred": "Sideline-to-sideline player, leader",
+          "note": "QB of the defense"
+        },
+        "WILL": {
+          "critical": ["speed", "coverage", "tackling"],
+          "preferred": "Fast, coverage-capable LB"
+        },
+        "SAM": {
+          "critical": ["strength", "run_support"],
+          "important": ["blitz_ability"],
+          "preferred": "Physical edge setter"
+        },
+        "CB": {
+          "critical": ["speed", "coverage", "ball_skills"],
+          "important": ["press_technique"],
+          "minSpeed": 82
+        },
+        "FS": {
+          "critical": ["range", "ball_skills", "instincts"],
+          "preferred": "Center fielder, last line"
+        },
+        "SS": {
+          "critical": ["tackling", "run_support"],
+          "important": ["coverage"],
+          "preferred": "Hybrid safety who can play box"
+        }
+      },
+
+      "strengths": ["balanced", "versatile", "good_against_run"],
+      "weaknesses": ["can_be_spread_out", "limited_blitz_packages"],
+
+      "famousPrograms": ["Traditional defense", "most NFL teams"]
+    },
+
+    "three_four": {
+      "id": "3-4",
+      "name": "3-4 Defense",
+      "description": "3 down linemen, 4 linebackers. Disguises, versatile blitzing",
+      "difficulty": "high",
+      "popularity": "high",
+
+      "personnel": {
+        "DL": 3,
+        "LB": 4,
+        "DB": 4,
+        "positions": ["DE", "NT", "DE", "OLB", "ILB", "ILB", "OLB", "CB", "CB", "FS", "SS"]
+      },
+
+      "keyPositions": ["NT", "OLB"],
+      "lessImportant": ["FS"],
+
+      "idealAttributes": {
+        "NT": {
+          "critical": ["size", "strength", "anchor"],
+          "important": ["two_gap_ability"],
+          "preferred": "Massive run stuffer, 320+ lbs",
+          "minWeight": 310,
+          "minStrength": 88,
+          "note": "THE key player. Must control 2 gaps."
+        },
+        "DE": {
+          "critical": ["length", "strength"],
+          "important": ["pass_rush"],
+          "preferred": "5-technique players, 270-290 lbs"
+        },
+        "OLB": {
+          "critical": ["speed", "pass_rush", "bend"],
+          "important": ["coverage"],
+          "preferred": "Edge rushers who can drop into coverage",
+          "minSpeed": 80,
+          "note": "Need TWO quality OLBs for this to work"
+        },
+        "ILB": {
+          "critical": ["tackling", "instincts", "range"],
+          "important": ["coverage"],
+          "preferred": "Sideline-to-sideline run stuffers"
+        },
+        "CB": {
+          "critical": ["man_coverage", "length"],
+          "important": ["press"],
+          "note": "Often play more man in 3-4"
+        }
+      },
+
+      "blitzPackages": {
+        "variety": "high",
+        "zone_blitz": true,
+        "delayed_blitz": true
+      },
+
+      "strengths": ["disguise", "pressure_versatility", "confuses_hs_qbs"],
+      "weaknesses": ["requires_elite_NT", "vulnerable_to_zone_running"],
+
+      "famousPrograms": ["Wade Phillips defenses", "Dick LeBeau Steelers"]
+    },
+
+    "four_two_five": {
+      "id": "4-2-5",
+      "name": "4-2-5 Defense",
+      "description": "4 DL, 2 LB, 5 DB. Modern anti-spread defense with nickel as base",
+      "difficulty": "medium",
+      "popularity": "very_high",
+
+      "personnel": {
+        "DL": 4,
+        "LB": 2,
+        "DB": 5,
+        "positions": ["DE", "DT", "DT", "DE", "MIKE", "WILL", "CB", "CB", "NB", "FS", "SS"]
+      },
+
+      "keyPositions": ["NB", "DE", "MIKE"],
+      "lessImportant": ["DT"],
+
+      "idealAttributes": {
+        "NB": {
+          "critical": ["coverage", "tackling", "speed", "versatility"],
+          "important": ["blitz_ability"],
+          "preferred": "Hybrid player - covers slot, plays run, blitzes",
+          "minSpeed": 80,
+          "minCoverage": 78,
+          "note": "This position MAKES the 4-2-5 work"
+        },
+        "MIKE": {
+          "critical": ["tackling", "coverage", "range"],
+          "important": ["instincts"],
+          "preferred": "Athletic LB who can cover RBs and TEs",
+          "minCoverage": 72
+        },
+        "WILL": {
+          "critical": ["speed", "coverage"],
+          "preferred": "Almost a safety playing LB"
+        },
+        "DE": {
+          "critical": ["pass_rush", "speed"],
+          "important": ["run_stop"],
+          "preferred": "Quick, attacking DEs"
+        },
+        "SS": {
+          "critical": ["tackling", "run_support", "coverage"],
+          "preferred": "Box safety who can cover TEs"
+        }
+      },
+
+      "designedFor": "Defending spread offenses with extra DBs",
+
+      "strengths": ["matchup_spread", "speed", "coverage"],
+      "weaknesses": ["physical_run_games", "power_teams", "fullback_leads"],
+
+      "famousPrograms": ["TCU Gary Patterson", "Michigan State"]
+    },
+
+    "three_three_five": {
+      "id": "3-3-5",
+      "name": "3-3-5 Defense",
+      "description": "3 DL, 3 LB, 5 DB. Maximum speed and coverage, aggressive blitzing",
+      "difficulty": "high",
+      "popularity": "medium",
+
+      "personnel": {
+        "DL": 3,
+        "LB": 3,
+        "DB": 5,
+        "positions": ["DE", "NT", "DE", "OLB", "MIKE", "OLB", "CB", "CB", "NB", "FS", "SS"]
+      },
+
+      "keyPositions": ["NB", "NT", "OLB"],
+
+      "idealAttributes": {
+        "NT": {
+          "critical": ["size", "strength"],
+          "important": ["quickness"],
+          "preferred": "Anchor in the middle",
+          "minWeight": 290
+        },
+        "OLB": {
+          "critical": ["speed", "pass_rush", "coverage"],
+          "important": ["versatility"],
+          "preferred": "Hybrid DE/LBs",
+          "minSpeed": 80
+        },
+        "MIKE": {
+          "critical": ["tackling", "instincts"],
+          "important": ["coverage"],
+          "preferred": "Run-and-hit player"
+        },
+        "NB": {
+          "critical": ["coverage", "tackling", "speed"],
+          "note": "Two NB types often used"
+        },
+        "SS": {
+          "critical": ["physicality", "run_support"],
+          "preferred": "Comes down as 8th man in box"
+        }
+      },
+
+      "blitzPackages": {
+        "variety": "very_high",
+        "multiple_looks": true,
+        "simulated_pressure": true
+      },
+
+      "strengths": ["speed", "confusion", "pass_defense"],
+      "weaknesses": ["power_running", "physical_teams", "exposed_vs_12_personnel"],
+
+      "famousPrograms": ["West Virginia", "Arizona"]
+    },
+
+    "aggressive_man": {
+      "id": "aggressive_man",
+      "name": "Aggressive Man Press",
+      "description": "Press coverage, single-high safety, aggressive run fits. Boom or bust.",
+      "difficulty": "very_high",
+      "popularity": "low_medium",
+
+      "personnel": {
+        "varies": true,
+        "key": "DBs play press man coverage across the board"
+      },
+
+      "keyPositions": ["CB", "SS"],
+
+      "idealAttributes": {
+        "CB": {
+          "critical": ["press_technique", "speed", "length", "man_coverage"],
+          "important": ["recovery_speed", "ball_skills"],
+          "preferred": "Long corners who can jam and run",
+          "minSpeed": 84,
+          "minHeight": "5-11",
+          "minPress": 80,
+          "note": "CANNOT run this without elite CBs"
+        },
+        "SS": {
+          "critical": ["tackling", "run_support", "physicality"],
+          "preferred": "Enforcer who plays like extra LB"
+        },
+        "FS": {
+          "critical": ["range", "ball_skills", "speed"],
+          "preferred": "Elite center fielder to help CBs",
+          "minRange": 82
+        },
+        "DE": {
+          "critical": ["pass_rush"],
+          "note": "Must get pressure with 4"
+        }
+      },
+
+      "philosophy": {
+        "description": "We will take your best player and deny them the ball",
+        "risk": "Get beat deep, give up TDs",
+        "reward": "Shut down passing game completely"
+      },
+
+      "strengths": ["disrupts_timing", "eliminates_WR1", "forces_mistakes"],
+      "weaknesses": ["deep_balls", "quick_QBs", "broken_plays"],
+
+      "famousPrograms": ["LSU under Les Miles", "Deion Sanders secondaries"]
+    },
+
+    "nickel": {
+      "id": "nickel",
+      "name": "Nickel Defense",
+      "description": "5 DBs, 2 LBs, 4 DL. The modern sub-package that's become a base for many teams.",
+      "difficulty": "medium",
+      "popularity": "very_high",
+
+      "personnel": {
+        "DL": 4,
+        "LB": 2,
+        "DB": 5,
+        "positions": ["DE", "DT", "DT", "DE", "MIKE", "WILL", "CB", "CB", "NB", "FS", "SS"]
+      },
+
+      "keyPositions": ["NB", "CB", "DE"],
+      "lessImportant": ["DT"],
+
+      "whenToUse": {
+        "situation": "3+ WR sets, obvious passing downs, spread formations",
+        "frequency": "60-70% of snaps against modern offenses",
+        "note": "Many teams now use Nickel as their BASE defense"
+      },
+
+      "idealAttributes": {
+        "NB": {
+          "critical": ["coverage", "speed", "tackling", "slot_coverage"],
+          "important": ["blitz_ability", "zone_recognition"],
+          "preferred": "Hybrid CB/S who can match slot receivers",
+          "minSpeed": 82,
+          "minCoverage": 80,
+          "note": "The nickel back is THE key position. Must cover quick slots AND tackle in run game."
+        },
+        "CB": {
+          "critical": ["man_coverage", "speed", "ball_skills"],
+          "important": ["press_technique"],
+          "preferred": "Corners who can play island",
+          "minSpeed": 83
+        },
+        "MIKE": {
+          "critical": ["coverage", "tackling", "instincts"],
+          "important": ["range"],
+          "preferred": "Athletic LB who can cover TEs and RBs",
+          "minCoverage": 70,
+          "note": "With only 2 LBs, MIKE must be sideline-to-sideline"
+        },
+        "WILL": {
+          "critical": ["speed", "coverage", "blitz"],
+          "preferred": "Pass-rushing LB or coverage specialist"
+        },
+        "DE": {
+          "critical": ["pass_rush", "speed"],
+          "important": ["contain"],
+          "preferred": "Get-after-the-QB types",
+          "note": "4-man rush must generate pressure"
+        },
+        "SS": {
+          "critical": ["run_support", "coverage", "tackling"],
+          "preferred": "Versatile safety who can play in box or deep"
+        },
+        "FS": {
+          "critical": ["range", "ball_skills", "deep_coverage"],
+          "preferred": "Center fielder, last line of defense"
+        }
+      },
+
+      "variations": {
+        "nickel_strong": "SS plays down near LOS as extra run defender",
+        "nickel_weak": "FS plays single-high, CBs in man",
+        "nickel_blitz": "Bring NB or S as 5th rusher"
+      },
+
+      "strengths": ["matchup_3WR_sets", "coverage", "pass_rush_lanes", "flexibility"],
+      "weaknesses": ["power_run_game", "12_personnel", "fullback", "goal_line"],
+
+      "transitionFrom": {
+        "base_4-3": "Remove SAM LB, add nickel back",
+        "base_3-4": "Remove ILB, add nickel back"
+      },
+
+      "famousPrograms": ["Every modern defense", "Nick Saban Alabama", "NFL standard"]
+    },
+
+    "dime": {
+      "id": "dime",
+      "name": "Dime Defense",
+      "description": "6 DBs, 1 LB, 4 DL. Maximum pass coverage for obvious passing situations.",
+      "difficulty": "medium",
+      "popularity": "medium",
+
+      "personnel": {
+        "DL": 4,
+        "LB": 1,
+        "DB": 6,
+        "positions": ["DE", "DT", "DT", "DE", "MIKE", "CB", "CB", "NB", "DB", "FS", "SS"]
+      },
+
+      "keyPositions": ["NB", "DB6", "CB"],
+      "lessImportant": ["DT"],
+
+      "whenToUse": {
+        "situation": "4 WR sets, late-game passing situations, 3rd and long, Hail Mary defense",
+        "frequency": "10-20% of snaps, situational package",
+        "warning": "DO NOT use against run-heavy teams or in short yardage"
+      },
+
+      "idealAttributes": {
+        "NB": {
+          "critical": ["coverage", "speed", "slot_coverage"],
+          "important": ["tackling"],
+          "minSpeed": 82,
+          "minCoverage": 80
+        },
+        "DB6": {
+          "critical": ["coverage", "speed", "ball_skills"],
+          "important": ["versatility"],
+          "preferred": "6th DB - can be safety, corner, or hybrid",
+          "minSpeed": 80,
+          "note": "This extra DB matches 4th receiver or doubles someone"
+        },
+        "CB": {
+          "critical": ["man_coverage", "speed"],
+          "important": ["recovery_speed"],
+          "minSpeed": 84,
+          "note": "Corners on islands with no LB help underneath"
+        },
+        "MIKE": {
+          "critical": ["coverage", "speed", "instincts"],
+          "important": ["tackling"],
+          "preferred": "Your BEST coverage LB - only one out there",
+          "minCoverage": 75,
+          "minSpeed": 78,
+          "note": "The lone LB must cover RB, spy QB, AND fill run lanes"
+        },
+        "DE": {
+          "critical": ["pass_rush", "speed", "bend"],
+          "important": ["motor"],
+          "preferred": "Best pass rushers only",
+          "note": "MUST get pressure with 4 - no blitzing with 6 DBs"
+        },
+        "FS": {
+          "critical": ["range", "deep_coverage", "ball_skills"],
+          "preferred": "True center fielder"
+        },
+        "SS": {
+          "critical": ["coverage", "versatility"],
+          "important": ["tackling"],
+          "note": "More coverage-oriented in dime than normal"
+        }
+      },
+
+      "variations": {
+        "dime_cover_4": "Quarters coverage, 4 deep defenders",
+        "dime_cover_2": "2 deep safeties, heavy underneath",
+        "prevent": "Deep shell, give up short, prevent TD"
+      },
+
+      "strengths": ["maximum_coverage", "deep_ball_defense", "late_game_protection"],
+      "weaknesses": ["any_run_play", "screens", "quick_passes", "athletic_QBs", "scramble"],
+
+      "risks": {
+        "run_game": "Only 5 in the box - will get gashed by any run",
+        "scramble": "QB can run for easy yards",
+        "mismatch": "If opponent adjusts to 12 personnel, you're in trouble"
+      },
+
+      "coachingDecision": {
+        "use_when": ["3rd and 15+", "2 minute drill", "Hail Mary", "obvious pass"],
+        "never_use_when": ["short_yardage", "goal_line", "against_run_teams", "early_downs"]
+      },
+
+      "famousPrograms": ["Situational package everywhere", "Prevent defense specialists"]
+    },
+
+    "quarter": {
+      "id": "quarter",
+      "name": "Quarter Defense (Prevent)",
+      "description": "7 DBs, 0 LBs, 4 DL. Absolute prevent - only for Hail Mary and end-of-half situations.",
+      "difficulty": "low",
+      "popularity": "low",
+
+      "personnel": {
+        "DL": 4,
+        "LB": 0,
+        "DB": 7,
+        "positions": ["DE", "DT", "DT", "DE", "CB", "CB", "NB", "DB", "DB", "FS", "SS"]
+      },
+
+      "keyPositions": ["all_DBs"],
+
+      "whenToUse": {
+        "situation": "ONLY Hail Mary defense, end of half/game with 10+ seconds",
+        "frequency": "1-2 plays per game MAX",
+        "warning": "Using this at any other time is coaching malpractice"
+      },
+
+      "idealAttributes": {
+        "all_DBs": {
+          "critical": ["deep_coverage", "ball_skills", "jumping"],
+          "important": ["height"],
+          "preferred": "Get your tallest DBs on the field",
+          "note": "This is about batting down or intercepting the Hail Mary"
+        }
+      },
+
+      "strengths": ["hail_mary_defense", "prevent_big_play"],
+      "weaknesses": ["literally_everything_else"],
+
+      "famousPrograms": ["Every team has this for end of half"]
+    }
+  },
+
+  "schemeFit": {
+    "description": "How to calculate if a player fits a scheme",
+
+    "fitCalculation": {
+      "formula": "FitScore = Sum((PlayerAttribute - MinRequired) * AttributeWeight) / TotalWeight",
+      "scale": {"poor": 0, "below_average": 40, "average": 60, "good": 75, "excellent": 90, "perfect": 95}
+    },
+
+    "teamFitScore": {
+      "description": "Average fit of all starters for scheme",
+      "effects": {
+        "90+": {"label": "Perfect Fit", "bonus": "+10% efficiency, +5% development"},
+        "75-89": {"label": "Good Fit", "bonus": "+5% efficiency"},
+        "60-74": {"label": "Average Fit", "bonus": "None"},
+        "40-59": {"label": "Poor Fit", "penalty": "-8% efficiency"},
+        "below_40": {"label": "Terrible Fit", "penalty": "-15% efficiency, morale issues"}
+      }
+    },
+
+    "schemeTransition": {
+      "description": "What happens when you change schemes",
+      "year1": {"penalty": "-20% efficiency", "note": "Learning new system"},
+      "year2": {"penalty": "-8% efficiency", "note": "Still adjusting"},
+      "year3": {"bonus": "Full scheme mastery"}
+    }
+  },
+
+  "recruitingForScheme": {
+    "description": "How schemes affect recruiting priorities",
+
+    "talentAcquisition": {
+      "freshmanClass": "Evaluate incoming players for scheme fit during development",
+      "transfers": "Target players who fit scheme from other programs",
+      "feederPrograms": "Youth teams run similar scheme = better prepared freshmen"
+    },
+
+    "developmentPriority": {
+      "description": "Which attributes to develop based on scheme",
+      "example": {
+        "power_run": {
+          "OL": {"runBlock": 1.3, "strength": 1.4, "passBlock": 0.8},
+          "RB": {"power": 1.3, "breakTackle": 1.2, "speed": 0.9}
+        },
+        "air_raid": {
+          "WR": {"routeRunning": 1.3, "catching": 1.2, "blocking": 0.7},
+          "OL": {"passBlock": 1.4, "runBlock": 0.7}
+        }
+      }
+    },
+
+    "weightRoom": {
+      "description": "Different schemes = different strength programs",
+      "power_run": {
+        "focus": "Mass and strength",
+        "OL_target_weight": 310,
+        "emphasis": "squat, deadlift, power"
+      },
+      "spread": {
+        "focus": "Speed and agility",
+        "OL_target_weight": 280,
+        "emphasis": "explosiveness, conditioning, flexibility"
+      }
+    }
+  }
+}

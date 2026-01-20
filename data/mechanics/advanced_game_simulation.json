@@ -1,0 +1,579 @@
+{
+  "description": "Advanced Game Simulation - Detailed play-by-play mechanics and AI decision making",
+  "version": "1.0",
+
+  "gameModesDetailed": {
+    "instantSim": {
+      "description": "Generate result immediately",
+      "outputFormat": {
+        "finalScore": true,
+        "boxScore": true,
+        "keyPlays": false,
+        "fullPlayByPlay": false
+      },
+      "simulationDepth": "statistical model only"
+    },
+    "fastSim": {
+      "description": "Show key plays and scoring drives",
+      "outputFormat": {
+        "finalScore": true,
+        "boxScore": true,
+        "keyPlays": true,
+        "scoringDrives": true,
+        "turnovers": true,
+        "fullPlayByPlay": false
+      },
+      "simulationDepth": "drive-by-drive with key play generation"
+    },
+    "fullSim": {
+      "description": "Complete play-by-play simulation",
+      "outputFormat": {
+        "finalScore": true,
+        "boxScore": true,
+        "keyPlays": true,
+        "fullPlayByPlay": true,
+        "playerStats": true
+      },
+      "simulationDepth": "play-by-play"
+    },
+    "coachedGame": {
+      "description": "User calls plays, AI executes",
+      "outputFormat": "all",
+      "userControl": {
+        "playCalling": true,
+        "timeouts": true,
+        "challenges": false,
+        "substitutions": "optional"
+      }
+    }
+  },
+
+  "playCallingAI": {
+    "description": "How the AI decides what plays to call",
+
+    "situationalAwareness": {
+      "factors": [
+        {"factor": "down", "description": "1st, 2nd, 3rd, 4th down considerations"},
+        {"factor": "distance", "description": "Yards to first down"},
+        {"factor": "fieldPosition", "description": "Where on field"},
+        {"factor": "score", "description": "Current score differential"},
+        {"factor": "timeRemaining", "description": "Clock situation"},
+        {"factor": "timeouts", "description": "Timeouts available"},
+        {"factor": "personnel", "description": "Who's on the field"}
+      ]
+    },
+
+    "offensivePlaySelection": {
+      "tendencies": {
+        "firstDown": {
+          "run": 0.55,
+          "pass": 0.40,
+          "playAction": 0.05
+        },
+        "secondAndShort": {
+          "run": 0.60,
+          "pass": 0.35,
+          "playAction": 0.05
+        },
+        "secondAndLong": {
+          "run": 0.35,
+          "pass": 0.55,
+          "playAction": 0.10
+        },
+        "thirdAndShort": {
+          "run": 0.50,
+          "pass": 0.45,
+          "qbSneak": 0.05
+        },
+        "thirdAndMedium": {
+          "run": 0.20,
+          "pass": 0.75,
+          "screen": 0.05
+        },
+        "thirdAndLong": {
+          "run": 0.10,
+          "pass": 0.85,
+          "screen": 0.05
+        },
+        "fourthAndShort": {
+          "options": ["punt", "fieldGoal", "goForIt"],
+          "decisionFactors": ["fieldPosition", "score", "time"]
+        },
+        "goalLine": {
+          "run": 0.65,
+          "pass": 0.30,
+          "qbSneak": 0.05
+        },
+        "twoMinuteDrill": {
+          "run": 0.10,
+          "pass": 0.85,
+          "spike": 0.05
+        }
+      },
+
+      "schemeInfluence": {
+        "runHeavy": {"runModifier": 1.3, "passModifier": 0.7},
+        "passFirst": {"runModifier": 0.7, "passModifier": 1.3},
+        "balanced": {"runModifier": 1.0, "passModifier": 1.0},
+        "airRaid": {"runModifier": 0.5, "passModifier": 1.5}
+      }
+    },
+
+    "defensivePlaySelection": {
+      "tendencies": {
+        "baseDefense": {
+          "coverage": "cover3",
+          "blitzRate": 0.20
+        },
+        "passingDown": {
+          "coverage": "cover2 or man",
+          "blitzRate": 0.35
+        },
+        "runningDown": {
+          "coverage": "cover1",
+          "blitzRate": 0.15,
+          "boxCount": 8
+        },
+        "goalLine": {
+          "coverage": "goal line",
+          "blitzRate": 0.10
+        },
+        "prevent": {
+          "coverage": "cover4 or prevent",
+          "blitzRate": 0.05
+        }
+      },
+
+      "adjustments": {
+        "vsRunHeavy": "add extra defender to box",
+        "vsPassHeavy": "add extra DB",
+        "vsOption": "assign spy to QB"
+      }
+    }
+  },
+
+  "playExecutionEngine": {
+    "description": "How individual plays are resolved",
+
+    "runPlayExecution": {
+      "steps": [
+        {
+          "step": 1,
+          "name": "preSnap",
+          "calculations": [
+            "defensive alignment read",
+            "blocking scheme assignment",
+            "hot route adjustments"
+          ]
+        },
+        {
+          "step": 2,
+          "name": "snap",
+          "calculations": [
+            "offensive line vs defensive line matchups",
+            "blocking success rate"
+          ]
+        },
+        {
+          "step": 3,
+          "name": "handoff",
+          "calculations": [
+            "handoff execution (fumble risk)",
+            "mesh point timing"
+          ]
+        },
+        {
+          "step": 4,
+          "name": "runExecution",
+          "calculations": [
+            "hole identification",
+            "runner vision",
+            "secondary blocking",
+            "tackle attempts"
+          ]
+        },
+        {
+          "step": 5,
+          "name": "result",
+          "outputs": ["yards gained", "tackler", "fumble check"]
+        }
+      ],
+
+      "runOutcomes": {
+        "calculation": "blockerRating vs defenderRating + runnerVision + schemeBonus",
+        "distribution": {
+          "tackledForLoss": {"range": [-5, -1], "condition": "blocking failure"},
+          "noGain": {"range": [0, 1], "condition": "minimal blocking"},
+          "shortGain": {"range": [2, 4], "condition": "average blocking"},
+          "firstDownGain": {"range": [5, 9], "condition": "good blocking"},
+          "bigGain": {"range": [10, 25], "condition": "broken tackle or missed assignment"},
+          "explosive": {"range": [26, 99], "condition": "breakaway"}
+        }
+      }
+    },
+
+    "passPlayExecution": {
+      "steps": [
+        {
+          "step": 1,
+          "name": "preSnap",
+          "calculations": [
+            "coverage identification",
+            "protection adjustments",
+            "hot route activation"
+          ]
+        },
+        {
+          "step": 2,
+          "name": "snap",
+          "calculations": [
+            "pass rush vs protection",
+            "coverage deployment"
+          ]
+        },
+        {
+          "step": 3,
+          "name": "dropback",
+          "calculations": [
+            "pocket integrity",
+            "pressure level",
+            "route development"
+          ]
+        },
+        {
+          "step": 4,
+          "name": "read",
+          "calculations": [
+            "coverage read accuracy",
+            "open receiver identification",
+            "QB decision making"
+          ]
+        },
+        {
+          "step": 5,
+          "name": "throw",
+          "calculations": [
+            "accuracy",
+            "arm strength",
+            "throw timing",
+            "defensive closing"
+          ]
+        },
+        {
+          "step": 6,
+          "name": "catch",
+          "calculations": [
+            "catch probability",
+            "contested catch rating",
+            "drop chance"
+          ]
+        },
+        {
+          "step": 7,
+          "name": "yac",
+          "calculations": [
+            "yards after catch",
+            "tackle attempts"
+          ]
+        }
+      ],
+
+      "passOutcomes": {
+        "sack": {
+          "condition": "pressureTime < dropTime && escapeFails",
+          "yardLoss": {"min": -1, "max": -15}
+        },
+        "incomplete": {
+          "conditions": [
+            "inaccurate throw",
+            "good coverage",
+            "dropped pass",
+            "thrown away"
+          ]
+        },
+        "interception": {
+          "condition": "defenderPlayOnBall > throwerAccuracy + randomFactor",
+          "returnYards": "calculated separately"
+        },
+        "completion": {
+          "baseYards": "route depth",
+          "yacCalculation": "receiverYAC vs tacklerPursuit"
+        }
+      }
+    },
+
+    "specialTeamsExecution": {
+      "fieldGoal": {
+        "factors": [
+          {"factor": "kickerLegPower", "weight": 0.30},
+          {"factor": "kickerAccuracy", "weight": 0.40},
+          {"factor": "distance", "weight": 0.15},
+          {"factor": "weather", "weight": 0.10},
+          {"factor": "pressure", "weight": 0.05}
+        ],
+        "blockChance": {
+          "base": 0.02,
+          "modifiers": ["lineBlocking", "snapTiming", "holdPlacement"]
+        }
+      },
+      "punt": {
+        "outcomes": [
+          {"type": "normal", "distance": "40-50 yards"},
+          {"type": "touchback", "result": "ball at 25"},
+          {"type": "insideTwenty", "result": "fair catch or down"},
+          {"type": "blocked", "chance": 0.01},
+          {"type": "return", "calculateSeparately": true}
+        ]
+      },
+      "kickoff": {
+        "outcomes": [
+          {"type": "touchback", "result": "ball at 25"},
+          {"type": "return", "averageReturn": 22},
+          {"type": "onside", "successRate": 0.15},
+          {"type": "outOfBounds", "penalty": "ball at 40"}
+        ]
+      }
+    }
+  },
+
+  "playerMatchupSystem": {
+    "description": "How individual matchups are calculated",
+
+    "oneOnOneMatchups": {
+      "wrVsCB": {
+        "advantageCalculation": "(receiverRouteRunning + receiverSpeed) - (cbCoverage + cbSpeed)",
+        "outcomes": {
+          "wideOpen": {"threshold": 15, "catchBonus": 20},
+          "open": {"threshold": 5, "catchBonus": 10},
+          "contested": {"threshold": -5, "catchBonus": 0},
+          "covered": {"threshold": -15, "catchBonus": -10}
+        }
+      },
+      "olVsDl": {
+        "advantageCalculation": "(blockerStrength + blockerTechnique) - (defenderPower + defenderMoves)",
+        "outcomes": {
+          "dominantBlock": {"threshold": 10, "pocketTime": "+1.5s"},
+          "goodBlock": {"threshold": 0, "pocketTime": "+0.5s"},
+          "evenBlock": {"threshold": -5, "pocketTime": "0"},
+          "beatenBlock": {"threshold": -15, "pocketTime": "-1s"}
+        }
+      },
+      "rbVsLb": {
+        "passProtection": "rbPassBlock vs lbBlitz",
+        "openField": "rbSpeed + rbElusive vs lbTackle + lbSpeed"
+      }
+    },
+
+    "schemeMatchups": {
+      "description": "How offensive vs defensive schemes interact",
+      "examples": [
+        {"offense": "spread", "defense": "4-3", "advantage": "offense", "reason": "numbers in box"},
+        {"offense": "powerRun", "defense": "nickel", "advantage": "offense", "reason": "light box"},
+        {"offense": "airRaid", "defense": "cover2", "advantage": "defense", "reason": "zone helps deep"},
+        {"offense": "westCoast", "defense": "pressMan", "advantage": "varies", "reason": "timing dependent"}
+      ]
+    }
+  },
+
+  "injurySystem": {
+    "description": "In-game injury mechanics",
+
+    "injuryChances": {
+      "perPlay": 0.002,
+      "highImpactPlay": 0.005,
+      "fatiguedPlayer": 0.004,
+      "previousInjury": 0.006
+    },
+
+    "injurySeverity": {
+      "stinger": {
+        "weight": 0.40,
+        "missedPlays": {"min": 1, "max": 5},
+        "missedGames": 0
+      },
+      "minor": {
+        "weight": 0.30,
+        "missedPlays": "rest of drive",
+        "missedGames": 0
+      },
+      "moderate": {
+        "weight": 0.20,
+        "missedPlays": "rest of game",
+        "missedGames": {"min": 0, "max": 1}
+      },
+      "serious": {
+        "weight": 0.08,
+        "missedPlays": "rest of game",
+        "missedGames": {"min": 2, "max": 4}
+      },
+      "severe": {
+        "weight": 0.02,
+        "missedPlays": "rest of game",
+        "missedGames": "season ending"
+      }
+    },
+
+    "injuryTypes": {
+      "muscular": ["hamstring", "quadricep", "calf", "groin"],
+      "joint": ["ankle", "knee", "shoulder", "wrist"],
+      "concussion": ["head injury protocol"],
+      "other": ["ribs", "back", "neck stinger"]
+    }
+  },
+
+  "momentumEngine": {
+    "description": "How momentum affects gameplay",
+
+    "momentumTriggers": {
+      "positive": [
+        {"event": "touchdown", "shift": 20},
+        {"event": "turnover", "shift": 25},
+        {"event": "bigPlay", "shift": 15, "threshold": "20+ yards"},
+        {"event": "sack", "shift": 8},
+        {"event": "threeAndOut", "shift": 10},
+        {"event": "goalLineStand", "shift": 20},
+        {"event": "blockedKick", "shift": 15},
+        {"event": "specialTeamsTD", "shift": 25}
+      ],
+      "negative": [
+        {"event": "giveawayTurnover", "shift": -25},
+        {"event": "missedFG", "shift": -10},
+        {"event": "penalty", "shift": -5},
+        {"event": "injuryToStar", "shift": -10}
+      ]
+    },
+
+    "momentumEffects": {
+      "highMomentum": {
+        "range": [50, 100],
+        "effects": {
+          "playSuccessBonus": 5,
+          "turnoverChanceReduction": 0.01,
+          "clutchBonus": 3
+        }
+      },
+      "neutralMomentum": {
+        "range": [-49, 49],
+        "effects": "baseline performance"
+      },
+      "lowMomentum": {
+        "range": [-100, -50],
+        "effects": {
+          "playSuccessPenalty": -5,
+          "turnoverChanceIncrease": 0.01,
+          "clutchPenalty": -3
+        }
+      }
+    },
+
+    "momentumDecay": {
+      "perPlay": -2,
+      "perDrive": -5,
+      "halftimeReset": "moves toward 0 by 50%"
+    }
+  },
+
+  "clutchPerformance": {
+    "description": "How players perform in pressure situations",
+
+    "clutchSituations": [
+      {"situation": "4thQuarterTrailing", "pressureLevel": "high"},
+      {"situation": "finalMinute", "pressureLevel": "very high"},
+      {"situation": "goalToGo", "pressureLevel": "high"},
+      {"situation": "thirdDown", "pressureLevel": "medium"},
+      {"situation": "playoffGame", "pressureLevel": "elevated all game"}
+    ],
+
+    "clutchCalculation": {
+      "formula": "baseAttribute * (1 + (clutchRating - 50) / 100 * pressureMultiplier)",
+      "pressureMultipliers": {
+        "medium": 0.05,
+        "high": 0.10,
+        "veryHigh": 0.15
+      }
+    },
+
+    "chokeFactor": {
+      "description": "Low clutch players may underperform",
+      "threshold": "clutchRating < 40",
+      "effect": "performance drops in pressure"
+    }
+  },
+
+  "gameFlowEvents": {
+    "description": "Random events that affect game flow",
+
+    "reviewablePlayes": {
+      "types": ["scoring plays", "turnovers", "spotChallenges"],
+      "overturnsRate": 0.15,
+      "timeImpact": "30 seconds to 2 minutes"
+    },
+
+    "weatherChanges": {
+      "chance": 0.05,
+      "types": ["rain starts", "wind picks up", "temperature drops"],
+      "effects": "see weatherEffects"
+    },
+
+    "crowdImpact": {
+      "loudMoments": ["3rd down defense", "goal line stand", "big plays"],
+      "effect": "visitor communication errors +5%"
+    }
+  },
+
+  "statisticsGeneration": {
+    "description": "How game stats are compiled",
+
+    "realTimeStats": {
+      "updated": "after every play",
+      "categories": ["passing", "rushing", "receiving", "defense", "specialTeams"]
+    },
+
+    "boxScoreFormat": {
+      "team": [
+        "totalYards",
+        "rushingYards",
+        "passingYards",
+        "firstDowns",
+        "thirdDownConversions",
+        "turnovers",
+        "penalties",
+        "timeOfPossession"
+      ],
+      "individual": {
+        "passing": ["completions", "attempts", "yards", "TDs", "INTs", "rating"],
+        "rushing": ["carries", "yards", "average", "TDs", "long"],
+        "receiving": ["receptions", "yards", "average", "TDs", "long"],
+        "defense": ["tackles", "TFL", "sacks", "INTs", "PD", "FF", "FR"]
+      }
+    }
+  },
+
+  "halftimeAdjustments": {
+    "description": "How coaches adjust at halftime",
+
+    "adjustmentTypes": {
+      "schemeAdjustment": {
+        "description": "Change offensive or defensive approach",
+        "effectiveness": "coachAdjustmentRating * schemeFlexibility"
+      },
+      "personnelAdjustment": {
+        "description": "Change starters or rotation",
+        "effectiveness": "depthQuality * freshLegsBonus"
+      },
+      "motivationalAdjustment": {
+        "description": "Fire up or calm down team",
+        "effectiveness": "coachMotivation * teamMorale"
+      },
+      "targetingAdjustment": {
+        "description": "Exploit specific matchup",
+        "effectiveness": "scoutingAccuracy * executionAbility"
+      }
+    },
+
+    "adjustmentImpact": {
+      "secondHalfBonus": {"min": 0, "max": 10},
+      "factors": ["coachGameManagement", "playerIQ", "schemeComplexity"]
+    }
+  }
+}

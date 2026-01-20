@@ -1,0 +1,550 @@
+{
+  "description": "Staff Management System - Hiring, firing, and managing coaching staff",
+  "version": "1.0",
+
+  "staffStructure": {
+    "description": "High school coaching staff hierarchy",
+    "positions": {
+      "headCoach": {
+        "title": "Head Coach",
+        "abbreviation": "HC",
+        "required": true,
+        "quantity": 1,
+        "responsibilities": ["overall program", "game management", "final decisions"],
+        "reportsTo": "athleticDirector"
+      },
+      "offensiveCoordinator": {
+        "title": "Offensive Coordinator",
+        "abbreviation": "OC",
+        "required": true,
+        "quantity": 1,
+        "responsibilities": ["offensive scheme", "play calling", "offensive game plan"],
+        "reportsTo": "headCoach"
+      },
+      "defensiveCoordinator": {
+        "title": "Defensive Coordinator",
+        "abbreviation": "DC",
+        "required": true,
+        "quantity": 1,
+        "responsibilities": ["defensive scheme", "defensive calls", "defensive game plan"],
+        "reportsTo": "headCoach"
+      },
+      "specialTeamsCoordinator": {
+        "title": "Special Teams Coordinator",
+        "abbreviation": "STC",
+        "required": false,
+        "quantity": 1,
+        "responsibilities": ["kicking game", "return units", "coverage units"],
+        "reportsTo": "headCoach",
+        "note": "Often combined with another position at smaller schools"
+      },
+      "positionCoaches": {
+        "offensive": [
+          {"title": "Quarterbacks Coach", "abbreviation": "QBC", "required": false},
+          {"title": "Running Backs Coach", "abbreviation": "RBC", "required": false},
+          {"title": "Wide Receivers Coach", "abbreviation": "WRC", "required": false},
+          {"title": "Tight Ends Coach", "abbreviation": "TEC", "required": false},
+          {"title": "Offensive Line Coach", "abbreviation": "OLC", "required": true}
+        ],
+        "defensive": [
+          {"title": "Defensive Line Coach", "abbreviation": "DLC", "required": true},
+          {"title": "Linebackers Coach", "abbreviation": "LBC", "required": false},
+          {"title": "Defensive Backs Coach", "abbreviation": "DBC", "required": false}
+        ],
+        "reportsTo": "respective coordinator"
+      },
+      "supportStaff": [
+        {"title": "Strength & Conditioning Coach", "abbreviation": "S&C", "required": false},
+        {"title": "Athletic Trainer", "abbreviation": "AT", "required": true},
+        {"title": "Equipment Manager", "abbreviation": "EM", "required": false},
+        {"title": "Video Coordinator", "abbreviation": "VC", "required": false}
+      ]
+    }
+  },
+
+  "staffSizeByProgram": {
+    "description": "Number of coaches allowed based on program tier",
+    "tiers": {
+      "small": {
+        "coachingStaff": 4,
+        "supportStaff": 1,
+        "budget": 25000,
+        "note": "HC handles multiple roles"
+      },
+      "medium": {
+        "coachingStaff": 6,
+        "supportStaff": 2,
+        "budget": 50000,
+        "note": "Basic coordinator structure"
+      },
+      "large": {
+        "coachingStaff": 8,
+        "supportStaff": 3,
+        "budget": 100000,
+        "note": "Full coordinator staff"
+      },
+      "powerhouse": {
+        "coachingStaff": 10,
+        "supportStaff": 4,
+        "budget": 175000,
+        "note": "Full position coach staff"
+      },
+      "elite": {
+        "coachingStaff": 12,
+        "supportStaff": 5,
+        "budget": 250000,
+        "note": "Maximum staff with specialists"
+      }
+    }
+  },
+
+  "coachHiring": {
+    "description": "Process for hiring new coaches",
+
+    "hiringWindows": {
+      "primary": {
+        "start": "December 1",
+        "end": "February 28",
+        "description": "Main hiring period after season ends"
+      },
+      "emergency": {
+        "available": "anytime",
+        "description": "For mid-season vacancies",
+        "poolQuality": "reduced",
+        "options": ["internal promotion", "limited external candidates"]
+      }
+    },
+
+    "candidatePool": {
+      "sources": [
+        {
+          "source": "currentStaff",
+          "description": "Promote from within",
+          "advantages": ["knows program", "player relationships", "scheme continuity"],
+          "disadvantages": ["may lack experience", "creates another vacancy"]
+        },
+        {
+          "source": "otherHighSchools",
+          "description": "Coaches from other high schools",
+          "advantages": ["proven at level", "ready immediately"],
+          "disadvantages": ["may have buyout", "adjustment period"]
+        },
+        {
+          "source": "collegeGAs",
+          "description": "Graduate assistants from colleges",
+          "advantages": ["fresh ideas", "recruiting connections", "hungry"],
+          "disadvantages": ["inexperienced", "may leave quickly"]
+        },
+        {
+          "source": "retiredCoaches",
+          "description": "Experienced coaches returning",
+          "advantages": ["vast experience", "mentorship"],
+          "disadvantages": ["may be set in ways", "less energy"]
+        },
+        {
+          "source": "teacherCoaches",
+          "description": "Teachers who also coach",
+          "advantages": ["already on staff", "academic connection"],
+          "disadvantages": ["split focus", "may be less dedicated"]
+        },
+        {
+          "source": "formerPlayers",
+          "description": "Ex-players returning to coach",
+          "advantages": ["program knowledge", "player respect"],
+          "disadvantages": ["may lack coaching experience"]
+        }
+      ]
+    },
+
+    "hiringProcess": {
+      "steps": [
+        {
+          "step": 1,
+          "name": "postPosition",
+          "description": "Announce open position",
+          "cost": 500,
+          "duration": "1 week",
+          "candidatesGenerated": {"min": 3, "max": 12}
+        },
+        {
+          "step": 2,
+          "name": "reviewApplications",
+          "description": "Review candidate resumes",
+          "cost": 0,
+          "duration": "3 days",
+          "revealsInfo": ["experience", "record", "references"]
+        },
+        {
+          "step": 3,
+          "name": "conductInterviews",
+          "description": "Interview top candidates",
+          "cost": 200,
+          "duration": "1 week",
+          "revealsInfo": ["personality", "scheme fit", "ambitions"],
+          "maxInterviews": 5
+        },
+        {
+          "step": 4,
+          "name": "makeOffer",
+          "description": "Extend job offer",
+          "cost": 0,
+          "duration": "2-7 days for response",
+          "factors": ["salary", "programPrestige", "location", "upwardMobility"]
+        },
+        {
+          "step": 5,
+          "name": "negotiateContract",
+          "description": "Finalize contract terms",
+          "cost": "varies",
+          "duration": "1-5 days"
+        }
+      ]
+    },
+
+    "interviewQuestions": {
+      "description": "Questions that reveal coach attributes",
+      "categories": [
+        {
+          "category": "schemePhilosophy",
+          "reveals": ["offensiveScheme", "defensiveScheme", "schemeFit"],
+          "questions": [
+            "What's your offensive/defensive philosophy?",
+            "How do you adjust to personnel?",
+            "What's your approach to in-game adjustments?"
+          ]
+        },
+        {
+          "category": "playerDevelopment",
+          "reveals": ["developmentSkill", "coachingStyle"],
+          "questions": [
+            "How do you develop underclassmen?",
+            "Describe your approach to position technique.",
+            "How do you handle player feedback?"
+          ]
+        },
+        {
+          "category": "programFit",
+          "reveals": ["loyalty", "ambitions", "cultureFit"],
+          "questions": [
+            "Where do you see yourself in 5 years?",
+            "What attracted you to this program?",
+            "How do you handle adversity?"
+          ]
+        },
+        {
+          "category": "gameManagement",
+          "reveals": ["gameIQ", "decisionMaking", "poise"],
+          "questions": [
+            "Describe a critical game decision you made.",
+            "How do you handle clock management?",
+            "What's your 4th down philosophy?"
+          ]
+        }
+      ]
+    }
+  },
+
+  "coachContracts": {
+    "description": "Contract terms and negotiations",
+
+    "contractTerms": {
+      "length": {
+        "min": 1,
+        "max": 5,
+        "typical": 2,
+        "unit": "years"
+      },
+      "salary": {
+        "headCoach": {
+          "tier1": {"min": 5000, "max": 15000},
+          "tier2": {"min": 15000, "max": 35000},
+          "tier3": {"min": 35000, "max": 60000},
+          "tier4": {"min": 60000, "max": 100000},
+          "tier5": {"min": 100000, "max": 200000}
+        },
+        "coordinator": {
+          "percentage": "40-60% of HC salary"
+        },
+        "positionCoach": {
+          "percentage": "20-35% of HC salary"
+        }
+      },
+      "bonuses": {
+        "leagueChampionship": {"typical": "10% of salary"},
+        "playoffWin": {"typical": "5% per win"},
+        "stateChampionship": {"typical": "25% of salary"},
+        "coachOfYear": {"typical": "10% of salary"}
+      }
+    },
+
+    "buyoutClauses": {
+      "coachLeaving": {
+        "year1": "100% of remaining salary",
+        "year2": "75% of remaining salary",
+        "year3Plus": "50% of remaining salary"
+      },
+      "schoolFiring": {
+        "withCause": "0%",
+        "withoutCause": "100% of remaining salary"
+      }
+    },
+
+    "contractNegotiation": {
+      "factors": {
+        "coachLeverage": [
+          "winning record",
+          "championships",
+          "other offers",
+          "player development success"
+        ],
+        "schoolLeverage": [
+          "program prestige",
+          "facilities",
+          "location",
+          "salary budget"
+        ]
+      },
+      "negotiationOutcomes": [
+        {"outcome": "accepted", "description": "Coach accepts offer as-is"},
+        {"outcome": "counterOffer", "description": "Coach requests better terms"},
+        {"outcome": "declined", "description": "Coach rejects offer"},
+        {"outcome": "otherOffer", "description": "Coach takes different job"}
+      ]
+    }
+  },
+
+  "coachFiring": {
+    "description": "Process for removing coaches",
+
+    "firingReasons": {
+      "performance": {
+        "triggers": [
+          {"reason": "losingSeasons", "threshold": "3+ consecutive"},
+          {"reason": "missedPlayoffs", "threshold": "4+ consecutive years"},
+          {"reason": "blowoutLosses", "threshold": "multiple 30+ point losses"},
+          {"reason": "playerRegression", "threshold": "significant talent drop-off"}
+        ]
+      },
+      "conduct": {
+        "triggers": [
+          {"reason": "violationsRules", "severity": "major"},
+          {"reason": "playerMistreatment", "severity": "any confirmed"},
+          {"reason": "academicIssues", "severity": "team-wide problems"},
+          {"reason": "publicEmbarrassment", "severity": "major"}
+        ]
+      },
+      "other": {
+        "triggers": [
+          {"reason": "budgetCuts", "description": "Financial constraints"},
+          {"reason": "philosophyConflict", "description": "Disagreement with AD"},
+          {"reason": "betterOpportunity", "description": "Mutual agreement to part"}
+        ]
+      }
+    },
+
+    "firingProcess": {
+      "steps": [
+        {"step": 1, "action": "meetWithCoach", "description": "Inform coach of decision"},
+        {"step": 2, "action": "negotiateSeparation", "description": "Discuss buyout terms"},
+        {"step": 3, "action": "announceChange", "description": "Public announcement"},
+        {"step": 4, "action": "nameInterim", "description": "Appoint interim if needed"},
+        {"step": 5, "action": "beginSearch", "description": "Start replacement search"}
+      ]
+    },
+
+    "staffReaction": {
+      "description": "How staff reacts to firings",
+      "moraleDrop": {"range": [-20, -5]},
+      "resignationRisk": {"range": [0.05, 0.30]},
+      "factors": [
+        "popularity of fired coach",
+        "perceived fairness",
+        "job security concerns"
+      ]
+    }
+  },
+
+  "staffDevelopment": {
+    "description": "How coaches improve over time",
+
+    "experienceGain": {
+      "sources": {
+        "seasonCompleted": 50,
+        "playoffWin": 25,
+        "leagueChampionship": 75,
+        "stateChampionship": 200,
+        "playerDeveloped": 10,
+        "playerToCollege": 30,
+        "clinicsAttended": 15
+      }
+    },
+
+    "skillImprovement": {
+      "passiveGrowth": {
+        "description": "Natural improvement from experience",
+        "ratePerSeason": {"min": 0.5, "max": 2.0},
+        "affectedBy": ["age", "ambition", "currentSkill"]
+      },
+      "activeGrowth": {
+        "clinics": {
+          "cost": 500,
+          "skillBoost": {"min": 1, "max": 3},
+          "availability": "offseason"
+        },
+        "certifications": {
+          "cost": 1000,
+          "skillBoost": {"min": 2, "max": 5},
+          "types": ["positional", "strength", "sports psychology"]
+        },
+        "mentorship": {
+          "cost": 0,
+          "skillBoost": {"min": 1, "max": 2},
+          "requirement": "experienced coach on staff"
+        }
+      }
+    },
+
+    "coachingTree": {
+      "description": "Coaches trained under you",
+      "benefits": {
+        "legacyPoints": 50,
+        "networkBonus": "better candidate pool",
+        "recruitingHelp": "connections at other schools"
+      }
+    }
+  },
+
+  "staffMorale": {
+    "description": "Staff satisfaction and retention",
+
+    "moraleFactors": {
+      "positive": [
+        {"factor": "wins", "impact": "+2 per win"},
+        {"factor": "championship", "impact": "+15"},
+        {"factor": "salary raise", "impact": "+10"},
+        {"factor": "facilities upgrade", "impact": "+5"},
+        {"factor": "job security", "impact": "+5"},
+        {"factor": "respect from HC", "impact": "+3 per positive interaction"}
+      ],
+      "negative": [
+        {"factor": "losses", "impact": "-1 per loss"},
+        {"factor": "blowoutLoss", "impact": "-3"},
+        {"factor": "publicCriticism", "impact": "-10"},
+        {"factor": "salaryFreeze", "impact": "-5"},
+        {"factor": "colleague fired", "impact": "-8"},
+        {"factor": "overwork", "impact": "-3 per excessive week"}
+      ]
+    },
+
+    "moraleLevels": {
+      "excellent": {"range": [80, 100], "effect": "peak performance, loyal"},
+      "good": {"range": [60, 79], "effect": "solid performance"},
+      "neutral": {"range": [40, 59], "effect": "baseline performance"},
+      "poor": {"range": [20, 39], "effect": "reduced effort, looking elsewhere"},
+      "terrible": {"range": [0, 19], "effect": "likely to leave, poor performance"}
+    },
+
+    "turnoverRisk": {
+      "description": "Chance coach leaves for another opportunity",
+      "baseChance": 0.10,
+      "modifiers": {
+        "lowMorale": "+0.15",
+        "betterOffer": "+0.20",
+        "familyReasons": "+0.10",
+        "highMorale": "-0.08",
+        "recentRaise": "-0.05",
+        "loyalty": "-0.03 per year"
+      }
+    }
+  },
+
+  "staffMeetings": {
+    "description": "Interactions with coaching staff",
+
+    "meetingTypes": {
+      "weeklyStaffMeeting": {
+        "frequency": "weekly",
+        "duration": 60,
+        "purpose": "game planning, assignments",
+        "moraleImpact": "neutral"
+      },
+      "individualCheckIn": {
+        "frequency": "monthly",
+        "duration": 30,
+        "purpose": "feedback, concerns",
+        "moraleImpact": "+3"
+      },
+      "performanceReview": {
+        "frequency": "end of season",
+        "duration": 60,
+        "purpose": "evaluation, contract discussion",
+        "moraleImpact": "varies"
+      },
+      "emergencyMeeting": {
+        "frequency": "as needed",
+        "duration": "varies",
+        "purpose": "crisis management",
+        "moraleImpact": "varies"
+      }
+    }
+  },
+
+  "staffRoles": {
+    "description": "Detailed responsibilities by position",
+
+    "headCoach": {
+      "gameDay": ["final play decisions", "timeout management", "halftime adjustments", "challenge decisions"],
+      "practice": ["overall structure", "discipline", "player evaluations"],
+      "program": ["culture setting", "community relations", "media", "booster relations"],
+      "personnel": ["final roster decisions", "staff hiring", "playing time allocation"]
+    },
+
+    "offensiveCoordinator": {
+      "gameDay": ["play calling", "offensive adjustments", "QB communication"],
+      "practice": ["offensive install", "7-on-7 period", "team offense period"],
+      "program": ["offensive scheme design", "playbook maintenance"],
+      "personnel": ["offensive depth chart input", "offensive recruiting focus"]
+    },
+
+    "defensiveCoordinator": {
+      "gameDay": ["defensive calls", "defensive adjustments", "coverage checks"],
+      "practice": ["defensive install", "pass rush period", "team defense period"],
+      "program": ["defensive scheme design", "opponent scouting"],
+      "personnel": ["defensive depth chart input", "defensive recruiting focus"]
+    },
+
+    "positionCoach": {
+      "gameDay": ["position group adjustments", "substitution patterns", "sideline coaching"],
+      "practice": ["individual period", "technique drills", "player development"],
+      "program": ["recruiting position group", "film breakdown"],
+      "personnel": ["position depth chart recommendations"]
+    }
+  },
+
+  "coachPersonality": {
+    "description": "Personality traits affecting staff dynamics",
+
+    "traits": {
+      "ambition": {
+        "high": {"effect": "seeks promotions, may leave", "developmentBonus": 1.2},
+        "medium": {"effect": "balanced", "developmentBonus": 1.0},
+        "low": {"effect": "content in role, loyal", "developmentBonus": 0.9}
+      },
+      "temperament": {
+        "fiery": {"effect": "motivates some, alienates others", "disciplineBonus": 1.2},
+        "calm": {"effect": "steady presence", "disciplineBonus": 1.0},
+        "intense": {"effect": "demanding, high standards", "disciplineBonus": 1.3}
+      },
+      "communication": {
+        "excellent": {"effect": "clear expectations, player trust", "moraleBonus": 1.2},
+        "good": {"effect": "solid communication", "moraleBonus": 1.0},
+        "poor": {"effect": "misunderstandings, frustration", "moraleBonus": 0.8}
+      },
+      "loyalty": {
+        "high": {"effect": "unlikely to leave", "turnoverRisk": -0.15},
+        "medium": {"effect": "normal", "turnoverRisk": 0},
+        "low": {"effect": "always looking", "turnoverRisk": +0.15}
+      }
+    }
+  }
+}

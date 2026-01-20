@@ -1,0 +1,365 @@
+{
+  "description": "Player Season Summary Contract - Aggregated player stats, awards, records",
+  "version": "1.0",
+
+  "schema": {
+    "playerId": {"type": "string", "required": true},
+    "schoolId": {"type": "string", "required": true},
+    "season": {"type": "number", "required": true},
+    "name": {"type": "string"},
+    "position": {"type": "string"},
+    "class": {"type": "string", "enum": ["FR", "SO", "JR", "SR"]},
+    "height": {"type": "string", "format": "X-XX"},
+    "weight": {"type": "number"},
+    "jerseyNumber": {"type": "number"},
+
+    "gamesPlayed": {"type": "number"},
+    "gamesStarted": {"type": "number"},
+    "snapsTotal": {"type": "number"},
+    "snapsOffense": {"type": "number"},
+    "snapsDefense": {"type": "number"},
+    "snapsSpecialTeams": {"type": "number"},
+
+    "passingTotals": {
+      "completions": {"type": "number"},
+      "attempts": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "sacks": {"type": "number"},
+      "compPct": {"type": "number", "computed": true},
+      "ypa": {"type": "number", "computed": true},
+      "rating": {"type": "number", "computed": true}
+    },
+
+    "passingPerGame": {
+      "yardsPerGame": {"type": "number"},
+      "attemptsPerGame": {"type": "number"},
+      "tdPerGame": {"type": "number"}
+    },
+
+    "rushingTotals": {
+      "carries": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "fumbles": {"type": "number"},
+      "fumblesLost": {"type": "number"},
+      "ypc": {"type": "number", "computed": true},
+      "longRush": {"type": "number"}
+    },
+
+    "rushingPerGame": {
+      "yardsPerGame": {"type": "number"},
+      "carriesPerGame": {"type": "number"}
+    },
+
+    "receivingTotals": {
+      "targets": {"type": "number"},
+      "receptions": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "drops": {"type": "number"},
+      "ypr": {"type": "number", "computed": true},
+      "catchPct": {"type": "number", "computed": true},
+      "longReception": {"type": "number"}
+    },
+
+    "receivingPerGame": {
+      "yardsPerGame": {"type": "number"},
+      "receptionsPerGame": {"type": "number"},
+      "targetsPerGame": {"type": "number"}
+    },
+
+    "defensiveTotals": {
+      "tackles": {"type": "number"},
+      "soloTackles": {"type": "number"},
+      "assistedTackles": {"type": "number"},
+      "tacklesForLoss": {"type": "number"},
+      "sacks": {"type": "number"},
+      "qbHits": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "intYards": {"type": "number"},
+      "intTouchdowns": {"type": "number"},
+      "passesDefended": {"type": "number"},
+      "forcedFumbles": {"type": "number"},
+      "fumbleRecoveries": {"type": "number"},
+      "fumbleTouchdowns": {"type": "number"},
+      "safeties": {"type": "number"}
+    },
+
+    "defensivePerGame": {
+      "tacklesPerGame": {"type": "number"},
+      "tflPerGame": {"type": "number"},
+      "sacksPerGame": {"type": "number"}
+    },
+
+    "kickingTotals": {
+      "fgMade": {"type": "number"},
+      "fgAttempts": {"type": "number"},
+      "fgPct": {"type": "number", "computed": true},
+      "fgLong": {"type": "number"},
+      "fg0_29": {"type": "string", "format": "made-att"},
+      "fg30_39": {"type": "string", "format": "made-att"},
+      "fg40_49": {"type": "string", "format": "made-att"},
+      "fg50Plus": {"type": "string", "format": "made-att"},
+      "xpMade": {"type": "number"},
+      "xpAttempts": {"type": "number"},
+      "xpPct": {"type": "number", "computed": true},
+      "totalPoints": {"type": "number", "computed": true}
+    },
+
+    "puntingTotals": {
+      "punts": {"type": "number"},
+      "puntYards": {"type": "number"},
+      "puntAvg": {"type": "number", "computed": true},
+      "puntLong": {"type": "number"},
+      "puntsInside20": {"type": "number"},
+      "touchbacks": {"type": "number"},
+      "puntsBlocked": {"type": "number"}
+    },
+
+    "returnTotals": {
+      "kickReturns": {"type": "number"},
+      "kickReturnYards": {"type": "number"},
+      "kickReturnAvg": {"type": "number", "computed": true},
+      "kickReturnTds": {"type": "number"},
+      "kickReturnLong": {"type": "number"},
+      "puntReturns": {"type": "number"},
+      "puntReturnYards": {"type": "number"},
+      "puntReturnAvg": {"type": "number", "computed": true},
+      "puntReturnTds": {"type": "number"},
+      "puntReturnLong": {"type": "number"}
+    },
+
+    "allPurpose": {
+      "totalYards": {"type": "number", "computed": true, "description": "rush + rec + return yards"},
+      "totalTouchdowns": {"type": "number", "computed": true},
+      "yardsPerGame": {"type": "number", "computed": true}
+    },
+
+    "streaks": {
+      "description": "Notable streaks and milestones",
+      "games100RushYards": {"type": "number"},
+      "games200RushYards": {"type": "number"},
+      "games100RecYards": {"type": "number"},
+      "games300PassYards": {"type": "number"},
+      "games3PassTd": {"type": "number"},
+      "consecutiveGamesWithTd": {"type": "number"},
+      "consecutiveGamesWithInt": {"type": "number"}
+    },
+
+    "usageShare": {
+      "description": "Share of team's offense",
+      "targetShare": {"type": "number", "description": "% of team targets"},
+      "carryShare": {"type": "number", "description": "% of team carries"},
+      "touchShare": {"type": "number", "description": "% of team touches"}
+    },
+
+    "grades": {
+      "seasonGrade": {"type": "number", "min": 0, "max": 100},
+      "offenseGrade": {"type": "number", "min": 0, "max": 100, "nullable": true},
+      "defenseGrade": {"type": "number", "min": 0, "max": 100, "nullable": true},
+      "passBlockGrade": {"type": "number", "nullable": true},
+      "runBlockGrade": {"type": "number", "nullable": true}
+    },
+
+    "rankings": {
+      "stateRankPosition": {"type": "number", "nullable": true},
+      "stateRankOverall": {"type": "number", "nullable": true},
+      "nationalRankPosition": {"type": "number", "nullable": true}
+    },
+
+    "awards": {
+      "type": "array",
+      "items": {
+        "award": {"type": "string"},
+        "level": {"type": "string", "enum": ["league", "section", "state", "national"]},
+        "position": {"type": "string", "nullable": true}
+      }
+    },
+
+    "collegeInterest": {
+      "description": "For juniors and seniors",
+      "stars": {"type": "number", "min": 0, "max": 5},
+      "nationalRank": {"type": "number", "nullable": true},
+      "positionRank": {"type": "number", "nullable": true},
+      "stateRank": {"type": "number", "nullable": true},
+      "offers": {"type": "number"},
+      "committed": {"type": "boolean"},
+      "commitment": {"type": "string", "nullable": true}
+    },
+
+    "twoWayStats": {
+      "playedBothWays": {"type": "boolean"},
+      "gamesPlayedBothWays": {"type": "number"},
+      "avgFatigueLevel": {"type": "number"}
+    }
+  },
+
+  "csvColumns": [
+    "playerId", "schoolId", "season", "name", "pos", "class", "games", "starts",
+    "pass_cmp", "pass_att", "pass_yds", "pass_td", "pass_int", "pass_rating",
+    "rush_att", "rush_yds", "rush_td", "rush_ypc",
+    "rec", "rec_yds", "rec_td", "rec_ypr",
+    "tackles", "tfl", "sacks", "int", "pd", "ff", "fr",
+    "fg_made", "fg_att", "xp_made", "xp_att", "kick_pts",
+    "punt_num", "punt_avg",
+    "kr_yds", "kr_td", "pr_yds", "pr_td",
+    "all_purpose_yds", "total_td",
+    "grade", "state_rank", "nat_rank", "stars", "committed"
+  ],
+
+  "examples": [
+    {
+      "playerId": "tx_duncanville_qb_williams",
+      "schoolId": "tx_duncanville_duncanville",
+      "season": 2025,
+      "name": "Marcus Williams",
+      "position": "QB",
+      "class": "SR",
+      "height": "6-3",
+      "weight": 205,
+      "jerseyNumber": 7,
+      "gamesPlayed": 15,
+      "gamesStarted": 15,
+      "passingTotals": {
+        "completions": 245,
+        "attempts": 380,
+        "yards": 3420,
+        "touchdowns": 38,
+        "interceptions": 6,
+        "compPct": 64.5,
+        "ypa": 9.0,
+        "rating": 138.5
+      },
+      "rushingTotals": {
+        "carries": 85,
+        "yards": 520,
+        "touchdowns": 8,
+        "ypc": 6.1
+      },
+      "streaks": {
+        "games300PassYards": 6,
+        "games3PassTd": 8
+      },
+      "grades": {
+        "seasonGrade": 92,
+        "offenseGrade": 92
+      },
+      "rankings": {
+        "stateRankPosition": 3,
+        "nationalRankPosition": 18
+      },
+      "awards": [
+        {"award": "First Team All-State", "level": "state", "position": "QB"},
+        {"award": "District MVP", "level": "league"}
+      ],
+      "collegeInterest": {
+        "stars": 4,
+        "nationalRank": 85,
+        "positionRank": 8,
+        "stateRank": 6,
+        "offers": 28,
+        "committed": true,
+        "commitment": "Texas"
+      }
+    },
+    {
+      "playerId": "fl_sta_wr_williams",
+      "schoolId": "fl_fort_lauderdale_st_thomas_aquinas",
+      "season": 2025,
+      "name": "Jaylen Williams",
+      "position": "WR",
+      "class": "JR",
+      "height": "6-1",
+      "weight": 185,
+      "jerseyNumber": 1,
+      "gamesPlayed": 14,
+      "gamesStarted": 14,
+      "receivingTotals": {
+        "targets": 125,
+        "receptions": 82,
+        "yards": 1420,
+        "touchdowns": 18,
+        "drops": 4,
+        "ypr": 17.3,
+        "catchPct": 65.6
+      },
+      "rushingTotals": {
+        "carries": 8,
+        "yards": 65,
+        "touchdowns": 1
+      },
+      "returnTotals": {
+        "puntReturns": 15,
+        "puntReturnYards": 185,
+        "puntReturnTds": 1
+      },
+      "allPurpose": {
+        "totalYards": 1670,
+        "totalTouchdowns": 20,
+        "yardsPerGame": 119.3
+      },
+      "usageShare": {
+        "targetShare": 32.5
+      },
+      "grades": {
+        "seasonGrade": 94
+      },
+      "collegeInterest": {
+        "stars": 5,
+        "nationalRank": 12,
+        "positionRank": 2,
+        "stateRank": 1,
+        "offers": 42,
+        "committed": false
+      }
+    },
+    {
+      "playerId": "oh_st_edward_lb_johnson",
+      "schoolId": "oh_cleveland_st_edward",
+      "season": 2025,
+      "name": "DeShawn Johnson",
+      "position": "LB",
+      "class": "SR",
+      "height": "6-2",
+      "weight": 225,
+      "jerseyNumber": 44,
+      "gamesPlayed": 13,
+      "gamesStarted": 13,
+      "defensiveTotals": {
+        "tackles": 142,
+        "soloTackles": 98,
+        "assistedTackles": 44,
+        "tacklesForLoss": 22,
+        "sacks": 8.5,
+        "qbHits": 15,
+        "interceptions": 2,
+        "passesDefended": 6,
+        "forcedFumbles": 4,
+        "fumbleRecoveries": 2
+      },
+      "defensivePerGame": {
+        "tacklesPerGame": 10.9,
+        "tflPerGame": 1.7,
+        "sacksPerGame": 0.65
+      },
+      "grades": {
+        "seasonGrade": 91,
+        "defenseGrade": 91
+      },
+      "awards": [
+        {"award": "First Team All-State", "level": "state", "position": "LB"},
+        {"award": "Defensive Player of the Year", "level": "league"}
+      ],
+      "collegeInterest": {
+        "stars": 4,
+        "nationalRank": 120,
+        "positionRank": 12,
+        "offers": 22,
+        "committed": true,
+        "commitment": "Ohio State"
+      }
+    }
+  ]
+}

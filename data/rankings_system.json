@@ -1,0 +1,172 @@
+{
+  "description": "Complete rankings system - national, state, and division",
+
+  "nationalRankings": {
+    "name": "USA Today Super 25",
+    "maxRanked": 25,
+    "updateFrequency": "weekly",
+    "algorithm": {
+      "factors": [
+        {"name": "record", "weight": 0.30, "description": "Win-loss record"},
+        {"name": "strengthOfSchedule", "weight": 0.25, "description": "Quality of opponents"},
+        {"name": "pointDifferential", "weight": 0.15, "description": "Average margin of victory"},
+        {"name": "qualityWins", "weight": 0.20, "description": "Wins vs ranked/quality opponents"},
+        {"name": "recentForm", "weight": 0.10, "description": "Last 3 games weighted heavier"}
+      ],
+      "qualityWinDefinition": {
+        "top10": 1.5,
+        "top25": 1.25,
+        "stateRanked": 1.1,
+        "aboveAverage": 1.0
+      }
+    },
+    "volatility": {
+      "maxRisePerWeek": 8,
+      "maxFallPerWeek": 10,
+      "lossToUnrankedPenalty": -5,
+      "winOverRankedBonus": 3
+    },
+    "displayFormat": {
+      "showPreviousRank": true,
+      "showRecord": true,
+      "showPointsFor": true,
+      "showStateClass": true
+    }
+  },
+
+  "stateRankings": {
+    "description": "Rankings within each state",
+    "types": {
+      "overall": {
+        "name": "State Overall Rankings",
+        "maxRanked": 25,
+        "description": "Best teams in state regardless of classification"
+      },
+      "byClassification": {
+        "name": "Classification Rankings",
+        "maxRanked": 10,
+        "description": "Best teams within each division/classification"
+      }
+    },
+    "updateFrequency": "weekly",
+    "algorithm": {
+      "factors": [
+        {"name": "record", "weight": 0.35},
+        {"name": "strengthOfSchedule", "weight": 0.25},
+        {"name": "pointDifferential", "weight": 0.15},
+        {"name": "headToHead", "weight": 0.15},
+        {"name": "commonOpponents", "weight": 0.10}
+      ]
+    }
+  },
+
+  "divisionRankings": {
+    "description": "Rankings within your specific division",
+    "purpose": "Determines playoff seeding",
+    "tiebreakers": [
+      {"order": 1, "factor": "headToHead", "description": "Direct matchup result"},
+      {"order": 2, "factor": "divisionRecord", "description": "Record vs division opponents"},
+      {"order": 3, "factor": "commonOpponents", "description": "Record vs shared opponents"},
+      {"order": 4, "factor": "pointDifferential", "description": "Margin in division games"},
+      {"order": 5, "factor": "pointsAllowed", "description": "Fewest points allowed"},
+      {"order": 6, "factor": "coinFlip", "description": "Random if still tied"}
+    ]
+  },
+
+  "leagueStandings": {
+    "description": "Standings within your league/conference",
+    "columns": ["rank", "team", "leagueRecord", "overallRecord", "pointsFor", "pointsAgainst", "streak"],
+    "championshipBerth": {
+      "method": "topTeam",
+      "tiebreaker": "headToHead"
+    }
+  },
+
+  "powerRankings": {
+    "description": "Computer-generated power rankings",
+    "name": "MaxPreps Computer Rankings",
+    "factors": [
+      {"name": "teamRating", "weight": 0.40, "description": "Overall team strength rating"},
+      {"name": "sos", "weight": 0.25, "description": "Strength of schedule"},
+      {"name": "recentPerformance", "weight": 0.20, "description": "Last 4 weeks"},
+      {"name": "playerRatings", "weight": 0.15, "description": "Sum of roster talent"}
+    ]
+  },
+
+  "rankingMovement": {
+    "events": [
+      {"event": "win_vs_top10", "impact": "+3 to +5"},
+      {"event": "win_vs_top25", "impact": "+2 to +3"},
+      {"event": "win_vs_ranked", "impact": "+1 to +2"},
+      {"event": "win_vs_unranked", "impact": "0 to +1"},
+      {"event": "loss_to_top10", "impact": "-1 to -3"},
+      {"event": "loss_to_top25", "impact": "-2 to -4"},
+      {"event": "loss_to_unranked", "impact": "-4 to -8"},
+      {"event": "blowout_win", "impact": "+1 bonus"},
+      {"event": "close_loss", "impact": "reduced penalty"}
+    ],
+    "enterRankingsThreshold": {
+      "minRecord": "4-1",
+      "minSOS": 50,
+      "or": "quality_win_vs_ranked"
+    }
+  },
+
+  "seasonAwards": {
+    "individual": [
+      {"name": "State Player of the Year", "positions": "all", "criteria": ["stats", "impact", "teamSuccess"]},
+      {"name": "State Offensive POY", "positions": ["QB", "RB", "WR", "OL"]},
+      {"name": "State Defensive POY", "positions": ["DL", "LB", "DB"]},
+      {"name": "Mr. Football (per state)", "positions": "all", "description": "Best overall player"},
+      {"name": "All-State First Team", "perPosition": 1},
+      {"name": "All-State Second Team", "perPosition": 1},
+      {"name": "All-Division Team", "perPosition": 1},
+      {"name": "All-League Team", "perPosition": 1}
+    ],
+    "team": [
+      {"name": "League Champions", "criteria": "best league record"},
+      {"name": "Division Champions", "criteria": "playoff winner"},
+      {"name": "Section Champions", "criteria": "section playoff winner"},
+      {"name": "State Champions", "criteria": "state finals winner"}
+    ]
+  },
+
+  "playoffBracket": {
+    "california": {
+      "format": "CIF Section Playoffs into State Bowl Games",
+      "sectionPlayoffTeams": 16,
+      "rounds": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "Section Finals"],
+      "stateBowlGames": {
+        "divisions": ["Open", "D1", "D2", "D3", "D4", "D5", "D6", "D7"],
+        "format": "North vs South regional champions"
+      }
+    },
+    "texas": {
+      "format": "UIL State Playoffs",
+      "playoffTeams": 256,
+      "rounds": ["Bi-District", "Area", "Regional", "Quarterfinals", "Semifinals", "State Finals"],
+      "venue": "ATT Stadium (State Finals)"
+    },
+    "florida": {
+      "format": "FHSAA State Playoffs",
+      "rounds": ["Regional Quarterfinals", "Regional Semifinals", "Regional Finals", "State Semifinals", "State Finals"]
+    },
+    "georgia": {
+      "format": "GHSA State Playoffs",
+      "playoffTeams": 32,
+      "rounds": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "State Finals"],
+      "venue": "Mercedes-Benz Stadium (State Finals)"
+    }
+  },
+
+  "preseasonRankings": {
+    "description": "Generated at start of season",
+    "factors": [
+      {"name": "previousSeasonFinish", "weight": 0.35},
+      {"name": "returningStarters", "weight": 0.25},
+      {"name": "returningProduction", "weight": 0.20},
+      {"name": "incomingTalent", "weight": 0.10},
+      {"name": "coachingStability", "weight": 0.10}
+    ]
+  }
+}

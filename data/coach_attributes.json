@@ -1,0 +1,212 @@
+{
+  "description": "Coach Attribute System - All attributes for coach cards and career tracking",
+  "version": "1.0",
+  "maxSeasons": 100,
+
+  "coachCard": {
+    "header": {
+      "role": "string (HC, OC, DC, ST, Position Coach)",
+      "firstName": "string",
+      "lastName": "string",
+      "title": "string (Pure CEO, Offensive Guru, Defensive Mastermind, etc.)",
+      "level": "number (1-50)",
+      "age": "number",
+      "hometown": "string (City, State)",
+      "offensiveScheme": "string (Balanced, Pass First, Run Heavy, Spread, Pro Style, etc.)",
+      "defensiveScheme": "string (4-3, 3-4, 4-2-5, etc.)",
+      "defensiveStyle": "string (Aggressive Man, Zone, Blitz Heavy, etc.)"
+    }
+  },
+
+  "coachTitles": {
+    "description": "Earned based on coaching style and success",
+    "titles": [
+      {"name": "Pure CEO", "requirement": "High program management, balanced approach"},
+      {"name": "Offensive Guru", "requirement": "Top 10% offensive production for 5+ years"},
+      {"name": "Defensive Mastermind", "requirement": "Top 10% defensive production for 5+ years"},
+      {"name": "QB Whisperer", "requirement": "Developed 5+ QBs who went D1"},
+      {"name": "Player Developer", "requirement": "100+ players developed to college level"},
+      {"name": "Recruiter Elite", "requirement": "Top 5 recruiting classes for 3+ years"},
+      {"name": "Championship Coach", "requirement": "3+ state championships"},
+      {"name": "Dynasty Builder", "requirement": "5+ state championships at same school"},
+      {"name": "Program Savior", "requirement": "Turned around 3+ losing programs"},
+      {"name": "Legend", "requirement": "300+ career wins"}
+    ]
+  },
+
+  "coachLevels": {
+    "description": "XP-based leveling system",
+    "maxLevel": 50,
+    "xpPerLevel": [
+      {"level": 1, "xpRequired": 0},
+      {"level": 5, "xpRequired": 1000},
+      {"level": 10, "xpRequired": 5000},
+      {"level": 15, "xpRequired": 15000},
+      {"level": 20, "xpRequired": 35000},
+      {"level": 25, "xpRequired": 70000},
+      {"level": 30, "xpRequired": 120000},
+      {"level": 35, "xpRequired": 200000},
+      {"level": 40, "xpRequired": 350000},
+      {"level": 45, "xpRequired": 600000},
+      {"level": 50, "xpRequired": 1000000}
+    ],
+    "xpSources": {
+      "win": 100,
+      "loss": 25,
+      "leagueChampionship": 500,
+      "playoffWin": 250,
+      "stateChampionship": 2000,
+      "nationalRanking": 100,
+      "playerDeveloped": 50,
+      "playerToCollege": 200,
+      "playerToD1": 500,
+      "coachOfYearAward": 1000
+    }
+  },
+
+  "coachAttributes": {
+    "offense": {
+      "playDesign": {"min": 1, "max": 99, "description": "Quality of offensive play designs"},
+      "playCalling": {"min": 1, "max": 99, "description": "In-game offensive decisions"},
+      "qbDevelopment": {"min": 1, "max": 99, "description": "Ability to develop quarterbacks"},
+      "rbDevelopment": {"min": 1, "max": 99, "description": "Ability to develop running backs"},
+      "wrDevelopment": {"min": 1, "max": 99, "description": "Ability to develop receivers"},
+      "olDevelopment": {"min": 1, "max": 99, "description": "Ability to develop offensive line"}
+    },
+    "defense": {
+      "schemeDesign": {"min": 1, "max": 99, "description": "Quality of defensive schemes"},
+      "adjustments": {"min": 1, "max": 99, "description": "In-game defensive adjustments"},
+      "dlDevelopment": {"min": 1, "max": 99, "description": "Ability to develop defensive line"},
+      "lbDevelopment": {"min": 1, "max": 99, "description": "Ability to develop linebackers"},
+      "dbDevelopment": {"min": 1, "max": 99, "description": "Ability to develop defensive backs"}
+    },
+    "specialTeams": {
+      "kickingDevelopment": {"min": 1, "max": 99, "description": "K/P development"},
+      "returnGame": {"min": 1, "max": 99, "description": "Kick/punt return schemes"},
+      "coverage": {"min": 1, "max": 99, "description": "Kick/punt coverage units"}
+    },
+    "management": {
+      "recruiting": {"min": 1, "max": 99, "description": "Ability to recruit top talent"},
+      "programBuilding": {"min": 1, "max": 99, "description": "Building long-term success"},
+      "discipline": {"min": 1, "max": 99, "description": "Team discipline, avoiding penalties"},
+      "motivation": {"min": 1, "max": 99, "description": "Getting players to play hard"},
+      "gameManagement": {"min": 1, "max": 99, "description": "Clock, timeouts, challenges"},
+      "mediaRelations": {"min": 1, "max": 99, "description": "Handling press, boosters"}
+    }
+  },
+
+  "careerStats": {
+    "description": "Statistics tracked for coach career history",
+
+    "headCoachingStats": {
+      "overallRecord": {"wins": 0, "losses": 0, "percentage": 0.0},
+      "leagueRecord": {"wins": 0, "losses": 0, "percentage": 0.0},
+      "playoffRecord": {"wins": 0, "losses": 0, "percentage": 0.0},
+      "stateChampionshipRecord": {"wins": 0, "losses": 0, "percentage": 0.0},
+      "leagueChampionships": 0,
+      "stateChampionships": 0
+    },
+
+    "awards": {
+      "leagueCoachOfYear": [],
+      "stateCoachOfYear": [],
+      "nationalCoachOfYear": []
+    },
+
+    "playersDeveloped": {
+      "playerOfTheYear": 0,
+      "defensivePlayerOfTheYear": 0,
+      "freshmanOfTheYear": 0,
+      "allAmericans": 0,
+      "allConference": 0,
+      "collegeSignees": 0,
+      "d1Signees": 0,
+      "nflDraftPicks": 0,
+      "firstRoundPicks": 0
+    },
+
+    "legacyScore": {
+      "description": "Calculated score representing overall coaching legacy",
+      "formula": "(wins * 10) + (leagueChamps * 100) + (stateChamps * 500) + (coachAwards * 200) + (d1Signees * 50) + (draftPicks * 100)"
+    }
+  },
+
+  "careerHistory": {
+    "description": "Year-by-year tracking for complete coaching history",
+    "seasonEntry": {
+      "year": "number",
+      "age": "number",
+      "role": "string (HC, OC, DC, etc.)",
+      "team": {
+        "schoolId": "string",
+        "schoolName": "string",
+        "nationalRank": "number or null"
+      },
+      "achievements": {
+        "stateChampion": "boolean (NC trophy)",
+        "leagueChampion": "boolean (CC trophy)",
+        "playoffRound": "string (P1, P2, P3, P4, SFL, NCL, etc.)",
+        "coachOfYear": "string or null"
+      },
+      "record": {
+        "overall": {"wins": 0, "losses": 0},
+        "league": {"wins": 0, "losses": 0}
+      },
+      "stats": {
+        "pointsPerGame": 0.0,
+        "opposingPPG": 0.0
+      },
+      "recruiting": {
+        "classRank": "number or null",
+        "signees": "number"
+      },
+      "adExpectations": "string (Greatly exceeded, Exceeded, Met, Below, Far below)",
+      "adOpinion": "number (0-100)"
+    }
+  },
+
+  "coachingTree": {
+    "description": "Track coaches mentored and their success",
+    "entry": {
+      "coachId": "string",
+      "coachName": "string",
+      "yearsUnder": "number",
+      "roleUnder": "string",
+      "currentRole": "string",
+      "currentTeam": "string",
+      "careerWins": "number",
+      "championships": "number"
+    }
+  },
+
+  "offensiveSchemes": [
+    {"id": "balanced", "name": "Balanced", "runPassRatio": "50/50"},
+    {"id": "pass_first", "name": "Pass First", "runPassRatio": "35/65"},
+    {"id": "run_heavy", "name": "Run Heavy", "runPassRatio": "65/35"},
+    {"id": "spread", "name": "Spread", "runPassRatio": "40/60"},
+    {"id": "air_raid", "name": "Air Raid", "runPassRatio": "25/75"},
+    {"id": "west_coast", "name": "West Coast", "runPassRatio": "45/55"},
+    {"id": "pro_style", "name": "Pro Style", "runPassRatio": "50/50"},
+    {"id": "triple_option", "name": "Triple Option", "runPassRatio": "75/25"},
+    {"id": "pistol", "name": "Pistol", "runPassRatio": "55/45"},
+    {"id": "power_run", "name": "Power Run", "runPassRatio": "70/30"}
+  ],
+
+  "defensiveSchemes": [
+    {"id": "4-3", "name": "4-3", "description": "4 down linemen, 3 linebackers"},
+    {"id": "3-4", "name": "3-4", "description": "3 down linemen, 4 linebackers"},
+    {"id": "4-2-5", "name": "4-2-5 Nickel", "description": "5 defensive backs"},
+    {"id": "3-3-5", "name": "3-3-5", "description": "3 linemen, 3 LBs, 5 DBs"},
+    {"id": "5-2", "name": "5-2", "description": "5 down linemen, 2 LBs"},
+    {"id": "46", "name": "46 Defense", "description": "Aggressive, 8 in the box"}
+  ],
+
+  "defensiveStyles": [
+    {"id": "aggressive_man", "name": "Aggressive Man", "blitzRate": "high", "coverageType": "man"},
+    {"id": "zone", "name": "Zone", "blitzRate": "low", "coverageType": "zone"},
+    {"id": "blitz_heavy", "name": "Blitz Heavy", "blitzRate": "very_high", "coverageType": "man"},
+    {"id": "bend_dont_break", "name": "Bend Don't Break", "blitzRate": "low", "coverageType": "zone"},
+    {"id": "balanced", "name": "Balanced", "blitzRate": "medium", "coverageType": "mixed"},
+    {"id": "press_man", "name": "Press Man", "blitzRate": "medium", "coverageType": "man"}
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "description": "Complete financial ecosystem - ticket sales, attendance, boosters, maintenance",
+
+  "ticketPricing": {
+    "description": "Set your own ticket prices - affects attendance and revenue",
+    "priceRanges": {
+      "general": {"min": 3, "max": 25, "default": 8},
+      "student": {"min": 0, "max": 10, "default": 3},
+      "reserved": {"min": 5, "max": 40, "default": 15},
+      "premium": {"min": 10, "max": 75, "default": 25, "requiresStadiumLevel": 4},
+      "vip_box": {"min": 50, "max": 500, "default": 150, "requiresStadiumLevel": 6}
+    },
+    "seatingDistribution": {
+      "general": 0.50,
+      "student": 0.20,
+      "reserved": 0.20,
+      "premium": 0.08,
+      "vip_box": 0.02
+    },
+    "priceElasticity": {
+      "description": "Higher prices reduce attendance",
+      "elasticity": -0.3,
+      "formula": "baseAttendance * (1 + elasticity * (priceVsAverage - 1))"
+    }
+  },
+
+  "attendanceFormula": {
+    "description": "Dynamic attendance based on multiple factors",
+    "baseAttendance": "stadiumCapacity * 0.40",
+
+    "factors": {
+      "winningRecord": {
+        "weight": 0.20,
+        "scale": {
+          "0.000-0.299": 0.6,
+          "0.300-0.499": 0.8,
+          "0.500-0.599": 1.0,
+          "0.600-0.749": 1.15,
+          "0.750-0.899": 1.3,
+          "0.900-1.000": 1.5
+        }
+      },
+      "currentStreak": {
+        "weight": 0.10,
+        "winStreakBonus": 0.02,
+        "loseStreakPenalty": -0.03,
+        "maxEffect": 0.20
+      },
+      "opponentQuality": {
+        "weight": 0.15,
+        "scale": {
+          "nationallyRanked": 1.8,
+          "stateRanked": 1.4,
+          "rivalGame": 1.6,
+          "divisionLeader": 1.3,
+          "winningRecord": 1.1,
+          "losingRecord": 0.9,
+          "doormat": 0.7
+        }
+      },
+      "facilities": {
+        "weight": 0.15,
+        "stadiumLevelBonus": {
+          "1": 0.7,
+          "2": 0.8,
+          "3": 0.9,
+          "4": 1.0,
+          "5": 1.1,
+          "6": 1.2,
+          "7": 1.3
+        }
+      },
+      "weather": {
+        "weight": 0.10,
+        "conditions": {
+          "perfect": 1.15,
+          "good": 1.0,
+          "cold": 0.85,
+          "rain": 0.7,
+          "heavy_rain": 0.5,
+          "extreme_heat": 0.75
+        }
+      },
+      "gameImportance": {
+        "weight": 0.15,
+        "types": {
+          "regularSeason": 1.0,
+          "seniorNight": 1.25,
+          "homecoming": 1.4,
+          "rivalry": 1.5,
+          "leagueTitle": 1.6,
+          "playoff": 1.8,
+          "sectionFinal": 2.0,
+          "stateBowl": 2.5
+        }
+      },
+      "prestige": {
+        "weight": 0.10,
+        "formula": "1 + (prestige / 200)"
+      },
+      "dayOfWeek": {
+        "weight": 0.05,
+        "friday": 1.0,
+        "saturday": 0.85,
+        "thursday": 0.75
+      }
+    },
+
+    "maxAttendance": "stadiumCapacity",
+    "minAttendance": "stadiumCapacity * 0.10"
+  },
+
+  "concessions": {
+    "perPersonSpending": {
+      "base": 6,
+      "byFacilityLevel": {
+        "1": 4,
+        "2": 5,
+        "3": 6,
+        "4": 8,
+        "5": 10,
+        "6": 14,
+        "7": 20
+      }
+    },
+    "profitMargin": 0.65,
+    "upgrades": [
+      {"id": "basic_snacks", "level": 1, "cost": 0, "spendingBonus": 0},
+      {"id": "full_menu", "level": 2, "cost": 15000, "spendingBonus": 2},
+      {"id": "premium_options", "level": 3, "cost": 50000, "spendingBonus": 4},
+      {"id": "restaurant_quality", "level": 4, "cost": 150000, "spendingBonus": 8}
+    ]
+  },
+
+  "merchandise": {
+    "description": "Team gear and memorabilia",
+    "perGameRevenue": {
+      "base": "attendance * 1.50",
+      "prestigeMultiplier": "1 + (prestige / 100)"
+    },
+    "upgrades": [
+      {"id": "basic_booth", "level": 1, "cost": 0, "multiplier": 1.0},
+      {"id": "team_store", "level": 2, "cost": 25000, "multiplier": 1.5},
+      {"id": "pro_shop", "level": 3, "cost": 100000, "multiplier": 2.5}
+    ]
+  },
+
+  "boosterClub": {
+    "description": "Booster donations tied to program success",
+
+    "baseDonations": {
+      "byDivision": {
+        "d7": 5000,
+        "d6": 10000,
+        "d5": 20000,
+        "d4": 40000,
+        "d3": 75000,
+        "d2": 125000,
+        "d1": 200000,
+        "open": 350000
+      }
+    },
+
+    "successMultipliers": {
+      "losingRecord": 0.6,
+      "average": 0.8,
+      "winningRecord": 1.0,
+      "playoffAppearance": 1.3,
+      "deepPlayoffRun": 1.6,
+      "sectionTitle": 2.0,
+      "stateTitle": 3.0,
+      "nationalRanking": 1.5,
+      "undefeatedRegularSeason": 1.8
+    },
+
+    "membershipTiers": {
+      "description": "Build booster membership over time",
+      "tiers": [
+        {"name": "Supporters", "minMembers": 0, "multiplier": 1.0},
+        {"name": "Champions Club", "minMembers": 100, "multiplier": 1.2},
+        {"name": "Varsity Club", "minMembers": 250, "multiplier": 1.5},
+        {"name": "Founders Circle", "minMembers": 500, "multiplier": 2.0},
+        {"name": "Legacy Society", "minMembers": 1000, "multiplier": 3.0}
+      ],
+      "memberGrowth": {
+        "winningSeasonBonus": 15,
+        "playoffBonus": 30,
+        "titleBonus": 100,
+        "losingSeasonLoss": -10,
+        "baseChurn": -0.05
+      }
+    },
+
+    "majorDonors": {
+      "description": "Wealthy individual donors",
+      "chance": {
+        "base": 0.02,
+        "prestigeBonus": 0.001,
+        "stateChampBonus": 0.05
+      },
+      "donationRange": {
+        "min": 25000,
+        "max": 500000
+      },
+      "namingRights": {
+        "stadium": {"minDonation": 1000000, "duration": 10},
+        "fieldhouse": {"minDonation": 500000, "duration": 10},
+        "weightRoom": {"minDonation": 250000, "duration": 10},
+        "scoreboard": {"minDonation": 100000, "duration": 5}
+      }
+    },
+
+    "fundraisers": {
+      "events": [
+        {"id": "golf_tournament", "cost": 5000, "revenueRange": [15000, 50000], "frequency": "annual"},
+        {"id": "gala_dinner", "cost": 10000, "revenueRange": [25000, 100000], "frequency": "annual", "minPrestige": 40},
+        {"id": "car_wash", "cost": 200, "revenueRange": [500, 2000], "frequency": "unlimited"},
+        {"id": "bingo_night", "cost": 500, "revenueRange": [1500, 5000], "frequency": "monthly"},
+        {"id": "youth_camp", "cost": 2000, "revenueRange": [8000, 25000], "frequency": "summer"},
+        {"id": "celebrity_game", "cost": 15000, "revenueRange": [30000, 150000], "frequency": "annual", "minPrestige": 70, "requiresAlumni": true}
+      ]
+    }
+  },
+
+  "facilityMaintenance": {
+    "description": "Ongoing costs to keep facilities operational",
+
+    "annualCosts": {
+      "stadium": {
+        "1": 2000,
+        "2": 8000,
+        "3": 20000,
+        "4": 45000,
+        "5": 100000,
+        "6": 250000,
+        "7": 750000
+      },
+      "practiceComplex": {
+        "1": 1000,
+        "2": 5000,
+        "3": 15000,
+        "4": 40000,
+        "5": 125000
+      },
+      "weightRoom": {
+        "1": 500,
+        "2": 3000,
+        "3": 10000,
+        "4": 25000,
+        "5": 75000
+      },
+      "lockerRoom": {
+        "1": 200,
+        "2": 2000,
+        "3": 6000,
+        "4": 15000,
+        "5": 40000
+      },
+      "filmRoom": {
+        "1": 0,
+        "2": 1000,
+        "3": 3000,
+        "4": 10000,
+        "5": 30000
+      }
+    },
+
+    "neglectPenalties": {
+      "description": "Skipping maintenance causes decay",
+      "decayRate": 0.10,
+      "effectsPerLevel": {
+        "prestige": -2,
+        "recruiting": -3,
+        "morale": -5,
+        "injuryRisk": 0.05
+      }
+    },
+
+    "emergencyRepairs": {
+      "chance": 0.05,
+      "costMultiplier": 3.0,
+      "examples": [
+        "Field drainage failure",
+        "Scoreboard malfunction",
+        "Lighting system outage",
+        "Locker room flooding",
+        "Weight equipment breakdown"
+      ]
+    }
+  },
+
+  "districtFunding": {
+    "description": "School district budget allocation",
+    "baseAmount": {
+      "formula": "enrollment * 40"
+    },
+    "districtWealth": {
+      "poor": 0.6,
+      "average": 1.0,
+      "wealthy": 1.5,
+      "elite": 2.5
+    },
+    "performanceBonus": {
+      "playoffAppearance": 5000,
+      "sectionTitle": 15000,
+      "stateTitle": 50000
+    },
+    "budgetCuts": {
+      "chance": 0.05,
+      "severity": [0.10, 0.25],
+      "duration": [1, 3]
+    }
+  },
+
+  "loans": {
+    "description": "Take loans for major projects",
+    "types": [
+      {
+        "id": "facility_loan",
+        "name": "Facility Improvement Loan",
+        "maxAmount": 2000000,
+        "interestRate": 0.06,
+        "termYears": 10,
+        "requiresApproval": true
+      },
+      {
+        "id": "emergency_loan",
+        "name": "Emergency Operating Loan",
+        "maxAmount": 100000,
+        "interestRate": 0.08,
+        "termYears": 3,
+        "requiresApproval": false
+      }
+    ],
+    "debtLimit": {
+      "formula": "annualRevenue * 2"
+    },
+    "defaultPenalties": {
+      "prestigeLoss": -20,
+      "probation": true,
+      "facilitySeizure": true
+    }
+  },
+
+  "seasonBudget": {
+    "description": "Annual budget planning",
+    "categories": [
+      {"id": "salaries", "name": "Coaching Salaries", "mandatory": true},
+      {"id": "equipment", "name": "Equipment", "mandatory": true, "minPercent": 0.05},
+      {"id": "travel", "name": "Travel", "mandatory": true},
+      {"id": "facilities", "name": "Facility Maintenance", "mandatory": true},
+      {"id": "recruiting", "name": "Recruiting/Scouting", "optional": true},
+      {"id": "reserve", "name": "Reserve Fund", "recommended": 0.10}
+    ],
+    "deficitPenalties": {
+      "warning": "First year deficit",
+      "probation": "Two consecutive deficits",
+      "termination": "Three consecutive deficits or major debt default"
+    }
+  }
+}

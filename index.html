@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Football Sim</title>
+    <link rel="stylesheet" href="src/css/main.css?v=2.2">
+    <link rel="stylesheet" href="src/css/dashboard.css?v=2.1">
+    <link rel="stylesheet" href="src/css/sidebar.css?v=2.1">
+    <link rel="stylesheet" href="src/css/campus.css?v=2.1">
+    <link rel="stylesheet" href="src/css/screens.css?v=2.1">
+    <link rel="stylesheet" href="src/css/pages.css?v=2.1">
+    <link rel="stylesheet" href="src/css/cards.css?v=2.1">
+    <link rel="stylesheet" href="src/css/depth-chart.css?v=2.2">
+    <link rel="stylesheet" href="src/css/stats-schedule.css?v=2.1">
+    <link rel="stylesheet" href="src/css/inbox.css?v=2.1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <div class="game-screen title-screen active" id="title-screen">
+        <div class="title-content">
+            <div class="title-logo-placeholder">
+                <img src="gamelogo1.png" alt="High School Football Coach" style="max-width: 400px; width: 100%; height: auto;">
+            </div>
+            <h1 class="game-title">
+                High School<br>
+                <span class="highlight">Football Coach</span>
+            </h1>
+            <p class="game-subtitle">Build Your Dynasty. Shape Champions.</p>
+            <div class="title-buttons">
+                <button class="start-btn" id="btn-start">
+                    <i class="fas fa-plus"></i> New Dynasty
+                </button>
+                <button class="load-game-btn" id="btn-load-game" style="display: none;">
+                    <i class="fas fa-folder-open"></i> Load Dynasty
+                </button>
+            </div>
+            <div class="title-footer">
+                <p><span id="game-version">v2.2</span> Alpha</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOAD GAME SCREEN ==================== -->
+    <div class="game-screen load-game-screen" id="load-game-screen">
+        <div class="load-game-content">
+            <div class="load-game-header">
+                <h1><i class="fas fa-folder-open"></i> Load Dynasty</h1>
+                <p>Select a saved dynasty to continue your journey.</p>
+            </div>
+            <div class="load-saves-container">
+                <div id="load-saves-list" class="saves-list">
+                    <!-- Populated dynamically by game-flow.js -->
+                </div>
+            </div>
+            <div class="load-game-actions">
+                <button class="btn-back-title" onclick="goToTitle()">
+                    <i class="fas fa-arrow-left"></i> Back to Title
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCHOOL SELECTION SCREEN ==================== -->
+    <div class="game-screen selection-screen" id="selection-screen">
+        <div class="selection-content">
+            <div class="selection-header">
+                <h1>Choose Your School</h1>
+                <p>Select the high school program you want to lead to glory.</p>
+            </div>
+
+            <!-- Role Explanation -->
+            <div class="role-card">
+                <h3>You Play as Both Roles</h3>
+                <div class="role-grid">
+                    <div class="role-item">
+                        <div class="role-icon ad">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="role-info">
+                            <h4>Athletic Director</h4>
+                            <p>Manage finances, facilities, hiring/firing coaches, and program-wide decisions.</p>
+                        </div>
+                    </div>
+                    <div class="role-item">
+                        <div class="role-icon hc">
+                            <i class="fas fa-clipboard"></i>
+                        </div>
+                        <div class="role-info">
+                            <h4>Head Coach</h4>
+                            <p>Call plays, manage the roster, set depth charts, and lead your team on game day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selection Form -->
+            <div class="selection-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Select State</label>
+                        <select class="form-select" id="select-state">
+                            <option value="">-- Choose a State --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Filter by Division</label>
+                        <select class="form-select" id="select-division">
+                            <option value="">-- All Divisions --</option>
+                            <option value="1">Division 1</option>
+                            <option value="2">Division 2</option>
+                            <option value="3">Division 3</option>
+                            <option value="4">Division 4</option>
+                            <option value="5">Division 5</option>
+                            <option value="6">Division 6</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select School</label>
+                    <select class="form-select" id="select-school" disabled>
+                        <option value="">-- Choose a State First --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="random-school-btn" id="btn-random">
+                        <i class="fas fa-dice"></i> Random School Challenge
+                    </button>
+                </div>
+            </div>
+
+            <!-- Difficulty Settings -->
+            <div class="difficulty-settings">
+                <h3><i class="fas fa-sliders-h"></i> Game Settings</h3>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label class="setting-label">Game Difficulty</label>
+                        <div class="setting-options" id="setting-difficulty">
+                            <button class="setting-btn" data-value="freshman">Freshman</button>
+                            <button class="setting-btn active" data-value="jv">JV</button>
+                            <button class="setting-btn" data-value="varsity">Varsity</button>
+                        </div>
+                        <span class="setting-desc">AI opponent difficulty scales with this</span>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Player Development</label>
+                        <div class="setting-options" id="setting-development">
+                            <button class="setting-btn" data-value="fast">Fast</button>
+                            <button class="setting-btn active" data-value="normal">Normal</button>
+                            <button class="setting-btn" data-value="slow">Slow</button>
+                        </div>
+                        <span class="setting-desc">How quickly players improve</span>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Recruiting</label>
+                        <div class="setting-options" id="setting-recruiting">
+                            <button class="setting-btn" data-value="easy">Easy</button>
+                            <button class="setting-btn active" data-value="normal">Normal</button>
+                            <button class="setting-btn" data-value="competitive">Competitive</button>
+                        </div>
+                        <span class="setting-desc">Competition for recruits</span>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Starting Finances</label>
+                        <div class="setting-options" id="setting-finances">
+                            <button class="setting-btn" data-value="poor">Poor</button>
+                            <button class="setting-btn active" data-value="middle">Middle Class</button>
+                            <button class="setting-btn" data-value="rich">Rich</button>
+                        </div>
+                        <span class="setting-desc">Initial budget and booster support</span>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Injuries</label>
+                        <div class="setting-options" id="setting-injuries">
+                            <button class="setting-btn" data-value="off">Off</button>
+                            <button class="setting-btn" data-value="low">Low</button>
+                            <button class="setting-btn active" data-value="normal">Normal</button>
+                            <button class="setting-btn" data-value="realistic">Realistic</button>
+                        </div>
+                        <span class="setting-desc">Injury frequency during games</span>
+                    </div>
+                    <div class="setting-group full-width">
+                        <label class="setting-label">
+                            <input type="checkbox" id="setting-dynamic" class="setting-checkbox">
+                            <span>Dynamic Mode</span>
+                        </label>
+                        <span class="setting-desc">Start with minimal resources and build from nothing. True underdog experience.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- School Preview -->
+            <div class="school-preview" id="school-preview">
+                <div class="school-preview-header">
+                    <div class="school-preview-logo" id="preview-logo">
+                        <i class="fas fa-school" style="font-size: 32px; color: var(--text-muted);"></i>
+                    </div>
+                    <div class="school-preview-info">
+                        <h2 id="preview-name">School Name</h2>
+                        <p class="location" id="preview-location">City, State</p>
+                        <p class="league" id="preview-league">Section • League</p>
+                    </div>
+                </div>
+                <div class="school-stats">
+                    <div class="school-stat">
+                        <div class="school-stat-value overall" id="preview-overall">--</div>
+                        <div class="school-stat-label">Overall</div>
+                    </div>
+                    <div class="school-stat">
+                        <div class="school-stat-value offense" id="preview-offense">--</div>
+                        <div class="school-stat-label">Offense</div>
+                    </div>
+                    <div class="school-stat">
+                        <div class="school-stat-value defense" id="preview-defense">--</div>
+                        <div class="school-stat-label">Defense</div>
+                    </div>
+                    <div class="school-stat">
+                        <div class="school-stat-value boosters" id="preview-boosters">--</div>
+                        <div class="school-stat-label">Boosters</div>
+                    </div>
+                </div>
+                <div class="school-stats school-stats-secondary">
+                    <div class="school-stat">
+                        <div class="school-stat-value division" id="preview-division">--</div>
+                        <div class="school-stat-label">Division</div>
+                    </div>
+                    <div class="school-stat">
+                        <div class="school-stat-value prestige" id="preview-prestige">--</div>
+                        <div class="school-stat-label">Prestige</div>
+                    </div>
+                    <div class="school-stat">
+                        <div class="school-stat-value titles" id="preview-titles">--</div>
+                        <div class="school-stat-label">State Titles</div>
+                    </div>
+                </div>
+                <div class="school-tags" id="preview-tags">
+                    <!-- Tags inserted by JS -->
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="selection-actions">
+                <button class="btn-back" id="btn-back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="btn-start-game" id="btn-begin">
+                    <i class="fas fa-football-ball"></i> Begin Dynasty
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STAFF SETUP SCREEN ==================== -->
+    <div class="game-screen staff-setup-screen" id="staff-setup-screen">
+        <div class="staff-setup-content">
+            <div class="staff-setup-header">
+                <h1><i class="fas fa-users-cog"></i> Setup Your Staff</h1>
+                <p>Customize your coaching staff before starting your dynasty.</p>
+            </div>
+
+            <!-- Athletic Director Section (No Photo) -->
+            <div class="staff-section ad-section">
+                <div class="staff-section-header">
+                    <div class="staff-icon ad-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="staff-section-title">
+                        <h3>Athletic Director</h3>
+                        <p>You manage the program's finances, facilities, and hiring decisions.</p>
+                    </div>
+                </div>
+                <div class="staff-form-group">
+                    <label class="staff-label">Your Name</label>
+                    <input type="text" class="staff-input" id="setup-ad-name" value="Keith Morton" placeholder="Enter your name..." maxlength="30">
+                </div>
+            </div>
+
+            <!-- Head Coach Section (With Photo) -->
+            <div class="staff-section hc-section">
+                <div class="staff-section-header">
+                    <div class="staff-icon hc-icon">
+                        <i class="fas fa-clipboard"></i>
+                    </div>
+                    <div class="staff-section-title">
+                        <h3>Head Coach</h3>
+                        <p>Your head coach leads the team on the field and develops players.</p>
+                    </div>
+                    <div class="staff-overall-badge" id="hc-overall">
+                        <span class="overall-value">--</span>
+                        <span class="overall-label">OVR</span>
+                    </div>
+                </div>
+                <div class="staff-form-row">
+                    <div class="staff-photo-selector">
+                        <label class="staff-label">Coach Photo</label>
+                        <div class="photo-grid" id="hc-photo-grid">
+                            <!-- Coach photos injected by JS -->
+                        </div>
+                    </div>
+                    <div class="staff-form-group">
+                        <label class="staff-label">Coach Name</label>
+                        <input type="text" class="staff-input" id="setup-hc-name" placeholder="Enter head coach name..." maxlength="30">
+                        <button class="btn-random-name" id="btn-random-hc-name" title="Random Name">
+                            <i class="fas fa-dice"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="staff-attributes" id="hc-attributes">
+                    <!-- Attributes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Assistant Coach Section -->
+            <div class="staff-section ac-section">
+                <div class="staff-section-header">
+                    <div class="staff-icon ac-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="staff-section-title">
+                        <h3>Assistant Coach</h3>
+                        <p>Your assistant helps with game planning and player development.</p>
+                    </div>
+                    <div class="staff-overall-badge" id="ac-overall">
+                        <span class="overall-value">--</span>
+                        <span class="overall-label">OVR</span>
+                    </div>
+                </div>
+                <div class="staff-form-row">
+                    <div class="staff-photo-selector">
+                        <label class="staff-label">Coach Photo</label>
+                        <div class="photo-grid" id="ac-photo-grid">
+                            <!-- Coach photos injected by JS -->
+                        </div>
+                    </div>
+                    <div class="staff-form-group">
+                        <label class="staff-label">Assistant Name</label>
+                        <input type="text" class="staff-input" id="setup-ac-name" placeholder="Enter assistant coach name..." maxlength="30">
+                        <button class="btn-random-name" id="btn-random-ac-name" title="Random Name">
+                            <i class="fas fa-dice"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="staff-attributes" id="ac-attributes">
+                    <!-- Attributes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Offensive Coordinator Section -->
+            <div class="staff-section oc-section">
+                <div class="staff-section-header">
+                    <div class="staff-icon oc-icon">
+                        <i class="fas fa-football-ball"></i>
+                    </div>
+                    <div class="staff-section-title">
+                        <h3>Offensive Coordinator</h3>
+                        <p>Your OC designs plays and manages the offensive strategy.</p>
+                    </div>
+                    <div class="staff-overall-badge" id="oc-overall">
+                        <span class="overall-value">--</span>
+                        <span class="overall-label">OVR</span>
+                    </div>
+                </div>
+                <div class="staff-form-row">
+                    <div class="staff-photo-selector">
+                        <label class="staff-label">Coach Photo</label>
+                        <div class="photo-grid" id="oc-photo-grid">
+                            <!-- Coach photos injected by JS -->
+                        </div>
+                    </div>
+                    <div class="staff-form-group">
+                        <label class="staff-label">OC Name</label>
+                        <input type="text" class="staff-input" id="setup-oc-name" placeholder="Enter coordinator name..." maxlength="30">
+                        <button class="btn-random-name" id="btn-random-oc-name" title="Random Name">
+                            <i class="fas fa-dice"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="staff-attributes" id="oc-attributes">
+                    <!-- Attributes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Staff Setup Actions -->
+            <div class="staff-setup-actions">
+                <button class="btn-back-selection" id="btn-back-to-selection">
+                    <i class="fas fa-arrow-left"></i> Back to School Selection
+                </button>
+                <button class="btn-start-dynasty" id="btn-confirm-staff">
+                    <i class="fas fa-save"></i> Save & Start Dynasty
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN GAME ==================== -->
+    <div class="app-container" id="game-container" style="display: none;">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <button class="nav-btn sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="nav-btn"><i class="fas fa-arrow-left"></i></button>
+                <button class="nav-btn"><i class="fas fa-arrow-right"></i></button>
+                <button class="week-indicator">
+                    <i class="fas fa-calendar-week"></i>
+                    <span id="current-week-nav">Week 1: vs Lincoln (0-0)</span>
+                </button>
+            </div>
+            <div class="nav-center">
+                <button class="nav-pill"><i class="fas fa-newspaper"></i> News</button>
+                <button class="nav-pill"><i class="fas fa-list-ol"></i> Rankings</button>
+                <button class="nav-pill"><i class="fas fa-star"></i> Top Performers</button>
+            </div>
+            <div class="nav-right">
+                <button class="email-alert-btn" id="email-alert-btn" onclick="showInbox()" title="AD Inbox">
+                    <i class="fas fa-envelope"></i>
+                    <span class="email-badge" id="email-badge" style="display: none;">0</span>
+                    <span class="urgent-indicator" id="urgent-indicator" style="display: none;"></span>
+                </button>
+                <button class="advance-btn">Advance multiple weeks</button>
+                <div class="user-avatar">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234a5568'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3EAD%3C/text%3E%3C/svg%3E" alt="AD Avatar">
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="team-badge">
+                        <div class="team-logo" id="sidebar-team-logo">🏈</div>
+                        <div class="team-info">
+                            <span class="team-rank">#15 PANTHERS (0-0)</span>
+                            <span class="coach-name">AD <span id="ad-name">Your Name</span></span>
+                            <span class="season-week">Week 1 • 2025 Season</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <span class="section-label">HOME</span>
+                        <a href="#" class="nav-item active" data-page="dashboard">
+                            <i class="fas fa-th-large"></i> Week Dashboard
+                        </a>
+                        <a href="#" class="nav-item" data-page="news">
+                            <i class="fas fa-newspaper"></i> League News
+                        </a>
+                        <a href="#" class="nav-item" data-page="recruiting">
+                            <i class="fas fa-user-graduate"></i> Recruiting
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <span class="section-label">TEAM MANAGEMENT</span>
+                        <a href="#" class="nav-item" data-page="roster">
+                            <i class="fas fa-users"></i> My Team
+                        </a>
+                        <a href="#" class="nav-item" data-page="gameplan">
+                            <i class="fas fa-chess"></i> Game Plan
+                        </a>
+                        <a href="#" class="nav-item" data-page="roster">
+                            <i class="fas fa-layer-group"></i> Depth Chart
+                        </a>
+                        <a href="#" class="nav-item" data-page="practice">
+                            <i class="fas fa-running"></i> Practice
+                        </a>
+                        <a href="#" class="nav-item" data-page="playbook">
+                            <i class="fas fa-book"></i> Playbook
+                        </a>
+                        <a href="#" class="nav-item" data-page="coaches">
+                            <i class="fas fa-user-tie"></i> AD's Office
+                        </a>
+                        <a href="#" class="nav-item" data-page="inbox">
+                            <i class="fas fa-inbox"></i> Inbox
+                            <span class="nav-badge email-nav-badge" id="inbox-nav-badge" style="display: none;">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="jerseys">
+                            <i class="fas fa-tshirt"></i> Jersey Numbers
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <span class="section-label">PROGRAM</span>
+                        <a href="#" class="nav-item" data-page="facilities">
+                            <i class="fas fa-building"></i> Facilities
+                        </a>
+                        <a href="#" class="nav-item" data-page="finances">
+                            <i class="fas fa-dollar-sign"></i> Finances
+                        </a>
+                        <a href="#" class="nav-item" data-page="alumni">
+                            <i class="fas fa-graduation-cap"></i> Alumni
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <span class="section-label">SEASON</span>
+                        <a href="#" class="nav-item" data-page="schedule">
+                            <i class="fas fa-calendar-alt"></i> Schedule
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="nav-item" data-page="league">
+                            <i class="fas fa-trophy"></i> Standings
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="nav-item" data-page="stats">
+                            <i class="fas fa-chart-bar"></i> Stats
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="nav-item" data-page="history">
+                            <i class="fas fa-history"></i> History
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="nav-section nav-section-bottom">
+                        <span class="section-label">SETTINGS</span>
+                        <a href="#" class="nav-item nav-save" onclick="showSaveGameModal(); return false;">
+                            <i class="fas fa-save"></i> Save Dynasty
+                        </a>
+                        <a href="#" class="nav-item nav-menu" onclick="if(confirm('Return to main menu? Make sure to save first!')) goToTitle(); return false;">
+                            <i class="fas fa-home"></i> Main Menu
+                        </a>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- ==================== DASHBOARD PAGE ==================== -->
+                <div class="page-content dashboard-page active" data-page="dashboard">
+                <!-- Season Timeline -->
+                <div class="season-timeline">
+                    <div class="timeline-week">
+                        <span class="week-label">Preseason</span>
+                        <span class="week-title">Summer 2</span>
+                    </div>
+                    <div class="timeline-week">
+                        <span class="week-label">Week 0</span>
+                        <span class="week-title">Preseason Expectations</span>
+                    </div>
+                    <div class="timeline-week current">
+                        <span class="week-badge rivalry">🔥 Rivalry Week</span>
+                        <span class="week-label">Week 1</span>
+                        <span class="week-title opponent">vs Lincoln (0-0)</span>
+                        <span class="game-type">League Game</span>
+                    </div>
+                    <div class="timeline-week">
+                        <span class="week-label">Week 2</span>
+                        <span class="week-title">@ Roosevelt (0-0)</span>
+                        <span class="game-type">League Game</span>
+                    </div>
+                    <div class="timeline-week">
+                        <span class="week-label">Week 3</span>
+                        <span class="week-title">vs Washington (0-0)</span>
+                        <span class="game-type">Non-League</span>
+                    </div>
+                </div>
+
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <div class="header-left">
+                        <h1>Season: Week 1</h1>
+                        <span class="season-period">Late August</span>
+                    </div>
+                    <div class="header-right">
+                        <button class="advance-week-btn">
+                            <i class="fas fa-forward"></i> Advance game week (vs Lincoln)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Team Card -->
+                <div class="team-card">
+                    <div class="team-main">
+                        <div class="team-logo-large">🏈</div>
+                        <div class="team-details">
+                            <span class="conference">2025 CIF Southern Section • Trinity League</span>
+                            <h2 class="team-name"><span class="rank">#15</span> Corona Panthers</h2>
+                            <span class="record">0-0 (0-0)</span>
+                        </div>
+                    </div>
+                    <div class="coach-card">
+                        <div class="coach-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232d3748'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='35' font-family='Arial'%3EHC%3C/text%3E%3C/svg%3E" alt="Coach">
+                        </div>
+                        <div class="coach-info">
+                            <span class="coach-title">HC Mike Thompson</span>
+                            <span class="coach-detail">Age: 45</span>
+                            <span class="coach-style">Spread Offense</span>
+                            <span class="coach-level">Level 42</span>
+                        </div>
+                    </div>
+                    <div class="team-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Prestige:</span>
+                            <span class="meta-value">55 <i class="fas fa-star"></i></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Division:</span>
+                            <span class="meta-value">D2 <i class="fas fa-school"></i></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Rival:</span>
+                            <span class="meta-value rival-logo">Lincoln 🦁</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-label">OFFENSIVE TALENT</span>
+                        <span class="stat-value blue">78</span>
+                        <span class="stat-rank">#8</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">DEFENSIVE TALENT</span>
+                        <span class="stat-value green">82</span>
+                        <span class="stat-rank">#5</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">POINTS PER GAME</span>
+                        <span class="stat-value">--</span>
+                        <span class="stat-rank">N/A</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">OPP POINTS PER GAME</span>
+                        <span class="stat-value">--</span>
+                        <span class="stat-rank">N/A</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">YARDS PER GAME</span>
+                        <span class="stat-value">--</span>
+                        <span class="stat-rank">N/A</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">OPP YARDS PER GAME</span>
+                        <span class="stat-value">--</span>
+                        <span class="stat-rank">N/A</span>
+                    </div>
+                </div>
+
+                <!-- Three Column Section -->
+                <div class="week-columns">
+                    <!-- Last Week -->
+                    <div class="column-section last-week">
+                        <h3 class="column-title">LAST WEEK</h3>
+                        <div class="column-content">
+                            <span class="bye-week">PRESEASON</span>
+                        </div>
+                    </div>
+
+                    <!-- Week Checklist -->
+                    <div class="column-section checklist">
+                        <h3 class="column-title">Week checklist</h3>
+                        <div class="checklist-items">
+                            <div class="checklist-item">
+                                <i class="fas fa-user-graduate"></i>
+                                <div class="item-content">
+                                    <a href="#" class="item-title">Recruiting</a>
+                                    <span class="item-desc">0 recruiting actions available</span>
+                                </div>
+                                <input type="checkbox" class="item-check">
+                            </div>
+                            <div class="checklist-item">
+                                <i class="fas fa-bullseye"></i>
+                                <div class="item-content">
+                                    <a href="#" class="item-title">Set practice focus</a>
+                                    <span class="item-desc">Set focus for offense & defense to prepare for this week's matchup</span>
+                                </div>
+                                <input type="checkbox" class="item-check">
+                            </div>
+                            <div class="checklist-item">
+                                <i class="fas fa-layer-group"></i>
+                                <div class="item-content">
+                                    <a href="#" class="item-title">Adjust depth chart</a>
+                                    <span class="item-desc">Manage rotation and set positional preferences</span>
+                                </div>
+                                <input type="checkbox" class="item-check">
+                            </div>
+                            <div class="checklist-item">
+                                <i class="fas fa-chess"></i>
+                                <div class="item-content">
+                                    <a href="#" class="item-title">Adjust game plan</a>
+                                    <span class="item-desc">Change playcalling scheme and strategies</span>
+                                </div>
+                                <input type="checkbox" class="item-check">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- This Week -->
+                    <div class="column-section this-week">
+                        <h3 class="column-title">THIS WEEK</h3>
+                        <div class="matchup-card rivalry">
+                            <div class="matchup-header">PANTHERS - LIONS Rivalry</div>
+                            <div class="matchup-teams">
+                                <div class="matchup-team">
+                                    <span class="team-logo-small">🏈</span>
+                                    <div class="team-matchup-info">
+                                        <span class="matchup-rank">#15 Corona Panthers</span>
+                                        <span class="matchup-record">0-0</span>
+                                    </div>
+                                </div>
+                                <div class="matchup-team">
+                                    <span class="team-logo-small">🦁</span>
+                                    <div class="team-matchup-info">
+                                        <span class="matchup-rank">#22 Lincoln Lions</span>
+                                        <span class="matchup-record">0-0</span>
+                                    </div>
+                                    <span class="game-time">7pm</span>
+                                </div>
+                            </div>
+                            <div class="matchup-details">
+                                <span class="matchup-location">Corona, CA</span>
+                                <span class="matchup-week">2025, Wk 1</span>
+                            </div>
+                            <button class="play-game-btn">
+                                <i class="fas fa-play"></i> Play game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                </div><!-- End dashboard-page -->
+
+                <!-- ==================== NEWS/NEWSPAPER PAGE ==================== -->
+                <div class="page-content news-page" data-page="news">
+                    <div class="news-header">
+                        <div class="news-title-row">
+                            <h1 class="news-title"><i class="fas fa-newspaper"></i> The Gridiron Gazette</h1>
+                            <div class="news-date" id="news-date">Week 1 • Season 1</div>
+                        </div>
+                        <div class="news-tabs">
+                            <button class="news-tab active" data-feed="my-team">
+                                <i class="fas fa-home"></i> My Team
+                            </button>
+                            <button class="news-tab" data-feed="league">
+                                <i class="fas fa-trophy"></i> League
+                            </button>
+                            <button class="news-tab" data-feed="state">
+                                <i class="fas fa-map"></i> State
+                            </button>
+                            <button class="news-tab" data-feed="national">
+                                <i class="fas fa-globe-americas"></i> National
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="news-container">
+                        <!-- My Team Feed -->
+                        <div class="news-feed active" data-feed="my-team">
+                            <div class="news-feed-header">
+                                <h2><i class="fas fa-home"></i> Team News</h2>
+                                <span class="news-count" id="my-team-count">0 stories</span>
+                            </div>
+                            <div class="news-list" id="news-my-team">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- League Feed -->
+                        <div class="news-feed" data-feed="league">
+                            <div class="news-feed-header">
+                                <h2><i class="fas fa-trophy"></i> League News</h2>
+                                <span class="news-count" id="league-count">0 stories</span>
+                            </div>
+                            <div class="news-list" id="news-league">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- State Feed -->
+                        <div class="news-feed" data-feed="state">
+                            <div class="news-feed-header">
+                                <h2><i class="fas fa-map"></i> State News</h2>
+                                <span class="news-count" id="state-count">0 stories</span>
+                            </div>
+                            <div class="news-list" id="news-state">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- National Feed -->
+                        <div class="news-feed" data-feed="national">
+                            <div class="news-feed-header">
+                                <h2><i class="fas fa-globe-americas"></i> National News</h2>
+                                <span class="news-count" id="national-count">0 stories</span>
+                            </div>
+                            <div class="news-list" id="news-national">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End news-page -->
+
+                <!-- ==================== CAMPUS/FACILITIES PAGE ==================== -->
+                <div class="page-content campus-page" data-page="facilities">
+                    <!-- Campus HUD -->
+                    <div class="campus-hud">
+                        <div class="campus-hud-left">
+                            <span class="campus-title">Campus & Facilities</span>
+                        </div>
+                        <div class="campus-hud-center">
+                            <div class="hud-item">
+                                <span class="hud-label">Treasury</span>
+                                <span class="hud-value currency" id="hud-treasury">$175,000</span>
+                            </div>
+                            <div class="hud-item">
+                                <span class="hud-label">Maintenance</span>
+                                <span class="hud-value" id="hud-maintenance">$2,400/wk</span>
+                            </div>
+                            <div class="hud-item">
+                                <span class="hud-label">Booster Mood</span>
+                                <span class="hud-value">Satisfied</span>
+                            </div>
+                            <div class="hud-item">
+                                <span class="hud-label">Prestige</span>
+                                <span class="hud-value" id="hud-prestige">55</span>
+                            </div>
+                        </div>
+                        <div class="campus-hud-right">
+                            <div class="hud-item">
+                                <span class="hud-label">Avg Condition</span>
+                                <span class="hud-value condition-good" id="hud-condition">71%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campus Main Area -->
+                    <div class="campus-main">
+                        <!-- Campus Map (Left) -->
+                        <div class="campus-map-container">
+                            <div id="campusStage">
+                                <!-- Base Layer -->
+                                <div class="campus-layer base" id="layer-base" style="z-index: 10;">
+                                    <!-- Placeholder gradient until we have actual campus image -->
+                                </div>
+
+                                <!-- Facility Layers Container -->
+                                <div id="facilityLayers">
+                                    <!-- Facility layers will be injected by JS when assets exist -->
+                                </div>
+
+                                <!-- Overlay Layers Container -->
+                                <div id="overlayLayers">
+                                    <!-- Condition/atmosphere overlays injected by JS -->
+                                </div>
+
+                                <!-- SVG Hotspots -->
+                                <svg id="hotspots" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+                                    <!-- Hotspot paths injected by JS -->
+                                </svg>
+
+                                <!-- UI Badges -->
+                                <div id="uiBadges">
+                                    <!-- Facility badges injected by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inspector Panel (Right) -->
+                        <aside class="campus-inspector">
+                            <!-- Empty State -->
+                            <div class="inspector-empty">
+                                <i class="fas fa-building"></i>
+                                <p>Select a facility on the campus map to view details, manage maintenance, and plan upgrades.</p>
+                            </div>
+
+                            <!-- Inspector Content (shown when facility selected) -->
+                            <div class="inspector-content">
+                                <!-- Header -->
+                                <div class="inspector-header">
+                                    <div class="inspector-icon">
+                                        <i class="fas fa-futbol"></i>
+                                    </div>
+                                    <div class="inspector-title-group">
+                                        <h3 class="inspector-title">Football Stadium</h3>
+                                        <div class="inspector-subtitle">
+                                            <span class="inspector-tier">Tier 2 (Lvl 4)</span>
+                                            <span class="inspector-condition">
+                                                <span class="condition-dot good"></span>
+                                                72% Good
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button class="inspector-close">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Body -->
+                                <div class="inspector-body">
+                                    <!-- Stadium Preview (Stadium only) -->
+                                    <div class="inspector-section stadium-preview-section" id="stadium-preview-section" style="display: none;">
+                                        <div class="stadium-preview">
+                                            <img id="stadium-preview-img" src="" alt="Stadium Preview" class="stadium-preview-img">
+                                            <div class="stadium-preview-overlay">
+                                                <span class="stadium-region-badge" id="stadium-region-badge">Default</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Film Room Preview (Film Room only) -->
+                                    <div class="inspector-section filmroom-preview-section" id="filmroom-preview-section" style="display: none;">
+                                        <div class="filmroom-preview">
+                                            <img id="filmroom-preview-img" src="" alt="Film Room Preview" class="filmroom-preview-img">
+                                            <div class="filmroom-preview-overlay">
+                                                <span class="filmroom-tier-badge" id="filmroom-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="filmroom-bonuses" id="filmroom-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Campus Preview (Campus only) -->
+                                    <div class="inspector-section campus-preview-section" id="campus-preview-section" style="display: none;">
+                                        <div class="campus-preview">
+                                            <img id="campus-preview-img" src="" alt="Campus Preview" class="campus-preview-img">
+                                            <div class="campus-preview-overlay">
+                                                <span class="campus-tier-badge" id="campus-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="campus-bonuses" id="campus-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Locker Room Preview (Locker Room only) -->
+                                    <div class="inspector-section locker-room-preview-section" id="locker-room-preview-section" style="display: none;">
+                                        <div class="locker-room-preview">
+                                            <img id="locker-room-preview-img" src="" alt="Locker Room Preview" class="locker-room-preview-img">
+                                            <div class="locker-room-preview-overlay">
+                                                <span class="locker-room-tier-badge" id="locker-room-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="locker-room-bonuses" id="locker-room-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Weight Room Preview (Weight Room only) -->
+                                    <div class="inspector-section weight-room-preview-section" id="weight-room-preview-section" style="display: none;">
+                                        <div class="weight-room-preview">
+                                            <img id="weight-room-preview-img" src="" alt="Weight Room Preview" class="weight-room-preview-img">
+                                            <div class="weight-room-preview-overlay">
+                                                <span class="weight-room-tier-badge" id="weight-room-tier-badge">Basic</span>
+                                            </div>
+                                        </div>
+                                        <div class="weight-room-bonuses" id="weight-room-bonuses">
+                                            <!-- Bonuses populated by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Effects Section -->
+                                    <div class="inspector-section">
+                                        <h4 class="inspector-section-title">Current Effects</h4>
+                                        <div class="effects-chips">
+                                            <div class="effect-chip positive">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                Ticket revenue
+                                            </div>
+                                            <div class="effect-chip positive">
+                                                <i class="fas fa-users"></i>
+                                                Recruiting appeal
+                                            </div>
+                                            <div class="effect-chip neutral">
+                                                <i class="fas fa-broadcast-tower"></i>
+                                                Media coverage
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Maintenance Section -->
+                                    <div class="inspector-section">
+                                        <h4 class="inspector-section-title">Maintenance</h4>
+                                        <div class="maintenance-control">
+                                            <div class="maintenance-header">
+                                                <span class="maintenance-label">Weekly Budget</span>
+                                                <span class="maintenance-cost" id="maintenance-cost">$800/wk</span>
+                                            </div>
+                                            <input type="range" class="maintenance-slider" id="maintenance-slider" min="0" max="2" value="1">
+                                            <div class="maintenance-levels">
+                                                <span>Deferred</span>
+                                                <span>Standard</span>
+                                                <span>Aggressive</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Upgrade Section -->
+                                    <div class="inspector-section">
+                                        <h4 class="inspector-section-title">Upgrade</h4>
+                                        <div class="upgrade-card">
+                                            <div class="upgrade-header">
+                                                <span class="upgrade-title">Upgrade to Level 5</span>
+                                                <span class="upgrade-cost">$125,000</span>
+                                            </div>
+                                            <p class="upgrade-description">
+                                                Incremental improvement to facility performance.
+                                            </p>
+                                            <div class="upgrade-prereqs">
+                                                <span class="prereq-badge met">
+                                                    <i class="fas fa-check"></i> Prestige 50+
+                                                </span>
+                                            </div>
+                                            <button class="upgrade-btn">Start Upgrade</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Customization Section (Stadium Only) -->
+                                    <div class="inspector-section" id="customization-section" style="display: none;">
+                                        <h4 class="inspector-section-title">Field Customization</h4>
+                                        <div class="customization-grid">
+                                            <div class="custom-option selected" data-type="fieldSurface" data-value="grass">
+                                                <span class="custom-option-icon">🌱</span>
+                                                <span class="custom-option-label">Natural Grass</span>
+                                            </div>
+                                            <div class="custom-option" data-type="fieldSurface" data-value="turf">
+                                                <span class="custom-option-icon">🏟️</span>
+                                                <span class="custom-option-label">Artificial Turf</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- History Section -->
+                                    <div class="inspector-section">
+                                        <h4 class="inspector-section-title">Condition History (12 weeks)</h4>
+                                        <div class="history-trend">
+                                            <!-- Trend bars injected by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- Bottom Alert Strip -->
+                    <div class="campus-alerts">
+                        <span class="alert-chip warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Weight Room condition degraded
+                        </span>
+                        <span class="alert-chip info">
+                            <i class="fas fa-info-circle"></i>
+                            Boosters interested in stadium upgrade
+                        </span>
+                        <span class="alert-chip success">
+                            <i class="fas fa-check-circle"></i>
+                            Film Room maintenance complete
+                        </span>
+                    </div>
+                </div><!-- End campus-page -->
+
+                <!-- ==================== ROSTER PAGE ==================== -->
+                <div class="page-content roster-page" data-page="roster">
+                    <div class="page-header">
+                        <h1>Team Roster</h1>
+                        <p class="page-subtitle">Manage your players and depth chart</p>
+                    </div>
+
+                    <!-- Team Level Tabs (Varsity/JV/Freshman) -->
+                    <div class="roster-level-tabs">
+                        <button class="level-tab active" data-level="varsity">
+                            <i class="fas fa-star"></i>
+                            <span class="tab-label">Varsity</span>
+                            <span class="tab-count" id="varsity-count">--</span>
+                        </button>
+                        <button class="level-tab" data-level="jv">
+                            <i class="fas fa-users"></i>
+                            <span class="tab-label">JV</span>
+                            <span class="tab-count" id="jv-count">--</span>
+                        </button>
+                        <button class="level-tab" data-level="freshman">
+                            <i class="fas fa-user-graduate"></i>
+                            <span class="tab-label">Freshman</span>
+                            <span class="tab-count" id="freshman-count">--</span>
+                        </button>
+                    </div>
+
+                    <!-- Roster Controls -->
+                    <div class="roster-controls">
+                        <div class="roster-filters">
+                            <select class="filter-select" id="filter-position">
+                                <option value="all">All Positions</option>
+                                <optgroup label="Offense">
+                                    <option value="QB">Quarterback</option>
+                                    <option value="RB">Running Back</option>
+                                    <option value="WR">Wide Receiver</option>
+                                    <option value="TE">Tight End</option>
+                                    <option value="OL">Offensive Line</option>
+                                </optgroup>
+                                <optgroup label="Defense">
+                                    <option value="DL">Defensive Line</option>
+                                    <option value="LB">Linebacker</option>
+                                    <option value="CB">Cornerback</option>
+                                    <option value="S">Safety</option>
+                                </optgroup>
+                                <optgroup label="Special Teams">
+                                    <option value="K">Kicker</option>
+                                    <option value="P">Punter</option>
+                                </optgroup>
+                            </select>
+                            <select class="filter-select" id="filter-year">
+                                <option value="all">All Years</option>
+                                <option value="Senior">Seniors</option>
+                                <option value="Junior">Juniors</option>
+                                <option value="Sophomore">Sophomores</option>
+                                <option value="Freshman">Freshmen</option>
+                            </select>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search players..." id="search-player">
+                            </div>
+                        </div>
+                        <div class="roster-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="depth-chart" title="Depth Chart">
+                                    <i class="fas fa-layer-group"></i>
+                                </button>
+                                <button class="view-btn" data-view="cards" title="Card View">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="view-btn" data-view="table" title="Table View">
+                                    <i class="fas fa-table"></i>
+                                </button>
+                            </div>
+                            <button class="action-btn primary" id="btn-view-coaches">
+                                <i class="fas fa-chalkboard-teacher"></i> View Coaches
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Roster Stats Summary -->
+                    <div class="roster-summary">
+                        <div class="summary-stat">
+                            <span class="summary-value" id="roster-total">--</span>
+                            <span class="summary-label">Total Players</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-value" id="roster-seniors">--</span>
+                            <span class="summary-label">Seniors</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-value" id="roster-avg-ovr">--</span>
+                            <span class="summary-label">Avg Overall</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-value" id="roster-stars">--</span>
+                            <span class="summary-label">4+ Star Players</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Roster Display Container -->
+                    <div id="roster-display-container">
+                        <!-- Depth Chart View (default) -->
+                        <div id="roster-depth-chart-view">
+                            <!-- Depth chart injected by JS -->
+                            <div class="depth-chart-loading" style="text-align: center; padding: 60px;">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--text-muted);"></i>
+                                <p style="color: var(--text-muted); margin-top: 16px;">Loading depth chart...</p>
+                            </div>
+                        </div>
+
+                        <!-- Cards View -->
+                        <div class="roster-cards-container" id="roster-cards-view" style="display: none;">
+                            <!-- Player cards injected by JS -->
+                        </div>
+
+                        <!-- Table View -->
+                        <div class="roster-table-container" id="roster-table-view" style="display: none;">
+                            <table class="roster-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-face" style="width: 50px;"></th>
+                                        <th class="col-num">#</th>
+                                        <th class="col-name">Name</th>
+                                        <th class="col-pos">Pos</th>
+                                        <th class="col-year">Year</th>
+                                        <th class="col-ovr">OVR</th>
+                                        <th class="col-pot">POT</th>
+                                        <th class="col-stars">Stars</th>
+                                        <th class="col-status">Status</th>
+                                        <th class="col-actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roster-tbody">
+                                    <!-- Players injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Coaching Staff Section -->
+                    <div class="coaching-staff-section" id="coaching-staff-section" style="display: none;">
+                        <h3 class="section-title"><i class="fas fa-chalkboard-teacher"></i> Coaching Staff</h3>
+                        <div class="coach-cards-container" id="coach-cards-container">
+                            <!-- Coach cards injected by JS -->
+                        </div>
+                    </div>
+                </div><!-- End roster-page -->
+
+                <!-- Player/Coach Detail Modal -->
+                <div class="detail-modal-overlay" id="detail-modal-overlay">
+                    <div class="detail-modal" id="detail-modal">
+                        <!-- Content injected by openPlayerDetailModal or openCoachDetailModal -->
+                    </div>
+                </div>
+
+                <!-- ==================== FINANCES PAGE ==================== -->
+                <div class="page-content finances-page" data-page="finances">
+                    <div class="page-header">
+                        <h1>Program Finances</h1>
+                        <p class="page-subtitle">Manage your budget, revenue, and expenses</p>
+                    </div>
+
+                    <!-- Financial Overview Cards -->
+                    <div class="finance-overview">
+                        <div class="finance-card balance">
+                            <div class="finance-card-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <div class="finance-card-content">
+                                <span class="finance-label">Current Balance</span>
+                                <span class="finance-value" id="finance-balance">$175,000</span>
+                            </div>
+                        </div>
+                        <div class="finance-card revenue">
+                            <div class="finance-card-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="finance-card-content">
+                                <span class="finance-label">Weekly Revenue</span>
+                                <span class="finance-value" id="finance-revenue">+$12,500</span>
+                            </div>
+                        </div>
+                        <div class="finance-card expenses">
+                            <div class="finance-card-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="finance-card-content">
+                                <span class="finance-label">Weekly Expenses</span>
+                                <span class="finance-value" id="finance-expenses">-$8,200</span>
+                            </div>
+                        </div>
+                        <div class="finance-card net">
+                            <div class="finance-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="finance-card-content">
+                                <span class="finance-label">Net Weekly</span>
+                                <span class="finance-value positive" id="finance-net">+$4,300</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance Sections Grid -->
+                    <div class="finance-grid">
+                        <!-- Revenue Breakdown -->
+                        <div class="finance-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-coins"></i> Revenue Sources
+                            </h3>
+                            <div class="finance-list">
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-ticket-alt"></i> Game Day Tickets
+                                    </span>
+                                    <span class="item-value positive">$5,200</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-store"></i> Concessions
+                                    </span>
+                                    <span class="item-value positive">$1,800</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-tshirt"></i> Merchandise
+                                    </span>
+                                    <span class="item-value positive">$950</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-hand-holding-usd"></i> Booster Club
+                                    </span>
+                                    <span class="item-value positive">$3,500</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-school"></i> School Allocation
+                                    </span>
+                                    <span class="item-value positive">$1,050</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expenses Breakdown -->
+                        <div class="finance-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-file-invoice-dollar"></i> Expenses
+                            </h3>
+                            <div class="finance-list">
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-user-tie"></i> Coach Salaries
+                                    </span>
+                                    <span class="item-value negative">-$4,500</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-football-ball"></i> Equipment
+                                    </span>
+                                    <span class="item-value negative">-$1,200</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-bus"></i> Travel
+                                    </span>
+                                    <span class="item-value negative">-$800</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-tools"></i> Facility Maintenance
+                                    </span>
+                                    <span class="item-value negative">-$1,100</span>
+                                </div>
+                                <div class="finance-item">
+                                    <span class="item-name">
+                                        <i class="fas fa-first-aid"></i> Medical / Training
+                                    </span>
+                                    <span class="item-value negative">-$600</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boosters Section -->
+                        <div class="finance-section boosters-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-users"></i> Booster Club
+                            </h3>
+                            <div class="booster-meter">
+                                <div class="booster-level">
+                                    <span class="booster-label">Support Level</span>
+                                    <div class="booster-bar">
+                                        <div class="booster-fill" style="width: 65%;"></div>
+                                    </div>
+                                    <span class="booster-percent">65%</span>
+                                </div>
+                                <p class="booster-tip">Win games and upgrade facilities to increase booster support!</p>
+                            </div>
+                            <div class="booster-actions">
+                                <button class="booster-btn">
+                                    <i class="fas fa-bullhorn"></i> Host Fundraiser
+                                </button>
+                                <button class="booster-btn">
+                                    <i class="fas fa-envelope"></i> Send Newsletter
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Budget Allocation -->
+                        <div class="finance-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-sliders-h"></i> Budget Allocation
+                            </h3>
+                            <div class="budget-sliders">
+                                <div class="budget-item">
+                                    <label>Recruiting</label>
+                                    <input type="range" min="0" max="100" value="30">
+                                    <span class="budget-pct">30%</span>
+                                </div>
+                                <div class="budget-item">
+                                    <label>Equipment</label>
+                                    <input type="range" min="0" max="100" value="25">
+                                    <span class="budget-pct">25%</span>
+                                </div>
+                                <div class="budget-item">
+                                    <label>Facilities</label>
+                                    <input type="range" min="0" max="100" value="25">
+                                    <span class="budget-pct">25%</span>
+                                </div>
+                                <div class="budget-item">
+                                    <label>Staff</label>
+                                    <input type="range" min="0" max="100" value="20">
+                                    <span class="budget-pct">20%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End finances-page -->
+
+                <!-- ==================== INBOX PAGE ==================== -->
+                <div class="page-content inbox-page" data-page="inbox">
+                    <div class="page-header">
+                        <h1><i class="fas fa-inbox"></i> AD Inbox</h1>
+                        <p class="page-subtitle">Manage emails, requests, and communications</p>
+                    </div>
+
+                    <!-- Inbox Stats Bar -->
+                    <div class="inbox-stats">
+                        <div class="inbox-stat urgent">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="inbox-urgent-count">0</span> Urgent
+                        </div>
+                        <div class="inbox-stat important">
+                            <i class="fas fa-flag"></i>
+                            <span id="inbox-important-count">0</span> Important
+                        </div>
+                        <div class="inbox-stat normal">
+                            <i class="fas fa-envelope"></i>
+                            <span id="inbox-normal-count">0</span> Normal
+                        </div>
+                        <div class="inbox-stat fyi">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="inbox-fyi-count">0</span> FYI
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="inbox-filters">
+                        <button class="inbox-filter active" data-filter="all">All</button>
+                        <button class="inbox-filter" data-filter="unread">Unread</button>
+                        <button class="inbox-filter" data-filter="urgent">Urgent</button>
+                        <button class="inbox-filter" data-filter="important">Important</button>
+                        <button class="inbox-filter" data-filter="archived">Archived</button>
+                    </div>
+
+                    <!-- Email List -->
+                    <div class="inbox-container">
+                        <div class="email-list" id="email-list">
+                            <!-- Emails populated by JavaScript -->
+                            <div class="email-loading">
+                                <i class="fas fa-spinner fa-spin"></i> Loading emails...
+                            </div>
+                        </div>
+
+                        <!-- Email Detail Panel -->
+                        <div class="email-detail" id="email-detail" style="display: none;">
+                            <div class="email-detail-header">
+                                <button class="btn-back-list" onclick="closeEmailDetail()">
+                                    <i class="fas fa-arrow-left"></i> Back to Inbox
+                                </button>
+                                <div class="email-priority-badge" id="detail-priority"></div>
+                            </div>
+                            <div class="email-detail-subject" id="detail-subject"></div>
+                            <div class="email-detail-meta">
+                                <div class="email-from">
+                                    <i class="fas fa-user"></i>
+                                    <span id="detail-from"></span>
+                                    <span class="email-role" id="detail-role"></span>
+                                </div>
+                                <div class="email-date">
+                                    <i class="fas fa-calendar"></i>
+                                    <span id="detail-date"></span>
+                                </div>
+                                <div class="email-deadline" id="detail-deadline-container">
+                                    <i class="fas fa-clock"></i>
+                                    Respond by: <span id="detail-deadline"></span>
+                                </div>
+                            </div>
+                            <div class="email-detail-body" id="detail-body"></div>
+
+                            <!-- Choice Buttons -->
+                            <div class="email-choices" id="email-choices">
+                                <!-- Populated by JavaScript -->
+                            </div>
+
+                            <!-- Archive Button (for FYI emails) -->
+                            <div class="email-actions" id="email-actions">
+                                <button class="btn-archive" onclick="archiveCurrentEmail()">
+                                    <i class="fas fa-archive"></i> Archive
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blocking Warning -->
+                    <div class="inbox-warning" id="inbox-blocking-warning" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>You have urgent emails that must be addressed before advancing the week.</span>
+                    </div>
+                </div><!-- End inbox-page -->
+
+                <!-- ==================== TROPHY ROOM PAGE ==================== -->
+                <div class="page-content trophy-page" data-page="history">
+                    <div class="page-header">
+                        <h1>Trophy Room</h1>
+                        <p class="page-subtitle">Your achievements and program history</p>
+                    </div>
+
+                    <!-- Trophy Showcase -->
+                    <div class="trophy-showcase">
+                        <h3 class="showcase-title"><i class="fas fa-trophy"></i> Championship Trophies</h3>
+                        <div class="trophy-grid">
+                            <div class="trophy-item empty">
+                                <div class="trophy-icon">🏆</div>
+                                <span class="trophy-name">State Championship</span>
+                                <span class="trophy-status">Not Yet Won</span>
+                            </div>
+                            <div class="trophy-item empty">
+                                <div class="trophy-icon">🥇</div>
+                                <span class="trophy-name">Section Title</span>
+                                <span class="trophy-status">Not Yet Won</span>
+                            </div>
+                            <div class="trophy-item empty">
+                                <div class="trophy-icon">🏅</div>
+                                <span class="trophy-name">League Championship</span>
+                                <span class="trophy-status">Not Yet Won</span>
+                            </div>
+                            <div class="trophy-item empty">
+                                <div class="trophy-icon">⚔️</div>
+                                <span class="trophy-name">Rivalry Trophy</span>
+                                <span class="trophy-status">Not Yet Won</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Season History -->
+                    <div class="history-section">
+                        <h3 class="section-title"><i class="fas fa-history"></i> Season History</h3>
+                        <div class="history-table-container">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Season</th>
+                                        <th>Record</th>
+                                        <th>Conf</th>
+                                        <th>Playoffs</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-tbody">
+                                    <tr>
+                                        <td colspan="5" class="no-history">No completed seasons yet. Start your dynasty!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Records Section -->
+                    <div class="records-section">
+                        <h3 class="section-title"><i class="fas fa-medal"></i> Program Records</h3>
+                        <div class="records-grid">
+                            <div class="record-card">
+                                <span class="record-category">Single Game</span>
+                                <div class="record-item">
+                                    <span class="record-label">Most Points</span>
+                                    <span class="record-value">--</span>
+                                </div>
+                                <div class="record-item">
+                                    <span class="record-label">Most Yards</span>
+                                    <span class="record-value">--</span>
+                                </div>
+                            </div>
+                            <div class="record-card">
+                                <span class="record-category">Season</span>
+                                <div class="record-item">
+                                    <span class="record-label">Best Record</span>
+                                    <span class="record-value">--</span>
+                                </div>
+                                <div class="record-item">
+                                    <span class="record-label">Most Wins</span>
+                                    <span class="record-value">--</span>
+                                </div>
+                            </div>
+                            <div class="record-card">
+                                <span class="record-category">Career</span>
+                                <div class="record-item">
+                                    <span class="record-label">Win Streak</span>
+                                    <span class="record-value">--</span>
+                                </div>
+                                <div class="record-item">
+                                    <span class="record-label">Total Wins</span>
+                                    <span class="record-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save/Load Management -->
+                    <div class="game-management-section">
+                        <h3 class="section-title"><i class="fas fa-save"></i> Save Files</h3>
+                        <div id="saves-list" class="saves-list">
+                            <!-- Populated by updateSaveLoadUI() -->
+                        </div>
+                        <div class="management-actions">
+                            <button class="management-btn save-btn" onclick="saveGame()">
+                                <i class="fas fa-save"></i> Quick Save
+                            </button>
+                            <button class="management-btn export-btn">
+                                <i class="fas fa-download"></i> Export Save
+                            </button>
+                            <button class="management-btn import-btn">
+                                <i class="fas fa-upload"></i> Import Save
+                            </button>
+                        </div>
+                        <p class="management-note">
+                            <i class="fas fa-info-circle"></i>
+                            Game auto-saves when you advance to a new week. You have 3 save slots available.
+                        </p>
+                        <div class="version-info">
+                            <span>Game Version: <strong id="trophy-game-version">v2.2</strong></span>
+                        </div>
+                    </div>
+                </div><!-- End trophy-page -->
+
+                <!-- ==================== LEAGUE/STANDINGS PAGE ==================== -->
+                <div class="page-content league-page" data-page="league">
+                    <div class="page-header">
+                        <h1><i class="fas fa-trophy"></i> League Standings</h1>
+                        <p class="page-subtitle">Current standings and rankings across all divisions</p>
+                    </div>
+
+                    <!-- Standings Filters -->
+                    <div class="standings-controls">
+                        <div class="standings-filters">
+                            <select class="filter-select" id="standings-state-filter">
+                                <option value="">All States</option>
+                            </select>
+                            <select class="filter-select" id="standings-division-filter">
+                                <option value="">All Divisions</option>
+                                <option value="6A">6A</option>
+                                <option value="5A">5A</option>
+                                <option value="4A">4A</option>
+                                <option value="3A">3A</option>
+                                <option value="2A">2A</option>
+                                <option value="1A">1A</option>
+                            </select>
+                        </div>
+                        <div class="standings-season">
+                            <span class="standings-season-label">Season:</span>
+                            <span class="standings-season-value" id="standings-season">2024</span>
+                        </div>
+                    </div>
+
+                    <!-- Standings Tables Container -->
+                    <div class="standings-container" id="standings-container">
+                        <div class="standings-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading standings...</p>
+                        </div>
+                    </div>
+                </div><!-- End league-page -->
+
+                <!-- ==================== SCHEDULE PAGE ==================== -->
+                <div class="page-content schedule-page" data-page="schedule">
+                    <div class="page-header">
+                        <h1><i class="fas fa-calendar-alt"></i> Season Schedule</h1>
+                        <p class="page-subtitle">View your team's schedule and upcoming games</p>
+                    </div>
+
+                    <!-- Schedule Controls -->
+                    <div class="schedule-controls">
+                        <div class="schedule-tabs">
+                            <button class="schedule-tab active" data-view="team">My Schedule</button>
+                            <button class="schedule-tab" data-view="weekly">This Week</button>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Game Preview -->
+                    <div id="upcoming-game-container" class="upcoming-game-section">
+                        <!-- Rendered by schedule-view.js -->
+                    </div>
+
+                    <!-- Schedule Display -->
+                    <div id="schedule-container" class="schedule-section">
+                        <!-- Rendered by schedule-view.js -->
+                    </div>
+
+                    <!-- Weekly Schedule (hidden by default) -->
+                    <div id="weekly-schedule-container" class="weekly-section" style="display: none;">
+                        <!-- Rendered by schedule-view.js -->
+                    </div>
+                </div><!-- End schedule-page -->
+
+                <!-- ==================== STATS PAGE ==================== -->
+                <div class="page-content stats-page" data-page="stats">
+                    <div class="page-header">
+                        <h1><i class="fas fa-chart-bar"></i> Team Statistics</h1>
+                        <p class="page-subtitle">Season stats, game logs, and leaderboards</p>
+                    </div>
+
+                    <!-- Stats Tabs -->
+                    <div class="stats-controls">
+                        <div class="stats-tabs">
+                            <button class="stats-tab active" data-view="team">Team Stats</button>
+                            <button class="stats-tab" data-view="leaders">Leaderboards</button>
+                            <button class="stats-tab" data-view="games">Game Log</button>
+                        </div>
+                    </div>
+
+                    <!-- Team Stats Section -->
+                    <div id="team-stats-container" class="stats-section">
+                        <!-- Rendered by stats-display.js -->
+                    </div>
+
+                    <!-- Leaderboards Section (hidden by default) -->
+                    <div id="leaderboards-container" class="stats-section" style="display: none;">
+                        <!-- Rendered by stats-display.js -->
+                    </div>
+
+                    <!-- Game Log Section (hidden by default) -->
+                    <div id="game-log-container" class="stats-section" style="display: none;">
+                        <!-- Rendered by stats-display.js -->
+                    </div>
+                </div><!-- End stats-page -->
+
+                <!-- ==================== JERSEY NUMBERS PAGE ==================== -->
+                <div class="page-content jerseys-page" data-page="jerseys">
+                    <div class="page-header">
+                        <h1><i class="fas fa-tshirt"></i> Jersey Numbers</h1>
+                        <p class="page-subtitle">Assign and manage jersey numbers for your roster</p>
+                    </div>
+
+                    <!-- Jersey Management Controls -->
+                    <div class="jersey-controls">
+                        <div class="jersey-filters">
+                            <select class="filter-select" id="jersey-position-filter">
+                                <option value="">All Positions</option>
+                                <option value="QB">Quarterbacks</option>
+                                <option value="RB">Running Backs</option>
+                                <option value="WR">Wide Receivers</option>
+                                <option value="TE">Tight Ends</option>
+                                <option value="OL">Offensive Line</option>
+                                <option value="DL">Defensive Line</option>
+                                <option value="LB">Linebackers</option>
+                                <option value="CB">Cornerbacks</option>
+                                <option value="S">Safeties</option>
+                                <option value="K">Kickers</option>
+                                <option value="P">Punters</option>
+                            </select>
+                            <input type="text" class="search-input" id="jersey-search" placeholder="Search players...">
+                        </div>
+                        <div class="jersey-info">
+                            <span class="duplicate-warning" id="jersey-duplicate-count" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i> <span id="duplicate-count-num">0</span> duplicate numbers
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Jersey Number Guide -->
+                    <div class="jersey-number-guide">
+                        <span class="guide-title"><i class="fas fa-info-circle"></i> Traditional Number Ranges:</span>
+                        <span class="guide-item"><strong>1-19:</strong> QB, K, P, WR</span>
+                        <span class="guide-item"><strong>20-49:</strong> RB, DB</span>
+                        <span class="guide-item"><strong>50-79:</strong> OL, DL</span>
+                        <span class="guide-item"><strong>80-89:</strong> WR, TE</span>
+                        <span class="guide-item"><strong>90-99:</strong> DL, LB</span>
+                    </div>
+
+                    <!-- Jersey Assignment Table -->
+                    <div class="jersey-table-container">
+                        <table class="jersey-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;"></th>
+                                    <th>Player</th>
+                                    <th>Position</th>
+                                    <th>Year</th>
+                                    <th>OVR</th>
+                                    <th style="width: 150px;">Jersey Number</th>
+                                    <th style="width: 100px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jersey-tbody">
+                                <!-- Jersey rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Save Changes Button -->
+                    <div class="jersey-actions">
+                        <button class="btn btn-secondary" id="btn-reset-jerseys">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                        <button class="btn btn-primary" id="btn-save-jerseys">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div><!-- End jerseys-page -->
+
+            </main>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <footer class="bottom-nav">
+            <button class="bottom-nav-item active">
+                <i class="fas fa-th-large"></i> Team Dashboard
+            </button>
+            <button class="bottom-nav-item">
+                <i class="fas fa-calendar-alt"></i> Schedule
+            </button>
+            <button class="bottom-nav-item">
+                <i class="fas fa-users"></i> Roster
+            </button>
+            <button class="bottom-nav-item">
+                <i class="fas fa-chalkboard-teacher"></i> Coaches
+            </button>
+            <button class="bottom-nav-item">
+                <i class="fas fa-list-ol"></i> League Rankings
+            </button>
+            <button class="settings-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Core Configuration (load first) -->
+    <script src="src/js/config.js?v=2.1"></script>
+    <script src="src/js/stadium-config.js?v=2.0"></script>
+    <script src="src/js/filmroom-config.js?v=1.0"></script>
+    <script src="src/js/campus-config.js?v=1.0"></script>
+    <script src="src/js/locker-room-config.js?v=1.0"></script>
+    <script src="src/js/weight-room-config.js?v=1.0"></script>
+
+    <!-- Data Layer -->
+    <script src="src/js/schools.js?v=2.1"></script>
+
+    <!-- Core Systems -->
+    <script src="src/js/generators.js?v=2.1"></script>
+    <script src="src/js/player-cards.js?v=2.1"></script>
+    <script src="src/js/roster-manager.js?v=2.1"></script>
+    <script src="src/js/depth-chart.js?v=2.1"></script>
+
+    <!-- Game Engine -->
+    <script src="src/js/game-simulation.js?v=2.1"></script>
+    <script src="src/js/schedule-generator.js?v=2.1"></script>
+
+    <!-- Stats & Schedule Display -->
+    <script src="src/js/stats-display.js?v=2.1"></script>
+    <script src="src/js/schedule-view.js?v=2.1"></script>
+
+    <!-- UI & Flow -->
+    <script src="src/js/news.js?v=2.1"></script>
+    <script src="src/js/inbox.js?v=2.1"></script>
+    <script src="src/js/game-flow.js?v=2.1"></script>
+    <script src="src/js/main.js?v=2.1"></script>
+    <script src="src/js/campus.js?v=2.1"></script>
+</body>
+</html>

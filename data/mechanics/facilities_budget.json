@@ -1,0 +1,626 @@
+{
+  "description": "Facilities and Budget System - Managing school resources, upgrades, and finances",
+  "version": "1.0",
+
+  "facilitiesOverview": {
+    "description": "Physical facilities that affect program success",
+    "categories": [
+      "stadium",
+      "practiceFields",
+      "weightRoom",
+      "lockerRoom",
+      "filmRoom",
+      "coachingOffices",
+      "trainingRoom",
+      "equipmentRoom"
+    ]
+  },
+
+  "stadium": {
+    "description": "Main game venue",
+    "tiers": {
+      "tier1": {
+        "name": "Basic Field",
+        "capacity": 1500,
+        "amenities": ["bleachers", "basic scoreboard", "grass field"],
+        "homeFieldBonus": 1,
+        "recruitingBonus": 0,
+        "revenueMultiplier": 0.8,
+        "maintenanceCost": 5000,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Standard Stadium",
+        "capacity": 3500,
+        "amenities": ["aluminum bleachers", "press box", "concession stand", "PA system", "grass field"],
+        "homeFieldBonus": 2,
+        "recruitingBonus": 2,
+        "revenueMultiplier": 1.0,
+        "maintenanceCost": 15000,
+        "upgradeCost": 500000
+      },
+      "tier3": {
+        "name": "Quality Stadium",
+        "capacity": 6000,
+        "amenities": ["covered seating sections", "video scoreboard", "turf field", "lights", "visitor locker room"],
+        "homeFieldBonus": 3,
+        "recruitingBonus": 5,
+        "revenueMultiplier": 1.3,
+        "maintenanceCost": 35000,
+        "upgradeCost": 1500000
+      },
+      "tier4": {
+        "name": "Premier Stadium",
+        "capacity": 10000,
+        "amenities": ["all covered seating", "HD video board", "premium turf", "skyboxes", "team store"],
+        "homeFieldBonus": 4,
+        "recruitingBonus": 10,
+        "revenueMultiplier": 1.6,
+        "maintenanceCost": 75000,
+        "upgradeCost": 4000000
+      },
+      "tier5": {
+        "name": "Elite Stadium",
+        "capacity": 15000,
+        "amenities": ["full stadium seating", "ribbon boards", "field turf premium", "club level", "broadcasting booth"],
+        "homeFieldBonus": 5,
+        "recruitingBonus": 15,
+        "revenueMultiplier": 2.0,
+        "maintenanceCost": 150000,
+        "upgradeCost": 10000000
+      }
+    },
+    "fieldTypes": {
+      "naturalGrass": {
+        "maintenanceCost": "high",
+        "injuryFactor": 1.0,
+        "weatherImpact": "significant",
+        "appearance": "traditional"
+      },
+      "basicTurf": {
+        "maintenanceCost": "medium",
+        "injuryFactor": 1.1,
+        "weatherImpact": "minimal",
+        "appearance": "standard"
+      },
+      "premiumTurf": {
+        "maintenanceCost": "low",
+        "injuryFactor": 0.95,
+        "weatherImpact": "none",
+        "appearance": "excellent"
+      }
+    }
+  },
+
+  "practiceFields": {
+    "description": "Practice and training facilities",
+    "tiers": {
+      "tier1": {
+        "name": "Shared Field",
+        "fields": 1,
+        "type": "grass",
+        "lights": false,
+        "practiceEfficiency": 0.8,
+        "developmentBonus": 0,
+        "maintenanceCost": 3000,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Dedicated Practice Field",
+        "fields": 1,
+        "type": "grass",
+        "lights": true,
+        "practiceEfficiency": 1.0,
+        "developmentBonus": 2,
+        "maintenanceCost": 8000,
+        "upgradeCost": 150000
+      },
+      "tier3": {
+        "name": "Practice Complex",
+        "fields": 2,
+        "type": "mixed",
+        "lights": true,
+        "practiceEfficiency": 1.15,
+        "developmentBonus": 5,
+        "maintenanceCost": 20000,
+        "upgradeCost": 500000
+      },
+      "tier4": {
+        "name": "Premium Practice Facility",
+        "fields": 3,
+        "type": "turf",
+        "lights": true,
+        "indoorArea": true,
+        "practiceEfficiency": 1.3,
+        "developmentBonus": 8,
+        "maintenanceCost": 50000,
+        "upgradeCost": 1500000
+      },
+      "tier5": {
+        "name": "Elite Training Complex",
+        "fields": 4,
+        "type": "premium turf",
+        "lights": true,
+        "indoorFacility": true,
+        "practiceEfficiency": 1.5,
+        "developmentBonus": 12,
+        "maintenanceCost": 100000,
+        "upgradeCost": 5000000
+      }
+    }
+  },
+
+  "weightRoom": {
+    "description": "Strength and conditioning facility",
+    "tiers": {
+      "tier1": {
+        "name": "Basic Weight Room",
+        "squareFootage": 1500,
+        "equipment": ["basic free weights", "few machines", "limited racks"],
+        "capacity": 20,
+        "strengthDevelopment": 0.8,
+        "recruitingBonus": 0,
+        "maintenanceCost": 2000,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Standard Weight Room",
+        "squareFootage": 3000,
+        "equipment": ["full free weights", "machines", "4 squat racks", "cardio equipment"],
+        "capacity": 35,
+        "strengthDevelopment": 1.0,
+        "recruitingBonus": 2,
+        "maintenanceCost": 5000,
+        "upgradeCost": 100000
+      },
+      "tier3": {
+        "name": "Quality Weight Room",
+        "squareFootage": 5000,
+        "equipment": ["premium equipment", "8 squat racks", "platforms", "turf area", "full cardio"],
+        "capacity": 50,
+        "strengthDevelopment": 1.2,
+        "recruitingBonus": 5,
+        "maintenanceCost": 12000,
+        "upgradeCost": 350000
+      },
+      "tier4": {
+        "name": "Performance Center",
+        "squareFootage": 8000,
+        "equipment": ["elite equipment", "12 racks", "speed training area", "recovery room"],
+        "capacity": 70,
+        "strengthDevelopment": 1.4,
+        "recruitingBonus": 10,
+        "maintenanceCost": 25000,
+        "upgradeCost": 1000000
+      },
+      "tier5": {
+        "name": "Elite Performance Center",
+        "squareFootage": 12000,
+        "equipment": ["NFL-quality equipment", "unlimited racks", "hydrotherapy", "cryotherapy", "altitude training"],
+        "capacity": 100,
+        "strengthDevelopment": 1.6,
+        "recruitingBonus": 15,
+        "maintenanceCost": 50000,
+        "upgradeCost": 3000000
+      }
+    }
+  },
+
+  "lockerRoom": {
+    "description": "Team locker room facilities",
+    "tiers": {
+      "tier1": {
+        "name": "Basic Locker Room",
+        "lockers": 50,
+        "amenities": ["basic lockers", "communal showers", "limited storage"],
+        "teamMoraleBonus": 0,
+        "recruitingBonus": 0,
+        "maintenanceCost": 1000,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Standard Locker Room",
+        "lockers": 75,
+        "amenities": ["individual lockers", "private showers", "team meeting space"],
+        "teamMoraleBonus": 2,
+        "recruitingBonus": 1,
+        "maintenanceCost": 3000,
+        "upgradeCost": 75000
+      },
+      "tier3": {
+        "name": "Quality Locker Room",
+        "lockers": 100,
+        "amenities": ["wood lockers", "individual shower stalls", "lounge area", "TV"],
+        "teamMoraleBonus": 4,
+        "recruitingBonus": 3,
+        "maintenanceCost": 8000,
+        "upgradeCost": 250000
+      },
+      "tier4": {
+        "name": "Premium Locker Room",
+        "lockers": 125,
+        "amenities": ["premium wood lockers", "name plates", "player lounge", "nutrition station"],
+        "teamMoraleBonus": 7,
+        "recruitingBonus": 7,
+        "maintenanceCost": 15000,
+        "upgradeCost": 750000
+      },
+      "tier5": {
+        "name": "Elite Locker Room",
+        "lockers": 150,
+        "amenities": ["custom lockers", "LED name displays", "theater seating", "gaming area", "sleep pods"],
+        "teamMoraleBonus": 10,
+        "recruitingBonus": 12,
+        "maintenanceCost": 30000,
+        "upgradeCost": 2000000
+      }
+    }
+  },
+
+  "filmRoom": {
+    "description": "Video analysis and meeting space",
+    "tiers": {
+      "tier1": {
+        "name": "Basic Film Room",
+        "capacity": 30,
+        "technology": ["TV", "DVD player", "whiteboard"],
+        "filmStudyBonus": 0.8,
+        "gamePrepBonus": 0,
+        "maintenanceCost": 500,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Standard Film Room",
+        "capacity": 50,
+        "technology": ["projector", "computer", "basic film software"],
+        "filmStudyBonus": 1.0,
+        "gamePrepBonus": 2,
+        "maintenanceCost": 2000,
+        "upgradeCost": 25000
+      },
+      "tier3": {
+        "name": "Quality Film Room",
+        "capacity": 75,
+        "technology": ["HD projector", "Hudl system", "tiered seating", "individual tablets"],
+        "filmStudyBonus": 1.2,
+        "gamePrepBonus": 5,
+        "maintenanceCost": 5000,
+        "upgradeCost": 100000
+      },
+      "tier4": {
+        "name": "Premium Film Center",
+        "capacity": 100,
+        "technology": ["4K projection", "advanced analytics", "virtual reality review", "position breakout rooms"],
+        "filmStudyBonus": 1.4,
+        "gamePrepBonus": 8,
+        "maintenanceCost": 12000,
+        "upgradeCost": 350000
+      },
+      "tier5": {
+        "name": "Elite Analysis Center",
+        "capacity": 125,
+        "technology": ["cinema quality", "AI-powered analytics", "VR training", "individual edit stations"],
+        "filmStudyBonus": 1.6,
+        "gamePrepBonus": 12,
+        "maintenanceCost": 25000,
+        "upgradeCost": 1000000
+      }
+    }
+  },
+
+  "trainingRoom": {
+    "description": "Medical and recovery facilities",
+    "tiers": {
+      "tier1": {
+        "name": "Basic Training Room",
+        "equipment": ["ice machine", "taping tables", "basic first aid"],
+        "recoveryBonus": 0.8,
+        "injuryPrevention": 0,
+        "maintenanceCost": 1500,
+        "upgradeCost": 0
+      },
+      "tier2": {
+        "name": "Standard Training Room",
+        "equipment": ["treatment tables", "ice baths", "taping station", "basic modalities"],
+        "recoveryBonus": 1.0,
+        "injuryPrevention": 3,
+        "maintenanceCost": 5000,
+        "upgradeCost": 50000
+      },
+      "tier3": {
+        "name": "Quality Training Room",
+        "equipment": ["hydrotherapy pools", "ultrasound", "e-stim", "rehab equipment"],
+        "recoveryBonus": 1.2,
+        "injuryPrevention": 6,
+        "maintenanceCost": 15000,
+        "upgradeCost": 200000
+      },
+      "tier4": {
+        "name": "Sports Medicine Center",
+        "equipment": ["full hydrotherapy", "hyperbaric chamber", "advanced diagnostics", "full rehab gym"],
+        "recoveryBonus": 1.4,
+        "injuryPrevention": 10,
+        "maintenanceCost": 35000,
+        "upgradeCost": 750000
+      },
+      "tier5": {
+        "name": "Elite Recovery Center",
+        "equipment": ["cryotherapy chamber", "normatec", "float tanks", "on-site imaging", "sleep optimization"],
+        "recoveryBonus": 1.6,
+        "injuryPrevention": 15,
+        "maintenanceCost": 75000,
+        "upgradeCost": 2500000
+      }
+    }
+  },
+
+  "budgetSystem": {
+    "description": "Annual budget management",
+
+    "revenueStreams": {
+      "schoolFunding": {
+        "description": "Base allocation from school/district",
+        "amount": {"min": 25000, "max": 200000},
+        "factors": ["schoolSize", "districtWealth", "programPriority"]
+      },
+      "ticketSales": {
+        "description": "Game day revenue",
+        "calculation": "attendance * ticketPrice * games",
+        "ticketPrices": {
+          "general": {"min": 5, "max": 15},
+          "student": {"min": 2, "max": 5},
+          "reserved": {"min": 10, "max": 25}
+        }
+      },
+      "concessions": {
+        "description": "Food and beverage sales",
+        "calculation": "attendance * perCapitaSpend",
+        "perCapitaSpend": {"min": 3, "max": 10}
+      },
+      "boosterClub": {
+        "description": "Booster club contributions",
+        "amount": {"min": 5000, "max": 500000},
+        "factors": ["communityWealth", "programSuccess", "boosterRelations"]
+      },
+      "sponsorships": {
+        "description": "Local business sponsors",
+        "types": [
+          {"type": "fieldSponsor", "value": {"min": 5000, "max": 50000}},
+          {"type": "scoreboard", "value": {"min": 2000, "max": 20000}},
+          {"type": "programAds", "value": {"min": 500, "max": 5000}},
+          {"type": "jersey", "value": {"min": 1000, "max": 25000}}
+        ]
+      },
+      "fundraising": {
+        "description": "Team fundraising activities",
+        "events": [
+          {"event": "carWash", "effort": "low", "revenue": {"min": 500, "max": 2000}},
+          {"event": "spaghetti dinner", "effort": "medium", "revenue": {"min": 1000, "max": 5000}},
+          {"event": "golf tournament", "effort": "high", "revenue": {"min": 5000, "max": 25000}},
+          {"event": "auction gala", "effort": "high", "revenue": {"min": 10000, "max": 75000}}
+        ]
+      },
+      "merchandising": {
+        "description": "Team gear and apparel sales",
+        "calculation": "fanBase * purchaseRate * averageSale",
+        "margin": 0.30
+      }
+    },
+
+    "expenses": {
+      "mandatory": {
+        "coachingSalaries": {
+          "description": "Staff compensation",
+          "percentage": "40-60% of budget"
+        },
+        "equipment": {
+          "description": "Helmets, pads, uniforms",
+          "annual": {"min": 15000, "max": 75000}
+        },
+        "facilityMaintenance": {
+          "description": "Keeping facilities operational",
+          "percentage": "10-15% of budget"
+        },
+        "insurance": {
+          "description": "Liability and player insurance",
+          "annual": {"min": 5000, "max": 20000}
+        },
+        "officials": {
+          "description": "Game official fees",
+          "perGame": {"min": 300, "max": 600}
+        },
+        "transportation": {
+          "description": "Away game travel",
+          "perMile": 0.75,
+          "busRental": {"perTrip": 500}
+        }
+      },
+      "optional": {
+        "recruiting": {
+          "description": "Scouting and recruiting expenses",
+          "range": {"min": 0, "max": 50000}
+        },
+        "supplements": {
+          "description": "Nutrition and supplements",
+          "range": {"min": 0, "max": 15000}
+        },
+        "teamBonding": {
+          "description": "Team meals, activities",
+          "range": {"min": 0, "max": 10000}
+        },
+        "filmServices": {
+          "description": "Hudl, film breakdown services",
+          "annual": {"min": 0, "max": 5000}
+        },
+        "coachDevelopment": {
+          "description": "Clinics, certifications",
+          "range": {"min": 0, "max": 10000}
+        }
+      }
+    },
+
+    "budgetAllocation": {
+      "description": "How to distribute available funds",
+      "categories": [
+        {"category": "staffing", "minPercent": 35, "maxPercent": 60},
+        {"category": "equipment", "minPercent": 10, "maxPercent": 25},
+        {"category": "facilities", "minPercent": 10, "maxPercent": 20},
+        {"category": "operations", "minPercent": 10, "maxPercent": 20},
+        {"category": "recruiting", "minPercent": 5, "maxPercent": 15},
+        {"category": "playerWelfare", "minPercent": 5, "maxPercent": 15}
+      ]
+    }
+  },
+
+  "upgradeSystem": {
+    "description": "How to upgrade facilities",
+
+    "upgradeSources": {
+      "schoolBond": {
+        "description": "School district bond measure",
+        "requires": "community vote",
+        "amount": {"min": 500000, "max": 10000000},
+        "frequency": "rare"
+      },
+      "boosterDonation": {
+        "description": "Large donor contribution",
+        "requires": "naming rights usually",
+        "amount": {"min": 100000, "max": 5000000}
+      },
+      "capitalCampaign": {
+        "description": "Multi-year fundraising effort",
+        "duration": "2-5 years",
+        "amount": {"min": 250000, "max": 3000000}
+      },
+      "budgetSavings": {
+        "description": "Saving from operating budget",
+        "rate": "slow accumulation",
+        "risk": "can be reallocated"
+      },
+      "stateGrant": {
+        "description": "State athletic improvement grant",
+        "requires": "application, criteria",
+        "amount": {"min": 50000, "max": 500000}
+      }
+    },
+
+    "upgradeProcess": {
+      "steps": [
+        {"step": 1, "action": "identifyNeed", "duration": "ongoing"},
+        {"step": 2, "action": "costEstimate", "duration": "1-2 weeks"},
+        {"step": 3, "action": "secureFunding", "duration": "varies"},
+        {"step": 4, "action": "approvals", "duration": "1-3 months"},
+        {"step": 5, "action": "construction", "duration": "3-18 months"},
+        {"step": 6, "action": "completion", "duration": "1 week"}
+      ],
+      "constructionImpact": {
+        "duringConstruction": {
+          "practiceDisruption": "possible",
+          "gameRelocation": "if stadium upgrade",
+          "recruitingImpact": "positive anticipation"
+        }
+      }
+    }
+  },
+
+  "equipmentSystem": {
+    "description": "Managing team equipment",
+
+    "essentialEquipment": {
+      "helmets": {
+        "lifespan": 10,
+        "costPer": 350,
+        "quantity": "roster + 20%",
+        "safetyRating": "required annual inspection"
+      },
+      "shoulderPads": {
+        "lifespan": 8,
+        "costPer": 200,
+        "quantity": "roster + 10%"
+      },
+      "gamePants": {
+        "lifespan": 3,
+        "costPer": 75,
+        "quantity": "roster * 2"
+      },
+      "practiceGear": {
+        "lifespan": 2,
+        "costPer": 50,
+        "quantity": "roster * 1.5"
+      },
+      "cleats": {
+        "lifespan": 1,
+        "costPer": 80,
+        "quantity": "roster",
+        "note": "often player purchased"
+      }
+    },
+
+    "uniforms": {
+      "homeJersey": {
+        "lifespan": 4,
+        "costPer": 100,
+        "quantity": "roster + 10"
+      },
+      "awayJersey": {
+        "lifespan": 4,
+        "costPer": 100,
+        "quantity": "roster + 10"
+      },
+      "alternateJersey": {
+        "lifespan": 5,
+        "costPer": 120,
+        "quantity": "roster",
+        "optional": true
+      }
+    },
+
+    "footballs": {
+      "gameFootballs": {
+        "costPer": 100,
+        "quantityPerSeason": 12
+      },
+      "practiceFootballs": {
+        "costPer": 50,
+        "quantityPerSeason": 24
+      }
+    },
+
+    "trainingEquipment": {
+      "sleds": {"cost": 3000, "lifespan": 15},
+      "dummies": {"cost": 150, "quantity": 20, "lifespan": 5},
+      "cones": {"cost": 50, "quantity": 50, "lifespan": 3},
+      "agilitylLadders": {"cost": 40, "quantity": 10, "lifespan": 3},
+      "resistanceBands": {"cost": 25, "quantity": 30, "lifespan": 2}
+    }
+  },
+
+  "facilityImpact": {
+    "description": "How facilities affect different aspects of the program",
+
+    "recruiting": {
+      "calculation": "sum of all facility recruiting bonuses",
+      "maxBonus": 50,
+      "impression": {
+        "campusVisit": "facilities visible to recruits",
+        "virtualTour": "can showcase online",
+        "comparison": "recruits compare to other schools"
+      }
+    },
+
+    "development": {
+      "calculation": "average of development bonuses",
+      "affects": ["practiceQuality", "strengthGains", "skillDevelopment"]
+    },
+
+    "gamePerformance": {
+      "homeFieldAdvantage": "stadium tier bonus",
+      "teamPreparation": "film room + practice field bonuses"
+    },
+
+    "morale": {
+      "playerMorale": "lockerRoom bonus + overall facility quality",
+      "coachMorale": "coaching offices + overall facility quality"
+    }
+  }
+}

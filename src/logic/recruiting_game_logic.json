@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "name": "Recruiting Game Logic",
+    "description": "Core logic for how college recruiting works in the game",
+    "version": "1.0"
+  },
+
+  "initialization": {
+    "description": "What happens when a new game/season starts",
+    "on_new_game": {
+      "step_1": {
+        "name": "Generate Roster",
+        "action": "Create players for school based on prestige"
+      },
+      "step_2": {
+        "name": "Initialize Recruiting Data",
+        "action": "Add recruiting object to each player",
+        "code_logic": "for each player: player.recruiting = createRecruitingData(player)"
+      },
+      "step_3": {
+        "name": "Assign Default Offers",
+        "action": "Every eligible Junior/Senior gets Fresno State offer",
+        "code_logic": "if (player.grade >= 11 && player.overall >= 60) { addOffer(player, FRESNO_STATE) }"
+      },
+      "step_4": {
+        "name": "Generate Additional Offers",
+        "action": "Based on player overall, add more offers",
+        "code_logic": "generateOffersBasedOnRating(player)"
+      }
+    }
+  },
+
+  "functions": {
+    "createRecruitingData": {
+      "description": "Initialize recruiting object for a player",
+      "input": "player",
+      "output": "recruiting object",
+      "logic": {
+        "star_rating": "calculateStarRating(player.overall)",
+        "national_rank": "calculateNationalRank(player.overall, player.position)",
+        "position_rank": "calculatePositionRank(player.overall, player.position)",
+        "state_rank": "calculateStateRank(player.overall, player.position, player.state)",
+        "offers": [],
+        "total_offers": 0,
+        "commitment": {
+          "status": "uncommitted",
+          "college_id": null,
+          "college_name": null,
+          "commit_date": null
+        }
+      }
+    },
+
+    "calculateStarRating": {
+      "description": "Convert overall rating to star rating",
+      "input": "overall (number)",
+      "output": "stars (0-5)",
+      "logic": [
+        "if (overall >= 90) return 5",
+        "if (overall >= 80) return 4",
+        "if (overall >= 70) return 3",
+        "if (overall >= 60) return 2",
+        "if (overall >= 50) return 1",
+        "return 0 // unranked"
+      ]
+    },
+
+    "addOffer": {
+      "description": "Add a college offer to a player",
+      "input": ["player", "college"],
+      "output": "void (modifies player.recruiting.offers)",
+      "logic": {
+        "create_offer": {
+          "college_id": "college.id",
+          "college_name": "college.name",
+          "college_abbreviation": "college.abbreviation",
+          "conference": "college.conference",
+          "prestige": "college.prestige",
+          "offer_date": "getCurrentGameDate()",
+          "scholarship_type": "full",
+          "status": "active"
+        },
+        "push_to_array": "player.recruiting.offers.push(offer)",
+        "update_count": "player.recruiting.total_offers = player.recruiting.offers.length"
+      }
+    },
+
+    "generateOffersBasedOnRating": {
+      "description": "Automatically generate additional offers based on player rating",
+      "input": "player",
+      "logic": [
+        {
+          "condition": "player.overall >= 90",
+          "action": "Add 5-10 offers from SEC, Big Ten, Big 12",
+          "example_schools": ["Texas", "Texas A&M", "Oklahoma", "LSU", "Alabama"]
+        },
+        {
+          "condition": "player.overall >= 85 && player.overall < 90",
+          "action": "Add 3-6 offers from Power 4 + top G5",
+          "example_schools": ["TCU", "Baylor", "Houston", "SMU"]
+        },
+        {
+          "condition": "player.overall >= 80 && player.overall < 85",
+          "action": "Add 1-4 offers from Big 12 + G5",
+          "example_schools": ["Texas Tech", "Oklahoma State", "UTSA"]
+        },
+        {
+          "condition": "player.overall >= 70 && player.overall < 80",
+          "action": "Add 0-2 offers from G5 schools",
+          "example_schools": ["North Texas", "UTEP", "Rice"]
+        },
+        {
+          "condition": "player.overall < 70",
+          "action": "Only default Fresno State offer"
+        }
+      ]
+    },
+
+    "getPlayerOffers": {
+      "description": "Retrieve all offers for a player (for UI display)",
+      "input": "player_id",
+      "output": "array of offer objects",
+      "logic": {
+        "find_player": "player = roster.find(p => p.id === player_id)",
+        "return": "player.recruiting.offers.filter(o => o.status === 'active')"
+      }
+    },
+
+    "sortOffers": {
+      "description": "Sort offers for display",
+      "input": ["offers", "sort_by"],
+      "output": "sorted array",
+      "logic": {
+        "prestige_desc": "offers.sort((a, b) => b.prestige - a.prestige)",
+        "date_desc": "offers.sort((a, b) => new Date(b.offer_date) - new Date(a.offer_date))",
+        "name_asc": "offers.sort((a, b) => a.college_name.localeCompare(b.college_name))"
+      }
+    }
+  },
+
+  "default_offer_college": {
+    "id": "FRES",
+    "name": "Fresno State",
+    "full_name": "Fresno State Bulldogs",
+    "abbreviation": "FRES",
+    "conference": "Pac-12",
+    "prestige": 6,
+    "location": "Fresno, CA",
+    "colors": {
+      "primary": "#CC0033",
+      "secondary": "#002E5D"
+    },
+    "logo_path": "assets/collegepic/fresno_state.png",
+    "why_default": "Mid-tier G5 school that realistically offers most D1-caliber players"
+  },
+
+  "ui_data_flow": {
+    "description": "How data flows from storage to UI",
+    "steps": [
+      {
+        "step": 1,
+        "location": "Roster Screen",
+        "action": "User clicks on a player row",
+        "data_passed": "player.id"
+      },
+      {
+        "step": 2,
+        "location": "Player Profile Screen",
+        "action": "Load player data by ID",
+        "data_loaded": "full player object including recruiting"
+      },
+      {
+        "step": 3,
+        "location": "Player Profile > Recruiting Tab",
+        "action": "User clicks Recruiting tab",
+        "data_displayed": "player.recruiting object"
+      },
+      {
+        "step": 4,
+        "location": "College Offers Section",
+        "action": "Render offer cards",
+        "data_source": "player.recruiting.offers",
+        "component": "college_offers_display.json"
+      }
+    ]
+  },
+
+  "example_api_calls": {
+    "get_player_profile": {
+      "endpoint": "/api/player/{player_id}",
+      "response": {
+        "id": "player_001",
+        "first_name": "Marcus",
+        "last_name": "Johnson",
+        "position": "QB",
+        "overall": 88,
+        "recruiting": {
+          "star_rating": 4,
+          "offers": [
+            {
+              "college_id": "FRES",
+              "college_name": "Fresno State",
+              "conference": "Pac-12",
+              "prestige": 6
+            }
+          ],
+          "total_offers": 1,
+          "commitment": {
+            "status": "uncommitted"
+          }
+        }
+      }
+    },
+    "get_player_offers": {
+      "endpoint": "/api/player/{player_id}/offers",
+      "response": {
+        "player_id": "player_001",
+        "total_offers": 3,
+        "offers": [
+          {"college_name": "Fresno State", "prestige": 6, "offer_date": "2024-06-01"},
+          {"college_name": "Texas Tech", "prestige": 8, "offer_date": "2024-07-15"},
+          {"college_name": "TCU", "prestige": 8, "offer_date": "2024-08-01"}
+        ]
+      }
+    }
+  }
+}

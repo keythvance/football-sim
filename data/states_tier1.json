@@ -1,0 +1,415 @@
+{
+  "description": "Tier 1 States - Full detail (OH, PA, AL, LA) - Adding to existing CA, TX, FL, GA",
+
+  "ohio": {
+    "state": "OH",
+    "stateName": "Ohio",
+    "association": "OHSAA",
+    "fullName": "Ohio High School Athletic Association",
+    "allAmericanSelections": 65,
+    "tier": "strong",
+    "notableFeature": "Friday Night Lights culture, Big Ten pipeline",
+    "regions": 8,
+    "divisions": [
+      {
+        "id": "d1",
+        "name": "Division I",
+        "tier": 1,
+        "description": "Largest schools",
+        "minEnrollment": 1243,
+        "competitionLevel": 100,
+        "baseRevenue": 400000,
+        "prestige": 100
+      },
+      {
+        "id": "d2",
+        "name": "Division II",
+        "tier": 2,
+        "minEnrollment": 757,
+        "maxEnrollment": 1242,
+        "competitionLevel": 90,
+        "baseRevenue": 300000,
+        "prestige": 85
+      },
+      {
+        "id": "d3",
+        "name": "Division III",
+        "tier": 3,
+        "minEnrollment": 489,
+        "maxEnrollment": 756,
+        "competitionLevel": 80,
+        "baseRevenue": 200000,
+        "prestige": 70
+      },
+      {
+        "id": "d4",
+        "name": "Division IV",
+        "tier": 4,
+        "minEnrollment": 311,
+        "maxEnrollment": 488,
+        "competitionLevel": 70,
+        "baseRevenue": 150000,
+        "prestige": 55
+      },
+      {
+        "id": "d5",
+        "name": "Division V",
+        "tier": 5,
+        "minEnrollment": 190,
+        "maxEnrollment": 310,
+        "competitionLevel": 60,
+        "baseRevenue": 100000,
+        "prestige": 40
+      },
+      {
+        "id": "d6",
+        "name": "Division VI",
+        "tier": 6,
+        "minEnrollment": 108,
+        "maxEnrollment": 189,
+        "competitionLevel": 50,
+        "baseRevenue": 75000,
+        "prestige": 30
+      },
+      {
+        "id": "d7",
+        "name": "Division VII",
+        "tier": 7,
+        "minEnrollment": 0,
+        "maxEnrollment": 107,
+        "competitionLevel": 40,
+        "baseRevenue": 50000,
+        "prestige": 20
+      }
+    ],
+    "powerhouses": [
+      {"name": "St. Edward", "city": "Lakewood", "mascot": "Eagles", "division": "d1", "baseRating": 94},
+      {"name": "Archbishop Hoban", "city": "Akron", "mascot": "Knights", "division": "d2", "baseRating": 92},
+      {"name": "Massillon Washington", "city": "Massillon", "mascot": "Tigers", "division": "d2", "baseRating": 91},
+      {"name": "Glenville", "city": "Cleveland", "mascot": "Tarblooders", "division": "d4", "baseRating": 88, "notes": "NFL factory"},
+      {"name": "Pickerington Central", "city": "Pickerington", "mascot": "Tigers", "division": "d1", "baseRating": 90},
+      {"name": "Elder", "city": "Cincinnati", "mascot": "Panthers", "division": "d1", "baseRating": 89},
+      {"name": "St. Ignatius", "city": "Cleveland", "mascot": "Wildcats", "division": "d1", "baseRating": 88},
+      {"name": "Lakewood St. Edward", "city": "Lakewood", "mascot": "Eagles", "division": "d1", "baseRating": 93},
+      {"name": "Springfield", "city": "Springfield", "mascot": "Wildcats", "division": "d1", "baseRating": 87},
+      {"name": "Wayne", "city": "Huber Heights", "mascot": "Warriors", "division": "d1", "baseRating": 86}
+    ],
+    "leagues": [
+      {"name": "Greater Catholic League South", "tier": "elite", "teams": ["Elder", "La Salle", "St. Xavier", "Moeller"]},
+      {"name": "Senate Athletic League", "tier": "strong", "teams": ["Glenville", "John Adams", "John Hay", "Lincoln-West"]},
+      {"name": "Ohio Capital Conference", "tier": "strong", "teams": ["Pickerington Central", "Pickerington North", "Groveport"]}
+    ],
+    "playoffFormat": {
+      "teamsPerRegion": 8,
+      "regions": 4,
+      "rounds": ["First Round", "Second Round", "Regional Final", "State Semifinal", "State Championship"],
+      "venue": "Tom Benson Hall of Fame Stadium, Canton"
+    }
+  },
+
+  "pennsylvania": {
+    "state": "PA",
+    "stateName": "Pennsylvania",
+    "association": "PIAA",
+    "fullName": "Pennsylvania Interscholastic Athletic Association",
+    "allAmericanSelections": 52,
+    "tier": "strong",
+    "notableFeature": "Eastern powerhouse, Philadelphia & Pittsburgh scenes",
+    "districts": 12,
+    "divisions": [
+      {
+        "id": "6a",
+        "name": "Class 6A",
+        "tier": 1,
+        "minEnrollment": 2550,
+        "competitionLevel": 100,
+        "baseRevenue": 400000,
+        "prestige": 100
+      },
+      {
+        "id": "5a",
+        "name": "Class 5A",
+        "tier": 2,
+        "minEnrollment": 1600,
+        "maxEnrollment": 2549,
+        "competitionLevel": 90,
+        "baseRevenue": 300000,
+        "prestige": 85
+      },
+      {
+        "id": "4a",
+        "name": "Class 4A",
+        "tier": 3,
+        "minEnrollment": 1000,
+        "maxEnrollment": 1599,
+        "competitionLevel": 80,
+        "baseRevenue": 225000,
+        "prestige": 70
+      },
+      {
+        "id": "3a",
+        "name": "Class 3A",
+        "tier": 4,
+        "minEnrollment": 600,
+        "maxEnrollment": 999,
+        "competitionLevel": 70,
+        "baseRevenue": 150000,
+        "prestige": 55
+      },
+      {
+        "id": "2a",
+        "name": "Class 2A",
+        "tier": 5,
+        "minEnrollment": 300,
+        "maxEnrollment": 599,
+        "competitionLevel": 60,
+        "baseRevenue": 100000,
+        "prestige": 40
+      },
+      {
+        "id": "1a",
+        "name": "Class 1A",
+        "tier": 6,
+        "minEnrollment": 0,
+        "maxEnrollment": 299,
+        "competitionLevel": 50,
+        "baseRevenue": 75000,
+        "prestige": 30
+      }
+    ],
+    "powerhouses": [
+      {"name": "St. Joseph's Prep", "city": "Philadelphia", "mascot": "Hawks", "division": "6a", "baseRating": 95, "notes": "National power"},
+      {"name": "Imhotep Charter", "city": "Philadelphia", "mascot": "Panthers", "division": "5a", "baseRating": 93, "notes": "NFL factory"},
+      {"name": "Central Catholic", "city": "Pittsburgh", "mascot": "Vikings", "division": "6a", "baseRating": 91},
+      {"name": "La Salle College", "city": "Wyndmoor", "mascot": "Explorers", "division": "6a", "baseRating": 89},
+      {"name": "North Allegheny", "city": "Wexford", "mascot": "Tigers", "division": "6a", "baseRating": 88},
+      {"name": "Pine-Richland", "city": "Gibsonia", "mascot": "Rams", "division": "5a", "baseRating": 87},
+      {"name": "Cathedral Prep", "city": "Erie", "mascot": "Ramblers", "division": "5a", "baseRating": 86},
+      {"name": "Bishop McDevitt", "city": "Harrisburg", "mascot": "Crusaders", "division": "4a", "baseRating": 85},
+      {"name": "Neumann-Goretti", "city": "Philadelphia", "mascot": "Saints", "division": "3a", "baseRating": 84},
+      {"name": "Aliquippa", "city": "Aliquippa", "mascot": "Quips", "division": "4a", "baseRating": 88, "notes": "Historic program, Mike Ditka, Ty Law, Darrelle Revis"}
+    ],
+    "leagues": [
+      {"name": "Philadelphia Catholic League", "tier": "elite", "teams": ["St. Joseph's Prep", "La Salle", "Roman Catholic", "Archbishop Wood"]},
+      {"name": "WPIAL Big Eight", "tier": "elite", "teams": ["Central Catholic", "North Allegheny", "Mt. Lebanon", "Seneca Valley"]},
+      {"name": "Philly Public League", "tier": "strong", "teams": ["Imhotep Charter", "Martin Luther King", "Lincoln"]}
+    ],
+    "playoffFormat": {
+      "rounds": ["District Playoffs", "State First Round", "State Quarterfinals", "State Semifinals", "State Championship"],
+      "venue": "Hersheypark Stadium"
+    }
+  },
+
+  "alabama": {
+    "state": "AL",
+    "stateName": "Alabama",
+    "association": "AHSAA",
+    "fullName": "Alabama High School Athletic Association",
+    "allAmericanSelections": 89,
+    "tier": "strong",
+    "notableFeature": "SEC country, deep football tradition",
+    "divisions": [
+      {
+        "id": "7a",
+        "name": "Class 7A",
+        "tier": 1,
+        "minEnrollment": 2051,
+        "competitionLevel": 100,
+        "baseRevenue": 350000,
+        "prestige": 100
+      },
+      {
+        "id": "6a",
+        "name": "Class 6A",
+        "tier": 2,
+        "minEnrollment": 1215,
+        "maxEnrollment": 2050,
+        "competitionLevel": 90,
+        "baseRevenue": 275000,
+        "prestige": 85
+      },
+      {
+        "id": "5a",
+        "name": "Class 5A",
+        "tier": 3,
+        "minEnrollment": 707,
+        "maxEnrollment": 1214,
+        "competitionLevel": 80,
+        "baseRevenue": 200000,
+        "prestige": 70
+      },
+      {
+        "id": "4a",
+        "name": "Class 4A",
+        "tier": 4,
+        "minEnrollment": 406,
+        "maxEnrollment": 706,
+        "competitionLevel": 70,
+        "baseRevenue": 150000,
+        "prestige": 55
+      },
+      {
+        "id": "3a",
+        "name": "Class 3A",
+        "tier": 5,
+        "minEnrollment": 225,
+        "maxEnrollment": 405,
+        "competitionLevel": 60,
+        "baseRevenue": 100000,
+        "prestige": 40
+      },
+      {
+        "id": "2a",
+        "name": "Class 2A",
+        "tier": 6,
+        "minEnrollment": 115,
+        "maxEnrollment": 224,
+        "competitionLevel": 50,
+        "baseRevenue": 75000,
+        "prestige": 30
+      },
+      {
+        "id": "1a",
+        "name": "Class 1A",
+        "tier": 7,
+        "minEnrollment": 0,
+        "maxEnrollment": 114,
+        "competitionLevel": 40,
+        "baseRevenue": 50000,
+        "prestige": 20
+      }
+    ],
+    "powerhouses": [
+      {"name": "Thompson", "city": "Alabaster", "mascot": "Warriors", "division": "7a", "baseRating": 95, "notes": "Back-to-back state champs"},
+      {"name": "Hoover", "city": "Hoover", "mascot": "Buccaneers", "division": "7a", "baseRating": 93, "notes": "MTV's Two-A-Days"},
+      {"name": "Central-Phenix City", "city": "Phenix City", "mascot": "Red Devils", "division": "7a", "baseRating": 92},
+      {"name": "Auburn", "city": "Auburn", "mascot": "Tigers", "division": "7a", "baseRating": 90},
+      {"name": "McGill-Toolen", "city": "Mobile", "mascot": "Yellow Jackets", "division": "6a", "baseRating": 88},
+      {"name": "Mountain Brook", "city": "Mountain Brook", "mascot": "Spartans", "division": "6a", "baseRating": 87},
+      {"name": "Saraland", "city": "Saraland", "mascot": "Spartans", "division": "6a", "baseRating": 86},
+      {"name": "Muscle Shoals", "city": "Muscle Shoals", "mascot": "Trojans", "division": "6a", "baseRating": 85},
+      {"name": "Pinson Valley", "city": "Pinson", "mascot": "Indians", "division": "6a", "baseRating": 89, "notes": "Bo Nix alma mater"},
+      {"name": "Fyffe", "city": "Fyffe", "mascot": "Red Devils", "division": "2a", "baseRating": 85, "notes": "Small school dynasty"}
+    ],
+    "leagues": [
+      {"name": "Region 3 7A", "tier": "elite", "teams": ["Thompson", "Hoover", "Spain Park", "Oak Mountain"]},
+      {"name": "Region 2 7A", "tier": "elite", "teams": ["Central-Phenix City", "Auburn", "Opelika", "Smiths Station"]}
+    ],
+    "playoffFormat": {
+      "teamsPerRegion": 4,
+      "rounds": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "Super 7 Championship"],
+      "venue": "Jordan-Hare Stadium / Bryant-Denny Stadium"
+    }
+  },
+
+  "louisiana": {
+    "state": "LA",
+    "stateName": "Louisiana",
+    "association": "LHSAA",
+    "fullName": "Louisiana High School Athletic Association",
+    "allAmericanSelections": 72,
+    "tier": "strong",
+    "notableFeature": "LSU pipeline, unique football culture, select vs non-select",
+    "divisions": [
+      {
+        "id": "5a",
+        "name": "Class 5A",
+        "tier": 1,
+        "minEnrollment": 1135,
+        "competitionLevel": 100,
+        "baseRevenue": 350000,
+        "prestige": 100
+      },
+      {
+        "id": "4a",
+        "name": "Class 4A",
+        "tier": 2,
+        "minEnrollment": 675,
+        "maxEnrollment": 1134,
+        "competitionLevel": 90,
+        "baseRevenue": 250000,
+        "prestige": 85
+      },
+      {
+        "id": "3a",
+        "name": "Class 3A",
+        "tier": 3,
+        "minEnrollment": 375,
+        "maxEnrollment": 674,
+        "competitionLevel": 80,
+        "baseRevenue": 175000,
+        "prestige": 70
+      },
+      {
+        "id": "2a",
+        "name": "Class 2A",
+        "tier": 4,
+        "minEnrollment": 200,
+        "maxEnrollment": 374,
+        "competitionLevel": 70,
+        "baseRevenue": 125000,
+        "prestige": 55
+      },
+      {
+        "id": "1a",
+        "name": "Class 1A",
+        "tier": 5,
+        "minEnrollment": 0,
+        "maxEnrollment": 199,
+        "competitionLevel": 60,
+        "baseRevenue": 75000,
+        "prestige": 40
+      },
+      {
+        "id": "d1_select",
+        "name": "Division I Select",
+        "tier": 1,
+        "type": "select",
+        "description": "Private/selective schools",
+        "competitionLevel": 95,
+        "baseRevenue": 400000,
+        "prestige": 95
+      },
+      {
+        "id": "d2_select",
+        "name": "Division II Select",
+        "tier": 2,
+        "type": "select",
+        "competitionLevel": 85,
+        "baseRevenue": 275000,
+        "prestige": 80
+      },
+      {
+        "id": "d3_select",
+        "name": "Division III Select",
+        "tier": 3,
+        "type": "select",
+        "competitionLevel": 75,
+        "baseRevenue": 175000,
+        "prestige": 65
+      }
+    ],
+    "powerhouses": [
+      {"name": "Zachary", "city": "Zachary", "mascot": "Broncos", "division": "5a", "baseRating": 94},
+      {"name": "Catholic-BR", "city": "Baton Rouge", "mascot": "Bears", "division": "d1_select", "baseRating": 93},
+      {"name": "John Curtis", "city": "River Ridge", "mascot": "Patriots", "division": "d1_select", "baseRating": 95, "notes": "Most state titles all-time (26)"},
+      {"name": "Acadiana", "city": "Scott", "mascot": "Wreckin' Rams", "division": "5a", "baseRating": 91},
+      {"name": "Destrehan", "city": "Destrehan", "mascot": "Wildcats", "division": "5a", "baseRating": 90},
+      {"name": "Rummel", "city": "Metairie", "mascot": "Raiders", "division": "d1_select", "baseRating": 91},
+      {"name": "Westgate", "city": "New Iberia", "mascot": "Tigers", "division": "4a", "baseRating": 89},
+      {"name": "Edna Karr", "city": "New Orleans", "mascot": "Cougars", "division": "4a", "baseRating": 92, "notes": "New Orleans powerhouse"},
+      {"name": "University Lab", "city": "Baton Rouge", "mascot": "Cubs", "division": "d2_select", "baseRating": 88},
+      {"name": "St. Augustine", "city": "New Orleans", "mascot": "Purple Knights", "division": "d1_select", "baseRating": 87, "notes": "Historic program"}
+    ],
+    "leagues": [
+      {"name": "District 5-5A", "tier": "elite", "teams": ["Zachary", "Central", "Scotlandville", "Belaire"]},
+      {"name": "District 9-5A", "tier": "elite", "teams": ["Acadiana", "Comeaux", "Lafayette", "Southside"]}
+    ],
+    "playoffFormat": {
+      "selectAndNonSelect": true,
+      "description": "Separate brackets for select (private) and non-select (public)",
+      "rounds": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "Superdome Championship"],
+      "venue": "Caesars Superdome"
+    }
+  }
+}

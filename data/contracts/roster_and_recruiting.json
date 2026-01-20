@@ -1,0 +1,342 @@
+{
+  "description": "Roster & Recruiting Contract - Player profiles, acquisition channels, recruiting events",
+  "version": "1.0",
+
+  "playerProfile": {
+    "description": "Complete player profile schema",
+    "schema": {
+      "playerId": {"type": "string", "required": true},
+      "schoolId": {"type": "string", "required": true},
+      "status": {"type": "string", "enum": ["active", "injured", "ineligible", "transferred", "graduated"]},
+
+      "bio": {
+        "firstName": {"type": "string"},
+        "lastName": {"type": "string"},
+        "position": {"type": "string"},
+        "positionGroup": {"type": "string", "enum": ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "K", "P", "ATH"]},
+        "class": {"type": "string", "enum": ["FR", "SO", "JR", "SR"]},
+        "eligibilityYearsRemaining": {"type": "number"},
+        "height": {"type": "string"},
+        "weight": {"type": "number"},
+        "jerseyNumber": {"type": "number"},
+        "hometown": {"type": "string"},
+        "homeState": {"type": "string"}
+      },
+
+      "ratings": {
+        "overall": {"type": "number", "min": 40, "max": 99},
+        "potential": {"type": "string", "enum": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F"]},
+        "potentialCeiling": {"type": "number"},
+        "durability": {"type": "number", "min": 40, "max": 99},
+        "gameIQ": {"type": "number", "min": 40, "max": 99}
+      },
+
+      "attributes": {
+        "description": "Position-specific attributes from player_attributes_v2.json",
+        "athleticism": {
+          "speed": {"type": "number"},
+          "acceleration": {"type": "number"},
+          "agility": {"type": "number"},
+          "strength": {"type": "number"},
+          "jumping": {"type": "number"},
+          "stamina": {"type": "number"}
+        },
+        "ballSkills": {
+          "catching": {"type": "number"},
+          "carryVision": {"type": "number"},
+          "ballSecurity": {"type": "number"},
+          "breakTackle": {"type": "number"},
+          "elusiveness": {"type": "number"},
+          "trucking": {"type": "number"}
+        },
+        "passing": {
+          "throwPower": {"type": "number"},
+          "throwAccShort": {"type": "number"},
+          "throwAccMed": {"type": "number"},
+          "throwAccDeep": {"type": "number"},
+          "throwOnRun": {"type": "number"},
+          "playAction": {"type": "number"}
+        },
+        "defense": {
+          "tackling": {"type": "number"},
+          "hitPower": {"type": "number"},
+          "blockShed": {"type": "number"},
+          "pursuit": {"type": "number"},
+          "zoneCoverage": {"type": "number"},
+          "manCoverage": {"type": "number"},
+          "press": {"type": "number"}
+        },
+        "blocking": {
+          "passBlock": {"type": "number"},
+          "runBlock": {"type": "number"},
+          "impactBlock": {"type": "number"}
+        },
+        "kicking": {
+          "kickPower": {"type": "number"},
+          "kickAccuracy": {"type": "number"}
+        }
+      },
+
+      "archetype": {"type": "string", "description": "From player_attributes_v2.json archetypes"},
+
+      "multiSport": {
+        "playsOtherSports": {"type": "boolean"},
+        "otherSports": {
+          "type": "array",
+          "items": {
+            "sport": {"type": "string", "enum": ["basketball", "baseball", "track", "wrestling", "soccer"]},
+            "level": {"type": "string", "enum": ["varsity", "jv", "club"]},
+            "season": {"type": "string", "enum": ["fall", "winter", "spring"]}
+          }
+        },
+        "effects": {
+          "offseasonTraining": {"type": "number", "description": "Training availability modifier"},
+          "athleticBonus": {"type": "object", "description": "Attribute bonuses from other sports"},
+          "injuryRisk": {"type": "number", "description": "Additional injury risk"}
+        }
+      },
+
+      "academics": {
+        "gpa": {"type": "number", "min": 0, "max": 4.0},
+        "eligibilityStatus": {"type": "string", "enum": ["eligible", "at_risk", "probation", "ineligible"]},
+        "eligibilityRisk": {"type": "number", "min": 0, "max": 100},
+        "tutorAssigned": {"type": "boolean"}
+      },
+
+      "personality": {
+        "workEthic": {"type": "number", "min": 0, "max": 100},
+        "coachability": {"type": "number", "min": 0, "max": 100},
+        "leadership": {"type": "number", "min": 0, "max": 100},
+        "competitiveness": {"type": "number", "min": 0, "max": 100},
+        "stability": {"type": "number", "min": 0, "max": 100, "description": "Family/life situation"}
+      },
+
+      "development": {
+        "developmentTrait": {"type": "string", "enum": ["superstar", "star", "impact", "normal", "slow"]},
+        "xpThisSeason": {"type": "number"},
+        "xpTotal": {"type": "number"},
+        "attributeGrowth": {
+          "type": "array",
+          "items": {
+            "attribute": {"type": "string"},
+            "startValue": {"type": "number"},
+            "currentValue": {"type": "number"},
+            "growth": {"type": "number"}
+          }
+        }
+      },
+
+      "recruiting": {
+        "description": "For juniors and seniors",
+        "stars": {"type": "number", "min": 0, "max": 5},
+        "nationalRank": {"type": "number", "nullable": true},
+        "positionRank": {"type": "number", "nullable": true},
+        "stateRank": {"type": "number", "nullable": true},
+        "offers": {"type": "array", "items": {"type": "string"}},
+        "committed": {"type": "boolean"},
+        "commitment": {"type": "string", "nullable": true},
+        "commitmentDate": {"type": "string", "nullable": true},
+        "officialVisits": {"type": "array", "items": {"type": "string"}},
+        "campCircuit": {"type": "boolean"},
+        "collegeInterestLevel": {"type": "number", "min": 0, "max": 100}
+      },
+
+      "acquisition": {
+        "acquisitionType": {"type": "string", "enum": ["freshman", "transfer", "move_in", "reclassify"]},
+        "acquisitionDate": {"type": "string"},
+        "previousSchool": {"type": "string", "nullable": true},
+        "sitOutRequired": {"type": "boolean"},
+        "sitOutGamesRemaining": {"type": "number"}
+      }
+    }
+  },
+
+  "acquisitionChannels": {
+    "description": "How players join your program (HS appropriate)",
+
+    "freshmanPipeline": {
+      "description": "Incoming freshmen from feeder schools",
+      "factors": {
+        "feederProgramStrength": {"weight": 0.25, "description": "Youth program quality"},
+        "programPrestige": {"weight": 0.20, "description": "Your program's reputation"},
+        "schoolAcademics": {"weight": 0.15},
+        "facilitiesLevel": {"weight": 0.15},
+        "coachingReputation": {"weight": 0.15},
+        "recentSuccess": {"weight": 0.10}
+      },
+      "classSize": {
+        "small": {"range": [15, 25]},
+        "medium": {"range": [25, 40]},
+        "large": {"range": [40, 60]}
+      }
+    },
+
+    "transfers": {
+      "description": "Students transferring from other schools",
+      "rules": {
+        "inDistrictTransfer": {"sitOut": 0, "varsityEligible": true},
+        "outOfDistrictTransfer": {"sitOut": "varies_by_state", "varsityEligible": "varies"},
+        "privateToPublic": {"sitOut": "varies_by_state"},
+        "publicToPrivate": {"sitOut": "varies_by_state", "notes": "Often stricter"}
+      },
+      "stateRules": {
+        "TX": {"defaultSitOut": 365, "bonafideMove": "immediate_eligibility"},
+        "CA": {"defaultSitOut": 30, "athleticMotivated": 365},
+        "FL": {"defaultSitOut": 365, "exceptions": ["bona_fide_move", "hardship"]},
+        "OH": {"defaultSitOut": "half_season", "exceptions": ["move"]}
+      },
+      "motivations": ["better_opportunity", "playing_time", "family_move", "coaching_change", "academic", "discipline"]
+    },
+
+    "moveIns": {
+      "description": "Families moving into school zone",
+      "frequency": "random_event",
+      "factors": ["economic_growth", "housing_development", "job_market"],
+      "quality": "random_based_on_area_demographics"
+    },
+
+    "youthCamps": {
+      "description": "Summer camps to identify and develop future players",
+      "investment": {"type": "budget_allocation"},
+      "effects": {
+        "scoutingAccuracy": "better_evaluation_of_incoming_class",
+        "freshmanQuality": "+2_to_+5_OVR_average",
+        "communityRelations": "+prestige"
+      }
+    },
+
+    "feederPrograms": {
+      "description": "Middle school and youth league relationships",
+      "levels": ["youth_league", "middle_school", "freshman_program", "jv_program"],
+      "investment": {
+        "coaching_support": "provide_coaching_clinics",
+        "equipment_donations": "hand_down_gear",
+        "facility_sharing": "access_to_weight_room"
+      },
+      "effects": {
+        "pipelineStrength": "better_incoming_talent",
+        "playerDevelopment": "players_arrive_more_prepared",
+        "communityBuyIn": "+booster_support"
+      }
+    }
+  },
+
+  "recruitingEvents": {
+    "description": "Events that affect roster acquisition",
+    "csvColumns": [
+      "eventId", "date", "schoolId", "eventType", "playerId",
+      "previousSchool", "newSchool", "stars", "position", "class",
+      "details", "impact"
+    ],
+    "eventTypes": [
+      {
+        "type": "freshman_class_arrives",
+        "timing": "preseason",
+        "data": {"classSize": "number", "avgOverall": "number", "topProspects": "array"}
+      },
+      {
+        "type": "transfer_in",
+        "data": {"playerId": "string", "previousSchool": "string", "reason": "string", "sitOutRequired": "boolean"}
+      },
+      {
+        "type": "transfer_out",
+        "data": {"playerId": "string", "newSchool": "string", "reason": "string"}
+      },
+      {
+        "type": "move_in",
+        "data": {"playerId": "string", "fromCity": "string", "reason": "string"}
+      },
+      {
+        "type": "move_out",
+        "data": {"playerId": "string", "toCity": "string"}
+      },
+      {
+        "type": "reclassification",
+        "data": {"playerId": "string", "fromClass": "string", "toClass": "string", "direction": "up/down"}
+      },
+      {
+        "type": "college_commitment",
+        "data": {"playerId": "string", "college": "string", "scholarshipType": "string"}
+      },
+      {
+        "type": "college_decommitment",
+        "data": {"playerId": "string", "previousCommitment": "string", "reason": "string"}
+      },
+      {
+        "type": "offer_received",
+        "data": {"playerId": "string", "college": "string", "scholarshipType": "string"}
+      },
+      {
+        "type": "camp_standout",
+        "data": {"playerId": "string", "camp": "string", "recognition": "string"}
+      },
+      {
+        "type": "all_american_invite",
+        "data": {"playerId": "string", "game": "string"}
+      },
+      {
+        "type": "early_enrollee",
+        "data": {"playerId": "string", "college": "string", "enrollDate": "string"}
+      }
+    ]
+  },
+
+  "rosterManagement": {
+    "positionCounts": {
+      "varsity": {
+        "QB": {"min": 2, "max": 3},
+        "RB": {"min": 3, "max": 5},
+        "WR": {"min": 5, "max": 8},
+        "TE": {"min": 2, "max": 4},
+        "OL": {"min": 8, "max": 12},
+        "DL": {"min": 5, "max": 8},
+        "LB": {"min": 5, "max": 8},
+        "DB": {"min": 6, "max": 10},
+        "K": {"min": 1, "max": 2},
+        "P": {"min": 1, "max": 2}
+      },
+      "totalRoster": {"min": 45, "max": 75}
+    },
+    "depthChartPositions": [
+      "QB", "RB1", "RB2", "FB",
+      "WR1", "WR2", "WR3", "SLOT",
+      "TE", "LT", "LG", "C", "RG", "RT",
+      "DE1", "DE2", "DT1", "DT2", "NT",
+      "OLB1", "OLB2", "MLB", "ILB1", "ILB2",
+      "CB1", "CB2", "FS", "SS", "NB",
+      "K", "P", "LS", "KR", "PR"
+    ]
+  },
+
+  "example": {
+    "freshmanClassArrivedEvent": {
+      "eventId": "2025_preseason_freshman_tx_duncanville",
+      "date": "2025-08-01",
+      "schoolId": "tx_duncanville_duncanville",
+      "eventType": "freshman_class_arrives",
+      "details": {
+        "classSize": 42,
+        "avgOverall": 62,
+        "topProspects": [
+          {"name": "Jaylen Thomas", "position": "QB", "overall": 72, "potential": "A-", "stars": 3},
+          {"name": "Marcus Davis", "position": "RB", "overall": 70, "potential": "B+", "stars": 2},
+          {"name": "DeShawn Williams", "position": "WR", "overall": 68, "potential": "A", "stars": 2}
+        ]
+      },
+      "impact": "+3 pipeline strength, 2 future impact players identified"
+    },
+    "collegeCommitmentEvent": {
+      "eventId": "2025_W08_commit_tx_duncanville_qb_williams",
+      "date": "2025-10-15",
+      "schoolId": "tx_duncanville_duncanville",
+      "eventType": "college_commitment",
+      "playerId": "tx_duncanville_qb_williams",
+      "details": {
+        "college": "Texas",
+        "scholarshipType": "full",
+        "recruitingRank": {"national": 85, "position": 8, "state": 6}
+      },
+      "impact": "+5 program prestige, +10 recruiting visibility"
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "description": "Season Structure - Schedule, playoffs, championships, awards tracking for 100 seasons",
+  "version": "1.0",
+  "maxSeasons": 100,
+
+  "regularSeason": {
+    "weeks": 10,
+    "gamesPerWeek": 1,
+    "totalGames": 10,
+    "byeWeeks": 0,
+    "scheduleTypes": {
+      "leagueGames": {"min": 4, "max": 6, "description": "Games within your league/district"},
+      "nonLeagueGames": {"min": 4, "max": 6, "description": "Out of league opponents"},
+      "rivalryGames": {"min": 1, "max": 3, "description": "Designated rivalry matchups"}
+    }
+  },
+
+  "playoffs": {
+    "format": "singleElimination",
+    "rounds": {
+      "round1": {"name": "First Round", "code": "P1", "teamsRemaining": 32},
+      "round2": {"name": "Second Round", "code": "P2", "teamsRemaining": 16},
+      "round3": {"name": "Quarterfinals", "code": "QF", "teamsRemaining": 8},
+      "round4": {"name": "Semifinals", "code": "SF", "teamsRemaining": 4},
+      "round5": {"name": "State Championship", "code": "SC", "teamsRemaining": 2}
+    },
+    "qualificationMethods": [
+      "leagueChampion",
+      "leagueRunnerUp",
+      "atLargeBid",
+      "pointsRanking"
+    ],
+    "bracketSeeding": "byRecord",
+    "homeFieldAdvantage": "higherSeed"
+  },
+
+  "championships": {
+    "league": {
+      "name": "League Championship",
+      "trophy": "CC",
+      "color": "green",
+      "earnedBy": "Best league record or head-to-head tiebreaker"
+    },
+    "state": {
+      "name": "State Championship",
+      "trophy": "NC",
+      "color": "gold",
+      "earnedBy": "Winning state playoff bracket"
+    }
+  },
+
+  "seasonAwards": {
+    "player": {
+      "league": [
+        {"name": "League MVP", "code": "MVP"},
+        {"name": "League Offensive Player of the Year", "code": "OPOY"},
+        {"name": "League Defensive Player of the Year", "code": "DPOY"},
+        {"name": "League Freshman of the Year", "code": "FOTY"},
+        {"name": "All-League First Team", "code": "AL1"},
+        {"name": "All-League Second Team", "code": "AL2"},
+        {"name": "All-League Honorable Mention", "code": "ALHM"}
+      ],
+      "state": [
+        {"name": "State Player of the Year", "code": "POTY"},
+        {"name": "State Offensive Player of the Year", "code": "SOPOY"},
+        {"name": "State Defensive Player of the Year", "code": "SDPOY"},
+        {"name": "All-State First Team", "code": "AS1"},
+        {"name": "All-State Second Team", "code": "AS2"}
+      ],
+      "national": [
+        {"name": "All-American", "code": "AA"},
+        {"name": "National Player of the Year", "code": "NPOTY"}
+      ]
+    },
+    "coach": {
+      "league": [
+        {"name": "League Coach of the Year", "code": "LCOTY"}
+      ],
+      "state": [
+        {"name": "State Coach of the Year", "code": "SCOTY"}
+      ],
+      "national": [
+        {"name": "National Coach of the Year", "code": "NCOTY"}
+      ]
+    }
+  },
+
+  "seasonTracking": {
+    "description": "Data stored for each season (up to 100 seasons)",
+    "seasonEntry": {
+      "seasonNumber": "number (1-100)",
+      "year": "number (starting year + seasonNumber - 1)",
+
+      "teamSeason": {
+        "schoolId": "string",
+        "schoolName": "string",
+        "division": "string",
+        "league": "string",
+
+        "record": {
+          "overall": {"wins": 0, "losses": 0},
+          "league": {"wins": 0, "losses": 0},
+          "home": {"wins": 0, "losses": 0},
+          "away": {"wins": 0, "losses": 0},
+          "neutral": {"wins": 0, "losses": 0}
+        },
+
+        "rankings": {
+          "preseasonState": "number or null",
+          "preseasonNational": "number or null",
+          "finalState": "number or null",
+          "finalNational": "number or null",
+          "highestState": "number or null",
+          "highestNational": "number or null"
+        },
+
+        "achievements": {
+          "leagueChampion": "boolean",
+          "playoffAppearance": "boolean",
+          "playoffRound": "string (P1, P2, QF, SF, SC)",
+          "stateChampion": "boolean",
+          "undefeated": "boolean",
+          "winStreak": "number"
+        },
+
+        "stats": {
+          "pointsScored": 0,
+          "pointsAllowed": 0,
+          "pointsPerGame": 0.0,
+          "pointsAllowedPerGame": 0.0,
+          "totalYards": 0,
+          "yardsAllowed": 0,
+          "turnoversForced": 0,
+          "turnoversLost": 0
+        }
+      },
+
+      "schedule": [
+        {
+          "week": 1,
+          "gameType": "string (league, nonLeague, rivalry, playoff)",
+          "opponent": "string (schoolId)",
+          "opponentName": "string",
+          "location": "string (home, away, neutral)",
+          "result": "string (W, L, or null if not played)",
+          "score": {"us": 0, "them": 0},
+          "attendance": 0,
+          "weather": "string"
+        }
+      ],
+
+      "roster": {
+        "starters": [],
+        "backups": [],
+        "seniors": [],
+        "juniors": [],
+        "sophomores": [],
+        "freshmen": []
+      },
+
+      "awards": {
+        "teamAwards": [],
+        "playerAwards": [],
+        "coachAwards": []
+      },
+
+      "recruiting": {
+        "classRank": "number",
+        "signees": [],
+        "stars": {"5star": 0, "4star": 0, "3star": 0, "2star": 0}
+      },
+
+      "coaching": {
+        "headCoach": "string (coachId)",
+        "offensiveCoordinator": "string (coachId)",
+        "defensiveCoordinator": "string (coachId)"
+      }
+    }
+  },
+
+  "historyTracking": {
+    "description": "All-time records stored indefinitely",
+
+    "schoolRecords": {
+      "singleGame": {
+        "mostPointsScored": {"value": 0, "opponent": "", "date": "", "playerId": ""},
+        "mostPassingYards": {"value": 0, "playerId": "", "playerName": "", "date": ""},
+        "mostRushingYards": {"value": 0, "playerId": "", "playerName": "", "date": ""},
+        "mostReceivingYards": {"value": 0, "playerId": "", "playerName": "", "date": ""},
+        "mostTackles": {"value": 0, "playerId": "", "playerName": "", "date": ""},
+        "mostSacks": {"value": 0, "playerId": "", "playerName": "", "date": ""}
+      },
+      "season": {
+        "mostWins": {"value": 0, "season": 0},
+        "mostPoints": {"value": 0, "season": 0},
+        "fewestPointsAllowed": {"value": 999, "season": 0},
+        "mostPassingYards": {"value": 0, "playerId": "", "playerName": "", "season": 0},
+        "mostRushingYards": {"value": 0, "playerId": "", "playerName": "", "season": 0}
+      },
+      "career": {
+        "mostWins": {"value": 0, "coachId": "", "coachName": ""},
+        "mostPassingYards": {"value": 0, "playerId": "", "playerName": ""},
+        "mostRushingYards": {"value": 0, "playerId": "", "playerName": ""},
+        "mostTouchdowns": {"value": 0, "playerId": "", "playerName": ""}
+      },
+      "allTime": {
+        "totalWins": 0,
+        "totalLosses": 0,
+        "stateChampionships": 0,
+        "leagueChampionships": 0,
+        "playoffAppearances": 0,
+        "allAmericans": 0,
+        "collegeSignees": 0,
+        "nflDraftPicks": 0
+      }
+    },
+
+    "coachingHistory": {
+      "allCoaches": [
+        {
+          "coachId": "string",
+          "coachName": "string",
+          "tenure": {"startSeason": 0, "endSeason": 0},
+          "record": {"wins": 0, "losses": 0},
+          "championships": {"league": 0, "state": 0}
+        }
+      ]
+    },
+
+    "retiredJerseys": [
+      {
+        "number": 0,
+        "playerId": "string",
+        "playerName": "string",
+        "position": "string",
+        "years": "string (e.g., '2025-2028')",
+        "achievements": "string",
+        "dateRetired": "string"
+      }
+    ],
+
+    "hallOfFame": [
+      {
+        "inducteeId": "string",
+        "inducteeName": "string",
+        "type": "string (player, coach, contributor)",
+        "years": "string",
+        "achievements": "string",
+        "inductionYear": 0
+      }
+    ]
+  },
+
+  "streakTracking": {
+    "currentStreaks": {
+      "winStreak": 0,
+      "lossStreak": 0,
+      "homeWinStreak": 0,
+      "awayWinStreak": 0,
+      "leagueWinStreak": 0,
+      "playoffWinStreak": 0
+    },
+    "recordStreaks": {
+      "longestWinStreak": {"value": 0, "startDate": "", "endDate": ""},
+      "longestHomeWinStreak": {"value": 0, "startDate": "", "endDate": ""},
+      "consecutivePlayoffAppearances": {"value": 0, "startSeason": 0, "endSeason": 0},
+      "consecutiveLeagueTitles": {"value": 0, "startSeason": 0, "endSeason": 0}
+    }
+  },
+
+  "leagueStandings": {
+    "description": "How league standings are calculated",
+    "tiebreakers": [
+      "Head-to-head record",
+      "Record vs common opponents",
+      "Point differential in league games",
+      "Points scored in league games",
+      "Coin flip"
+    ],
+    "standingsDisplay": {
+      "columns": ["Rank", "Team", "League Record", "Overall Record", "PF", "PA", "Streak", "Last 5"]
+    }
+  },
+
+  "calendarEvents": {
+    "offseason": [
+      {"event": "Season End", "timing": "Week after championship"},
+      {"event": "Awards Ceremony", "timing": "1 week after season end"},
+      {"event": "Recruiting Period Opens", "timing": "2 weeks after season end"},
+      {"event": "Signing Day", "timing": "February"},
+      {"event": "Spring Practice", "timing": "April-May"},
+      {"event": "Summer Workouts", "timing": "June-July"},
+      {"event": "Fall Camp", "timing": "August"},
+      {"event": "Season Start", "timing": "Late August/Early September"}
+    ]
+  }
+}

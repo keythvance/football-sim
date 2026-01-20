@@ -1,0 +1,241 @@
+{
+  "description": "Player Attribute System - All attributes for player cards",
+  "version": "1.0",
+  "maxSeasons": 100,
+
+  "playerCard": {
+    "header": {
+      "position": "string (QB, RB, WR, TE, OL, DL, LB, CB, S, K, P)",
+      "firstName": "string",
+      "lastName": "string",
+      "class": "string (Fr, So, Jr, Sr)",
+      "height": "string (5' 11\")",
+      "weight": "number (lbs)",
+      "archetype": "string (Elusive Back, Power Back, Field General, etc.)",
+      "overall": "number (1-99)",
+      "potential": "string (A+, A, A-, B+, B, B-, C+, C, C-, D, F)",
+      "durability": "string (A+, A, A-, B+, B, B-, C+, C, C-, D, F)",
+      "starRating": "number (1-5, can include half stars)",
+      "nationalRank": "number (overall ranking)",
+      "positionRank": "number (position ranking)",
+      "hometown": "string (City, State)",
+      "schoolRecordHolder": "boolean",
+      "recordsHeld": "number"
+    }
+  },
+
+  "attributeCategories": {
+    "athleticism": {
+      "description": "Physical traits",
+      "attributes": {
+        "height": {"type": "display", "format": "feet-inches"},
+        "weight": {"type": "display", "format": "lbs"},
+        "speed": {"min": 1, "max": 120, "description": "Straight-line speed (40 time)"},
+        "acceleration": {"min": 1, "max": 99, "description": "How quickly reaches top speed"},
+        "agility": {"min": 1, "max": 99, "description": "Change of direction ability"},
+        "evasion": {"min": 1, "max": 99, "description": "Ability to avoid tackles"},
+        "strength": {"min": 1, "max": 99, "description": "Physical power"},
+        "jumping": {"min": 1, "max": 99, "description": "Vertical leap"},
+        "stamina": {"min": 1, "max": 99, "description": "Endurance throughout game"}
+      }
+    },
+
+    "ballSkills": {
+      "description": "Ball handling abilities",
+      "attributes": {
+        "ballCarrierVision": {"min": 1, "max": 120, "description": "Ability to see holes and cutback lanes"},
+        "ballSecurity": {"min": 1, "max": 99, "description": "Resistance to fumbling"},
+        "catching": {"min": 1, "max": 99, "description": "Ability to catch passes"},
+        "routeRunning": {"min": 1, "max": 99, "description": "Precision of route running"},
+        "catchInTraffic": {"min": 1, "max": 99, "description": "Catching with defenders nearby"},
+        "spectacularCatch": {"min": 1, "max": 99, "description": "One-handed/diving catches"},
+        "release": {"min": 1, "max": 99, "description": "Getting off the line vs press"}
+      }
+    },
+
+    "passing": {
+      "description": "Quarterback throwing abilities",
+      "attributes": {
+        "armStrength": {"min": 1, "max": 99, "description": "How hard/far can throw"},
+        "accuracy": {"min": 1, "max": 99, "description": "Overall throwing accuracy"},
+        "shortAccuracy": {"min": 1, "max": 99, "description": "Accuracy on short passes (0-20 yds)"},
+        "mediumAccuracy": {"min": 1, "max": 99, "description": "Accuracy on medium passes (20-40 yds)"},
+        "deepAccuracy": {"min": 1, "max": 99, "description": "Accuracy on deep passes (40+ yds)"},
+        "throwOnRun": {"min": 1, "max": 99, "description": "Accuracy while scrambling"},
+        "throwUnderPressure": {"min": 1, "max": 99, "description": "Accuracy when hit"},
+        "quarterbackIQ": {"min": 1, "max": 99, "description": "Reading defenses, audibles"},
+        "playAction": {"min": 1, "max": 99, "description": "Effectiveness of play fakes"}
+      }
+    },
+
+    "defense": {
+      "description": "Defensive abilities",
+      "attributes": {
+        "tackling": {"min": 1, "max": 99, "description": "Ability to bring down ball carrier"},
+        "hitPower": {"min": 1, "max": 99, "description": "Force of hits, causes fumbles"},
+        "blockShedding": {"min": 1, "max": 99, "description": "Getting off blocks"},
+        "pursuit": {"min": 1, "max": 99, "description": "Chasing down ball carriers"},
+        "manCoverage": {"min": 1, "max": 99, "description": "Covering receivers 1-on-1"},
+        "zoneCoverage": {"min": 1, "max": 99, "description": "Covering zones"},
+        "defensiveIQ": {"min": 1, "max": 99, "description": "Reading plays, positioning"},
+        "passRush": {"min": 1, "max": 99, "description": "Getting to the quarterback"},
+        "finesseMoves": {"min": 1, "max": 99, "description": "Spin moves, swim moves"},
+        "powerMoves": {"min": 1, "max": 99, "description": "Bull rush, rip moves"},
+        "playRecognition": {"min": 1, "max": 99, "description": "Recognizing run vs pass"}
+      }
+    },
+
+    "blocking": {
+      "description": "Offensive line abilities",
+      "attributes": {
+        "runBlocking": {"min": 1, "max": 99, "description": "Blocking for run plays"},
+        "passBlocking": {"min": 1, "max": 99, "description": "Pass protection"},
+        "impactBlocking": {"min": 1, "max": 99, "description": "Pancake blocks"},
+        "leadBlocking": {"min": 1, "max": 99, "description": "Blocking in space (FB/pulling)"}
+      }
+    },
+
+    "kickingPunting": {
+      "description": "Special teams abilities",
+      "attributes": {
+        "kickPower": {"min": 1, "max": 99, "description": "Distance on kicks"},
+        "kickAccuracy": {"min": 1, "max": 99, "description": "Accuracy of field goals/PATs"},
+        "puntPower": {"min": 1, "max": 99, "description": "Distance on punts"},
+        "puntAccuracy": {"min": 1, "max": 99, "description": "Placement of punts"}
+      }
+    },
+
+    "intangibles": {
+      "description": "Mental and leadership traits",
+      "attributes": {
+        "awareness": {"min": 1, "max": 99, "description": "Overall football IQ"},
+        "clutch": {"min": 1, "max": 99, "description": "Performance in big moments"},
+        "leadership": {"min": 1, "max": 99, "description": "Effect on teammates"},
+        "discipline": {"min": 1, "max": 99, "description": "Avoiding penalties"},
+        "workEthic": {"min": 1, "max": 99, "description": "Practice effort, development rate"},
+        "coachability": {"min": 1, "max": 99, "description": "How well responds to coaching"}
+      }
+    }
+  },
+
+  "positionArchetypes": {
+    "QB": [
+      {"name": "Field General", "keyStats": ["quarterbackIQ", "accuracy", "leadership"]},
+      {"name": "Improviser", "keyStats": ["throwOnRun", "evasion", "speed"]},
+      {"name": "Scrambler", "keyStats": ["speed", "evasion", "acceleration"]},
+      {"name": "Strong Arm", "keyStats": ["armStrength", "deepAccuracy", "throwUnderPressure"]}
+    ],
+    "RB": [
+      {"name": "Elusive Back", "keyStats": ["evasion", "agility", "ballCarrierVision"]},
+      {"name": "Power Back", "keyStats": ["strength", "ballSecurity", "stamina"]},
+      {"name": "Receiving Back", "keyStats": ["catching", "routeRunning", "speed"]},
+      {"name": "All-Purpose", "keyStats": ["speed", "catching", "ballCarrierVision"]}
+    ],
+    "WR": [
+      {"name": "Deep Threat", "keyStats": ["speed", "deepAccuracy", "spectacularCatch"]},
+      {"name": "Route Runner", "keyStats": ["routeRunning", "catching", "release"]},
+      {"name": "Possession", "keyStats": ["catching", "catchInTraffic", "routeRunning"]},
+      {"name": "Slot", "keyStats": ["agility", "routeRunning", "catchInTraffic"]},
+      {"name": "Red Zone Threat", "keyStats": ["jumping", "catching", "strength"]}
+    ],
+    "TE": [
+      {"name": "Blocking TE", "keyStats": ["runBlocking", "strength", "passBlocking"]},
+      {"name": "Receiving TE", "keyStats": ["catching", "routeRunning", "speed"]},
+      {"name": "Versatile TE", "keyStats": ["catching", "runBlocking", "strength"]}
+    ],
+    "OL": [
+      {"name": "Pass Protector", "keyStats": ["passBlocking", "strength", "awareness"]},
+      {"name": "Road Grader", "keyStats": ["runBlocking", "impactBlocking", "strength"]},
+      {"name": "Agile", "keyStats": ["agility", "passBlocking", "leadBlocking"]}
+    ],
+    "DL": [
+      {"name": "Speed Rusher", "keyStats": ["speed", "finesseMoves", "passRush"]},
+      {"name": "Power Rusher", "keyStats": ["strength", "powerMoves", "blockShedding"]},
+      {"name": "Run Stopper", "keyStats": ["blockShedding", "tackling", "strength"]},
+      {"name": "Balanced", "keyStats": ["passRush", "blockShedding", "tackling"]}
+    ],
+    "LB": [
+      {"name": "Field General", "keyStats": ["defensiveIQ", "tackling", "playRecognition"]},
+      {"name": "Pass Coverage", "keyStats": ["zoneCoverage", "manCoverage", "speed"]},
+      {"name": "Run Stopper", "keyStats": ["tackling", "blockShedding", "hitPower"]},
+      {"name": "Pass Rusher", "keyStats": ["passRush", "speed", "finesseMoves"]}
+    ],
+    "CB": [
+      {"name": "Man to Man", "keyStats": ["manCoverage", "speed", "agility"]},
+      {"name": "Zone", "keyStats": ["zoneCoverage", "playRecognition", "awareness"]},
+      {"name": "Slot", "keyStats": ["tackling", "zoneCoverage", "agility"]}
+    ],
+    "S": [
+      {"name": "Free Safety", "keyStats": ["zoneCoverage", "speed", "playRecognition"]},
+      {"name": "Strong Safety", "keyStats": ["tackling", "hitPower", "manCoverage"]},
+      {"name": "Hybrid", "keyStats": ["manCoverage", "zoneCoverage", "tackling"]}
+    ],
+    "K": [
+      {"name": "Accurate", "keyStats": ["kickAccuracy", "clutch"]},
+      {"name": "Power", "keyStats": ["kickPower", "kickAccuracy"]}
+    ],
+    "P": [
+      {"name": "Coffin Corner", "keyStats": ["puntAccuracy", "awareness"]},
+      {"name": "Boomer", "keyStats": ["puntPower", "puntAccuracy"]}
+    ]
+  },
+
+  "potentialGrades": {
+    "A+": {"developmentMultiplier": 1.5, "ceilingBonus": 15, "description": "Generational talent"},
+    "A": {"developmentMultiplier": 1.35, "ceilingBonus": 12, "description": "Elite potential"},
+    "A-": {"developmentMultiplier": 1.25, "ceilingBonus": 10, "description": "Star potential"},
+    "B+": {"developmentMultiplier": 1.15, "ceilingBonus": 8, "description": "Above average ceiling"},
+    "B": {"developmentMultiplier": 1.05, "ceilingBonus": 5, "description": "Solid starter potential"},
+    "B-": {"developmentMultiplier": 1.0, "ceilingBonus": 3, "description": "Average potential"},
+    "C+": {"developmentMultiplier": 0.95, "ceilingBonus": 2, "description": "Limited upside"},
+    "C": {"developmentMultiplier": 0.9, "ceilingBonus": 1, "description": "Backup potential"},
+    "C-": {"developmentMultiplier": 0.85, "ceilingBonus": 0, "description": "Roster filler"},
+    "D": {"developmentMultiplier": 0.75, "ceilingBonus": -2, "description": "Project player"},
+    "F": {"developmentMultiplier": 0.6, "ceilingBonus": -5, "description": "Long shot"}
+  },
+
+  "durabilityGrades": {
+    "A+": {"injuryChanceMultiplier": 0.25, "recoveryBonus": 50, "description": "Ironman"},
+    "A": {"injuryChanceMultiplier": 0.5, "recoveryBonus": 35, "description": "Very durable"},
+    "A-": {"injuryChanceMultiplier": 0.65, "recoveryBonus": 25, "description": "Durable"},
+    "B+": {"injuryChanceMultiplier": 0.8, "recoveryBonus": 15, "description": "Above average"},
+    "B": {"injuryChanceMultiplier": 1.0, "recoveryBonus": 10, "description": "Average"},
+    "B-": {"injuryChanceMultiplier": 1.15, "recoveryBonus": 5, "description": "Slightly injury prone"},
+    "C+": {"injuryChanceMultiplier": 1.35, "recoveryBonus": 0, "description": "Injury prone"},
+    "C": {"injuryChanceMultiplier": 1.5, "recoveryBonus": -5, "description": "Fragile"},
+    "C-": {"injuryChanceMultiplier": 1.75, "recoveryBonus": -10, "description": "Very fragile"},
+    "D": {"injuryChanceMultiplier": 2.0, "recoveryBonus": -15, "description": "Glass"},
+    "F": {"injuryChanceMultiplier": 2.5, "recoveryBonus": -25, "description": "Always hurt"}
+  },
+
+  "starRatingThresholds": {
+    "5.0": {"minOverall": 90, "minPotential": "A"},
+    "4.5": {"minOverall": 85, "minPotential": "A-"},
+    "4.0": {"minOverall": 80, "minPotential": "B+"},
+    "3.5": {"minOverall": 75, "minPotential": "B"},
+    "3.0": {"minOverall": 70, "minPotential": "B-"},
+    "2.5": {"minOverall": 65, "minPotential": "C+"},
+    "2.0": {"minOverall": 60, "minPotential": "C"},
+    "1.5": {"minOverall": 55, "minPotential": "C-"},
+    "1.0": {"minOverall": 0, "minPotential": "D"}
+  },
+
+  "playerRecords": {
+    "description": "Trackable records for 'X school record holder' badge",
+    "singleGame": [
+      "passingYards", "passingTDs", "rushingYards", "rushingTDs",
+      "receivingYards", "receivingTDs", "receptions", "tackles",
+      "sacks", "interceptions", "fieldGoals", "longestFG"
+    ],
+    "season": [
+      "passingYards", "passingTDs", "rushingYards", "rushingTDs",
+      "receivingYards", "receivingTDs", "receptions", "tackles",
+      "sacks", "interceptions", "fieldGoals", "points"
+    ],
+    "career": [
+      "passingYards", "passingTDs", "rushingYards", "rushingTDs",
+      "receivingYards", "receivingTDs", "receptions", "tackles",
+      "sacks", "interceptions", "fieldGoals", "points", "wins"
+    ]
+  }
+}

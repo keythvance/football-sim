@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "name": "College Football Universe",
+    "description": "200 college teams for recruiting/alumni tracking - NOT playable, background system only",
+    "purpose": [
+      "College coaches offer high school players",
+      "Track where alumni go to college",
+      "News stories about college championships",
+      "Early Signing Day / National Signing Day events",
+      "Player profiles show college offers received"
+    ],
+    "total_teams": 200,
+    "source": "200Team_Realignment_Beta_0.1.json"
+  },
+  "conferences": {
+    "SEC": {
+      "prestige": 10,
+      "tier": "Power 4",
+      "recruiting_reach": "national",
+      "scholarship_limit": 85
+    },
+    "Big Ten": {
+      "prestige": 9,
+      "tier": "Power 4",
+      "recruiting_reach": "national",
+      "scholarship_limit": 85
+    },
+    "Big 12": {
+      "prestige": 8,
+      "tier": "Power 4",
+      "recruiting_reach": "national",
+      "scholarship_limit": 85
+    },
+    "ACC": {
+      "prestige": 7,
+      "tier": "Power 4",
+      "recruiting_reach": "national",
+      "scholarship_limit": 85
+    },
+    "Pac-12": {
+      "prestige": 6,
+      "tier": "Group of 5",
+      "recruiting_reach": "regional",
+      "scholarship_limit": 85
+    },
+    "Mountain West": {
+      "prestige": 5,
+      "tier": "Group of 5",
+      "recruiting_reach": "regional",
+      "scholarship_limit": 85
+    },
+    "AAC": {
+      "prestige": 4,
+      "tier": "Group of 5",
+      "recruiting_reach": "regional",
+      "scholarship_limit": 85
+    },
+    "Mid-American": {
+      "prestige": 3,
+      "tier": "Group of 5",
+      "recruiting_reach": "local",
+      "scholarship_limit": 85
+    },
+    "Ivy League": {
+      "prestige": 2,
+      "tier": "FCS",
+      "recruiting_reach": "local",
+      "scholarship_limit": 0,
+      "note": "No athletic scholarships - academic aid only"
+    },
+    "Sun Belt": {
+      "prestige": 1,
+      "tier": "FCS/Transitional",
+      "recruiting_reach": "local",
+      "scholarship_limit": 63
+    }
+  }
+}

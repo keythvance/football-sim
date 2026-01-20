@@ -1,0 +1,60 @@
+# Stadium Asset Filenames
+# Save your Midjourney images with these exact filenames
+
+## TIER 1 (Basic - 500-1,500 seats)
+stadium-tier1-a.png              # Default (green grass)
+stadium-tier1-a-desert.png       # Desert/Southwest
+stadium-tier1-a-coastal.png      # Coastal/Florida
+stadium-tier1-a-snow.png         # Snow Belt
+stadium-tier1-a-plains.png       # Great Plains
+stadium-tier1-a-forest.png       # Pacific Northwest
+stadium-tier1-a-urban.png        # Urban/Inner City (gritty)
+
+## TIER 2 (Small Town - 2,500-4,000 seats)
+stadium-tier2-d.png              # Default PRIMARY (Friday Night Lights)
+stadium-tier2-c.png              # Default variant
+stadium-tier2-a.png              # Default variant
+stadium-tier2-b.png              # Default variant
+stadium-tier2-a-desert.png       # Desert/Southwest
+stadium-tier2-a-coastal.png      # Coastal/Florida
+stadium-tier2-a-snow.png         # Snow Belt
+stadium-tier2-a-plains.png       # Great Plains
+stadium-tier2-a-forest.png       # Pacific Northwest
+stadium-tier2-a-urban.png        # Urban/Inner City (gritty)
+
+## TIER 3 (Suburban - 5,000-8,000 seats)
+stadium-tier3-b.png              # Default PRIMARY
+stadium-tier3.png                # Default variant
+stadium-tier3-a-coastal.png      # Coastal/Florida
+stadium-tier3-a-desert.png       # Desert/Southwest
+stadium-tier3-a-snow.png         # Snow Belt
+stadium-tier3-a-plains.png       # Great Plains
+stadium-tier3-a-forest.png       # Pacific Northwest
+stadium-tier3-a-urban.png        # Urban/Inner City (gritty)
+
+## TIER 4 (Powerhouse - 8,000-12,000 seats)
+stadium-tier4-b.png              # Default PRIMARY
+stadium-tier4.png                # Default variant
+stadium-tier4-b-desert.png       # Desert variant
+stadium-tier4-a-desert.png       # Desert variant
+stadium-tier4-a-snow.png         # Snow Belt
+stadium-tier4-a-coastal.png      # Coastal/Florida
+stadium-tier4-a-plains.png       # Great Plains
+stadium-tier4-a-forest.png       # Pacific Northwest
+stadium-tier4-a-urban.png        # Urban/Metropolitan (clean)
+
+## TIER 5 (Elite - 12,000+ seats)
+stadium-tier5-a.png              # Default PRIMARY (SoCal)
+stadium-tier5-a-coastal.png      # Coastal/Florida
+stadium-tier5-b-coastal.png      # Coastal variant
+stadium-tier5-a-snow.png         # Snow Belt (Ohio/Michigan)
+stadium-tier5-a-desert.png       # Desert/Arizona
+stadium-tier5-a-plains.png       # Great Plains (Oklahoma)
+stadium-tier5-a-forest.png       # Pacific Northwest (Oregon)
+stadium-tier5-a-urban.png        # Urban/Metropolitan (clean)
+
+## CHAMPIONSHIP STADIUMS
+stadium-state-championship.png   # State Championship Dome (25,000)
+stadium-national-championship.png # National Championship Mega Dome (70,000)
+
+# TOTAL: 43 files

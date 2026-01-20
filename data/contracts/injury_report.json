@@ -1,0 +1,272 @@
+{
+  "description": "Injury Report Contract - Player injuries, availability, return-to-play tracking",
+  "version": "1.0",
+
+  "injurySchema": {
+    "injuryId": {"type": "string", "format": "playerId_season_week_type"},
+    "playerId": {"type": "string", "required": true},
+    "schoolId": {"type": "string", "required": true},
+    "season": {"type": "number", "required": true},
+    "week": {"type": "number", "description": "Week injury occurred"},
+    "gameId": {"type": "string", "nullable": true, "description": "Game where injury occurred, if applicable"},
+    "injuryDate": {"type": "string", "format": "YYYY-MM-DD"},
+
+    "injuryDetails": {
+      "type": {"type": "string", "required": true},
+      "bodyPart": {"type": "string", "required": true},
+      "severity": {"type": "string", "enum": ["minor", "moderate", "major", "severe", "season_ending"]},
+      "description": {"type": "string"},
+      "mechanism": {"type": "string", "enum": ["contact", "non_contact", "overuse", "practice", "conditioning"]}
+    },
+
+    "availability": {
+      "status": {"type": "string", "enum": ["active", "questionable", "doubtful", "out", "ir", "season_ending"]},
+      "gamesOut": {"type": "number"},
+      "weeksOut": {"type": "number"},
+      "estimatedReturn": {"type": "string", "format": "YYYY-MM-DD", "nullable": true},
+      "returnedToPlay": {"type": "boolean"},
+      "returnDate": {"type": "string", "nullable": true}
+    },
+
+    "recovery": {
+      "healingProgress": {"type": "number", "min": 0, "max": 100},
+      "reinjuryRisk": {"type": "number", "min": 0, "max": 100},
+      "rushBackOption": {"type": "boolean", "description": "Can player return early with risk?"},
+      "rushBackRisk": {"type": "number", "description": "Additional reinjury % if rushed back"},
+      "performanceImpact": {"type": "number", "description": "OVR reduction when first returning"}
+    },
+
+    "protocols": {
+      "concussionProtocol": {"type": "boolean"},
+      "concussionPhase": {"type": "number", "min": 1, "max": 5, "nullable": true},
+      "requiresMedicalClearance": {"type": "boolean"},
+      "medicalCleared": {"type": "boolean"},
+      "parentConsent": {"type": "boolean", "description": "HS specific - parent approval for return"}
+    },
+
+    "contextFactors": {
+      "description": "HS-specific factors affecting return decisions",
+      "parentPressure": {"type": "number", "min": -50, "max": 50, "description": "Negative = cautious, Positive = wants player back"},
+      "communityPressure": {"type": "number", "description": "Big game coming up pressure"},
+      "collegeRecruitingImpact": {"type": "boolean", "description": "Senior with D1 offers"},
+      "mediaAttention": {"type": "boolean"}
+    }
+  },
+
+  "injuryTypes": {
+    "minor": {
+      "types": [
+        {"type": "bruise", "recovery": {"min": 0, "max": 1}},
+        {"type": "cramps", "recovery": {"min": 0, "max": 0}},
+        {"type": "minor_sprain", "recovery": {"min": 0, "max": 1}},
+        {"type": "contusion", "recovery": {"min": 0, "max": 1}},
+        {"type": "minor_strain", "recovery": {"min": 0, "max": 1}}
+      ],
+      "performanceImpact": {"min": 0, "max": 5}
+    },
+    "moderate": {
+      "types": [
+        {"type": "ankle_sprain", "bodyPart": "ankle", "recovery": {"min": 1, "max": 3}},
+        {"type": "hamstring_strain", "bodyPart": "leg", "recovery": {"min": 2, "max": 4}},
+        {"type": "shoulder_strain", "bodyPart": "shoulder", "recovery": {"min": 1, "max": 3}},
+        {"type": "rib_contusion", "bodyPart": "ribs", "recovery": {"min": 1, "max": 2}},
+        {"type": "hand_injury", "bodyPart": "hand", "recovery": {"min": 0, "max": 2}},
+        {"type": "foot_sprain", "bodyPart": "foot", "recovery": {"min": 1, "max": 3}}
+      ],
+      "performanceImpact": {"min": 5, "max": 15}
+    },
+    "major": {
+      "types": [
+        {"type": "high_ankle_sprain", "bodyPart": "ankle", "recovery": {"min": 3, "max": 6}},
+        {"type": "mcl_sprain", "bodyPart": "knee", "recovery": {"min": 3, "max": 6}},
+        {"type": "separated_shoulder", "bodyPart": "shoulder", "recovery": {"min": 4, "max": 8}},
+        {"type": "broken_hand", "bodyPart": "hand", "recovery": {"min": 4, "max": 8}},
+        {"type": "broken_finger", "bodyPart": "hand", "recovery": {"min": 2, "max": 4}},
+        {"type": "concussion", "bodyPart": "head", "recovery": {"min": 1, "max": 4}, "protocol": true}
+      ],
+      "performanceImpact": {"min": 10, "max": 25}
+    },
+    "severe": {
+      "types": [
+        {"type": "acl_tear", "bodyPart": "knee", "recovery": {"min": 26, "max": 52}, "seasonEnding": true},
+        {"type": "achilles_tear", "bodyPart": "leg", "recovery": {"min": 26, "max": 40}, "seasonEnding": true},
+        {"type": "broken_leg", "bodyPart": "leg", "recovery": {"min": 16, "max": 26}, "seasonEnding": true},
+        {"type": "broken_collarbone", "bodyPart": "shoulder", "recovery": {"min": 8, "max": 12}},
+        {"type": "torn_labrum", "bodyPart": "shoulder", "recovery": {"min": 16, "max": 24}, "seasonEnding": true},
+        {"type": "spinal_injury", "bodyPart": "spine", "recovery": {"min": 52, "max": 999}, "careerThreatening": true}
+      ],
+      "performanceImpact": {"min": 15, "max": 40}
+    }
+  },
+
+  "twoWayFatigue": {
+    "description": "Fatigue system for players playing both offense and defense",
+    "fatigueAccumulation": {
+      "offensiveSnap": 1.0,
+      "defensiveSnap": 1.2,
+      "specialTeamsSnap": 0.5
+    },
+    "fatigueThresholds": {
+      "fresh": {"max": 30, "performanceModifier": 1.0},
+      "normal": {"max": 50, "performanceModifier": 0.97},
+      "tired": {"max": 70, "performanceModifier": 0.92},
+      "exhausted": {"max": 85, "performanceModifier": 0.85},
+      "gassed": {"max": 100, "performanceModifier": 0.75}
+    },
+    "fatigueRecovery": {
+      "perPlayOff": 0.5,
+      "halftime": 25,
+      "betweenGames": 100
+    },
+    "injuryRiskMultiplier": {
+      "fresh": 1.0,
+      "normal": 1.1,
+      "tired": 1.3,
+      "exhausted": 1.6,
+      "gassed": 2.0
+    }
+  },
+
+  "practiceImpact": {
+    "description": "Practice intensity affects injury risk",
+    "intensityLevels": {
+      "light": {"injuryRisk": 0.5, "development": 0.6},
+      "normal": {"injuryRisk": 1.0, "development": 1.0},
+      "intense": {"injuryRisk": 1.5, "development": 1.2},
+      "gameSpeed": {"injuryRisk": 2.0, "development": 1.4}
+    },
+    "contactLevels": {
+      "no_contact": {"injuryRisk": 0.3},
+      "thud": {"injuryRisk": 0.7},
+      "live_tackling": {"injuryRisk": 1.5},
+      "full_scrimmage": {"injuryRisk": 2.0}
+    },
+    "stateRules": {
+      "description": "Many states limit contact practice days",
+      "CA": {"maxContactDaysPerWeek": 2, "maxMinutesPerDay": 90},
+      "TX": {"maxContactDaysPerWeek": 2},
+      "limits": "Violating limits risks penalties and bad PR"
+    }
+  },
+
+  "csvColumns": [
+    "injuryId", "playerId", "schoolId", "season", "week", "date",
+    "type", "body_part", "severity", "mechanism",
+    "status", "games_out", "est_return", "returned", "return_date",
+    "healing_pct", "reinjury_risk", "performance_impact",
+    "concussion_protocol", "cleared"
+  ],
+
+  "examples": [
+    {
+      "injuryId": "tx_duncanville_rb_johnson_2025_W10_hamstring",
+      "playerId": "tx_duncanville_rb_johnson",
+      "schoolId": "tx_duncanville_duncanville",
+      "season": 2025,
+      "week": 10,
+      "gameId": "2025_W10_duncanville_desoto",
+      "injuryDate": "2025-10-31",
+      "injuryDetails": {
+        "type": "hamstring_strain",
+        "bodyPart": "leg",
+        "severity": "moderate",
+        "description": "Grade 2 hamstring strain, right leg",
+        "mechanism": "non_contact"
+      },
+      "availability": {
+        "status": "out",
+        "gamesOut": 2,
+        "weeksOut": 3,
+        "estimatedReturn": "2025-11-21",
+        "returnedToPlay": false
+      },
+      "recovery": {
+        "healingProgress": 45,
+        "reinjuryRisk": 25,
+        "rushBackOption": true,
+        "rushBackRisk": 40,
+        "performanceImpact": 12
+      },
+      "protocols": {
+        "requiresMedicalClearance": true,
+        "medicalCleared": false,
+        "parentConsent": false
+      },
+      "contextFactors": {
+        "parentPressure": -20,
+        "communityPressure": 35,
+        "collegeRecruitingImpact": true,
+        "mediaAttention": false
+      }
+    },
+    {
+      "injuryId": "fl_sta_lb_jones_2025_W08_concussion",
+      "playerId": "fl_sta_lb_jones",
+      "schoolId": "fl_fort_lauderdale_st_thomas_aquinas",
+      "season": 2025,
+      "week": 8,
+      "injuryDate": "2025-10-17",
+      "injuryDetails": {
+        "type": "concussion",
+        "bodyPart": "head",
+        "severity": "major",
+        "description": "Helmet-to-helmet contact, exhibited symptoms immediately",
+        "mechanism": "contact"
+      },
+      "availability": {
+        "status": "out",
+        "gamesOut": 2,
+        "weeksOut": 2,
+        "estimatedReturn": "2025-10-31"
+      },
+      "recovery": {
+        "healingProgress": 70,
+        "reinjuryRisk": 15,
+        "rushBackOption": false,
+        "performanceImpact": 5
+      },
+      "protocols": {
+        "concussionProtocol": true,
+        "concussionPhase": 4,
+        "requiresMedicalClearance": true,
+        "medicalCleared": false,
+        "parentConsent": false
+      },
+      "contextFactors": {
+        "parentPressure": -40,
+        "communityPressure": 10,
+        "collegeRecruitingImpact": true,
+        "mediaAttention": true
+      }
+    }
+  ],
+
+  "weeklyInjuryReport": {
+    "description": "Format for weekly team injury report",
+    "format": {
+      "schoolId": "string",
+      "week": "number",
+      "reportDate": "string",
+      "injuries": [
+        {
+          "playerId": "string",
+          "name": "string",
+          "position": "string",
+          "status": "string",
+          "injury": "string",
+          "note": "string"
+        }
+      ]
+    },
+    "example": {
+      "schoolId": "tx_duncanville_duncanville",
+      "week": 11,
+      "reportDate": "2025-11-05",
+      "injuries": [
+        {"playerId": "tx_duncanville_rb_johnson", "name": "D. Johnson", "position": "RB", "status": "OUT", "injury": "Hamstring", "note": "Expected back Week 13"},
+        {"playerId": "tx_duncanville_wr_smith", "name": "J. Smith", "position": "WR", "status": "QUESTIONABLE", "injury": "Ankle", "note": "Game-time decision"},
+        {"playerId": "tx_duncanville_ol_williams", "name": "M. Williams", "position": "OL", "status": "PROBABLE", "injury": "Knee", "note": "Expected to play"}
+      ]
+    }
+  }
+}

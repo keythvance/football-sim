@@ -1,0 +1,248 @@
+{
+  "description": "Coaching Tree System - Track coordinators who worked under you and their career success",
+  "version": "1.0",
+
+  "coachingTreeOverview": {
+    "description": "Tracks all coaches who served as a coordinator under you",
+    "accessibleFrom": "Coach Profile > Coaching Tree tab",
+    "header": "Coordinators Worked Over",
+    "subheader": "These are all coaches who served as a coordinator under [Coach Name]."
+  },
+
+  "coachingTreeTable": {
+    "columns": [
+      {"name": "Years", "description": "Number of years worked under you"},
+      {"name": "Position", "description": "OC or DC badge with color", "display": {"OC": "green badge", "DC": "blue badge"}},
+      {"name": "Name", "description": "Coach name (clickable link to their profile)", "color": "orange/gold"},
+      {"name": "Staff", "description": "Icon indicating if currently on your staff", "icon": "whistle"},
+      {"name": "HC Record", "description": "Their record as head coach (if applicable)"},
+      {"name": "HC CCs", "description": "League Championships won as HC", "display": "green trophy with count"},
+      {"name": "HC NCs", "description": "State Championships won as HC", "display": "gold trophy with count"},
+      {"name": "HC Teams", "description": "School logos of teams they've coached"}
+    ]
+  },
+
+  "coachingTreeTracking": {
+    "description": "What gets tracked for each coordinator",
+
+    "trackedData": {
+      "yearsUnderYou": {
+        "description": "Total seasons as your coordinator",
+        "startsCounting": "when hired as OC or DC",
+        "stopsCounting": "when they leave your staff"
+      },
+      "positionHeld": {
+        "description": "OC or DC (can have both if they switched)",
+        "display": "badge with position abbreviation"
+      },
+      "currentStatus": {
+        "onYourStaff": "whistle icon shown",
+        "leftForHC": "track their HC career",
+        "leftForOtherJob": "track where they went",
+        "retired": "note retirement"
+      },
+      "headCoachCareer": {
+        "totalRecord": "wins-losses as HC",
+        "leagueChampionships": "CC count with green trophy",
+        "stateChampionships": "NC count with gold trophy",
+        "teamsCoached": "logos of all schools they've been HC at"
+      }
+    }
+  },
+
+  "coachingTreeBenefits": {
+    "description": "Benefits of having a successful coaching tree",
+
+    "legacyPoints": {
+      "coordinatorBecomesHC": 50,
+      "coordinatorWinsLeague": 25,
+      "coordinatorWinsState": 100,
+      "coordinatorGetsCoachOfYear": 50
+    },
+
+    "networkBenefits": {
+      "recruitingHelp": "Former coordinators may help recruit in their area",
+      "informationSharing": "Get intel on opponents coached by your tree",
+      "staffRecommendations": "Better candidate pool for open positions",
+      "scheduleConnections": "Easier to schedule games against their teams"
+    },
+
+    "reputationBonus": {
+      "largeTree": "+5% recruiting bonus if 10+ coordinators became HCs",
+      "successfulTree": "+10% prestige if tree has 5+ state championships"
+    }
+  },
+
+  "sampleCoachingTree": {
+    "headCoach": "Kevin Morton",
+    "coordinators": [
+      {
+        "years": 10,
+        "position": "DC",
+        "name": "Andrew Tucker",
+        "onStaff": false,
+        "hcRecord": "136-87",
+        "leagueChampionships": 3,
+        "stateChampionships": 0,
+        "teams": ["Air Force", "Miami"]
+      },
+      {
+        "years": 7,
+        "position": "OC",
+        "name": "Bryan Wood",
+        "onStaff": false,
+        "hcRecord": "47-134",
+        "leagueChampionships": 0,
+        "stateChampionships": 0,
+        "teams": ["Rutgers", "Kansas"]
+      },
+      {
+        "years": 5,
+        "position": "OC",
+        "name": "Giovanni Hays",
+        "onStaff": false,
+        "hcRecord": "106-57",
+        "leagueChampionships": 1,
+        "stateChampionships": 0,
+        "teams": ["Michigan", "Kansas State"]
+      },
+      {
+        "years": 5,
+        "position": "OC",
+        "name": "Ryder Sebastian",
+        "onStaff": false,
+        "hcRecord": "38-16",
+        "leagueChampionships": 1,
+        "stateChampionships": 0,
+        "teams": ["San Diego State", "FIU"]
+      },
+      {
+        "years": 4,
+        "position": "DC",
+        "name": "Oliver Martin",
+        "onStaff": false,
+        "hcRecord": "75-43",
+        "leagueChampionships": 0,
+        "stateChampionships": 0,
+        "teams": ["Texas A&M"]
+      },
+      {
+        "years": 4,
+        "position": "OC",
+        "name": "Josue Batiste",
+        "onStaff": false,
+        "hcRecord": "32-10",
+        "leagueChampionships": 2,
+        "stateChampionships": 0,
+        "teams": ["Georgia"]
+      },
+      {
+        "years": 4,
+        "position": "DC",
+        "name": "Ariel Riley",
+        "onStaff": false,
+        "hcRecord": "4-8",
+        "leagueChampionships": 0,
+        "stateChampionships": 0,
+        "teams": ["Rice"],
+        "note": "flag icon - currently in first year"
+      },
+      {
+        "years": 3,
+        "position": "OC",
+        "name": "Haden Fields",
+        "onStaff": false,
+        "hcRecord": "81-19",
+        "leagueChampionships": 3,
+        "stateChampionships": 2,
+        "teams": ["Georgia"]
+      },
+      {
+        "years": 3,
+        "position": "OC",
+        "name": "Bryson Hong",
+        "onStaff": false,
+        "hcRecord": "39-37",
+        "leagueChampionships": 0,
+        "stateChampionships": 0,
+        "teams": ["Buffalo"]
+      },
+      {
+        "years": 3,
+        "position": "DC",
+        "name": "Marcus Griffin",
+        "onStaff": false,
+        "hcRecord": "26-49",
+        "leagueChampionships": 0,
+        "stateChampionships": 0,
+        "teams": ["UNLV"]
+      }
+    ],
+
+    "treeSummary": {
+      "totalCoordinators": 10,
+      "becameHeadCoaches": 10,
+      "combinedRecord": "584-458",
+      "totalLeagueChampionships": 10,
+      "totalStateChampionships": 2,
+      "schoolsRepresented": 15
+    }
+  },
+
+  "highSchoolAdaptation": {
+    "description": "Adaptations for high school football context",
+
+    "championships": {
+      "CC": {
+        "name": "League Championship",
+        "display": "green trophy",
+        "equivalent": "Conference Championship in college"
+      },
+      "NC": {
+        "name": "State Championship",
+        "display": "gold trophy",
+        "equivalent": "National Championship in college"
+      }
+    },
+
+    "teams": {
+      "display": "school logos instead of college logos",
+      "tracking": "all high schools they've coached at"
+    },
+
+    "careerPath": {
+      "typical": [
+        "Position Coach → Coordinator → Head Coach",
+        "OC/DC at small school → OC/DC at big school → HC"
+      ],
+      "tracking": "full career history across all schools"
+    }
+  },
+
+  "coachingTreeAchievements": {
+    "description": "Special achievements related to coaching tree",
+
+    "achievements": [
+      {
+        "name": "Mentor",
+        "requirement": "Have 5 coordinators become head coaches",
+        "reward": "+5% staff morale"
+      },
+      {
+        "name": "Coaching Legend",
+        "requirement": "Have 10 coordinators become head coaches",
+        "reward": "+10% recruiting bonus"
+      },
+      {
+        "name": "Championship Factory",
+        "requirement": "Coaching tree has 5+ state championships combined",
+        "reward": "+15% prestige"
+      },
+      {
+        "name": "Branch Success",
+        "requirement": "Have a former coordinator win State Championship",
+        "reward": "Legacy points bonus"
+      }
+    ]
+  }
+}

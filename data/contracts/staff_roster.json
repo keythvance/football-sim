@@ -1,0 +1,327 @@
+{
+  "description": "Staff Roster Contract - Coaching staff profiles, contracts, development",
+  "version": "1.0",
+
+  "coachSchema": {
+    "coachId": {"type": "string", "format": "state_school_role_lastname", "required": true},
+    "schoolId": {"type": "string", "required": true},
+    "status": {"type": "string", "enum": ["active", "on_leave", "fired", "resigned", "retired"]},
+
+    "bio": {
+      "firstName": {"type": "string"},
+      "lastName": {"type": "string"},
+      "age": {"type": "number"},
+      "experience": {"type": "number", "description": "Years coaching"},
+      "yearsAtSchool": {"type": "number"},
+      "hometown": {"type": "string"},
+      "almaMater": {"type": "string"},
+      "playingHistory": {"type": "string", "nullable": true}
+    },
+
+    "role": {
+      "title": {"type": "string", "required": true},
+      "roleType": {"type": "string", "enum": ["head_coach", "coordinator", "position_coach", "strength_coach", "analyst"]},
+      "positionCoached": {"type": "string", "nullable": true},
+      "coordinatorDuties": {"type": "string", "nullable": true, "enum": ["offensive_coordinator", "defensive_coordinator", "special_teams_coordinator"]}
+    },
+
+    "scheme": {
+      "offensiveScheme": {"type": "string", "nullable": true, "enum": ["spread", "pro_style", "option", "air_raid", "power_run", "west_coast", "pistol", "wing_t", "flexbone"]},
+      "defensiveScheme": {"type": "string", "nullable": true, "enum": ["4-3", "3-4", "4-2-5", "3-3-5", "46", "cover_2", "cover_3", "man_press"]},
+      "schemeFamiliarity": {"type": "number", "min": 0, "max": 100}
+    },
+
+    "ratings": {
+      "overall": {"type": "number", "min": 40, "max": 99},
+      "offense": {"type": "number", "min": 40, "max": 99},
+      "defense": {"type": "number", "min": 40, "max": 99},
+      "specialTeams": {"type": "number", "min": 40, "max": 99},
+      "recruiting": {"type": "number", "min": 40, "max": 99},
+      "playerDevelopment": {"type": "number", "min": 40, "max": 99},
+      "gameManagement": {"type": "number", "min": 40, "max": 99},
+      "discipline": {"type": "number", "min": 40, "max": 99},
+      "motivation": {"type": "number", "min": 40, "max": 99},
+      "programBuilder": {"type": "number", "min": 40, "max": 99}
+    },
+
+    "traits": {
+      "type": "array",
+      "possibleTraits": [
+        "recruiter", "developer", "motivator", "disciplinarian", "players_coach",
+        "innovator", "old_school", "qb_whisperer", "defensive_minded", "offensive_guru",
+        "special_teams_ace", "culture_builder", "media_savvy", "controversial",
+        "hot_head", "calm_under_pressure", "risk_taker", "conservative"
+      ]
+    },
+
+    "contract": {
+      "salary": {"type": "number"},
+      "yearsRemaining": {"type": "number"},
+      "totalYears": {"type": "number"},
+      "buyout": {"type": "number"},
+      "bonuses": {
+        "type": "array",
+        "items": {
+          "type": {"type": "string", "enum": ["playoff_appearance", "state_championship", "win_total", "player_development"]},
+          "threshold": {"type": "string"},
+          "amount": {"type": "number"}
+        }
+      }
+    },
+
+    "development": {
+      "currentLevel": {"type": "number", "min": 1, "max": 10},
+      "xp": {"type": "number"},
+      "xpToNextLevel": {"type": "number"},
+      "totalXp": {"type": "number"},
+      "levelHistory": {"type": "array", "items": {"season": "number", "level": "number"}}
+    },
+
+    "relationships": {
+      "adRelationship": {"type": "number", "min": 0, "max": 100},
+      "playerRelationship": {"type": "number", "min": 0, "max": 100},
+      "boosterRelationship": {"type": "number", "min": 0, "max": 100},
+      "communityRelationship": {"type": "number", "min": 0, "max": 100},
+      "mediaRelationship": {"type": "number", "min": 0, "max": 100}
+    },
+
+    "career": {
+      "careerWins": {"type": "number"},
+      "careerLosses": {"type": "number"},
+      "playoffAppearances": {"type": "number"},
+      "stateChampionships": {"type": "number"},
+      "sectionChampionships": {"type": "number"},
+      "coachOfYearAwards": {"type": "number"},
+      "previousSchools": {
+        "type": "array",
+        "items": {
+          "schoolName": {"type": "string"},
+          "state": {"type": "string"},
+          "role": {"type": "string"},
+          "yearsFrom": {"type": "number"},
+          "yearsTo": {"type": "number"},
+          "record": {"type": "string", "format": "W-L"},
+          "achievements": {"type": "array"}
+        }
+      }
+    },
+
+    "poachRisk": {
+      "riskLevel": {"type": "number", "min": 0, "max": 100},
+      "interestedSchools": {"type": "array", "items": "string"},
+      "ambitionLevel": {"type": "string", "enum": ["content", "open", "ambitious", "looking"]},
+      "loyaltyToProgram": {"type": "number", "min": 0, "max": 100}
+    },
+
+    "seasonPerformance": {
+      "season": {"type": "number"},
+      "wins": {"type": "number"},
+      "losses": {"type": "number"},
+      "playoffResult": {"type": "string"},
+      "playersDeveloped": {"type": "number"},
+      "recruitsLanded": {"type": "number"},
+      "grade": {"type": "string", "enum": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F"]}
+    }
+  },
+
+  "staffRoles": {
+    "headCoach": {
+      "required": true,
+      "responsibilities": ["overall_program", "game_management", "staff_coordination", "media", "community"],
+      "salaryRange": {"min": 40000, "max": 150000},
+      "maxPerTeam": 1
+    },
+    "offensiveCoordinator": {
+      "required": false,
+      "responsibilities": ["play_calling", "offensive_scheme", "qb_development"],
+      "salaryRange": {"min": 15000, "max": 60000},
+      "maxPerTeam": 1
+    },
+    "defensiveCoordinator": {
+      "required": false,
+      "responsibilities": ["defensive_play_calling", "defensive_scheme", "front_seven"],
+      "salaryRange": {"min": 15000, "max": 60000},
+      "maxPerTeam": 1
+    },
+    "positionCoach": {
+      "positions": ["QB", "RB", "WR", "OL", "DL", "LB", "DB", "TE"],
+      "responsibilities": ["position_development", "technique", "film_study"],
+      "salaryRange": {"min": 5000, "max": 30000},
+      "maxPerTeam": 8
+    },
+    "strengthCoach": {
+      "required": false,
+      "responsibilities": ["conditioning", "weight_training", "injury_prevention", "nutrition"],
+      "salaryRange": {"min": 10000, "max": 40000},
+      "maxPerTeam": 1
+    },
+    "specialTeamsCoordinator": {
+      "required": false,
+      "responsibilities": ["kicking_game", "returns", "coverage"],
+      "salaryRange": {"min": 8000, "max": 25000},
+      "maxPerTeam": 1
+    }
+  },
+
+  "coachMarket": {
+    "hiringSeasons": ["offseason", "midseason_emergency"],
+    "availablePool": {
+      "description": "Types of coaches in hiring pool",
+      "types": [
+        {"type": "unemployed", "description": "Previously fired or resigned"},
+        {"type": "assistant", "description": "Looking to move up"},
+        {"type": "college_assistant", "description": "Wants to be HS head coach"},
+        {"type": "retired_returning", "description": "Coming out of retirement"},
+        {"type": "new_graduate", "description": "First-time coach"}
+      ]
+    },
+    "poaching": {
+      "description": "Hiring employed coaches",
+      "requirements": ["salary_increase", "better_opportunity", "relationship"],
+      "consequences": ["buyout_payment", "bad_pr", "rival_school_anger"]
+    }
+  },
+
+  "csvColumns": [
+    "coachId", "schoolId", "first_name", "last_name", "age", "experience",
+    "title", "role_type", "position_coached",
+    "off_scheme", "def_scheme",
+    "ovr", "off_rating", "def_rating", "recruiting", "development", "motivation",
+    "salary", "years_remaining", "buyout",
+    "level", "xp", "ad_relationship", "player_relationship",
+    "career_wins", "career_losses", "championships",
+    "poach_risk", "ambition"
+  ],
+
+  "examples": [
+    {
+      "coachId": "tx_duncanville_hc_sampson",
+      "schoolId": "tx_duncanville_duncanville",
+      "status": "active",
+      "bio": {
+        "firstName": "Reginald",
+        "lastName": "Sampson",
+        "age": 48,
+        "experience": 22,
+        "yearsAtSchool": 8,
+        "hometown": "Dallas, TX",
+        "almaMater": "Texas A&M",
+        "playingHistory": "RB at Texas A&M, 1994-1998"
+      },
+      "role": {
+        "title": "Head Coach",
+        "roleType": "head_coach"
+      },
+      "scheme": {
+        "offensiveScheme": "spread",
+        "defensiveScheme": "4-2-5",
+        "schemeFamiliarity": 95
+      },
+      "ratings": {
+        "overall": 88,
+        "offense": 90,
+        "defense": 82,
+        "recruiting": 92,
+        "playerDevelopment": 85,
+        "gameManagement": 88,
+        "discipline": 80,
+        "motivation": 90
+      },
+      "traits": ["recruiter", "motivator", "offensive_guru", "media_savvy"],
+      "contract": {
+        "salary": 125000,
+        "yearsRemaining": 3,
+        "totalYears": 5,
+        "buyout": 150000,
+        "bonuses": [
+          {"type": "state_championship", "amount": 25000},
+          {"type": "playoff_appearance", "amount": 5000}
+        ]
+      },
+      "development": {
+        "currentLevel": 8,
+        "xp": 2400,
+        "xpToNextLevel": 3000
+      },
+      "relationships": {
+        "adRelationship": 85,
+        "playerRelationship": 90,
+        "boosterRelationship": 80,
+        "communityRelationship": 88
+      },
+      "career": {
+        "careerWins": 185,
+        "careerLosses": 42,
+        "playoffAppearances": 18,
+        "stateChampionships": 2,
+        "sectionChampionships": 6
+      },
+      "poachRisk": {
+        "riskLevel": 45,
+        "interestedSchools": ["tx_austin_westlake"],
+        "ambitionLevel": "open",
+        "loyaltyToProgram": 75
+      }
+    },
+    {
+      "coachId": "tx_duncanville_oc_harris",
+      "schoolId": "tx_duncanville_duncanville",
+      "status": "active",
+      "bio": {
+        "firstName": "Marcus",
+        "lastName": "Harris",
+        "age": 35,
+        "experience": 10,
+        "yearsAtSchool": 4,
+        "almaMater": "Oklahoma State"
+      },
+      "role": {
+        "title": "Offensive Coordinator",
+        "roleType": "coordinator",
+        "coordinatorDuties": "offensive_coordinator",
+        "positionCoached": "QB"
+      },
+      "scheme": {
+        "offensiveScheme": "air_raid",
+        "schemeFamiliarity": 92
+      },
+      "ratings": {
+        "overall": 82,
+        "offense": 88,
+        "recruiting": 78,
+        "playerDevelopment": 85
+      },
+      "traits": ["innovator", "qb_whisperer", "risk_taker"],
+      "contract": {
+        "salary": 55000,
+        "yearsRemaining": 2,
+        "buyout": 30000
+      },
+      "development": {
+        "currentLevel": 6,
+        "xp": 1800,
+        "xpToNextLevel": 2200
+      },
+      "poachRisk": {
+        "riskLevel": 65,
+        "interestedSchools": ["tx_allen_allen", "tx_southlake_southlake_carroll"],
+        "ambitionLevel": "ambitious",
+        "loyaltyToProgram": 60
+      }
+    }
+  ],
+
+  "staffRosterFormat": {
+    "description": "Complete staff roster for a school",
+    "format": {
+      "schoolId": "string",
+      "season": "number",
+      "headCoach": "coachSchema",
+      "coordinators": ["coachSchema"],
+      "positionCoaches": ["coachSchema"],
+      "supportStaff": ["coachSchema"],
+      "totalSalary": "number",
+      "budgetRemaining": "number"
+    }
+  }
+}

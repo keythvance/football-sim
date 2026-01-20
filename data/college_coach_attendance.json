@@ -1,0 +1,261 @@
+{
+  "description": "College Coach Attendance System - Scouts at games, visibility, scheduling impact",
+  "version": "1.0",
+
+  "overview": {
+    "concept": "College coaches attend high school games to evaluate prospects. Their presence is NEWS.",
+    "gameplayImpact": "Players perform better/worse under spotlight, exposure increases",
+    "scheduling": "Schools sometimes schedule games BECAUSE scouts will be there"
+  },
+
+  "attendanceTriggers": {
+    "description": "Why college coaches show up",
+
+    "targetedEvaluation": {
+      "description": "Coach coming specifically to see a player",
+      "requirements": [
+        "Player has offer or strong interest from that school",
+        "Player is 3+ star prospect",
+        "Game is within reasonable travel distance"
+      ],
+      "notification": "You receive inbox message: '{Coach} from {School} will attend Friday's game to evaluate {Player}'"
+    },
+
+    "regionalScouting": {
+      "description": "Area scout covering multiple games",
+      "frequency": "Weekly during season",
+      "coverage": "Will note any standout performances",
+      "notification": "General: 'Several college scouts expected at this week's matchup'"
+    },
+
+    "bigGameAttraction": {
+      "description": "Marquee matchup draws multiple coaches",
+      "triggers": [
+        "Two ranked teams playing",
+        "Multiple high-rated prospects in same game",
+        "Playoff game",
+        "Rivalry game with history of producing talent"
+      ],
+      "notification": "'{Game} drawing significant college interest - 15+ programs expected'"
+    },
+
+    "opponentHasStar": {
+      "description": "Coach comes for opponent but sees your players too",
+      "benefit": "Exposure for your players against quality opponent",
+      "scenario": "Texas comes to see their 5-star commit, notices your 3-star LB dominating him"
+    }
+  },
+
+  "attendanceNotifications": {
+    "description": "How you learn about coach attendance",
+
+    "preGame": {
+      "timing": "Monday-Wednesday before Friday game",
+      "sources": [
+        "Recruiting coordinator contacts you",
+        "Player reports coach called",
+        "Recruiting news sites report it",
+        "Opposing coach shares info"
+      ],
+      "inboxMessage": {
+        "type": "scout_attendance",
+        "template": "SCOUT ALERT: The following coaches will attend {opponent} game:\n\n{coach_list}\n\nPrimary targets: {player_names}",
+        "example": {
+          "coaches": [
+            {"name": "Steve Sarkisian", "school": "Texas", "target": "Marcus Williams (QB)"},
+            {"name": "Lane Kiffin", "school": "Ole Miss", "target": "DeShawn Johnson (LB)"},
+            {"name": "Regional Scout", "school": "Multiple G5", "target": "General evaluation"}
+          ]
+        }
+      }
+    },
+
+    "gameDay": {
+      "timing": "During game broadcast/narration",
+      "callout": "'Texas head coach Steve Sarkisian is in attendance tonight, watching closely as Williams drops back...'",
+      "effect": "Adds pressure/excitement to key plays"
+    },
+
+    "postGame": {
+      "timing": "After game",
+      "outcomes": [
+        "Good performance: '{Coach} was impressed with {Player}'s showing'",
+        "Bad performance: '{Player} struggled with scouts watching'",
+        "Surprise: '{Unranked player} caught the eye of {School}'"
+      ]
+    }
+  },
+
+  "scheduleForExposure": {
+    "description": "Schedule games strategically for recruiting exposure",
+
+    "concept": {
+      "idea": "Play teams that have recruits college coaches want to see",
+      "benefit": "Your players get evaluated in same trip",
+      "trade_off": "May play tougher opponents"
+    },
+
+    "schedulingFactors": {
+      "opponentStarPower": {
+        "description": "Team with 4-5 star players draws coaches",
+        "effect": "+30% coach attendance chance"
+      },
+      "mediaMarket": {
+        "description": "Games in Dallas, Houston, LA, Miami get coverage",
+        "effect": "+20% attendance for major market games"
+      },
+      "historicPipeline": {
+        "description": "Schools that produce NFL players",
+        "effect": "+15% - coaches trust the evaluation environment"
+      },
+      "neutralSite": {
+        "description": "Showcase games at college stadiums",
+        "effect": "+40% attendance - designed for recruiting"
+      }
+    },
+
+    "showcaseGames": {
+      "description": "Special games designed for exposure",
+      "types": [
+        {
+          "name": "Kickoff Classic",
+          "timing": "Week 0-1",
+          "location": "College or NFL stadium",
+          "attendance": "Heavy - coaches evaluating before season"
+        },
+        {
+          "name": "Midseason Showcase",
+          "timing": "Week 5-7",
+          "location": "Neutral site",
+          "attendance": "Moderate - checking on prospects"
+        },
+        {
+          "name": "Playoff Games",
+          "timing": "November-December",
+          "attendance": "Heavy - final evaluations before signing"
+        }
+      ]
+    }
+  },
+
+  "performanceUnderPressure": {
+    "description": "How players react to scouts watching",
+
+    "pressureRating": {
+      "attribute": "composure",
+      "scale": {"min": 40, "max": 99},
+      "effect": {
+        "high_composure": "+3 to +8 OVR when scouts present",
+        "average_composure": "Normal performance",
+        "low_composure": "-3 to -8 OVR when scouts present"
+      }
+    },
+
+    "spotlightEvents": {
+      "riseToOccasion": {
+        "trigger": "High composure + scouts watching",
+        "effect": "Career game, rating bump",
+        "story": "'{Player} put on a show for the 20+ college coaches in attendance'"
+      },
+      "crumbleUnderPressure": {
+        "trigger": "Low composure + scouts watching",
+        "effect": "Poor performance, stock drops",
+        "story": "'{Player} struggled with all eyes on him'"
+      },
+      "hiddenGemEmerges": {
+        "trigger": "Unranked player dominates with scouts present",
+        "effect": "Suddenly receives offers",
+        "story": "'Coaches came for {Star}, left talking about {Unknown}'"
+      }
+    }
+  },
+
+  "newsAndArticles": {
+    "description": "How coach attendance appears in news",
+
+    "preGameArticle": {
+      "headline": "Texas, Alabama Among Schools Expected at Mater Dei vs St. John Bosco",
+      "content": "Friday's showdown between the state's top two teams is drawing unprecedented college interest...",
+      "coachList": true,
+      "targetList": true
+    },
+
+    "postGameArticle": {
+      "headline": "Five-Star QB Williams Shines with Sarkisian Watching",
+      "content": "With Texas head coach Steve Sarkisian in the stands, Mater Dei QB Marcus Williams...",
+      "includesQuotes": "Sarkisian was seen speaking with Williams' family after the game"
+    },
+
+    "surpriseArticle": {
+      "headline": "Under-the-Radar LB Steals Show at Duncanville",
+      "content": "College coaches came to see 5-star RB Johnson, but left buzzing about junior linebacker...",
+      "effect": "Hidden player gains exposure"
+    }
+  },
+
+  "relationshipBuilding": {
+    "description": "Your relationship with college coaches",
+
+    "adToCollegeCoach": {
+      "factors": [
+        "Previous players sent to their program",
+        "Quality of your evaluations",
+        "Professionalism in hosting visits",
+        "Communication during recruiting"
+      ],
+      "benefits": {
+        "goodRelationship": [
+          "Coaches tell you when visiting",
+          "Trust your player recommendations",
+          "Visit your school more often",
+          "Honest feedback on your players"
+        ],
+        "badRelationship": [
+          "Surprise visits without notice",
+          "Skeptical of your evaluations",
+          "May avoid your school"
+        ]
+      }
+    },
+
+    "buildingRelationship": {
+      "actions": [
+        "Send accurate film evaluations",
+        "Be honest about player weaknesses",
+        "Facilitate smooth visit logistics",
+        "Don't oversell players",
+        "Maintain communication post-signing"
+      ]
+    }
+  },
+
+  "tvGamesAndNationalExposure": {
+    "description": "Televised games attract more attention",
+
+    "tvLevels": {
+      "espn": {
+        "effect": "+50% exposure",
+        "coachAttendance": "Almost certain for ranked matchups",
+        "notification": "'This game will air on ESPN - maximum exposure opportunity'"
+      },
+      "regionalTv": {
+        "effect": "+25% exposure",
+        "coachAttendance": "Likely for area coaches"
+      },
+      "streaming": {
+        "effect": "+10% exposure",
+        "coachAttendance": "Coaches can watch film easily"
+      }
+    },
+
+    "nationalTvGames": {
+      "criteria": [
+        "Two top-25 teams",
+        "Multiple 5-star players",
+        "Historic rivalry",
+        "Championship game"
+      ],
+      "effect": "Maximum national exposure, all coaches aware"
+    }
+  }
+}

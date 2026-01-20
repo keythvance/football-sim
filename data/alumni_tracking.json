@@ -1,0 +1,371 @@
+{
+  "description": "Alumni Tracking System - Follow players through college, NFL, and beyond",
+  "version": "1.0",
+
+  "overview": {
+    "concept": "Your players don't disappear after graduation. Track their college careers, NFL journeys, and how they give back to your program.",
+    "timescale": "College (4-5 years) → NFL (0-15 years) → Post-career (donations, mentorship)",
+    "benefit": "Successful alumni boost prestige, attract recruits, and donate to program"
+  },
+
+  "collegeCareerTracking": {
+    "description": "Follow players through college",
+
+    "careerStages": {
+      "freshman": {
+        "typical": "Redshirt or limited role",
+        "earlyPlaying": "25% of recruits play immediately",
+        "development": "Learning college game"
+      },
+      "sophomore": {
+        "typical": "Competing for starting role",
+        "contribution": "Rotation player for most"
+      },
+      "junior": {
+        "typical": "Starter or key contributor",
+        "nflDecision": "Elite players may declare early"
+      },
+      "senior": {
+        "typical": "Full-time starter if stayed",
+        "capstone": "Legacy games, awards"
+      }
+    },
+
+    "collegeStats": {
+      "tracked": [
+        "games_played",
+        "games_started",
+        "season_stats",
+        "awards",
+        "all_conference",
+        "all_american"
+      ],
+      "simulation": "Simplified - based on OVR, development, and luck"
+    },
+
+    "collegeOutcomes": {
+      "star": {
+        "probability": "Based on HS OVR and potential",
+        "indicators": ["All-Conference", "All-American", "Award winner"]
+      },
+      "solid_contributor": {
+        "probability": "Most common",
+        "indicators": ["Multi-year starter", "Team captain"]
+      },
+      "role_player": {
+        "probability": "Common",
+        "indicators": ["Spot starter", "Special teams"]
+      },
+      "transfer": {
+        "probability": "20-30% of players",
+        "reasons": ["playing_time", "coaching_change", "fit", "homesick"]
+      },
+      "early_departure": {
+        "probability": "5-10%",
+        "reasons": ["injury", "academics", "personal", "quit"]
+      }
+    },
+
+    "notableAchievements": {
+      "allAmerican": {
+        "description": "First Team All-American",
+        "effect": "+10 HS program prestige",
+        "notification": "Major news event"
+      },
+      "awardWinner": {
+        "description": "Heisman, Biletnikoff, etc.",
+        "effect": "+20 HS program prestige",
+        "notification": "Major news event with HS connection"
+      },
+      "nationalChampion": {
+        "description": "Won national championship",
+        "effect": "+5 HS program prestige",
+        "notification": "News mention"
+      },
+      "recordBreaker": {
+        "description": "Broke school or conference record",
+        "effect": "+3 HS program prestige"
+      }
+    }
+  },
+
+  "nflTracking": {
+    "description": "Track players who make it to the NFL",
+
+    "draftProcess": {
+      "timing": "April of player's final college year",
+      "rounds": 7,
+      "notification": "You're notified when your alumni are drafted"
+    },
+
+    "draftProjection": {
+      "round1": "College All-American, elite measurables",
+      "round2_3": "All-Conference, high production",
+      "round4_7": "Productive starter, good measurables",
+      "undrafted": "Most college players"
+    },
+
+    "nflCareerStages": {
+      "rookie": {
+        "year": 1,
+        "challenge": "Make roster, learn NFL",
+        "cutRate": "40% don't make final roster"
+      },
+      "developing": {
+        "years": "2-3",
+        "challenge": "Earn playing time, prove value"
+      },
+      "prime": {
+        "years": "4-8",
+        "description": "Peak performance years"
+      },
+      "veteran": {
+        "years": "9+",
+        "description": "Experience-based contribution"
+      },
+      "retirement": {
+        "typical": "Ages 28-35 depending on position",
+        "causes": ["injury", "performance_decline", "choice"]
+      }
+    },
+
+    "nflOutcomes": {
+      "star": {
+        "probability": "5% of drafted players",
+        "indicators": ["Pro Bowl", "All-Pro", "HOF potential"],
+        "hsEffect": "+15 prestige, major recruiting tool"
+      },
+      "solid_starter": {
+        "probability": "15% of drafted players",
+        "indicators": ["5+ years starting"],
+        "hsEffect": "+8 prestige"
+      },
+      "contributor": {
+        "probability": "25% of drafted players",
+        "indicators": ["Played 3+ years"],
+        "hsEffect": "+5 prestige"
+      },
+      "brief": {
+        "probability": "35% of drafted players",
+        "indicators": ["1-2 years, then out"],
+        "hsEffect": "+2 prestige"
+      },
+      "never_made_it": {
+        "probability": "20% of drafted players",
+        "indicators": ["Cut in camp, never played"],
+        "hsEffect": "+1 prestige (still drafted)"
+      }
+    },
+
+    "nflNotifications": {
+      "drafted": "Your former player was drafted by {team} in round {round}",
+      "firstStart": "Your former player made his first NFL start",
+      "proBowl": "Your former player was selected to the Pro Bowl!",
+      "allPro": "Your former player was named All-Pro!",
+      "superBowl": "Your former player won the Super Bowl!",
+      "retired": "Your former player has retired from the NFL"
+    }
+  },
+
+  "alumniDonations": {
+    "description": "Former players giving back financially",
+
+    "donationTiming": {
+      "nflRookie": {
+        "timing": "After first contract signed",
+        "probability": 0.20,
+        "amount": {"min": 1000, "max": 10000},
+        "trigger": "Gratitude for HS development"
+      },
+      "nflVeteran": {
+        "timing": "Years 3-5 of NFL career",
+        "probability": 0.40,
+        "amount": {"min": 5000, "max": 50000},
+        "trigger": "Financial stability achieved"
+      },
+      "nflStar": {
+        "timing": "During prime years",
+        "probability": 0.60,
+        "amount": {"min": 25000, "max": 500000},
+        "trigger": "Big contract, gives back big"
+      },
+      "postCareer": {
+        "timing": "After retirement",
+        "probability": 0.30,
+        "amount": {"min": 5000, "max": 100000},
+        "trigger": "Reflecting on where it started"
+      }
+    },
+
+    "donationFactors": {
+      "relationshipWithAD": "+/- 20% based on your relationship when they played",
+      "programSuccess": "+10% if program is still successful",
+      "personalSuccess": "Higher earnings = higher donations",
+      "facilityNeeds": "May donate specifically for facility named after them",
+      "family_connection": "+30% if siblings still in program"
+    },
+
+    "namedFacilities": {
+      "description": "Major donors can have facilities named after them",
+      "threshold": 100000,
+      "examples": [
+        "{Player} Weight Room",
+        "{Player} Player Lounge",
+        "{Player} End Zone"
+      ],
+      "effect": "+5 prestige, attracts other donors"
+    }
+  },
+
+  "alumniMentorship": {
+    "description": "Former players helping current players",
+
+    "types": {
+      "campAppearance": {
+        "description": "NFL player visits summer camp",
+        "effect": "+10 player morale, +5 recruiting",
+        "frequency": "Annual for connected programs"
+      },
+      "speakToTeam": {
+        "description": "NFL player addresses team",
+        "effect": "+8 team morale, +3 focus",
+        "timing": "Offseason or playoff week"
+      },
+      "trainWithPro": {
+        "description": "Current player trains with NFL alum",
+        "effect": "+3 development bonus for offseason",
+        "rare": true
+      },
+      "recruitingHelp": {
+        "description": "NFL alum talks to recruits about program",
+        "effect": "+15% commitment chance for that recruit"
+      }
+    }
+  },
+
+  "alumniDatabase": {
+    "description": "Database of all graduated players",
+
+    "perPlayer": {
+      "hsStats": {
+        "varsityYears": "number",
+        "gamesPlayed": "number",
+        "gamesStarted": "number",
+        "awards": ["array"],
+        "finalOVR": "number",
+        "graduationYear": "number"
+      },
+      "recruiting": {
+        "stars": "number",
+        "offers": "number",
+        "commitment": "string",
+        "signingDay": "date"
+      },
+      "collegeCareer": {
+        "school": "string",
+        "position": "string",
+        "yearsPlayed": "number",
+        "gamesStarted": "number",
+        "awards": ["array"],
+        "transferred": "boolean",
+        "transferSchool": "string or null"
+      },
+      "proCareer": {
+        "drafted": "boolean",
+        "draftRound": "number or null",
+        "draftPick": "number or null",
+        "draftTeam": "string or null",
+        "yearsInNFL": "number",
+        "proBowls": "number",
+        "allPros": "number",
+        "superBowls": "number",
+        "retired": "boolean",
+        "retirementYear": "number or null"
+      },
+      "givingBack": {
+        "totalDonated": "number",
+        "lastDonation": "date or null",
+        "facilityNamed": "boolean",
+        "mentorVisits": "number"
+      }
+    },
+
+    "programTotals": {
+      "totalAlumni": "number",
+      "collegeSignees": "number",
+      "d1Signees": "number",
+      "nflDrafted": "number",
+      "nflProBowlers": "number",
+      "nflAllPros": "number",
+      "totalDonations": "number"
+    }
+  },
+
+  "storyArcs": {
+    "description": "Narrative tracking for notable alumni",
+
+    "riseToStardom": {
+      "trigger": "Player becomes NFL star",
+      "narrative": [
+        "Year 1: {player} was a {star}-star recruit from {school}",
+        "Year 4: {player} declared early for NFL Draft",
+        "Draft: {player} selected in Round {round}",
+        "Year 7: {player} named to his 3rd Pro Bowl"
+      ],
+      "hsConnection": "Always mentions high school origin"
+    },
+
+    "underdogStory": {
+      "trigger": "Low-rated recruit becomes NFL success",
+      "narrative": [
+        "The 2-star recruit that nobody wanted",
+        "Walked on at {college}, earned scholarship",
+        "Against all odds, drafted in Round {round}",
+        "Now a starting {position} in the NFL"
+      ]
+    },
+
+    "localHero": {
+      "trigger": "Successful alum gives back significantly",
+      "narrative": [
+        "{player} never forgot where he came from",
+        "Donates ${amount} to {school} football program",
+        "New facility to be named in his honor"
+      ]
+    },
+
+    "tragicEnding": {
+      "trigger": "Career-ending injury or early death",
+      "narrative": [
+        "Devastating news: {player}'s career ended by injury",
+        "{school} retires his jersey number in ceremony"
+      ],
+      "effect": "Memorial scholarship created"
+    }
+  },
+
+  "historyView": {
+    "description": "UI for viewing alumni history",
+
+    "hallOfFame": {
+      "description": "Greatest players in program history",
+      "criteria": ["NFL success", "college awards", "HS dominance", "donations"],
+      "displayLimit": 25
+    },
+
+    "byDecade": {
+      "description": "Browse alumni by era",
+      "grouping": "10-year periods"
+    },
+
+    "byCollege": {
+      "description": "See which colleges your players went to",
+      "pipeline": "Identify feeder relationships"
+    },
+
+    "nflAlumni": {
+      "description": "All players who made NFL",
+      "sortable": ["draft_position", "years_in_nfl", "pro_bowls"]
+    }
+  }
+}

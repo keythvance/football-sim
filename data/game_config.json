@@ -1,0 +1,91 @@
+{
+  "gameName": "High School Football Sim",
+  "version": "0.1.0",
+  "features": {
+    "nationalSchedule": {
+      "enabled": true,
+      "description": "Play marquee out-of-state matchups",
+      "awayGameCost": {
+        "inState": 5000,
+        "regional": 25000,
+        "national": 75000
+      },
+      "maxAwayGamesPerSeason": 3
+    },
+    "rankings": {
+      "nationalRankings": {
+        "name": "USA Today Super 25",
+        "updateFrequency": "weekly",
+        "factors": ["record", "strengthOfSchedule", "marginOfVictory", "quality wins"]
+      },
+      "stateRankings": {
+        "updateFrequency": "weekly"
+      }
+    },
+    "recruiting": {
+      "enabled": true,
+      "classYears": ["2025", "2026", "2027"],
+      "trackingFeatures": [
+        "stateTopProspects",
+        "nationalTopProspects",
+        "commitmentTracker",
+        "offerTracker"
+      ]
+    },
+    "seasons": {
+      "regularSeasonGames": 10,
+      "playoffRounds": 5,
+      "stateBowlGame": true,
+      "nationalInvitational": true
+    }
+  },
+  "playerAttributes": {
+    "physical": ["speed", "strength", "agility", "stamina", "size"],
+    "mental": ["awareness", "discipline", "clutch", "leadership"],
+    "skillBased": {
+      "QB": ["armStrength", "accuracy", "decisionMaking", "mobility"],
+      "RB": ["vision", "breakaway", "catching", "blocking"],
+      "WR": ["routeRunning", "hands", "separation", "yac"],
+      "OL": ["passBlock", "runBlock", "footwork", "anchor"],
+      "DL": ["passRush", "runStop", "technique", "motor"],
+      "LB": ["tackling", "coverage", "blitz", "instincts"],
+      "DB": ["manCoverage", "zoneCoverage", "ballSkills", "tackling"]
+    }
+  },
+  "teamAttributes": {
+    "program": ["tradition", "facilities", "coaching", "fanSupport", "budget"],
+    "performance": ["offense", "defense", "specialTeams", "depth"]
+  },
+  "uiSections": [
+    {
+      "id": "home",
+      "name": "Home",
+      "description": "Main dashboard with team overview"
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule",
+      "description": "Season schedule with national game booking"
+    },
+    {
+      "id": "roster",
+      "name": "Roster",
+      "description": "Team roster and player management"
+    },
+    {
+      "id": "rankings",
+      "name": "Rankings",
+      "description": "USA Today Top 25 and state rankings"
+    },
+    {
+      "id": "recruiting",
+      "name": "Recruiting",
+      "description": "Track recruits by state, see who's getting offers"
+    },
+    {
+      "id": "gameday",
+      "name": "Game Day",
+      "description": "Play/simulate games"
+    }
+  ]
+}

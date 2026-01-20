@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "name": "College Offers Display Component",
+    "description": "UI component for displaying college offers on player profile recruiting tab",
+    "version": "1.0"
+  },
+
+  "component": {
+    "id": "college_offers_list",
+    "type": "scrollable_list",
+    "location": "Player Profile > Recruiting Tab > College Offers Section"
+  },
+
+  "layout": {
+    "container": {
+      "style": {
+        "padding": "16px",
+        "background": "#1a1a2e",
+        "border_radius": "12px"
+      }
+    },
+    "header": {
+      "title": "College Offers",
+      "title_style": {
+        "font_size": "18px",
+        "font_weight": "bold",
+        "color": "#ffffff"
+      },
+      "offer_count_badge": {
+        "position": "right_of_title",
+        "style": {
+          "background": "#4CAF50",
+          "color": "#ffffff",
+          "padding": "4px 12px",
+          "border_radius": "16px",
+          "font_size": "14px"
+        },
+        "format": "{count} Offer{s}"
+      }
+    },
+    "list_style": {
+      "gap": "12px",
+      "max_height": "400px",
+      "overflow": "scroll_y"
+    }
+  },
+
+  "offer_card": {
+    "description": "Individual card for each college offer",
+    "style": {
+      "background": "#2d2d44",
+      "border_radius": "8px",
+      "padding": "12px",
+      "display": "flex",
+      "align_items": "center",
+      "gap": "12px",
+      "border_left": "4px solid {college_primary_color}"
+    },
+    "hover_style": {
+      "background": "#3d3d54",
+      "cursor": "pointer"
+    },
+    "elements": [
+      {
+        "id": "college_logo",
+        "type": "image",
+        "source": "college.logo_path",
+        "fallback": "assets/collegepic/default_college.png",
+        "style": {
+          "width": "50px",
+          "height": "50px",
+          "border_radius": "8px",
+          "object_fit": "contain",
+          "background": "#ffffff"
+        }
+      },
+      {
+        "id": "college_info",
+        "type": "container",
+        "style": {
+          "flex": 1,
+          "display": "flex",
+          "flex_direction": "column",
+          "gap": "4px"
+        },
+        "children": [
+          {
+            "id": "college_name",
+            "type": "text",
+            "source": "offer.college_name",
+            "style": {
+              "font_size": "16px",
+              "font_weight": "bold",
+              "color": "#ffffff"
+            }
+          },
+          {
+            "id": "conference",
+            "type": "text",
+            "source": "offer.conference",
+            "style": {
+              "font_size": "12px",
+              "color": "#888888"
+            }
+          }
+        ]
+      },
+      {
+        "id": "prestige_stars",
+        "type": "star_rating",
+        "source": "offer.prestige",
+        "max_stars": 10,
+        "display_as": "filled_stars",
+        "style": {
+          "star_color": "#FFD700",
+          "empty_star_color": "#444444",
+          "star_size": "12px"
+        }
+      },
+      {
+        "id": "offer_date",
+        "type": "text",
+        "source": "offer.offer_date",
+        "format": "MMM DD, YYYY",
+        "style": {
+          "font_size": "11px",
+          "color": "#666666"
+        }
+      }
+    ]
+  },
+
+  "empty_state": {
+    "visible_when": "offers.length == 0",
+    "style": {
+      "padding": "40px",
+      "text_align": "center"
+    },
+    "elements": [
+      {
+        "type": "icon",
+        "name": "graduation-cap",
+        "style": {
+          "font_size": "48px",
+          "color": "#444444",
+          "margin_bottom": "16px"
+        }
+      },
+      {
+        "type": "text",
+        "content": "No College Offers Yet",
+        "style": {
+          "font_size": "18px",
+          "font_weight": "bold",
+          "color": "#888888",
+          "margin_bottom": "8px"
+        }
+      },
+      {
+        "type": "text",
+        "content": "Keep developing and performing to attract college attention!",
+        "style": {
+          "font_size": "14px",
+          "color": "#666666"
+        }
+      }
+    ]
+  },
+
+  "fresno_state_offer_example": {
+    "description": "Example of how Fresno State offer appears in UI",
+    "render": {
+      "college_logo": "fresno_state_bulldogs.png",
+      "college_name": "Fresno State",
+      "conference": "Pac-12",
+      "prestige_display": "6/10 stars",
+      "offer_date": "Jun 01, 2024",
+      "card_border_color": "#CC0033"
+    }
+  },
+
+  "interactions": {
+    "on_card_click": {
+      "action": "navigate",
+      "destination": "college_profile_screen",
+      "params": {
+        "college_id": "offer.college_id"
+      }
+    },
+    "on_long_press": {
+      "action": "show_quick_actions",
+      "options": [
+        {"label": "View College", "action": "navigate_to_college"},
+        {"label": "Schedule Visit", "action": "schedule_visit", "enabled_if": "class == Senior"},
+        {"label": "Commit", "action": "commit_to_college", "enabled_if": "commitment.status == uncommitted"}
+      ]
+    }
+  },
+
+  "sorting": {
+    "default": "prestige_desc",
+    "options": [
+      {"id": "prestige_desc", "label": "Prestige (High to Low)", "field": "prestige", "direction": "desc"},
+      {"id": "prestige_asc", "label": "Prestige (Low to High)", "field": "prestige", "direction": "asc"},
+      {"id": "date_desc", "label": "Most Recent", "field": "offer_date", "direction": "desc"},
+      {"id": "date_asc", "label": "Oldest First", "field": "offer_date", "direction": "asc"},
+      {"id": "name_asc", "label": "A-Z", "field": "college_name", "direction": "asc"}
+    ]
+  },
+
+  "filtering": {
+    "options": [
+      {"id": "all", "label": "All Offers"},
+      {"id": "power4", "label": "Power 4", "filter": "conference in ['SEC', 'Big Ten', 'Big 12', 'ACC']"},
+      {"id": "group5", "label": "Group of 5", "filter": "conference in ['Pac-12', 'Mountain West', 'AAC', 'Mid-American', 'Sun Belt']"},
+      {"id": "fcs", "label": "FCS/Ivy", "filter": "conference in ['Ivy League', 'Sun Belt']"}
+    ]
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "description": "High School Football Rivalries Database - Famous matchups and trophy games",
+  "version": "1.0",
+  "lastUpdated": "2025-01-17",
+
+  "rivalryIntensityLevels": {
+    "100": {"label": "Blood Rivalry", "effects": {"attendance": 1.5, "prestige": 5, "playerMorale": 10}},
+    "90-99": {"label": "Heated Rivalry", "effects": {"attendance": 1.4, "prestige": 4, "playerMorale": 8}},
+    "80-89": {"label": "Major Rivalry", "effects": {"attendance": 1.3, "prestige": 3, "playerMorale": 6}},
+    "70-79": {"label": "Rivalry", "effects": {"attendance": 1.2, "prestige": 2, "playerMorale": 4}},
+    "60-69": {"label": "Competitive", "effects": {"attendance": 1.1, "prestige": 1, "playerMorale": 2}},
+    "below60": {"label": "Standard", "effects": {"attendance": 1.0, "prestige": 0, "playerMorale": 0}}
+  },
+
+  "trophyGames": [
+    {
+      "id": "battle_for_the_bell",
+      "name": "Battle for the Bell",
+      "trophy": "The Bell",
+      "team1": {"id": "ca_santa_ana_mater_dei", "name": "Mater Dei Monarchs"},
+      "team2": {"id": "ca_bellflower_st_john_bosco", "name": "St. John Bosco Braves"},
+      "state": "CA",
+      "intensity": 100,
+      "nationalSignificance": true,
+      "history": "America's premier high school football rivalry. Both teams are perennial national championship contenders in the Trinity League.",
+      "firstMeeting": 1995,
+      "annualGame": true
+    },
+    {
+      "id": "holy_war_ohio",
+      "name": "Holy War",
+      "trophy": "Holy War Trophy",
+      "team1": {"id": "oh_lakewood_st_edward", "name": "St. Edward Eagles"},
+      "team2": {"id": "oh_cleveland_st_ignatius", "name": "St. Ignatius Wildcats"},
+      "state": "OH",
+      "intensity": 100,
+      "nationalSignificance": true,
+      "history": "Historic Cleveland Catholic school rivalry dating back to the 1940s. The game typically draws 20,000+ fans.",
+      "firstMeeting": 1949,
+      "annualGame": true
+    },
+    {
+      "id": "best_southwest",
+      "name": "Best Southwest Championship",
+      "trophy": "Best Southwest Trophy",
+      "team1": {"id": "tx_duncanville_duncanville", "name": "Duncanville Panthers"},
+      "team2": {"id": "tx_desoto_desoto", "name": "DeSoto Eagles"},
+      "state": "TX",
+      "intensity": 100,
+      "nationalSignificance": true,
+      "history": "Dallas-area powerhouses competing for regional supremacy. Games often feature multiple future NFL players.",
+      "firstMeeting": 1980,
+      "annualGame": true
+    },
+    {
+      "id": "bruce_mahoney",
+      "name": "Bruce Mahoney Game",
+      "trophy": "Bruce Mahoney Trophy",
+      "team1": {"id": "ca_san_francisco_archbishop_riordan", "name": "Archbishop Riordan Crusaders"},
+      "team2": {"id": "ca_san_francisco_sacred_heart", "name": "Sacred Heart Cathedral Fightin' Irish"},
+      "state": "CA",
+      "intensity": 100,
+      "nationalSignificance": false,
+      "history": "San Francisco's oldest and most storied prep football rivalry, dating back to 1893.",
+      "firstMeeting": 1893,
+      "annualGame": true
+    },
+    {
+      "id": "shelby_county_showdown",
+      "name": "Shelby County Showdown",
+      "trophy": null,
+      "team1": {"id": "al_hoover_hoover", "name": "Hoover Buccaneers"},
+      "team2": {"id": "al_alabaster_thompson", "name": "Thompson Warriors"},
+      "state": "AL",
+      "intensity": 100,
+      "nationalSignificance": true,
+      "history": "Alabama's premier rivalry. Hoover made famous by MTV's 'Two-A-Days', Thompson has risen as a dynasty.",
+      "firstMeeting": 1992,
+      "annualGame": true
+    },
+    {
+      "id": "corona_cup",
+      "name": "Corona Cup",
+      "trophy": "Corona Cup",
+      "team1": {"id": "ca_corona_centennial", "name": "Centennial Huskies"},
+      "team2": {"id": "ca_corona_corona", "name": "Corona Panthers"},
+      "state": "CA",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "City of Corona rivalry between two consistently ranked programs in the Inland Empire.",
+      "firstMeeting": 1973,
+      "annualGame": true
+    },
+    {
+      "id": "backyard_bowl",
+      "name": "Backyard Bowl",
+      "trophy": "Backyard Bowl Trophy",
+      "team1": {"id": "ok_bixby_bixby", "name": "Bixby Spartans"},
+      "team2": {"id": "ok_jenks_jenks", "name": "Jenks Trojans"},
+      "state": "OK",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "Tulsa-area suburban rivalry. Schools are just miles apart. Bixby has emerged as the new power.",
+      "firstMeeting": 1985,
+      "annualGame": true
+    },
+    {
+      "id": "katy_isd_rivalry",
+      "name": "Katy Classic",
+      "trophy": null,
+      "team1": {"id": "tx_katy_katy", "name": "Katy Tigers"},
+      "team2": {"id": "tx_katy_tompkins", "name": "Tompkins Falcons"},
+      "state": "TX",
+      "intensity": 90,
+      "nationalSignificance": false,
+      "history": "Katy ISD internal rivalry. Katy is the legendary program, Tompkins the upstart challenger.",
+      "firstMeeting": 2017,
+      "annualGame": true
+    },
+    {
+      "id": "dallas_south_showdown",
+      "name": "South Dallas Showdown",
+      "trophy": null,
+      "team1": {"id": "tx_dallas_south_oak_cliff", "name": "South Oak Cliff Bears"},
+      "team2": {"id": "tx_dallas_kimball", "name": "Kimball Knights"},
+      "state": "TX",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "Dallas ISD rivalry with decades of history. Games draw massive crowds from the community.",
+      "firstMeeting": 1975,
+      "annualGame": true
+    },
+    {
+      "id": "dade_county_classic",
+      "name": "Miami Dade Rivalry",
+      "trophy": null,
+      "team1": {"id": "fl_miami_northwestern", "name": "Northwestern Bulls"},
+      "team2": {"id": "fl_miami_central", "name": "Miami Central Rockets"},
+      "state": "FL",
+      "intensity": 95,
+      "nationalSignificance": true,
+      "history": "Inner-city Miami rivalry that has produced dozens of NFL players. Intense community pride.",
+      "firstMeeting": 1960,
+      "annualGame": true
+    },
+    {
+      "id": "nola_classic",
+      "name": "New Orleans Showdown",
+      "trophy": null,
+      "team1": {"id": "la_new_orleans_edna_karr", "name": "Edna Karr Cougars"},
+      "team2": {"id": "la_new_orleans_warren_easton", "name": "Warren Easton Eagles"},
+      "state": "LA",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "New Orleans public school rivalry. Both programs have produced NFL talent.",
+      "firstMeeting": 1965,
+      "annualGame": true
+    },
+    {
+      "id": "gwinnett_rivalry",
+      "name": "Gwinnett County Rivalry",
+      "trophy": null,
+      "team1": {"id": "ga_buford_buford", "name": "Buford Wolves"},
+      "team2": {"id": "ga_loganville_grayson", "name": "Grayson Rams"},
+      "state": "GA",
+      "intensity": 90,
+      "nationalSignificance": true,
+      "history": "Two Georgia powerhouses from Gwinnett County. Games often determine state title favorites.",
+      "firstMeeting": 2008,
+      "annualGame": true
+    },
+    {
+      "id": "broward_catholic_clash",
+      "name": "Broward Catholic Clash",
+      "trophy": null,
+      "team1": {"id": "fl_fort_lauderdale_st_thomas_aquinas", "name": "St. Thomas Aquinas Raiders"},
+      "team2": {"id": "fl_hollywood_chaminade_madonna", "name": "Chaminade-Madonna Lions"},
+      "state": "FL",
+      "intensity": 90,
+      "nationalSignificance": true,
+      "history": "South Florida Catholic school rivalry. Both programs are perennial national contenders.",
+      "firstMeeting": 1985,
+      "annualGame": true
+    },
+    {
+      "id": "dmv_showdown",
+      "name": "DMV Showdown",
+      "trophy": null,
+      "team1": {"id": "md_baltimore_st_frances_academy", "name": "St. Frances Academy Panthers"},
+      "team2": {"id": "md_hyattsville_dematha", "name": "DeMatha Stags"},
+      "state": "MD",
+      "intensity": 95,
+      "nationalSignificance": true,
+      "history": "Washington D.C. metro area battle between historic DeMatha and rising St. Frances Academy.",
+      "firstMeeting": 2017,
+      "annualGame": true
+    },
+    {
+      "id": "de_la_salle_pittsburg",
+      "name": "Rivalry Renewed",
+      "trophy": null,
+      "team1": {"id": "ca_concord_de_la_salle", "name": "De La Salle Spartans"},
+      "team2": {"id": "ca_pittsburg_pittsburg", "name": "Pittsburg Pirates"},
+      "state": "CA",
+      "intensity": 92,
+      "nationalSignificance": false,
+      "history": "East Bay rivalry. De La Salle's dynasty faced Pittsburg as a frequent challenger.",
+      "firstMeeting": 1970,
+      "annualGame": true
+    },
+    {
+      "id": "trinity_league_battle",
+      "name": "Trinity League Rivalry",
+      "trophy": null,
+      "team1": {"id": "ca_santa_ana_mater_dei", "name": "Mater Dei Monarchs"},
+      "team2": {"id": "ca_anaheim_servite", "name": "Servite Friars"},
+      "state": "CA",
+      "intensity": 90,
+      "nationalSignificance": false,
+      "history": "Historic Orange County Catholic rivalry. Games often determine league championships.",
+      "firstMeeting": 1955,
+      "annualGame": true
+    },
+    {
+      "id": "east_valley_showdown",
+      "name": "East Valley Showdown",
+      "trophy": null,
+      "team1": {"id": "az_chandler_basha", "name": "Basha Bears"},
+      "team2": {"id": "az_chandler_chandler", "name": "Chandler Wolves"},
+      "state": "AZ",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "Chandler, Arizona city rivalry. Both programs have won state championships.",
+      "firstMeeting": 2003,
+      "annualGame": true
+    },
+    {
+      "id": "jacksonville_gateway",
+      "name": "Gateway Rivalry",
+      "trophy": null,
+      "team1": {"id": "fl_jacksonville_raines", "name": "Raines Vikings"},
+      "team2": {"id": "fl_jacksonville_lee", "name": "Lee Generals"},
+      "state": "FL",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "Jacksonville's oldest and most intense rivalry. Games are community events.",
+      "firstMeeting": 1960,
+      "annualGame": true
+    },
+    {
+      "id": "folsom_granite_bay",
+      "name": "Folsom Lake Rivalry",
+      "trophy": null,
+      "team1": {"id": "ca_folsom_folsom", "name": "Folsom Bulldogs"},
+      "team2": {"id": "ca_granite_bay_granite_bay", "name": "Granite Bay Grizzlies"},
+      "state": "CA",
+      "intensity": 95,
+      "nationalSignificance": false,
+      "history": "Sacramento-area rivalry between two powerhouse programs in the Sierra Foothill League.",
+      "firstMeeting": 1996,
+      "annualGame": true
+    },
+    {
+      "id": "chattanooga_rivalry",
+      "name": "Chattanooga Prep Rivalry",
+      "trophy": null,
+      "team1": {"id": "tn_chattanooga_baylor", "name": "Baylor School Red Raiders"},
+      "team2": {"id": "tn_chattanooga_mccallie", "name": "McCallie Blue Tornado"},
+      "state": "TN",
+      "intensity": 100,
+      "nationalSignificance": false,
+      "history": "Tennessee's oldest prep school rivalry dating back over 100 years.",
+      "firstMeeting": 1909,
+      "annualGame": true
+    }
+  ],
+
+  "stateRivalries": {
+    "description": "All rivalries organized by state for game scheduling",
+
+    "CA": [
+      {"team1": "ca_santa_ana_mater_dei", "team2": "ca_bellflower_st_john_bosco", "intensity": 100, "trophy": "The Bell"},
+      {"team1": "ca_santa_ana_mater_dei", "team2": "ca_anaheim_servite", "intensity": 90, "trophy": null},
+      {"team1": "ca_santa_ana_mater_dei", "team2": "ca_rancho_santa_margarita_santa_margarita", "intensity": 88, "trophy": null},
+      {"team1": "ca_santa_ana_mater_dei", "team2": "ca_long_beach_poly", "intensity": 85, "trophy": null},
+      {"team1": "ca_bellflower_st_john_bosco", "team2": "ca_anaheim_servite", "intensity": 88, "trophy": null},
+      {"team1": "ca_bellflower_st_john_bosco", "team2": "ca_rancho_santa_margarita_santa_margarita", "intensity": 85, "trophy": null},
+      {"team1": "ca_concord_de_la_salle", "team2": "ca_pittsburg_pittsburg", "intensity": 92, "trophy": null},
+      {"team1": "ca_concord_de_la_salle", "team2": "ca_antioch_antioch", "intensity": 85, "trophy": null},
+      {"team1": "ca_corona_centennial", "team2": "ca_corona_corona", "intensity": 95, "trophy": "Corona Cup"},
+      {"team1": "ca_folsom_folsom", "team2": "ca_granite_bay_granite_bay", "intensity": 95, "trophy": null},
+      {"team1": "ca_folsom_folsom", "team2": "ca_elk_grove_elk_grove", "intensity": 85, "trophy": null},
+      {"team1": "ca_san_francisco_archbishop_riordan", "team2": "ca_san_francisco_sacred_heart", "intensity": 100, "trophy": "Bruce Mahoney Trophy"},
+      {"team1": "ca_san_diego_cathedral_catholic", "team2": "ca_la_jolla_st_augustine", "intensity": 95, "trophy": null},
+      {"team1": "ca_carlsbad_carlsbad", "team2": "ca_carlsbad_la_costa_canyon", "intensity": 98, "trophy": null},
+      {"team1": "ca_san_marcos_mission_hills", "team2": "ca_vista_vista", "intensity": 90, "trophy": null},
+      {"team1": "ca_mission_viejo_mission_viejo", "team2": "ca_trabuco_canyon_trabuco_hills", "intensity": 92, "trophy": null},
+      {"team1": "ca_murrieta_murrieta_valley", "team2": "ca_murrieta_murrieta_mesa", "intensity": 95, "trophy": null},
+      {"team1": "ca_oxnard_pacifica", "team2": "ca_oxnard_oxnard", "intensity": 95, "trophy": null},
+      {"team1": "ca_long_beach_poly", "team2": "ca_long_beach_jordan", "intensity": 95, "trophy": null},
+      {"team1": "ca_stockton_st_marys", "team2": "ca_stockton_lincoln", "intensity": 90, "trophy": null},
+      {"team1": "ca_fresno_central_east", "team2": "ca_fresno_central", "intensity": 92, "trophy": null},
+      {"team1": "ca_el_cajon_granite_hills", "team2": "ca_el_cajon_grossmont", "intensity": 95, "trophy": null},
+      {"team1": "ca_san_diego_lincoln", "team2": "ca_san_diego_morse", "intensity": 92, "trophy": null}
+    ],
+
+    "TX": [
+      {"team1": "tx_duncanville_duncanville", "team2": "tx_desoto_desoto", "intensity": 100, "trophy": "Best Southwest Trophy"},
+      {"team1": "tx_duncanville_duncanville", "team2": "tx_cedar_hill_cedar_hill", "intensity": 88, "trophy": null},
+      {"team1": "tx_desoto_desoto", "team2": "tx_cedar_hill_cedar_hill", "intensity": 88, "trophy": null},
+      {"team1": "tx_desoto_desoto", "team2": "tx_lancaster_lancaster", "intensity": 85, "trophy": null},
+      {"team1": "tx_dallas_south_oak_cliff", "team2": "tx_dallas_kimball", "intensity": 95, "trophy": null},
+      {"team1": "tx_dallas_south_oak_cliff", "team2": "tx_dallas_carter", "intensity": 90, "trophy": null},
+      {"team1": "tx_dallas_south_oak_cliff", "team2": "tx_dallas_lincoln", "intensity": 88, "trophy": null},
+      {"team1": "tx_katy_katy", "team2": "tx_katy_tompkins", "intensity": 90, "trophy": null},
+      {"team1": "tx_katy_katy", "team2": "tx_katy_cinco_ranch", "intensity": 88, "trophy": null},
+      {"team1": "tx_north_shore_north_shore", "team2": "tx_channelview_channelview", "intensity": 92, "trophy": null},
+      {"team1": "tx_north_shore_north_shore", "team2": "tx_houston_atascocita", "intensity": 88, "trophy": null},
+      {"team1": "tx_southlake_southlake_carroll", "team2": "tx_keller_keller", "intensity": 90, "trophy": null},
+      {"team1": "tx_allen_allen", "team2": "tx_plano_plano", "intensity": 88, "trophy": null},
+      {"team1": "tx_odessa_permian", "team2": "tx_midland_midland", "intensity": 95, "trophy": null}
+    ],
+
+    "FL": [
+      {"team1": "fl_fort_lauderdale_st_thomas_aquinas", "team2": "fl_hollywood_chaminade_madonna", "intensity": 90, "trophy": null},
+      {"team1": "fl_fort_lauderdale_st_thomas_aquinas", "team2": "fl_miami_northwestern", "intensity": 85, "trophy": null},
+      {"team1": "fl_fort_lauderdale_st_thomas_aquinas", "team2": "fl_miami_central", "intensity": 82, "trophy": null},
+      {"team1": "fl_miami_northwestern", "team2": "fl_miami_central", "intensity": 95, "trophy": null},
+      {"team1": "fl_miami_northwestern", "team2": "fl_miami_jackson", "intensity": 90, "trophy": null},
+      {"team1": "fl_miami_central", "team2": "fl_miami_booker_t_washington", "intensity": 92, "trophy": null},
+      {"team1": "fl_jacksonville_raines", "team2": "fl_jacksonville_lee", "intensity": 95, "trophy": null},
+      {"team1": "fl_jacksonville_raines", "team2": "fl_jacksonville_ribault", "intensity": 92, "trophy": null},
+      {"team1": "fl_jacksonville_raines", "team2": "fl_jacksonville_first_coast", "intensity": 85, "trophy": null}
+    ],
+
+    "GA": [
+      {"team1": "ga_buford_buford", "team2": "ga_loganville_grayson", "intensity": 90, "trophy": null},
+      {"team1": "ga_buford_buford", "team2": "ga_jefferson_jefferson", "intensity": 85, "trophy": null},
+      {"team1": "ga_loganville_grayson", "team2": "ga_snellville_brookwood", "intensity": 88, "trophy": null},
+      {"team1": "ga_loganville_grayson", "team2": "ga_suwanee_north_gwinnett", "intensity": 85, "trophy": null},
+      {"team1": "ga_carrollton_carrollton", "team2": "ga_newnan_newnan", "intensity": 90, "trophy": null},
+      {"team1": "ga_carrollton_carrollton", "team2": "ga_rome_rome", "intensity": 80, "trophy": null},
+      {"team1": "ga_thomasville_thomas_county_central", "team2": "ga_cairo_cairo", "intensity": 88, "trophy": null},
+      {"team1": "ga_fairburn_creekside", "team2": "ga_college_park_westlake", "intensity": 90, "trophy": null},
+      {"team1": "ga_valdosta_valdosta", "team2": "ga_lowndes_lowndes", "intensity": 100, "trophy": "Winnersville Classic"}
+    ],
+
+    "OH": [
+      {"team1": "oh_lakewood_st_edward", "team2": "oh_cleveland_st_ignatius", "intensity": 100, "trophy": "Holy War Trophy"},
+      {"team1": "oh_lakewood_st_edward", "team2": "oh_cincinnati_moeller", "intensity": 85, "trophy": null},
+      {"team1": "oh_cleveland_st_ignatius", "team2": "oh_cincinnati_elder", "intensity": 88, "trophy": null},
+      {"team1": "oh_cincinnati_moeller", "team2": "oh_cincinnati_elder", "intensity": 95, "trophy": null},
+      {"team1": "oh_cincinnati_moeller", "team2": "oh_cincinnati_st_xavier", "intensity": 92, "trophy": null},
+      {"team1": "oh_massillon_washington", "team2": "oh_canton_mckinley", "intensity": 100, "trophy": null}
+    ],
+
+    "AL": [
+      {"team1": "al_hoover_hoover", "team2": "al_alabaster_thompson", "intensity": 100, "trophy": null},
+      {"team1": "al_hoover_hoover", "team2": "al_vestavia_hills_vestavia_hills", "intensity": 88, "trophy": null},
+      {"team1": "al_alabaster_thompson", "team2": "al_birmingham_mountain_brook", "intensity": 82, "trophy": null},
+      {"team1": "al_pinson_clay_chalkville", "team2": "al_birmingham_ramsay", "intensity": 85, "trophy": null},
+      {"team1": "al_mobile_st_paul", "team2": "al_mobile_mcgill_toolen", "intensity": 90, "trophy": null}
+    ],
+
+    "LA": [
+      {"team1": "la_new_orleans_edna_karr", "team2": "la_new_orleans_warren_easton", "intensity": 95, "trophy": null},
+      {"team1": "la_new_orleans_edna_karr", "team2": "la_new_orleans_st_augustine", "intensity": 90, "trophy": null},
+      {"team1": "la_river_ridge_john_curtis", "team2": "la_new_orleans_newman", "intensity": 85, "trophy": null},
+      {"team1": "la_zachary_zachary", "team2": "la_central_central", "intensity": 88, "trophy": null}
+    ],
+
+    "MD": [
+      {"team1": "md_baltimore_st_frances_academy", "team2": "md_hyattsville_dematha", "intensity": 95, "trophy": null},
+      {"team1": "md_hyattsville_dematha", "team2": "dc_washington_gonzaga", "intensity": 92, "trophy": null},
+      {"team1": "md_hyattsville_dematha", "team2": "md_largo_good_counsel", "intensity": 88, "trophy": null},
+      {"team1": "md_baltimore_st_frances_academy", "team2": "dc_washington_gonzaga", "intensity": 85, "trophy": null}
+    ],
+
+    "OK": [
+      {"team1": "ok_bixby_bixby", "team2": "ok_jenks_jenks", "intensity": 95, "trophy": "Backyard Bowl Trophy"},
+      {"team1": "ok_bixby_bixby", "team2": "ok_broken_arrow_broken_arrow", "intensity": 88, "trophy": null},
+      {"team1": "ok_jenks_jenks", "team2": "ok_union_union", "intensity": 92, "trophy": null},
+      {"team1": "ok_owasso_owasso", "team2": "ok_broken_arrow_broken_arrow", "intensity": 85, "trophy": null}
+    ],
+
+    "TN": [
+      {"team1": "tn_chattanooga_baylor", "team2": "tn_chattanooga_mccallie", "intensity": 100, "trophy": null},
+      {"team1": "tn_nashville_mba", "team2": "tn_nashville_ensworth", "intensity": 90, "trophy": null},
+      {"team1": "tn_memphis_whitehaven", "team2": "tn_memphis_east", "intensity": 88, "trophy": null}
+    ],
+
+    "AZ": [
+      {"team1": "az_chandler_basha", "team2": "az_chandler_chandler", "intensity": 95, "trophy": null},
+      {"team1": "az_chandler_basha", "team2": "az_chandler_hamilton", "intensity": 90, "trophy": null},
+      {"team1": "az_chandler_chandler", "team2": "az_chandler_hamilton", "intensity": 92, "trophy": null},
+      {"team1": "az_scottsdale_saguaro", "team2": "az_scottsdale_chaparral", "intensity": 88, "trophy": null}
+    ],
+
+    "NC": [
+      {"team1": "nc_greensboro_grimsley", "team2": "nc_greensboro_page", "intensity": 95, "trophy": null},
+      {"team1": "nc_charlotte_mallard_creek", "team2": "nc_cornelius_hough", "intensity": 88, "trophy": null},
+      {"team1": "nc_raleigh_wake_forest", "team2": "nc_raleigh_heritage", "intensity": 85, "trophy": null}
+    ],
+
+    "IN": [
+      {"team1": "in_brownsburg_brownsburg", "team2": "in_avon_avon", "intensity": 92, "trophy": null},
+      {"team1": "in_brownsburg_brownsburg", "team2": "in_zionsville_zionsville", "intensity": 80, "trophy": null},
+      {"team1": "in_carmel_carmel", "team2": "in_westfield_westfield", "intensity": 88, "trophy": null}
+    ],
+
+    "NV": [
+      {"team1": "nv_las_vegas_bishop_gorman", "team2": "nv_las_vegas_liberty", "intensity": 85, "trophy": null},
+      {"team1": "nv_las_vegas_bishop_gorman", "team2": "nv_henderson_coronado", "intensity": 80, "trophy": null}
+    ]
+  },
+
+  "crossStateRivalries": {
+    "description": "Notable rivalries between schools from different states (for scheduling)",
+    "rivalries": [
+      {
+        "team1": {"id": "ca_santa_ana_mater_dei", "state": "CA"},
+        "team2": {"id": "nv_las_vegas_bishop_gorman", "state": "NV"},
+        "intensity": 80,
+        "context": "National showcase games"
+      },
+      {
+        "team1": {"id": "ca_concord_de_la_salle", "state": "CA"},
+        "team2": {"id": "ca_long_beach_poly", "state": "CA"},
+        "intensity": 90,
+        "context": "Long Beach Poly ended De La Salle's 151-game win streak in 2004"
+      },
+      {
+        "team1": {"id": "fl_fort_lauderdale_st_thomas_aquinas", "state": "FL"},
+        "team2": {"id": "md_baltimore_st_frances_academy", "state": "MD"},
+        "intensity": 75,
+        "context": "National contender matchup"
+      }
+    ]
+  }
+}

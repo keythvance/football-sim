@@ -1,0 +1,146 @@
+{
+  "description": "Team Overall Ratings - Starting ratings for all schools based on MaxPreps data",
+  "version": "1.0",
+  "lastUpdated": "2025-01-17",
+  "source": "MaxPreps national and state rankings",
+
+  "ratingSystem": {
+    "scale": {"min": 50, "max": 99},
+    "tiers": {
+      "elite": {"range": [95, 99], "description": "National championship contenders"},
+      "powerhouse": {"range": [90, 94], "description": "Perennial state title contenders"},
+      "strong": {"range": [85, 89], "description": "Playoff teams, occasional state contender"},
+      "competitive": {"range": [80, 84], "description": "Consistent playoff qualifier"},
+      "average": {"range": [70, 79], "description": "Competitive in league, occasional playoff"},
+      "developing": {"range": [60, 69], "description": "Rebuilding or small program"},
+      "struggling": {"range": [50, 59], "description": "Significant rebuild needed"}
+    },
+    "ratingComponents": {
+      "offense": {"weight": 0.35},
+      "defense": {"weight": 0.35},
+      "specialTeams": {"weight": 0.10},
+      "coaching": {"weight": 0.10},
+      "intangibles": {"weight": 0.10}
+    }
+  },
+
+  "teamRatings": [
+    {"id": "ga_buford_buford", "overall": 99, "offense": 98, "defense": 99, "specialTeams": 95, "tier": "elite"},
+    {"id": "md_baltimore_st_frances_academy", "overall": 98, "offense": 97, "defense": 98, "specialTeams": 94, "tier": "elite"},
+    {"id": "nv_las_vegas_bishop_gorman", "overall": 98, "offense": 98, "defense": 97, "specialTeams": 95, "tier": "elite"},
+    {"id": "ca_rancho_santa_margarita_santa_margarita", "overall": 97, "offense": 96, "defense": 97, "specialTeams": 93, "tier": "elite"},
+    {"id": "ga_carrollton_carrollton", "overall": 97, "offense": 97, "defense": 96, "specialTeams": 92, "tier": "elite"},
+    {"id": "la_new_orleans_edna_karr", "overall": 96, "offense": 97, "defense": 95, "specialTeams": 93, "tier": "elite"},
+    {"id": "fl_bradenton_img_academy", "overall": 96, "offense": 96, "defense": 95, "specialTeams": 92, "tier": "elite"},
+    {"id": "ca_corona_centennial", "overall": 96, "offense": 95, "defense": 96, "specialTeams": 93, "tier": "elite"},
+    {"id": "ca_santa_ana_mater_dei", "overall": 96, "offense": 97, "defense": 95, "specialTeams": 94, "tier": "elite"},
+    {"id": "tx_duncanville_duncanville", "overall": 96, "offense": 96, "defense": 95, "specialTeams": 93, "tier": "elite"},
+    {"id": "al_alabaster_thompson", "overall": 96, "offense": 95, "defense": 96, "specialTeams": 92, "tier": "elite"},
+    {"id": "fl_fort_lauderdale_st_thomas_aquinas", "overall": 95, "offense": 95, "defense": 94, "specialTeams": 93, "tier": "elite"},
+    {"id": "ga_thomasville_thomas_county_central", "overall": 95, "offense": 94, "defense": 95, "specialTeams": 91, "tier": "elite"},
+    {"id": "nc_greensboro_grimsley", "overall": 95, "offense": 94, "defense": 95, "specialTeams": 90, "tier": "elite"},
+    {"id": "ga_loganville_grayson", "overall": 95, "offense": 96, "defense": 94, "specialTeams": 92, "tier": "elite"},
+    {"id": "tx_north_shore_north_shore", "overall": 95, "offense": 95, "defense": 94, "specialTeams": 92, "tier": "elite"},
+    {"id": "md_hyattsville_dematha", "overall": 94, "offense": 93, "defense": 94, "specialTeams": 91, "tier": "powerhouse"},
+    {"id": "ok_bixby_bixby", "overall": 94, "offense": 95, "defense": 93, "specialTeams": 91, "tier": "powerhouse"},
+    {"id": "tn_chattanooga_baylor", "overall": 94, "offense": 93, "defense": 94, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "ca_chatsworth_sierra_canyon", "overall": 94, "offense": 94, "defense": 93, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "tx_katy_katy", "overall": 94, "offense": 94, "defense": 93, "specialTeams": 92, "tier": "powerhouse"},
+    {"id": "ca_bellflower_st_john_bosco", "overall": 93, "offense": 94, "defense": 92, "specialTeams": 91, "tier": "powerhouse"},
+    {"id": "ga_fairburn_creekside", "overall": 93, "offense": 94, "defense": 92, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "al_pinson_clay_chalkville", "overall": 93, "offense": 92, "defense": 93, "specialTeams": 89, "tier": "powerhouse"},
+    {"id": "tx_dallas_south_oak_cliff", "overall": 93, "offense": 94, "defense": 92, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "al_hoover_hoover", "overall": 93, "offense": 92, "defense": 93, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "la_river_ridge_john_curtis", "overall": 93, "offense": 92, "defense": 93, "specialTeams": 91, "tier": "powerhouse"},
+    {"id": "oh_lakewood_st_edward", "overall": 93, "offense": 92, "defense": 93, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "in_brownsburg_brownsburg", "overall": 92, "offense": 93, "defense": 91, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "tx_desoto_desoto", "overall": 92, "offense": 93, "defense": 91, "specialTeams": 89, "tier": "powerhouse"},
+    {"id": "oh_cleveland_st_ignatius", "overall": 92, "offense": 91, "defense": 92, "specialTeams": 89, "tier": "powerhouse"},
+    {"id": "tx_southlake_southlake_carroll", "overall": 92, "offense": 93, "defense": 91, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "az_chandler_basha", "overall": 92, "offense": 92, "defense": 91, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "fl_jacksonville_raines", "overall": 92, "offense": 93, "defense": 91, "specialTeams": 89, "tier": "powerhouse"},
+    {"id": "fl_miami_central", "overall": 92, "offense": 93, "defense": 91, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "fl_miami_northwestern", "overall": 91, "offense": 92, "defense": 90, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "ca_concord_de_la_salle", "overall": 91, "offense": 90, "defense": 91, "specialTeams": 90, "tier": "powerhouse"},
+    {"id": "ca_folsom_folsom", "overall": 91, "offense": 92, "defense": 90, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "ca_orange_orange_lutheran", "overall": 91, "offense": 91, "defense": 90, "specialTeams": 87, "tier": "powerhouse"},
+    {"id": "ca_mission_viejo_mission_viejo", "overall": 91, "offense": 91, "defense": 90, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "ca_san_francisco_archbishop_riordan", "overall": 90, "offense": 90, "defense": 89, "specialTeams": 87, "tier": "powerhouse"},
+    {"id": "ca_san_diego_cathedral_catholic", "overall": 90, "offense": 91, "defense": 89, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "ca_fresno_central_east", "overall": 90, "offense": 91, "defense": 89, "specialTeams": 86, "tier": "powerhouse"},
+    {"id": "ca_el_cajon_granite_hills", "overall": 90, "offense": 90, "defense": 89, "specialTeams": 86, "tier": "powerhouse"},
+    {"id": "ca_long_beach_poly", "overall": 90, "offense": 91, "defense": 89, "specialTeams": 88, "tier": "powerhouse"},
+    {"id": "ca_los_alamitos_los_alamitos", "overall": 89, "offense": 90, "defense": 88, "specialTeams": 86, "tier": "strong"},
+    {"id": "ca_san_marcos_mission_hills", "overall": 89, "offense": 89, "defense": 88, "specialTeams": 85, "tier": "strong"},
+    {"id": "ca_anaheim_servite", "overall": 89, "offense": 88, "defense": 89, "specialTeams": 87, "tier": "strong"},
+    {"id": "ca_carlsbad_carlsbad", "overall": 89, "offense": 89, "defense": 88, "specialTeams": 85, "tier": "strong"},
+    {"id": "ca_san_clemente_san_clemente", "overall": 88, "offense": 89, "defense": 87, "specialTeams": 85, "tier": "strong"},
+    {"id": "ca_carlsbad_la_costa_canyon", "overall": 88, "offense": 88, "defense": 87, "specialTeams": 85, "tier": "strong"},
+    {"id": "ca_murrieta_murrieta_valley", "overall": 88, "offense": 89, "defense": 87, "specialTeams": 84, "tier": "strong"},
+    {"id": "ca_pittsburg_pittsburg", "overall": 88, "offense": 89, "defense": 87, "specialTeams": 86, "tier": "strong"},
+    {"id": "ca_stockton_st_marys", "overall": 87, "offense": 87, "defense": 86, "specialTeams": 84, "tier": "strong"},
+    {"id": "ca_el_dorado_hills_oak_ridge", "overall": 87, "offense": 88, "defense": 86, "specialTeams": 83, "tier": "strong"},
+    {"id": "ca_san_diego_lincoln", "overall": 87, "offense": 88, "defense": 86, "specialTeams": 84, "tier": "strong"},
+    {"id": "ca_oxnard_pacifica", "overall": 87, "offense": 87, "defense": 86, "specialTeams": 83, "tier": "strong"}
+  ],
+
+  "defaultRatings": {
+    "description": "Default ratings for schools not in the database based on classification",
+    "byDivision": {
+      "6A/7A/Open": {"overall": 75, "range": [70, 82]},
+      "5A": {"overall": 72, "range": [68, 78]},
+      "4A": {"overall": 70, "range": [65, 76]},
+      "3A": {"overall": 68, "range": [62, 74]},
+      "2A": {"overall": 65, "range": [58, 72]},
+      "1A": {"overall": 62, "range": [55, 70]}
+    },
+    "modifiers": {
+      "privateSchool": {"bonus": 3, "reason": "Typically better funded"},
+      "recentStateChampion": {"bonus": 5, "reason": "Recent success"},
+      "nflAlumni5plus": {"bonus": 3, "reason": "Proven talent development"},
+      "newProgram": {"penalty": -5, "reason": "Building program"}
+    }
+  },
+
+  "ratingFluctuation": {
+    "description": "How ratings change during gameplay",
+    "factors": {
+      "winLossRecord": {
+        "win": "+0.1 to +0.5 depending on opponent",
+        "loss": "-0.1 to -0.5 depending on opponent",
+        "blowoutWin": "+0.3 bonus",
+        "blowoutLoss": "-0.3 penalty"
+      },
+      "seasonEnd": {
+        "stateChampion": "+3 to +5",
+        "stateRunnerUp": "+1 to +2",
+        "playoffAppearance": "+0.5 to +1",
+        "missedPlayoffs": "-0.5 to -1",
+        "winlessSeason": "-3 to -5"
+      },
+      "recruiting": {
+        "5starSignee": "+0.5 per player",
+        "4starSignee": "+0.2 per player",
+        "lostToRival": "-0.1 per player"
+      },
+      "coachingChanges": {
+        "hireEliteCoach": "+2 to +4",
+        "loseEliteCoach": "-2 to -4",
+        "newCoach": "-1 (adjustment period)"
+      }
+    },
+    "maxSeasonChange": 5,
+    "ratingCaps": {"absolute_max": 99, "absolute_min": 50}
+  },
+
+  "preseasonRankings": {
+    "description": "How to generate preseason rankings",
+    "formula": "0.6 * previousSeasonRating + 0.2 * returningStarters + 0.1 * incomingTalent + 0.1 * tradition",
+    "modifiers": {
+      "returningQB": "+2",
+      "graduatedStars": "-1 per star graduate",
+      "transferIn": "+0.5 per key transfer",
+      "coachDeparture": "-2"
+    }
+  }
+}

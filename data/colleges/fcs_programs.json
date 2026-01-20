@@ -1,0 +1,254 @@
+{
+  "description": "FCS Football Programs - All Football Championship Subdivision schools",
+  "version": "1.0",
+  "division": "FCS",
+  "totalScholarships": 63,
+  "scholarshipsPerYear": 16,
+  "totalPrograms": 130,
+
+  "conferences": {
+    "bigSky": {
+      "name": "Big Sky Conference",
+      "region": "West",
+      "programs": [
+        {"id": "montana", "name": "Montana", "mascot": "Grizzlies", "city": "Missoula", "state": "MT", "prestige": 92},
+        {"id": "montana_state", "name": "Montana State", "mascot": "Bobcats", "city": "Bozeman", "state": "MT", "prestige": 90},
+        {"id": "eastern_washington", "name": "Eastern Washington", "mascot": "Eagles", "city": "Cheney", "state": "WA", "prestige": 88},
+        {"id": "weber_state", "name": "Weber State", "mascot": "Wildcats", "city": "Ogden", "state": "UT", "prestige": 85},
+        {"id": "sacramento_state", "name": "Sacramento State", "mascot": "Hornets", "city": "Sacramento", "state": "CA", "prestige": 84},
+        {"id": "uc_davis", "name": "UC Davis", "mascot": "Aggies", "city": "Davis", "state": "CA", "prestige": 82},
+        {"id": "idaho_state", "name": "Idaho State", "mascot": "Bengals", "city": "Pocatello", "state": "ID", "prestige": 70},
+        {"id": "northern_arizona", "name": "Northern Arizona", "mascot": "Lumberjacks", "city": "Flagstaff", "state": "AZ", "prestige": 72},
+        {"id": "portland_state", "name": "Portland State", "mascot": "Vikings", "city": "Portland", "state": "OR", "prestige": 65},
+        {"id": "cal_poly", "name": "Cal Poly", "mascot": "Mustangs", "city": "San Luis Obispo", "state": "CA", "prestige": 74},
+        {"id": "northern_colorado", "name": "Northern Colorado", "mascot": "Bears", "city": "Greeley", "state": "CO", "prestige": 68},
+        {"id": "idaho", "name": "Idaho", "mascot": "Vandals", "city": "Moscow", "state": "ID", "prestige": 75}
+      ]
+    },
+
+    "mvfc": {
+      "name": "Missouri Valley Football Conference",
+      "region": "Midwest",
+      "notes": "Premier FCS conference",
+      "programs": [
+        {"id": "north_dakota_state", "name": "North Dakota State", "mascot": "Bison", "city": "Fargo", "state": "ND", "prestige": 98},
+        {"id": "south_dakota_state", "name": "South Dakota State", "mascot": "Jackrabbits", "city": "Brookings", "state": "SD", "prestige": 95},
+        {"id": "southern_illinois", "name": "Southern Illinois", "mascot": "Salukis", "city": "Carbondale", "state": "IL", "prestige": 82},
+        {"id": "north_dakota", "name": "North Dakota", "mascot": "Fighting Hawks", "city": "Grand Forks", "state": "ND", "prestige": 85},
+        {"id": "south_dakota", "name": "South Dakota", "mascot": "Coyotes", "city": "Vermillion", "state": "SD", "prestige": 84},
+        {"id": "illinois_state", "name": "Illinois State", "mascot": "Redbirds", "city": "Normal", "state": "IL", "prestige": 80},
+        {"id": "indiana_state", "name": "Indiana State", "mascot": "Sycamores", "city": "Terre Haute", "state": "IN", "prestige": 72},
+        {"id": "missouri_state", "name": "Missouri State", "mascot": "Bears", "city": "Springfield", "state": "MO", "prestige": 78},
+        {"id": "youngstown_state", "name": "Youngstown State", "mascot": "Penguins", "city": "Youngstown", "state": "OH", "prestige": 80},
+        {"id": "western_illinois", "name": "Western Illinois", "mascot": "Leathernecks", "city": "Macomb", "state": "IL", "prestige": 68},
+        {"id": "murray_state", "name": "Murray State", "mascot": "Racers", "city": "Murray", "state": "KY", "prestige": 74},
+        {"id": "southern_indiana", "name": "Southern Indiana", "mascot": "Screaming Eagles", "city": "Evansville", "state": "IN", "prestige": 60}
+      ]
+    },
+
+    "colonial": {
+      "name": "Colonial Athletic Association",
+      "region": "East",
+      "programs": [
+        {"id": "villanova", "name": "Villanova", "mascot": "Wildcats", "city": "Villanova", "state": "PA", "prestige": 88},
+        {"id": "delaware", "name": "Delaware", "mascot": "Blue Hens", "city": "Newark", "state": "DE", "prestige": 85},
+        {"id": "william_mary", "name": "William & Mary", "mascot": "Tribe", "city": "Williamsburg", "state": "VA", "prestige": 82},
+        {"id": "richmond", "name": "Richmond", "mascot": "Spiders", "city": "Richmond", "state": "VA", "prestige": 84},
+        {"id": "new_hampshire", "name": "New Hampshire", "mascot": "Wildcats", "city": "Durham", "state": "NH", "prestige": 80},
+        {"id": "maine", "name": "Maine", "mascot": "Black Bears", "city": "Orono", "state": "ME", "prestige": 75},
+        {"id": "rhode_island", "name": "Rhode Island", "mascot": "Rams", "city": "Kingston", "state": "RI", "prestige": 72},
+        {"id": "stony_brook", "name": "Stony Brook", "mascot": "Seawolves", "city": "Stony Brook", "state": "NY", "prestige": 76},
+        {"id": "towson", "name": "Towson", "mascot": "Tigers", "city": "Towson", "state": "MD", "prestige": 78},
+        {"id": "elon", "name": "Elon", "mascot": "Phoenix", "city": "Elon", "state": "NC", "prestige": 77},
+        {"id": "hampton", "name": "Hampton", "mascot": "Pirates", "city": "Hampton", "state": "VA", "prestige": 70},
+        {"id": "campbell", "name": "Campbell", "mascot": "Fighting Camels", "city": "Buies Creek", "state": "NC", "prestige": 68},
+        {"id": "monmouth", "name": "Monmouth", "mascot": "Hawks", "city": "West Long Branch", "state": "NJ", "prestige": 74},
+        {"id": "nc_a&t", "name": "North Carolina A&T", "mascot": "Aggies", "city": "Greensboro", "state": "NC", "prestige": 80}
+      ]
+    },
+
+    "southland": {
+      "name": "Southland Conference",
+      "region": "South",
+      "programs": [
+        {"id": "incarnate_word", "name": "Incarnate Word", "mascot": "Cardinals", "city": "San Antonio", "state": "TX", "prestige": 82},
+        {"id": "southeastern_louisiana", "name": "Southeastern Louisiana", "mascot": "Lions", "city": "Hammond", "state": "LA", "prestige": 78},
+        {"id": "nicholls", "name": "Nicholls", "mascot": "Colonels", "city": "Thibodaux", "state": "LA", "prestige": 80},
+        {"id": "mcneese", "name": "McNeese", "mascot": "Cowboys", "city": "Lake Charles", "state": "LA", "prestige": 76},
+        {"id": "northwestern_state", "name": "Northwestern State", "mascot": "Demons", "city": "Natchitoches", "state": "LA", "prestige": 74},
+        {"id": "houston_christian", "name": "Houston Christian", "mascot": "Huskies", "city": "Houston", "state": "TX", "prestige": 62},
+        {"id": "lamar", "name": "Lamar", "mascot": "Cardinals", "city": "Beaumont", "state": "TX", "prestige": 68},
+        {"id": "texas_am_commerce", "name": "Texas A&M-Commerce", "mascot": "Lions", "city": "Commerce", "state": "TX", "prestige": 75}
+      ]
+    },
+
+    "bigSouth": {
+      "name": "Big South-OVC Conference",
+      "region": "Southeast/South",
+      "programs": [
+        {"id": "eastern_kentucky", "name": "Eastern Kentucky", "mascot": "Colonels", "city": "Richmond", "state": "KY", "prestige": 78},
+        {"id": "chattanooga", "name": "Chattanooga", "mascot": "Mocs", "city": "Chattanooga", "state": "TN", "prestige": 80},
+        {"id": "western_carolina", "name": "Western Carolina", "mascot": "Catamounts", "city": "Cullowhee", "state": "NC", "prestige": 74},
+        {"id": "mercer", "name": "Mercer", "mascot": "Bears", "city": "Macon", "state": "GA", "prestige": 76},
+        {"id": "wofford", "name": "Wofford", "mascot": "Terriers", "city": "Spartanburg", "state": "SC", "prestige": 78},
+        {"id": "furman", "name": "Furman", "mascot": "Paladins", "city": "Greenville", "state": "SC", "prestige": 82},
+        {"id": "etsu", "name": "East Tennessee State", "mascot": "Buccaneers", "city": "Johnson City", "state": "TN", "prestige": 72},
+        {"id": "the_citadel", "name": "The Citadel", "mascot": "Bulldogs", "city": "Charleston", "state": "SC", "prestige": 75},
+        {"id": "vmi", "name": "VMI", "mascot": "Keydets", "city": "Lexington", "state": "VA", "prestige": 68},
+        {"id": "samford", "name": "Samford", "mascot": "Bulldogs", "city": "Homewood", "state": "AL", "prestige": 76},
+        {"id": "gardner_webb", "name": "Gardner-Webb", "mascot": "Runnin' Bulldogs", "city": "Boiling Springs", "state": "NC", "prestige": 68},
+        {"id": "robert_morris", "name": "Robert Morris", "mascot": "Colonials", "city": "Moon Township", "state": "PA", "prestige": 65},
+        {"id": "charleston_southern", "name": "Charleston Southern", "mascot": "Buccaneers", "city": "Charleston", "state": "SC", "prestige": 62},
+        {"id": "ut_martin", "name": "UT Martin", "mascot": "Skyhawks", "city": "Martin", "state": "TN", "prestige": 70},
+        {"id": "southeast_missouri", "name": "Southeast Missouri State", "mascot": "Redhawks", "city": "Cape Girardeau", "state": "MO", "prestige": 72},
+        {"id": "lindenwood", "name": "Lindenwood", "mascot": "Lions", "city": "St. Charles", "state": "MO", "prestige": 60}
+      ]
+    },
+
+    "ivy": {
+      "name": "Ivy League",
+      "region": "Northeast",
+      "notes": "No athletic scholarships - academic schools",
+      "scholarshipsPerYear": 0,
+      "programs": [
+        {"id": "yale", "name": "Yale", "mascot": "Bulldogs", "city": "New Haven", "state": "CT", "prestige": 85, "academic": 99},
+        {"id": "harvard", "name": "Harvard", "mascot": "Crimson", "city": "Cambridge", "state": "MA", "prestige": 85, "academic": 99},
+        {"id": "princeton", "name": "Princeton", "mascot": "Tigers", "city": "Princeton", "state": "NJ", "prestige": 84, "academic": 99},
+        {"id": "penn", "name": "Penn", "mascot": "Quakers", "city": "Philadelphia", "state": "PA", "prestige": 82, "academic": 98},
+        {"id": "dartmouth", "name": "Dartmouth", "mascot": "Big Green", "city": "Hanover", "state": "NH", "prestige": 80, "academic": 98},
+        {"id": "columbia", "name": "Columbia", "mascot": "Lions", "city": "New York", "state": "NY", "prestige": 72, "academic": 98},
+        {"id": "brown", "name": "Brown", "mascot": "Bears", "city": "Providence", "state": "RI", "prestige": 74, "academic": 97},
+        {"id": "cornell", "name": "Cornell", "mascot": "Big Red", "city": "Ithaca", "state": "NY", "prestige": 76, "academic": 97}
+      ]
+    },
+
+    "patriot": {
+      "name": "Patriot League",
+      "region": "Northeast",
+      "notes": "Academic-focused, limited scholarships",
+      "programs": [
+        {"id": "holy_cross", "name": "Holy Cross", "mascot": "Crusaders", "city": "Worcester", "state": "MA", "prestige": 78},
+        {"id": "lehigh", "name": "Lehigh", "mascot": "Mountain Hawks", "city": "Bethlehem", "state": "PA", "prestige": 76},
+        {"id": "lafayette", "name": "Lafayette", "mascot": "Leopards", "city": "Easton", "state": "PA", "prestige": 74},
+        {"id": "bucknell", "name": "Bucknell", "mascot": "Bison", "city": "Lewisburg", "state": "PA", "prestige": 75},
+        {"id": "colgate", "name": "Colgate", "mascot": "Raiders", "city": "Hamilton", "state": "NY", "prestige": 77},
+        {"id": "fordham", "name": "Fordham", "mascot": "Rams", "city": "Bronx", "state": "NY", "prestige": 76},
+        {"id": "georgetown", "name": "Georgetown", "mascot": "Hoyas", "city": "Washington", "state": "DC", "prestige": 72}
+      ]
+    },
+
+    "pioneer": {
+      "name": "Pioneer Football League",
+      "region": "Midwest/Various",
+      "notes": "Non-scholarship FCS",
+      "scholarshipsPerYear": 0,
+      "programs": [
+        {"id": "san_diego", "name": "San Diego", "mascot": "Toreros", "city": "San Diego", "state": "CA", "prestige": 78},
+        {"id": "dayton", "name": "Dayton", "mascot": "Flyers", "city": "Dayton", "state": "OH", "prestige": 80},
+        {"id": "drake", "name": "Drake", "mascot": "Bulldogs", "city": "Des Moines", "state": "IA", "prestige": 72},
+        {"id": "butler", "name": "Butler", "mascot": "Bulldogs", "city": "Indianapolis", "state": "IN", "prestige": 70},
+        {"id": "valparaiso", "name": "Valparaiso", "mascot": "Beacons", "city": "Valparaiso", "state": "IN", "prestige": 68},
+        {"id": "davidson", "name": "Davidson", "mascot": "Wildcats", "city": "Davidson", "state": "NC", "prestige": 74},
+        {"id": "marist", "name": "Marist", "mascot": "Red Foxes", "city": "Poughkeepsie", "state": "NY", "prestige": 66},
+        {"id": "presbyterian", "name": "Presbyterian", "mascot": "Blue Hose", "city": "Clinton", "state": "SC", "prestige": 62},
+        {"id": "stetson", "name": "Stetson", "mascot": "Hatters", "city": "DeLand", "state": "FL", "prestige": 68},
+        {"id": "morehead_state", "name": "Morehead State", "mascot": "Eagles", "city": "Morehead", "state": "KY", "prestige": 65},
+        {"id": "st_thomas", "name": "St. Thomas", "mascot": "Tommies", "city": "St. Paul", "state": "MN", "prestige": 64}
+      ]
+    },
+
+    "swac": {
+      "name": "Southwestern Athletic Conference",
+      "region": "South",
+      "notes": "Historically Black Colleges",
+      "programs": [
+        {"id": "jackson_state", "name": "Jackson State", "mascot": "Tigers", "city": "Jackson", "state": "MS", "prestige": 88},
+        {"id": "southern", "name": "Southern", "mascot": "Jaguars", "city": "Baton Rouge", "state": "LA", "prestige": 85},
+        {"id": "grambling", "name": "Grambling State", "mascot": "Tigers", "city": "Grambling", "state": "LA", "prestige": 84},
+        {"id": "alcorn_state", "name": "Alcorn State", "mascot": "Braves", "city": "Lorman", "state": "MS", "prestige": 78},
+        {"id": "prairie_view", "name": "Prairie View A&M", "mascot": "Panthers", "city": "Prairie View", "state": "TX", "prestige": 76},
+        {"id": "alabama_am", "name": "Alabama A&M", "mascot": "Bulldogs", "city": "Huntsville", "state": "AL", "prestige": 77},
+        {"id": "alabama_state", "name": "Alabama State", "mascot": "Hornets", "city": "Montgomery", "state": "AL", "prestige": 75},
+        {"id": "arkansas_pine_bluff", "name": "Arkansas-Pine Bluff", "mascot": "Golden Lions", "city": "Pine Bluff", "state": "AR", "prestige": 72},
+        {"id": "texas_southern", "name": "Texas Southern", "mascot": "Tigers", "city": "Houston", "state": "TX", "prestige": 74},
+        {"id": "mississippi_valley_state", "name": "Mississippi Valley State", "mascot": "Delta Devils", "city": "Itta Bena", "state": "MS", "prestige": 65},
+        {"id": "bethune_cookman", "name": "Bethune-Cookman", "mascot": "Wildcats", "city": "Daytona Beach", "state": "FL", "prestige": 78},
+        {"id": "florida_am", "name": "Florida A&M", "mascot": "Rattlers", "city": "Tallahassee", "state": "FL", "prestige": 82}
+      ]
+    },
+
+    "meac": {
+      "name": "Mid-Eastern Athletic Conference",
+      "region": "Mid-Atlantic/South",
+      "notes": "Historically Black Colleges",
+      "programs": [
+        {"id": "south_carolina_state", "name": "South Carolina State", "mascot": "Bulldogs", "city": "Orangeburg", "state": "SC", "prestige": 80},
+        {"id": "norfolk_state", "name": "Norfolk State", "mascot": "Spartans", "city": "Norfolk", "state": "VA", "prestige": 76},
+        {"id": "north_carolina_central", "name": "North Carolina Central", "mascot": "Eagles", "city": "Durham", "state": "NC", "prestige": 78},
+        {"id": "howard", "name": "Howard", "mascot": "Bison", "city": "Washington", "state": "DC", "prestige": 75},
+        {"id": "delaware_state", "name": "Delaware State", "mascot": "Hornets", "city": "Dover", "state": "DE", "prestige": 72},
+        {"id": "morgan_state", "name": "Morgan State", "mascot": "Bears", "city": "Baltimore", "state": "MD", "prestige": 74},
+        {"id": "coppin_state", "name": "Coppin State", "mascot": "Eagles", "city": "Baltimore", "state": "MD", "prestige": 58}
+      ]
+    },
+
+    "nec": {
+      "name": "Northeast Conference",
+      "region": "Northeast",
+      "programs": [
+        {"id": "sacred_heart", "name": "Sacred Heart", "mascot": "Pioneers", "city": "Fairfield", "state": "CT", "prestige": 76},
+        {"id": "duquesne", "name": "Duquesne", "mascot": "Dukes", "city": "Pittsburgh", "state": "PA", "prestige": 74},
+        {"id": "central_connecticut", "name": "Central Connecticut", "mascot": "Blue Devils", "city": "New Britain", "state": "CT", "prestige": 70},
+        {"id": "wagner", "name": "Wagner", "mascot": "Seahawks", "city": "Staten Island", "state": "NY", "prestige": 68},
+        {"id": "long_island", "name": "LIU", "mascot": "Sharks", "city": "Brooklyn", "state": "NY", "prestige": 65},
+        {"id": "st_francis_pa", "name": "Saint Francis (PA)", "mascot": "Red Flash", "city": "Loretto", "state": "PA", "prestige": 64},
+        {"id": "merrimack", "name": "Merrimack", "mascot": "Warriors", "city": "North Andover", "state": "MA", "prestige": 62}
+      ]
+    },
+
+    "uac": {
+      "name": "United Athletic Conference",
+      "region": "South",
+      "programs": [
+        {"id": "abilene_christian", "name": "Abilene Christian", "mascot": "Wildcats", "city": "Abilene", "state": "TX", "prestige": 75},
+        {"id": "central_arkansas", "name": "Central Arkansas", "mascot": "Bears", "city": "Conway", "state": "AR", "prestige": 78},
+        {"id": "eastern_kentucky", "name": "Eastern Kentucky", "mascot": "Colonels", "city": "Richmond", "state": "KY", "prestige": 76},
+        {"id": "austin_peay", "name": "Austin Peay", "mascot": "Governors", "city": "Clarksville", "state": "TN", "prestige": 74},
+        {"id": "north_alabama", "name": "North Alabama", "mascot": "Lions", "city": "Florence", "state": "AL", "prestige": 72},
+        {"id": "tarleton_state", "name": "Tarleton State", "mascot": "Texans", "city": "Stephenville", "state": "TX", "prestige": 68},
+        {"id": "utah_tech", "name": "Utah Tech", "mascot": "Trailblazers", "city": "St. George", "state": "UT", "prestige": 65},
+        {"id": "west_georgia", "name": "West Georgia", "mascot": "Wolves", "city": "Carrollton", "state": "GA", "prestige": 70},
+        {"id": "stephen_f_austin", "name": "Stephen F. Austin", "mascot": "Lumberjacks", "city": "Nacogdoches", "state": "TX", "prestige": 74}
+      ]
+    }
+  },
+
+  "recruitingPriorities": {
+    "topFCSPrograms": {
+      "description": "Elite FCS programs that compete for 3-4 star recruits",
+      "schools": ["north_dakota_state", "south_dakota_state", "montana", "james_madison", "villanova", "jackson_state"],
+      "typicalRecruit": "High 3-star, occasional 4-star",
+      "sellingPoints": ["Play immediately", "FCS championships", "NFL pipeline"]
+    },
+    "midTierFCS": {
+      "description": "Solid FCS programs building toward contention",
+      "typicalRecruit": "Low 3-star, high 2-star",
+      "sellingPoints": ["Development", "Starting opportunity", "Regional"]
+    },
+    "lowerFCS": {
+      "description": "FCS programs in transition or rebuilding",
+      "typicalRecruit": "2-star, preferred walk-ons",
+      "sellingPoints": ["Opportunity", "Education", "Experience"]
+    }
+  },
+
+  "fcsToFbsPipeline": {
+    "description": "FCS programs that have moved to FBS or may move",
+    "recentMoves": [
+      {"school": "james_madison", "year": 2022, "toConference": "Sun Belt"},
+      {"school": "jacksonville_state", "year": 2023, "toConference": "CUSA"},
+      {"school": "sam_houston", "year": 2023, "toConference": "CUSA"}
+    ],
+    "potentialMoves": ["montana", "north_dakota_state", "south_dakota_state"]
+  }
+}

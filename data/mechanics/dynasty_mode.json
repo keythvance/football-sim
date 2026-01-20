@@ -1,0 +1,561 @@
+{
+  "description": "Dynasty Mode - Long-term career progression, job offers, legacy building for 100 seasons",
+  "version": "1.0",
+  "maxSeasons": 100,
+
+  "careerStart": {
+    "description": "Beginning your coaching career",
+
+    "startingOptions": {
+      "createCoach": {
+        "description": "Create a custom coach from scratch",
+        "settings": {
+          "name": "custom",
+          "age": {"min": 25, "max": 65},
+          "hometown": "custom",
+          "almaMater": "optional",
+          "playingExperience": ["none", "high school", "college", "professional"],
+          "coachingExperience": ["none", "assistant", "coordinator", "head coach"]
+        },
+        "startingAttributes": {
+          "noExperience": {"overall": 45, "spread": 10},
+          "someExperience": {"overall": 55, "spread": 12},
+          "experienced": {"overall": 65, "spread": 15}
+        }
+      },
+      "selectExistingCoach": {
+        "description": "Take over as an existing coach",
+        "inherits": "all coach attributes and history"
+      },
+      "randomCoach": {
+        "description": "Generate random coach",
+        "settings": "all randomized within parameters"
+      }
+    },
+
+    "startingPositions": {
+      "positionCoach": {
+        "difficulty": "easy",
+        "startingSalary": {"min": 3000, "max": 8000},
+        "responsibilities": "limited",
+        "advancement": "2-4 years to coordinator"
+      },
+      "coordinator": {
+        "difficulty": "medium",
+        "startingSalary": {"min": 8000, "max": 20000},
+        "responsibilities": "one side of ball",
+        "advancement": "2-5 years to HC"
+      },
+      "headCoach": {
+        "difficulty": "hard",
+        "startingSalary": {"min": 15000, "max": 50000},
+        "responsibilities": "full program",
+        "note": "Higher expectations immediately"
+      }
+    },
+
+    "schoolSelection": {
+      "tiers": {
+        "struggling": {
+          "description": "Programs needing rebuild",
+          "recentRecord": "sub-.500",
+          "expectations": "low",
+          "resources": "limited",
+          "jobSecurity": "high initially"
+        },
+        "average": {
+          "description": "Middle-of-the-pack programs",
+          "recentRecord": "around .500",
+          "expectations": "moderate",
+          "resources": "adequate",
+          "jobSecurity": "moderate"
+        },
+        "competitive": {
+          "description": "Programs expecting success",
+          "recentRecord": "winning",
+          "expectations": "high",
+          "resources": "good",
+          "jobSecurity": "results dependent"
+        },
+        "powerhouse": {
+          "description": "Elite established programs",
+          "recentRecord": "perennial winners",
+          "expectations": "championships",
+          "resources": "excellent",
+          "jobSecurity": "win or else"
+        }
+      }
+    }
+  },
+
+  "seasonProgression": {
+    "description": "Year-by-year career progression",
+
+    "offseasonPhases": {
+      "postSeason": {
+        "duration": "2 weeks",
+        "activities": [
+          "season review",
+          "award ceremonies",
+          "senior sendoff",
+          "staff evaluations"
+        ]
+      },
+      "winterRecruiting": {
+        "duration": "January - February",
+        "activities": [
+          "recruiting visits",
+          "signing day",
+          "transfer portal"
+        ]
+      },
+      "springPractice": {
+        "duration": "April - May",
+        "activities": [
+          "spring practice (15 sessions)",
+          "spring game",
+          "depth chart battles"
+        ]
+      },
+      "summer": {
+        "duration": "June - July",
+        "activities": [
+          "7-on-7 tournaments",
+          "summer camps",
+          "strength and conditioning"
+        ]
+      },
+      "fallCamp": {
+        "duration": "August",
+        "activities": [
+          "full pads practice",
+          "roster finalization",
+          "scheme installation"
+        ]
+      }
+    },
+
+    "regularSeason": {
+      "weeks": 10,
+      "weeklyActivities": {
+        "gameWeek": [
+          "game plan installation",
+          "practice",
+          "film study",
+          "game day"
+        ],
+        "byeWeek": [
+          "extra rest",
+          "player development focus",
+          "recruiting",
+          "self-scout"
+        ]
+      }
+    },
+
+    "postseason": {
+      "playoffs": {
+        "rounds": 5,
+        "format": "single elimination"
+      },
+      "awards": {
+        "playerAwards": ["MVP", "OPOY", "DPOY", "All-League", "All-State"],
+        "coachAwards": ["League COTY", "State COTY", "National COTY"]
+      }
+    }
+  },
+
+  "jobSecuritySystem": {
+    "description": "How your job status is determined",
+
+    "athleticDirectorExpectations": {
+      "factors": [
+        {"factor": "winPercentage", "weight": 0.30},
+        {"factor": "playoffSuccess", "weight": 0.25},
+        {"factor": "playerDevelopment", "weight": 0.15},
+        {"factor": "academicPerformance", "weight": 0.10},
+        {"factor": "communityRelations", "weight": 0.10},
+        {"factor": "compliance", "weight": 0.10}
+      ]
+    },
+
+    "expectationLevels": {
+      "greatlyExceeded": {
+        "threshold": 120,
+        "effect": "contract extension offered, raise likely",
+        "jobSecurity": "very safe"
+      },
+      "exceeded": {
+        "threshold": 105,
+        "effect": "positive review, possible bonus",
+        "jobSecurity": "safe"
+      },
+      "met": {
+        "threshold": 90,
+        "effect": "satisfactory review",
+        "jobSecurity": "stable"
+      },
+      "belowExpectations": {
+        "threshold": 70,
+        "effect": "warning, improvement plan",
+        "jobSecurity": "on notice"
+      },
+      "farBelow": {
+        "threshold": 0,
+        "effect": "potential termination",
+        "jobSecurity": "hot seat"
+      }
+    },
+
+    "hotSeatIndicators": {
+      "warning": [
+        "AD publicly supports but mentions 'improvement needed'",
+        "booster complaints increasing",
+        "fan attendance dropping"
+      ],
+      "danger": [
+        "AD non-committal about future",
+        "buyout being discussed",
+        "staff already looking elsewhere"
+      ],
+      "imminent": [
+        "AD meeting scheduled",
+        "media speculation",
+        "replacement candidates mentioned"
+      ]
+    },
+
+    "firingConsequences": {
+      "withoutCause": {
+        "buyout": "remaining contract value",
+        "reputation": "minor impact",
+        "nextJob": "likely downgrade tier"
+      },
+      "withCause": {
+        "buyout": "none",
+        "reputation": "significant damage",
+        "nextJob": "major downgrade or no offers"
+      }
+    }
+  },
+
+  "jobMarket": {
+    "description": "How job opportunities arise and are filled",
+
+    "jobOpeningReasons": [
+      {"reason": "firing", "frequency": "common", "timing": "end of season"},
+      {"reason": "retirement", "frequency": "occasional", "timing": "offseason"},
+      {"reason": "promotion", "frequency": "occasional", "timing": "hiring cycle"},
+      {"reason": "resignation", "frequency": "uncommon", "timing": "varies"},
+      {"reason": "expansion", "frequency": "rare", "timing": "varies"}
+    ],
+
+    "jobTiers": {
+      "tier1": {
+        "name": "Rebuilding Programs",
+        "characteristics": "losing records, low resources",
+        "salary": {"min": 10000, "max": 25000},
+        "prestige": "low",
+        "difficulty": "high (lack of talent)"
+      },
+      "tier2": {
+        "name": "Developing Programs",
+        "characteristics": "improving, moderate resources",
+        "salary": {"min": 25000, "max": 45000},
+        "prestige": "moderate",
+        "difficulty": "medium"
+      },
+      "tier3": {
+        "name": "Competitive Programs",
+        "characteristics": "consistent winners, good resources",
+        "salary": {"min": 45000, "max": 75000},
+        "prestige": "good",
+        "difficulty": "medium-high (expectations)"
+      },
+      "tier4": {
+        "name": "Top Programs",
+        "characteristics": "perennial contenders, excellent resources",
+        "salary": {"min": 75000, "max": 125000},
+        "prestige": "high",
+        "difficulty": "high (must win)"
+      },
+      "tier5": {
+        "name": "Elite Programs",
+        "characteristics": "national powers, unlimited resources",
+        "salary": {"min": 125000, "max": 200000},
+        "prestige": "elite",
+        "difficulty": "very high (championships expected)"
+      }
+    },
+
+    "candidateEvaluation": {
+      "factors": {
+        "winningPercentage": {"weight": 0.25},
+        "championships": {"weight": 0.20},
+        "playerDevelopment": {"weight": 0.15},
+        "programBuilding": {"weight": 0.15},
+        "recruiting": {"weight": 0.10},
+        "experience": {"weight": 0.10},
+        "connections": {"weight": 0.05}
+      }
+    }
+  },
+
+  "jobOffers": {
+    "description": "How you receive and evaluate job offers",
+
+    "offerGeneration": {
+      "timing": "end of regular season through February",
+      "factors": [
+        "your current record",
+        "your career achievements",
+        "program needs match your skills",
+        "geographic preferences",
+        "relationship with AD"
+      ],
+      "offerQuantity": {
+        "struggling": {"min": 0, "max": 2},
+        "decent": {"min": 1, "max": 4},
+        "good": {"min": 2, "max": 6},
+        "elite": {"min": 3, "max": 10}
+      }
+    },
+
+    "offerDetails": {
+      "contractLength": {"min": 1, "max": 5, "typical": 3},
+      "salary": "based on tier and negotiation",
+      "bonuses": {
+        "signing": "possible",
+        "performance": "typical",
+        "championship": "standard"
+      },
+      "buyout": "standard or negotiated",
+      "staffBudget": "tier dependent",
+      "facilitiesPromised": "sometimes included"
+    },
+
+    "offerDecision": {
+      "considerations": [
+        {"factor": "salary", "description": "Compensation package"},
+        {"factor": "facilities", "description": "Current and promised facilities"},
+        {"factor": "talent", "description": "Current roster quality"},
+        {"factor": "recruiting", "description": "Recruiting potential"},
+        {"factor": "stability", "description": "Job security expectations"},
+        {"factor": "location", "description": "Geographic preference"},
+        {"factor": "challenge", "description": "Desire for new challenge"}
+      ],
+      "outcomes": [
+        {"action": "accept", "effect": "move to new school"},
+        {"action": "decline", "effect": "stay at current school or wait"},
+        {"action": "negotiate", "effect": "attempt to improve offer"},
+        {"action": "useAsLeverage", "effect": "get raise from current school"}
+      ]
+    }
+  },
+
+  "legacySystem": {
+    "description": "Building long-term legacy and reputation",
+
+    "legacyScore": {
+      "calculation": {
+        "careerWins": {"perWin": 10, "perLoss": 0},
+        "championships": {"league": 100, "state": 500},
+        "awards": {"coachOfYear": 200},
+        "playersDeveloped": {"toCollege": 30, "toD1": 75, "allAmerican": 100},
+        "programsBuilt": {"turnaround": 250, "sustained": 150}
+      },
+      "tiers": {
+        "novice": {"range": [0, 999], "title": "Rising Coach"},
+        "established": {"range": [1000, 4999], "title": "Proven Coach"},
+        "accomplished": {"range": [5000, 14999], "title": "Accomplished Coach"},
+        "legendary": {"range": [15000, 29999], "title": "Legendary Coach"},
+        "hallOfFame": {"range": [30000, 100000], "title": "Hall of Fame Coach"}
+      }
+    },
+
+    "hallOfFameRequirements": {
+      "minimum": {
+        "seasons": 20,
+        "wins": 150,
+        "winPercentage": 0.65,
+        "stateChampionships": 2,
+        "legacyScore": 30000
+      },
+      "inductionProcess": {
+        "eligibility": "3 years after retirement",
+        "voting": "committee review",
+        "ceremony": "annual induction"
+      }
+    },
+
+    "reputationFactors": {
+      "positive": [
+        {"factor": "winning", "description": "Consistent winning record"},
+        {"factor": "championships", "description": "Winning titles"},
+        {"factor": "development", "description": "Players going to college"},
+        {"factor": "character", "description": "Program runs clean"},
+        {"factor": "innovation", "description": "Known for creative schemes"}
+      ],
+      "negative": [
+        {"factor": "losing", "description": "Sub-.500 seasons"},
+        {"factor": "violations", "description": "Rule infractions"},
+        {"factor": "playerIssues", "description": "Off-field problems"},
+        {"factor": "staffTurnover", "description": "Assistants constantly leaving"},
+        {"factor": "badLosses", "description": "Embarrassing defeats"}
+      ]
+    }
+  },
+
+  "programBuilding": {
+    "description": "Long-term program development",
+
+    "programLevels": {
+      "rebuilding": {
+        "characteristics": "losing culture, no tradition",
+        "timeline": "3-5 years to competitive",
+        "challenges": ["low talent", "poor facilities", "low morale"]
+      },
+      "developing": {
+        "characteristics": "improving, building foundation",
+        "timeline": "2-3 years to competitive",
+        "challenges": ["inconsistent results", "roster gaps"]
+      },
+      "competitive": {
+        "characteristics": "consistent contender",
+        "timeline": "maintain with good recruiting",
+        "challenges": ["complacency", "key player losses"]
+      },
+      "elite": {
+        "characteristics": "championship caliber",
+        "timeline": "peak performance window",
+        "challenges": ["sustaining excellence", "staff poaching"]
+      },
+      "dynasty": {
+        "characteristics": "sustained dominance",
+        "timeline": "5+ years of excellence",
+        "challenges": ["avoiding complacency", "everyone's target"]
+      }
+    },
+
+    "sustainedSuccess": {
+      "requirements": [
+        "consistent recruiting pipeline",
+        "strong player development",
+        "scheme adaptability",
+        "staff stability",
+        "community support"
+      ],
+      "threats": [
+        "coaching changes",
+        "star player transfers",
+        "facility arms race",
+        "academic issues",
+        "economic downturns"
+      ]
+    }
+  },
+
+  "careerMilestones": {
+    "description": "Achievements tracked throughout career",
+
+    "winMilestones": [
+      {"wins": 25, "achievement": "Established Coach"},
+      {"wins": 50, "achievement": "Winning Coach"},
+      {"wins": 100, "achievement": "Century Club"},
+      {"wins": 150, "achievement": "Elite Winner"},
+      {"wins": 200, "achievement": "Legendary Winner"},
+      {"wins": 300, "achievement": "All-Time Great"},
+      {"wins": 400, "achievement": "Immortal"}
+    ],
+
+    "championshipMilestones": [
+      {"championships": 1, "achievement": "State Champion"},
+      {"championships": 3, "achievement": "Championship Coach"},
+      {"championships": 5, "achievement": "Dynasty Builder"},
+      {"championships": 10, "achievement": "All-Time Champion"}
+    ],
+
+    "specialAchievements": [
+      {"achievement": "Undefeated Season", "requirement": "perfect regular season"},
+      {"achievement": "Perfect Season", "requirement": "undefeated including playoffs"},
+      {"achievement": "Turnaround Artist", "requirement": "take losing program to playoffs in 2 years"},
+      {"achievement": "Player Factory", "requirement": "50 players to college"},
+      {"achievement": "D1 Pipeline", "requirement": "25 players to D1"},
+      {"achievement": "Rivalry Master", "requirement": "10-game win streak vs rival"},
+      {"achievement": "Road Warrior", "requirement": "20 consecutive road wins"},
+      {"achievement": "Defensive Genius", "requirement": "lead state in defense 3 consecutive years"},
+      {"achievement": "Offensive Innovator", "requirement": "lead state in offense 3 consecutive years"},
+      {"achievement": "Iron Man", "requirement": "25 consecutive seasons as HC"}
+    ]
+  },
+
+  "retirement": {
+    "description": "End of coaching career",
+
+    "retirementFactors": {
+      "age": {
+        "earlyRetirement": {"age": 55, "likelihood": 0.05},
+        "normalRetirement": {"age": 65, "likelihood": 0.15},
+        "lateRetirement": {"age": 70, "likelihood": 0.30},
+        "mandatory": {"age": 75}
+      },
+      "health": {
+        "affects": "energy, ability to continue"
+      },
+      "burnout": {
+        "causes": ["long hours", "losing", "pressure"],
+        "likelihood": "increases over time"
+      }
+    },
+
+    "retirementOptions": {
+      "fullRetirement": {
+        "description": "Leave coaching entirely",
+        "postCareer": ["consulting", "broadcasting", "relaxation"]
+      },
+      "reducedRole": {
+        "description": "Step down to assistant or advisor",
+        "benefits": ["less stress", "stay connected"]
+      },
+      "comeback": {
+        "description": "Return after retirement",
+        "cooldown": "minimum 1 season",
+        "likelihood": "based on desire and opportunities"
+      }
+    },
+
+    "legacyPreservation": {
+      "fieldNaming": "field named after legendary coaches",
+      "jerseyRetirement": "number retired for legendary players",
+      "hallOfFame": "induction for career achievements",
+      "scholarships": "endowed in coach's name"
+    }
+  },
+
+  "multiGenerational": {
+    "description": "Playing through multiple generations",
+
+    "coachingTree": {
+      "assistantsHired": "track all assistants",
+      "assistantSuccess": "track their careers after leaving",
+      "treePoints": "earn points for successful proteges"
+    },
+
+    "familyLegacy": {
+      "sonsOfFormerPlayers": {
+        "chance": 0.05,
+        "bonus": "relationship established"
+      },
+      "coachSon": {
+        "chance": 0.02,
+        "effect": "can play for you"
+      }
+    },
+
+    "rivalryHistory": {
+      "gamesVsRival": "tracked over career",
+      "rivalryRecord": "wins and losses",
+      "memorableGames": "saved and referenced"
+    }
+  }
+}

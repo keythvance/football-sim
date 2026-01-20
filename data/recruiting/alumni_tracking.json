@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "name": "Alumni Tracking System",
+    "description": "Track where your former players go and what they achieve",
+    "version": "1.0"
+  },
+
+  "trophy_room_integration": {
+    "alumni_wall": {
+      "name": "Wall of Fame",
+      "description": "Display of notable alumni achievements",
+      "categories": [
+        {
+          "name": "College Stars",
+          "criteria": "All-Conference or better in college",
+          "display": "Photo, name, years, college, achievement"
+        },
+        {
+          "name": "National Champions",
+          "criteria": "Won college national championship",
+          "display": "Photo, name, championship year, college"
+        },
+        {
+          "name": "NFL Players",
+          "criteria": "Drafted or signed to NFL",
+          "display": "Photo, name, NFL team, draft position"
+        },
+        {
+          "name": "All-Americans",
+          "criteria": "College All-American selection",
+          "display": "Photo, name, year, college, position"
+        }
+      ]
+    }
+  },
+
+  "alumni_database_structure": {
+    "player_record": {
+      "id": "unique_id",
+      "name": "string",
+      "high_school": {
+        "school_id": "reference",
+        "school_name": "string",
+        "graduation_year": "number",
+        "jersey_number": "number",
+        "position": "string",
+        "career_stats": {},
+        "achievements": ["State Champion", "All-State", etc.]
+      },
+      "recruiting": {
+        "star_rating": "1-5",
+        "total_offers": "number",
+        "offers_list": ["college_ids"],
+        "committed_college": "college_id",
+        "signing_day": "early/national/late",
+        "signing_date": "date"
+      },
+      "college_career": {
+        "college_id": "reference",
+        "college_name": "string",
+        "years": "2024-2028",
+        "position": "string",
+        "redshirt": false,
+        "seasons": [
+          {
+            "year": 2024,
+            "class": "Freshman",
+            "games": 12,
+            "starts": 0,
+            "stats": {},
+            "awards": []
+          }
+        ],
+        "career_stats": {},
+        "achievements": []
+      },
+      "professional": {
+        "drafted": false,
+        "draft_year": null,
+        "draft_round": null,
+        "draft_pick": null,
+        "nfl_team": null,
+        "udfa": false,
+        "career_summary": ""
+      }
+    }
+  },
+
+  "automatic_updates": {
+    "description": "System simulates alumni college careers in background",
+    "update_frequency": "Weekly during college season",
+    "simulation_factors": [
+      "Player's high school overall rating",
+      "College prestige (harder to start at elite schools)",
+      "Player development (can improve in college)",
+      "Injuries (random chance)",
+      "Position depth at college"
+    ]
+  },
+
+  "college_achievement_chances": {
+    "based_on_hs_overall": {
+      "90-99 (5-star)": {
+        "start_as_freshman": "40%",
+        "all_conference": "60%",
+        "all_american": "25%",
+        "heisman_finalist": "5%",
+        "national_champion": "15%",
+        "nfl_draft": "70%",
+        "first_round_pick": "20%"
+      },
+      "80-89 (4-star)": {
+        "start_as_freshman": "15%",
+        "all_conference": "35%",
+        "all_american": "8%",
+        "heisman_finalist": "1%",
+        "national_champion": "10%",
+        "nfl_draft": "30%",
+        "first_round_pick": "3%"
+      },
+      "70-79 (3-star)": {
+        "start_as_freshman": "5%",
+        "all_conference": "15%",
+        "all_american": "2%",
+        "heisman_finalist": "0.1%",
+        "national_champion": "5%",
+        "nfl_draft": "8%",
+        "first_round_pick": "0.5%"
+      },
+      "60-69 (2-star)": {
+        "start_as_freshman": "2%",
+        "all_conference": "5%",
+        "all_american": "0.5%",
+        "heisman_finalist": "0%",
+        "national_champion": "2%",
+        "nfl_draft": "2%",
+        "first_round_pick": "0.1%"
+      }
+    }
+  },
+
+  "news_story_templates": {
+    "college_season": [
+      "{player} ({your_school} '{grad_year}) records {stats} in {college}'s win over {opponent}",
+      "Former {your_school} star {player} earns starting job at {college}",
+      "{player} named {conference} Player of the Week!",
+      "{college} defeats {opponent} to win National Championship! Former {your_school} {position} {player} had {stats}",
+      "Injury update: {player} ({your_school} '{grad_year}) out 4-6 weeks with {injury}"
+    ],
+    "awards": [
+      "{player} ({your_school} '{grad_year}) named to All-{conference} team!",
+      "BREAKING: {player} named consensus All-American!",
+      "Heisman Watch: Former {your_school} star {player} among finalists"
+    ],
+    "nfl_draft": [
+      "NFL DRAFT: {player} selected by {nfl_team} in Round {round}, Pick #{pick}!",
+      "{your_school} to the NFL! {player} drafted by {nfl_team}",
+      "From {city} to the League: {player}'s incredible journey",
+      "Undrafted but not unwanted: {player} signs with {nfl_team}"
+    ],
+    "milestone": [
+      "10 years ago today: {player} led {your_school} to state championship before starring at {college}",
+      "{your_school}'s {player} legacy grows: Now entering {nth} NFL season"
+    ]
+  },
+
+  "school_recruiting_rankings": {
+    "description": "Track your school's recruiting success vs others",
+    "metrics": [
+      {
+        "name": "D1 Signees",
+        "description": "Total players signed to D1 schools"
+      },
+      {
+        "name": "Power 4 Signees",
+        "description": "Players signed to SEC, Big Ten, Big 12, ACC"
+      },
+      {
+        "name": "5-Star Recruits Produced",
+        "description": "Elite prospects from your program"
+      },
+      {
+        "name": "NFL Draft Picks",
+        "description": "Former players drafted to NFL"
+      },
+      {
+        "name": "Active NFL Players",
+        "description": "Alumni currently on NFL rosters"
+      }
+    ],
+    "leaderboards": {
+      "this_year": "Schools ranked by current class signees",
+      "all_time": "Schools ranked by total D1 signees (100 seasons)",
+      "by_state": "Best recruiting schools per state"
+    }
+  },
+
+  "ui_screens": {
+    "alumni_tracker": {
+      "title": "Alumni Tracker",
+      "tabs": [
+        "In College",
+        "In NFL",
+        "All-Time Greats",
+        "This Year's Class"
+      ],
+      "columns": [
+        "Name",
+        "Class",
+        "College",
+        "Position",
+        "Status",
+        "Notable"
+      ],
+      "click_action": "View full player profile and career"
+    },
+    "player_profile_recruiting_section": {
+      "title": "Recruiting",
+      "displays_for_current_players": [
+        "Star Rating: {X}-star",
+        "Total Offers: {count}",
+        "Offers From: [school logos]",
+        "Status: {committed/uncommitted}",
+        "Committed To: {school logo and name} (if committed)"
+      ],
+      "displays_for_alumni": [
+        "Signed: {college} ({signing_day} {year})",
+        "College Career: {summary}",
+        "Current Status: {in school / graduated / NFL}"
+      ]
+    }
+  }
+}

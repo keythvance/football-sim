@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "name": "Player Recruiting Data Schema",
+    "description": "Data structure for tracking player college recruitment",
+    "version": "1.0"
+  },
+
+  "recruiting_data_schema": {
+    "description": "This object is attached to every player in the roster",
+    "schema": {
+      "recruiting": {
+        "star_rating": {
+          "type": "number",
+          "range": [0, 5],
+          "description": "0 = unranked, 1-5 = star rating",
+          "calculated_from": "overall_rating"
+        },
+        "national_rank": {
+          "type": "number|null",
+          "description": "National ranking (null if unranked)"
+        },
+        "position_rank": {
+          "type": "number|null",
+          "description": "Position ranking nationally"
+        },
+        "state_rank": {
+          "type": "number|null",
+          "description": "Ranking within player's state"
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "college_id": "string (references colleges_200.json)",
+            "college_name": "string",
+            "college_abbreviation": "string",
+            "conference": "string",
+            "prestige": "number (1-10)",
+            "offer_date": "string (YYYY-MM-DD)",
+            "scholarship_type": "full|partial|preferred_walk_on",
+            "status": "active|declined|expired"
+          }
+        },
+        "total_offers": {
+          "type": "number",
+          "calculated": "offers.length where status = active"
+        },
+        "commitment": {
+          "status": "uncommitted|committed|signed",
+          "college_id": "string|null",
+          "college_name": "string|null",
+          "commit_date": "string|null",
+          "signed_date": "string|null",
+          "signing_day": "early|national|late|null"
+        },
+        "interest_list": {
+          "type": "array",
+          "description": "Colleges showing interest but haven't offered yet",
+          "items": {
+            "college_id": "string",
+            "interest_level": "low|medium|high",
+            "last_contact": "string (date)"
+          }
+        },
+        "tape_sent": {
+          "type": "array",
+          "description": "Record of tape sends via Coaches Locker Room",
+          "items": {
+            "date": "string",
+            "target": "local|regional|conference|national",
+            "schools_contacted": "number",
+            "responses_received": "number"
+          }
+        }
+      }
+    }
+  },
+
+  "star_rating_calculation": {
+    "description": "How star rating is determined from overall",
+    "thresholds": [
+      {"stars": 5, "min_overall": 90, "max_overall": 99},
+      {"stars": 4, "min_overall": 80, "max_overall": 89},
+      {"stars": 3, "min_overall": 70, "max_overall": 79},
+      {"stars": 2, "min_overall": 60, "max_overall": 69},
+      {"stars": 1, "min_overall": 50, "max_overall": 59},
+      {"stars": 0, "min_overall": 0, "max_overall": 49, "label": "Unranked"}
+    ]
+  },
+
+  "default_offer": {
+    "description": "Every eligible player starts with a Fresno State offer for testing",
+    "college_id": "FRES",
+    "college_name": "Fresno State",
+    "college_abbreviation": "FRES",
+    "conference": "Pac-12",
+    "prestige": 6,
+    "logo_path": "assets/collegepic/fresno_state.png",
+    "primary_color": "#CC0033",
+    "secondary_color": "#002E5D",
+    "offer_date": "2024-06-01",
+    "scholarship_type": "full",
+    "status": "active"
+  },
+
+  "fresno_state_details": {
+    "id": "FRES",
+    "name": "Fresno State",
+    "full_name": "California State University, Fresno",
+    "mascot": "Bulldogs",
+    "conference": "Pac-12",
+    "division": "South",
+    "prestige": 6,
+    "location": {
+      "city": "Fresno",
+      "state": "California",
+      "zipcode": "93740"
+    },
+    "colors": {
+      "primary": "#CC0033",
+      "secondary": "#002E5D"
+    },
+    "attributes": {
+      "facilities": 5,
+      "stadium": 6,
+      "academics": 4,
+      "nfl_pipeline": 4,
+      "fan_support": 5
+    },
+    "stadium": {
+      "name": "Valley Children's Stadium",
+      "capacity": 40727
+    },
+    "recruiting_style": {
+      "reach": "regional",
+      "focus_states": ["California", "Texas", "Arizona", "Nevada"],
+      "position_needs": ["QB", "WR", "CB", "OL"]
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "description": "Art Assets Strategy - How to acquire images for the game",
+  "version": "1.0",
+
+  "overview": {
+    "challenge": "Need logos, trophies, player cards, UI elements - all without copyright issues",
+    "approach": "Combination of procedural generation, AI art, and community contributions",
+    "style": "Cartoon/stylized to avoid realism licensing issues"
+  },
+
+  "assetCategories": {
+    "schoolLogos": {
+      "description": "Logo for each high school",
+      "quantity": "1000+ schools",
+      "approach": {
+        "option1_procedural": {
+          "method": "Generate logos from mascot + colors + templates",
+          "how": "SVG templates with color fills and mascot silhouettes",
+          "pros": "Infinite scalability, no licensing",
+          "cons": "Less unique, more generic looking",
+          "implementation": {
+            "templates": 50,
+            "mascotSilhouettes": 100,
+            "colorCombinations": "From school data",
+            "result": "5000+ unique combinations"
+          }
+        },
+        "option2_aiGenerated": {
+          "method": "Use AI image generation (Midjourney, DALL-E, Stable Diffusion)",
+          "prompt_example": "Cartoon mascot logo, {mascot} in {primary_color} and {secondary_color}, high school sports logo style, simple, vector art",
+          "pros": "More unique and polished",
+          "cons": "Takes time to generate, need to curate",
+          "batch_approach": "Generate in batches by mascot type"
+        },
+        "option3_community": {
+          "method": "Allow community to submit/create logos",
+          "pros": "Authentic, engaged community",
+          "cons": "Quality control, slower"
+        }
+      },
+      "recommendation": "Start with procedural, upgrade key schools with AI-generated"
+    },
+
+    "playerCards": {
+      "description": "Player portrait/silhouette for player cards",
+      "style": "Cartoon/stylized athlete silhouettes",
+      "approach": {
+        "silhouettes": {
+          "method": "Position-based silhouettes",
+          "variants": {
+            "QB": ["throwing", "scrambling", "pocket"],
+            "RB": ["running", "receiving", "stiff_arm"],
+            "WR": ["catching", "running_route", "celebrating"],
+            "OL": ["blocking_stance", "pass_pro"],
+            "DL": ["rush_stance", "tackle"],
+            "LB": ["tackling", "coverage", "blitz"],
+            "DB": ["coverage", "interception", "tackle"],
+            "K_P": ["kicking", "punting"]
+          },
+          "perPosition": "3-5 variants",
+          "total": "~40 silhouettes"
+        },
+        "colorization": {
+          "method": "Apply team colors to silhouette",
+          "jersey": "Primary color",
+          "pants": "Secondary or white",
+          "helmet": "Primary with stripe"
+        },
+        "aiPortraits": {
+          "method": "AI-generated cartoon faces",
+          "style": "Stylized, not realistic (avoids likeness issues)",
+          "diversity": "Generate diverse set, assign randomly",
+          "quantity": "500-1000 unique faces",
+          "prompt_example": "Cartoon portrait of teenage football player, stylized, diverse, simple background, sports card style"
+        }
+      },
+      "recommendation": "Silhouettes for MVP, add AI portraits later"
+    },
+
+    "trophies": {
+      "description": "Trophy images for trophy room",
+      "types": [
+        "state_championship",
+        "section_championship",
+        "league_championship",
+        "rivalry_trophy",
+        "player_award",
+        "coach_award",
+        "academic_award",
+        "community_award"
+      ],
+      "approach": {
+        "aiGenerated": {
+          "method": "Generate trophy set with AI",
+          "style": "Cartoon/stylized golden trophies",
+          "prompt_example": "Cartoon golden football trophy, state championship, stylized, game asset, simple background",
+          "quantity": "20-30 trophy designs",
+          "variations": "Color tints for different award levels"
+        },
+        "customization": {
+          "method": "Add year, school name, player name as overlays",
+          "implementation": "Base trophy image + text overlay in game"
+        }
+      }
+    },
+
+    "uiElements": {
+      "description": "Buttons, cards, backgrounds, icons",
+      "approach": {
+        "designSystem": {
+          "method": "Create consistent design system",
+          "tools": ["Figma", "CSS"],
+          "elements": [
+            "stat_cards",
+            "player_cards",
+            "game_cards",
+            "navigation",
+            "buttons",
+            "icons"
+          ]
+        },
+        "icons": {
+          "source": "Open source icon libraries",
+          "options": ["Heroicons", "Phosphor", "Lucide"],
+          "license": "MIT - free to use"
+        },
+        "backgrounds": {
+          "method": "AI-generated or gradient-based",
+          "style": "Stadium textures, field patterns, abstract"
+        }
+      }
+    },
+
+    "collegeLogos": {
+      "description": "Logos for college programs",
+      "challenge": "Real college logos are trademarked",
+      "approach": {
+        "option1_generic": {
+          "method": "Use generic placeholder logos",
+          "style": "Letter-based logos (like 'T' for Texas)",
+          "implementation": "First letter + school colors"
+        },
+        "option2_stylized": {
+          "method": "AI-generate similar-but-different logos",
+          "caution": "Must be distinct enough to avoid trademark",
+          "example": "Instead of Longhorn, use different bull design"
+        },
+        "option3_textOnly": {
+          "method": "Just use school name in styled text",
+          "safest": true,
+          "implementation": "School name in school colors with font treatment"
+        }
+      },
+      "recommendation": "Text-only for safety, community can mod later"
+    },
+
+    "fieldAndStadium": {
+      "description": "Field backgrounds, stadium images",
+      "approach": {
+        "proceduralField": {
+          "method": "Generate field with team colors in end zones",
+          "implementation": "SVG/Canvas with dynamic colors"
+        },
+        "stadiumBackgrounds": {
+          "method": "AI-generated generic stadium images",
+          "variants": ["small_hs", "medium_hs", "large_hs", "college_style"],
+          "quantity": "10-15 backgrounds"
+        }
+      }
+    }
+  },
+
+  "aiArtWorkflow": {
+    "description": "Process for generating AI art assets",
+
+    "tools": {
+      "midjourney": {
+        "best_for": "High quality stylized art",
+        "cost": "$10-30/month",
+        "output": "High quality but requires curation"
+      },
+      "dalle3": {
+        "best_for": "Quick iterations",
+        "cost": "Pay per image",
+        "output": "Good quality, easy API access"
+      },
+      "stableDiffusion": {
+        "best_for": "Bulk generation, full control",
+        "cost": "Free (run locally) or cheap API",
+        "output": "Variable, needs fine-tuning"
+      },
+      "leonardo": {
+        "best_for": "Game assets specifically",
+        "cost": "Freemium",
+        "output": "Game-ready assets"
+      }
+    },
+
+    "batchProcess": {
+      "step1": "Create prompt templates for each asset type",
+      "step2": "Generate 5-10 variations per prompt",
+      "step3": "Curate best results",
+      "step4": "Post-process (resize, optimize, add transparency)",
+      "step5": "Organize into asset folders"
+    },
+
+    "styleConsistency": {
+      "importance": "All assets should feel like same game",
+      "approach": "Use consistent style prompts across all generations",
+      "styleKeywords": ["cartoon", "stylized", "flat design", "sports game", "vibrant colors"]
+    }
+  },
+
+  "fileOrganization": {
+    "structure": {
+      "assets/": {
+        "logos/": {
+          "schools/": "school_id.png",
+          "colleges/": "college_id.png",
+          "leagues/": "league logos"
+        },
+        "players/": {
+          "silhouettes/": "position_variant.svg",
+          "portraits/": "portrait_001.png"
+        },
+        "trophies/": {
+          "championships/": "trophy type images",
+          "awards/": "individual awards"
+        },
+        "ui/": {
+          "icons/": "icon svgs",
+          "backgrounds/": "background images",
+          "cards/": "card templates"
+        },
+        "fields/": {
+          "field_templates/": "field backgrounds"
+        }
+      }
+    },
+
+    "namingConvention": {
+      "logos": "{state}_{school_id}_logo.png",
+      "trophies": "trophy_{type}_{variant}.png",
+      "players": "player_{position}_{variant}.svg"
+    },
+
+    "formats": {
+      "logos": "PNG with transparency, 256x256 and 512x512",
+      "silhouettes": "SVG for scalability",
+      "backgrounds": "JPG for file size, 1920x1080",
+      "icons": "SVG"
+    }
+  },
+
+  "mvpAssetList": {
+    "description": "Minimum assets needed for playable game",
+
+    "mustHave": [
+      {"asset": "Position silhouettes", "quantity": 40, "priority": "critical"},
+      {"asset": "Trophy templates", "quantity": 10, "priority": "critical"},
+      {"asset": "UI card templates", "quantity": 5, "priority": "critical"},
+      {"asset": "Basic icons", "quantity": 50, "priority": "critical"},
+      {"asset": "Field background", "quantity": 3, "priority": "high"}
+    ],
+
+    "niceToHave": [
+      {"asset": "School logos", "quantity": 100, "priority": "medium"},
+      {"asset": "Player portraits", "quantity": 200, "priority": "medium"},
+      {"asset": "College logos", "quantity": 130, "priority": "low"},
+      {"asset": "Stadium backgrounds", "quantity": 10, "priority": "low"}
+    ],
+
+    "canGenerate": [
+      {"asset": "Remaining school logos", "method": "procedural"},
+      {"asset": "Color variants", "method": "programmatic"}
+    ]
+  },
+
+  "legalConsiderations": {
+    "avoid": [
+      "Real school logos without permission",
+      "Real college logos (trademarked)",
+      "Real player likenesses",
+      "NFL/NCAA official marks",
+      "Copyrighted mascot designs"
+    ],
+    "safe": [
+      "Original AI-generated art",
+      "Generic mascot silhouettes",
+      "School colors (not copyrightable)",
+      "Generic trophy designs",
+      "Original UI designs"
+    ],
+    "communityMods": {
+      "approach": "Allow community to add real logos as optional mod pack",
+      "disclaimer": "User-added content, not part of base game",
+      "benefit": "Legal protection while enabling authenticity"
+    }
+  }
+}

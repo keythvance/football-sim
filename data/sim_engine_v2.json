@@ -1,0 +1,392 @@
+{
+  "description": "Core Simulation Engine v2 - The actual math that makes games happen",
+  "version": "2.0",
+
+  "overview": {
+    "philosophy": "Games are determined by team ratings, coaching, scheme matchups, momentum, and randomness. Not purely deterministic, but weighted toward better teams.",
+    "resolution": "play_by_play",
+    "outputFormat": "Generates game_result.json and player_game_logs.json contracts"
+  },
+
+  "teamRatingCalculation": {
+    "description": "How team overall rating is computed",
+    "formula": "TeamOVR = (OffenseOVR * 0.45) + (DefenseOVR * 0.40) + (SpecialTeamsOVR * 0.15)",
+
+    "offenseOVR": {
+      "formula": "(QBRating * 0.30) + (SkillPositionAvg * 0.35) + (OLineAvg * 0.25) + (SchemeBonus * 0.10)",
+      "components": {
+        "qbRating": "Starting QB overall",
+        "skillPositionAvg": "Weighted average of RB1, WR1, WR2, TE1",
+        "oLineAvg": "Average of 5 starting OL",
+        "schemeBonus": "Coach scheme rating * personnel fit"
+      }
+    },
+
+    "defenseOVR": {
+      "formula": "(FrontSevenAvg * 0.45) + (SecondaryAvg * 0.40) + (SchemeBonus * 0.15)",
+      "components": {
+        "frontSevenAvg": "Average of DL + LB starters",
+        "secondaryAvg": "Average of CB1, CB2, S1, S2",
+        "schemeBonus": "DC scheme rating * personnel fit"
+      }
+    },
+
+    "specialTeamsOVR": {
+      "formula": "(KickerRating * 0.35) + (PunterRating * 0.25) + (ReturnerRating * 0.25) + (CoverageUnit * 0.15)",
+      "note": "Coverage unit is average of special teams personnel"
+    }
+  },
+
+  "gameSimulation": {
+    "description": "Core game simulation loop",
+
+    "pregameFactors": {
+      "homeFieldAdvantage": {
+        "base": 3,
+        "modifiers": {
+          "stadiumLevel": "+0.5 per level above 5",
+          "fanbasePassion": {"A+": 2, "A": 1.5, "B": 1, "C": 0.5, "D": 0, "F": -1},
+          "rivalry": "+2 if rivalry game",
+          "playoff": "+1.5 if playoff game"
+        },
+        "effect": "Added to home team OVR for game"
+      },
+      "weather": {
+        "rain": {"passingPenalty": -5, "runningBonus": 0, "turnoverRisk": 1.2},
+        "snow": {"passingPenalty": -8, "runningPenalty": -3, "turnoverRisk": 1.4},
+        "wind": {"passingPenalty": -3, "kickingPenalty": -10},
+        "hot": {"fatigueMultiplier": 1.3},
+        "cold": {"homeAdvantageBonus": 1, "description": "Warm weather teams suffer"}
+      },
+      "travel": {
+        "local": {"fatiguePenalty": 0},
+        "inState": {"fatiguePenalty": -1},
+        "regional": {"fatiguePenalty": -2},
+        "national": {"fatiguePenalty": -3, "jetLag": true}
+      },
+      "injuries": {
+        "effect": "Reduce position group rating based on starter availability"
+      }
+    },
+
+    "driveSimulation": {
+      "description": "Each possession is simulated as a drive",
+
+      "startingPosition": {
+        "afterKickoff": {
+          "base": 25,
+          "formula": "25 + (ReturnRating - 70) / 5 + random(-10, 15)"
+        },
+        "afterPunt": {
+          "formula": "100 - puntYards - returnYards"
+        },
+        "afterTurnover": "spot_of_turnover",
+        "afterScore": 25
+      },
+
+      "playOutcome": {
+        "description": "Each play outcome based on multiple factors",
+
+        "runPlay": {
+          "baseYards": "3 + (RBRating - 70) / 10 + (OLineRun - 70) / 15 - (DefFrontSeven - 70) / 12",
+          "variance": "random(-3, 8)",
+          "explosiveChance": "(RBSpeed - 70) / 200",
+          "explosiveBonus": "+15 to +40 yards",
+          "fumbleChance": "(100 - RBBallSecurity) / 500 * FatigueMultiplier"
+        },
+
+        "passPlay": {
+          "completionChance": {
+            "short": "(QBAccShort + WRCatching) / 2 / 100 + (OLinePass - 70) / 200 - (DBCoverage - 70) / 150",
+            "medium": "(QBAccMed + WRCatching) / 2 / 100 + (OLinePass - 70) / 250 - (DBCoverage - 70) / 125",
+            "deep": "(QBAccDeep + WRCatching) / 2 / 100 - (DBCoverage - 70) / 100"
+          },
+          "yardsOnCompletion": {
+            "short": "random(2, 8) + (WRSpeed - 70) / 20",
+            "medium": "random(8, 18) + (WRSpeed - 70) / 15",
+            "deep": "random(25, 50) + (WRSpeed - 70) / 10"
+          },
+          "sackChance": "(100 - OLinePass) / 300 + (DLPassRush - 70) / 200",
+          "intChance": "(100 - QBDecision) / 400 + (DBCoverage - 70) / 250",
+          "dropChance": "(100 - WRCatching) / 400"
+        },
+
+        "playCalling": {
+          "description": "AI determines play call based on situation",
+          "factors": [
+            "down_and_distance",
+            "field_position",
+            "time_remaining",
+            "score_differential",
+            "offensive_scheme",
+            "personnel_strengths"
+          ],
+          "schemeInfluence": {
+            "spread": {"passRatio": 0.60, "shortPassBonus": 5},
+            "pro_style": {"passRatio": 0.50, "playActionBonus": 8},
+            "power_run": {"passRatio": 0.40, "runYardsBonus": 0.5},
+            "air_raid": {"passRatio": 0.70, "deepPassBonus": 5},
+            "option": {"passRatio": 0.35, "qbRunBonus": 10}
+          }
+        }
+      },
+
+      "driveOutcomes": {
+        "touchdown": {
+          "formula": "Drive reached end zone",
+          "points": 6,
+          "extraPoint": {"chance": 0.95, "points": 1},
+          "twoPoint": {"chance": "based on situation", "successRate": 0.48}
+        },
+        "fieldGoal": {
+          "attempt": "4th down in FG range and situation appropriate",
+          "range": {
+            "chip_shot": {"distance": "<30", "baseChance": 0.95},
+            "short": {"distance": "30-39", "baseChance": 0.85},
+            "medium": {"distance": "40-49", "baseChance": 0.70},
+            "long": {"distance": "50+", "baseChance": 0.45}
+          },
+          "modifiers": {
+            "kickerRating": "(KickerAcc - 70) / 100",
+            "weather": "See pregameFactors"
+          }
+        },
+        "punt": {
+          "trigger": "4th down outside FG range",
+          "yards": "35 + (PunterPower - 70) / 3 + random(-5, 10)",
+          "hangTime": "Affects return opportunity"
+        },
+        "turnover": {
+          "interception": "See passPlay.intChance",
+          "fumble": "See runPlay.fumbleChance or hit-based",
+          "turnoverOnDowns": "Failed 4th down conversion"
+        }
+      }
+    },
+
+    "momentumSystem": {
+      "description": "Momentum affects performance within games",
+      "scale": {"min": -50, "max": 50, "neutral": 0},
+
+      "momentumShifts": {
+        "touchdown": "+10 to +15",
+        "turnover": "+/-15 to +/-25",
+        "big_play": "+5 to +10",
+        "fourth_down_stop": "+8 to +12",
+        "sack": "+3 to +5",
+        "penalty": "-2 to -5"
+      },
+
+      "momentumEffects": {
+        "positive": {
+          "threshold": 25,
+          "effects": {
+            "completionBonus": "+3%",
+            "runYardsBonus": "+0.3",
+            "turnoverRisk": "-10%"
+          }
+        },
+        "negative": {
+          "threshold": -25,
+          "effects": {
+            "completionPenalty": "-3%",
+            "runYardsPenalty": "-0.3",
+            "turnoverRisk": "+10%"
+          }
+        }
+      },
+
+      "decay": "Momentum decays by 2 per drive toward neutral"
+    },
+
+    "fatigueSystem": {
+      "description": "Fatigue accumulates during game",
+
+      "accumulation": {
+        "perSnap": 1.0,
+        "perRun": 1.5,
+        "perHit": 0.5,
+        "twoWayPlayer": 1.8
+      },
+
+      "recovery": {
+        "perSnapOff": 0.4,
+        "halftime": 40,
+        "timeout": 10
+      },
+
+      "effects": {
+        "thresholds": {
+          "70": {"performancePenalty": -3, "injuryRisk": "+20%"},
+          "85": {"performancePenalty": -8, "injuryRisk": "+50%"},
+          "95": {"performancePenalty": -15, "injuryRisk": "+100%"}
+        }
+      },
+
+      "staminaAttribute": "Higher stamina = slower fatigue accumulation"
+    }
+  },
+
+  "playerDevelopment": {
+    "description": "How player attributes change over time",
+
+    "xpSources": {
+      "gamePlayed": 10,
+      "gameStarted": 25,
+      "practiceWeek": 15,
+      "statMilestone": "varies",
+      "bigPlay": 5,
+      "win": 5
+    },
+
+    "growthFormula": {
+      "base": "(XP_Earned * DevelopmentTrait * CoachDevelopment * FacilitiesBonus) / XPtoNextLevel",
+      "developmentTraits": {
+        "superstar": 1.5,
+        "star": 1.25,
+        "impact": 1.1,
+        "normal": 1.0,
+        "slow": 0.75
+      },
+      "ageFactors": {
+        "freshman": {"growthMultiplier": 1.3, "maxGrowthPerSeason": 8},
+        "sophomore": {"growthMultiplier": 1.2, "maxGrowthPerSeason": 6},
+        "junior": {"growthMultiplier": 1.0, "maxGrowthPerSeason": 4},
+        "senior": {"growthMultiplier": 0.7, "maxGrowthPerSeason": 2}
+      },
+      "potentialCap": "Attribute cannot exceed potential ceiling"
+    },
+
+    "attributeGrowthPriority": {
+      "description": "Which attributes grow based on position and usage",
+      "qb": ["throwAccuracy", "decisionMaking", "throwPower"],
+      "rb": ["vision", "elusiveness", "breakTackle"],
+      "wr": ["routeRunning", "catching", "speed"],
+      "ol": ["passBlock", "runBlock", "strength"],
+      "dl": ["passRush", "runStop", "strength"],
+      "lb": ["tackling", "coverage", "pursuit"],
+      "db": ["coverage", "ballSkills", "tackling"]
+    },
+
+    "regressionFormula": {
+      "description": "Attributes decline if not used",
+      "unusedAttributeDecay": "-1 per season if not primary attribute",
+      "injuryImpact": "Injured attribute may lose 1-3 points"
+    }
+  },
+
+  "coachingImpact": {
+    "description": "How coaching ratings affect outcomes",
+
+    "gameImpact": {
+      "offenseRating": {
+        "effect": "+/- 3 to offensive efficiency per 10 points above/below 70"
+      },
+      "defenseRating": {
+        "effect": "+/- 3 to defensive efficiency per 10 points above/below 70"
+      },
+      "gameManagement": {
+        "effect": "Better timeout usage, 4th down decisions, clock management"
+      },
+      "motivation": {
+        "effect": "+/- 2 to player performance in big games"
+      }
+    },
+
+    "developmentImpact": {
+      "playerDevelopment": {
+        "formula": "PlayerGrowth * (1 + (CoachDev - 70) / 100)"
+      },
+      "schemefit": {
+        "description": "Players in their natural scheme develop faster",
+        "bonus": "+20% if scheme matches player archetype"
+      }
+    },
+
+    "schemeMatchup": {
+      "description": "Certain schemes have advantages against others",
+      "rockPaperScissors": {
+        "spread_vs_3-4": {"advantage": "offense", "bonus": 3},
+        "power_run_vs_4-2-5": {"advantage": "offense", "bonus": 4},
+        "air_raid_vs_man_press": {"advantage": "defense", "bonus": 3},
+        "option_vs_aggressive": {"advantage": "offense", "bonus": 5}
+      },
+      "adjustments": {
+        "description": "Coaches can adjust mid-game",
+        "chance": "(CoachRating - 70) / 100",
+        "effect": "Reduces opponent scheme bonus by 50%"
+      }
+    }
+  },
+
+  "randomnessAndUpsets": {
+    "description": "How upsets and variance work",
+
+    "baseVariance": {
+      "description": "Every game has inherent randomness",
+      "formula": "random(-7, +7) added to final score differential",
+      "explanation": "A 14-point favorite could win by 7-21 or lose by up to 7"
+    },
+
+    "upsetFactors": {
+      "description": "Things that increase upset chance",
+      "rivalryGame": "+15% variance",
+      "homeUnderdog": "+5% variance",
+      "lookAheadSpot": "+10% if favorite has big game next week",
+      "weatherEqualizer": "+8% in bad weather",
+      "injuriesUknown": "+5% if key player status questionable"
+    },
+
+    "performanceVariance": {
+      "description": "Individual player variance per game",
+      "formula": "PlayerRating + random(-5, +8)",
+      "hotGame": "+5 to +10 (rare)",
+      "coldGame": "-5 to -10 (rare)"
+    },
+
+    "clutchFactor": {
+      "description": "Some players perform better in big moments",
+      "competitivenessAttribute": "Higher = more likely to be clutch",
+      "clutchBonus": "+3 to +8 in crucial situations"
+    }
+  },
+
+  "outputGeneration": {
+    "description": "What the sim produces",
+
+    "gameResult": {
+      "format": "game_result.json contract",
+      "includes": [
+        "header with game info",
+        "score by quarter",
+        "team box scores",
+        "key plays",
+        "drive summaries",
+        "game tags for news generation"
+      ]
+    },
+
+    "playerGameLogs": {
+      "format": "player_game_logs.json contract",
+      "generates": "One entry per player who played"
+    },
+
+    "injuryReport": {
+      "format": "injury_report.json contract",
+      "generates": "Any new injuries from game"
+    },
+
+    "gameTags": {
+      "description": "Auto-generated tags for news engine",
+      "logic": {
+        "upset": "Underdog wins by 7+",
+        "blowout": "Margin > 28",
+        "shootout": "Both teams score 35+",
+        "defensive_battle": "Combined score < 28",
+        "comeback": "Team trailed by 14+ and won",
+        "rivalry": "Teams are rivals",
+        "record_breaking": "Any stat record broken"
+      }
+    }
+  }
+}

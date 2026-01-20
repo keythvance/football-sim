@@ -1,0 +1,245 @@
+{
+  "description": "Team Season Summary Contract - Aggregated season stats for rankings, history, leaderboards",
+  "version": "1.0",
+
+  "schema": {
+    "schoolId": {"type": "string", "required": true},
+    "season": {"type": "number", "required": true},
+    "gamesPlayed": {"type": "number"},
+    "record": {
+      "wins": {"type": "number"},
+      "losses": {"type": "number"},
+      "winPct": {"type": "number", "computed": true}
+    },
+    "leagueRecord": {
+      "wins": {"type": "number"},
+      "losses": {"type": "number"}
+    },
+    "divisionRecord": {
+      "wins": {"type": "number"},
+      "losses": {"type": "number"}
+    },
+
+    "scoring": {
+      "pointsFor": {"type": "number"},
+      "pointsAgainst": {"type": "number"},
+      "ppg": {"type": "number", "computed": true},
+      "papg": {"type": "number", "computed": true},
+      "pointDifferential": {"type": "number", "computed": true},
+      "shutouts": {"type": "number"},
+      "shutoutLosses": {"type": "number"}
+    },
+
+    "totalOffense": {
+      "totalYards": {"type": "number"},
+      "totalPlays": {"type": "number"},
+      "ypg": {"type": "number", "computed": true},
+      "ypp": {"type": "number", "computed": true}
+    },
+
+    "passingOffense": {
+      "completions": {"type": "number"},
+      "attempts": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "ypg": {"type": "number", "computed": true},
+      "compPct": {"type": "number", "computed": true},
+      "yardsPerAttempt": {"type": "number", "computed": true},
+      "tdIntRatio": {"type": "number", "computed": true}
+    },
+
+    "rushingOffense": {
+      "attempts": {"type": "number"},
+      "yards": {"type": "number"},
+      "touchdowns": {"type": "number"},
+      "ypg": {"type": "number", "computed": true},
+      "ypc": {"type": "number", "computed": true},
+      "fumbles": {"type": "number"},
+      "fumblesLost": {"type": "number"}
+    },
+
+    "totalDefense": {
+      "yardsAllowed": {"type": "number"},
+      "playsDefended": {"type": "number"},
+      "yapg": {"type": "number", "computed": true},
+      "yppAllowed": {"type": "number", "computed": true}
+    },
+
+    "passingDefense": {
+      "yardsAllowed": {"type": "number"},
+      "touchdownsAllowed": {"type": "number"},
+      "interceptions": {"type": "number"},
+      "sacks": {"type": "number"},
+      "sackYards": {"type": "number"},
+      "ypgAllowed": {"type": "number", "computed": true}
+    },
+
+    "rushingDefense": {
+      "yardsAllowed": {"type": "number"},
+      "touchdownsAllowed": {"type": "number"},
+      "ypgAllowed": {"type": "number", "computed": true},
+      "ypcAllowed": {"type": "number", "computed": true}
+    },
+
+    "turnovers": {
+      "takeaways": {"type": "number"},
+      "giveaways": {"type": "number"},
+      "margin": {"type": "number", "computed": true},
+      "interceptions": {"type": "number"},
+      "fumbleRecoveries": {"type": "number"}
+    },
+
+    "specialTeams": {
+      "fgMade": {"type": "number"},
+      "fgAttempts": {"type": "number"},
+      "fgPct": {"type": "number", "computed": true},
+      "fgLong": {"type": "number"},
+      "puntAverage": {"type": "number"},
+      "kickReturnAvg": {"type": "number"},
+      "puntReturnAvg": {"type": "number"},
+      "specialTeamsTd": {"type": "number"}
+    },
+
+    "situational": {
+      "thirdDownConvPct": {"type": "number"},
+      "fourthDownConvPct": {"type": "number"},
+      "redZoneTdPct": {"type": "number"},
+      "redZoneScorePct": {"type": "number"},
+      "thirdDownDefPct": {"type": "number"},
+      "redZoneDefTdPct": {"type": "number"}
+    },
+
+    "explosivePlays": {
+      "plays10Plus": {"type": "number"},
+      "plays20Plus": {"type": "number"},
+      "plays40Plus": {"type": "number"},
+      "plays10PlusAllowed": {"type": "number"},
+      "plays20PlusAllowed": {"type": "number"}
+    },
+
+    "discipline": {
+      "penalties": {"type": "number"},
+      "penaltyYards": {"type": "number"},
+      "penaltiesPerGame": {"type": "number", "computed": true}
+    },
+
+    "strengthOfSchedule": {
+      "sos": {"type": "number", "min": 0, "max": 100, "description": "Strength of schedule rating"},
+      "sosRank": {"type": "number", "description": "SOS rank within state/nationally"},
+      "opponentWinPct": {"type": "number"},
+      "rankedWins": {"type": "number"},
+      "rankedLosses": {"type": "number"}
+    },
+
+    "efficiency": {
+      "offensiveEfficiency": {"type": "number", "description": "Points per 100 plays"},
+      "defensiveEfficiency": {"type": "number", "description": "Points allowed per 100 plays"},
+      "overallEfficiency": {"type": "number", "computed": true}
+    },
+
+    "rankings": {
+      "nationalRankHigh": {"type": "number", "nullable": true},
+      "nationalRankCurrent": {"type": "number", "nullable": true},
+      "stateRankHigh": {"type": "number"},
+      "stateRankCurrent": {"type": "number"},
+      "divisionRankCurrent": {"type": "number"},
+      "weeksRankedNationally": {"type": "number"},
+      "weeksRankedState": {"type": "number"}
+    },
+
+    "seasonMilestones": {
+      "longestWinStreak": {"type": "number"},
+      "currentWinStreak": {"type": "number"},
+      "biggestWin": {"type": "object", "properties": {"opponent": "string", "margin": "number"}},
+      "closestWin": {"type": "object", "properties": {"opponent": "string", "margin": "number"}},
+      "biggestUpset": {"type": "object", "nullable": true}
+    },
+
+    "postseason": {
+      "madePlayoffs": {"type": "boolean"},
+      "playoffSeed": {"type": "number", "nullable": true},
+      "playoffWins": {"type": "number"},
+      "playoffLosses": {"type": "number"},
+      "playoffFinish": {"type": "string", "enum": ["champion", "runner_up", "semifinal", "quarterfinal", "first_round", "did_not_qualify"]},
+      "finalRank": {"type": "number", "nullable": true}
+    }
+  },
+
+  "csvColumns": [
+    "schoolId", "season", "games", "wins", "losses", "win_pct",
+    "pts_for", "pts_against", "ppg", "papg",
+    "total_ypg", "pass_ypg", "rush_ypg",
+    "yards_allowed_pg", "pass_allowed_pg", "rush_allowed_pg",
+    "turnovers_for", "turnovers_against", "to_margin",
+    "third_down_pct", "red_zone_td_pct",
+    "sos", "sos_rank",
+    "nat_rank_high", "nat_rank_final", "state_rank_final",
+    "playoffs", "playoff_wins", "playoff_finish"
+  ],
+
+  "example": {
+    "schoolId": "tx_duncanville_duncanville",
+    "season": 2025,
+    "gamesPlayed": 15,
+    "record": {"wins": 14, "losses": 1, "winPct": 0.933},
+    "leagueRecord": {"wins": 6, "losses": 0},
+    "scoring": {
+      "pointsFor": 612,
+      "pointsAgainst": 215,
+      "ppg": 40.8,
+      "papg": 14.3,
+      "pointDifferential": 397,
+      "shutouts": 2
+    },
+    "totalOffense": {
+      "totalYards": 6250,
+      "totalPlays": 925,
+      "ypg": 416.7,
+      "ypp": 6.76
+    },
+    "passingOffense": {
+      "completions": 245,
+      "attempts": 380,
+      "yards": 3420,
+      "touchdowns": 38,
+      "interceptions": 6,
+      "ypg": 228.0,
+      "compPct": 64.5,
+      "yardsPerAttempt": 9.0
+    },
+    "rushingOffense": {
+      "attempts": 445,
+      "yards": 2830,
+      "touchdowns": 32,
+      "ypg": 188.7,
+      "ypc": 6.36
+    },
+    "turnovers": {
+      "takeaways": 24,
+      "giveaways": 11,
+      "margin": 13
+    },
+    "strengthOfSchedule": {
+      "sos": 78,
+      "sosRank": 12,
+      "opponentWinPct": 0.62,
+      "rankedWins": 5
+    },
+    "rankings": {
+      "nationalRankHigh": 5,
+      "nationalRankCurrent": 8,
+      "stateRankHigh": 2,
+      "stateRankCurrent": 3,
+      "weeksRankedNationally": 14
+    },
+    "postseason": {
+      "madePlayoffs": true,
+      "playoffSeed": 2,
+      "playoffWins": 4,
+      "playoffLosses": 1,
+      "playoffFinish": "semifinal",
+      "finalRank": 8
+    }
+  }
+}

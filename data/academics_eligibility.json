@@ -1,0 +1,273 @@
+{
+  "description": "Academic Eligibility System - Grades, tutoring, eligibility rules",
+  "version": "1.0",
+
+  "overview": {
+    "reality": "High school athletes MUST maintain grades to play. This is non-negotiable.",
+    "gpaMeaning": "GPA affects eligibility, college recruiting, and player stress levels",
+    "yourRole": "As AD, you allocate resources to academic support. You can't DO their homework, but you can help."
+  },
+
+  "gpaSystem": {
+    "scale": {"min": 0.0, "max": 4.0},
+
+    "eligibilityThresholds": {
+      "eligible": {"min": 2.0, "status": "Full eligibility"},
+      "warning": {"min": 1.7, "max": 1.99, "status": "Academic warning - mandatory tutoring"},
+      "probation": {"min": 1.5, "max": 1.69, "status": "Academic probation - limited practice"},
+      "ineligible": {"max": 1.49, "status": "Academically ineligible - cannot play"}
+    },
+
+    "gradeChecks": {
+      "frequency": "Every 3 weeks during season",
+      "midterm": "Formal check at semester midpoint",
+      "endOfSemester": "Final grades determine next semester eligibility"
+    },
+
+    "stateVariations": {
+      "TX": {
+        "rule": "No Pass No Play",
+        "requirement": "Must pass ALL classes",
+        "failConsequence": "3-week suspension from games",
+        "recovery": "Can practice, regain eligibility after 3 weeks if passing"
+      },
+      "CA": {
+        "rule": "2.0 GPA minimum",
+        "requirement": "2.0 cumulative GPA",
+        "failConsequence": "Ineligible until GPA restored"
+      },
+      "default": {
+        "requirement": "2.0 GPA, no more than 1 F",
+        "failConsequence": "Ineligible until grades improve"
+      }
+    }
+  },
+
+  "playerAcademics": {
+    "attributes": {
+      "baseIntelligence": {
+        "range": [60, 99],
+        "description": "Natural academic ability",
+        "effect": "How easily player maintains grades"
+      },
+      "studyHabits": {
+        "range": [1, 10],
+        "description": "Self-discipline with schoolwork",
+        "effect": "GPA stability without intervention"
+      },
+      "motivation": {
+        "range": [1, 10],
+        "description": "Cares about grades",
+        "effect": "Response to tutoring and support"
+      }
+    },
+
+    "gpaCalculation": {
+      "baseFormula": "BaseGPA = (Intelligence / 25) + (StudyHabits * 0.1) + random(-0.3, 0.3)",
+      "modifiers": {
+        "tutoring": "+0.2 to +0.5 depending on hours",
+        "study_hall": "+0.1 to +0.3",
+        "fatigue_high": "-0.1 to -0.3",
+        "family_issues": "-0.2 to -0.5",
+        "injury_distraction": "-0.1 to -0.2",
+        "girlfriend_drama": "-0.1 to -0.2",
+        "senior_slump": "-0.2 (seniors in spring)"
+      }
+    },
+
+    "riskFactors": {
+      "highRisk": {
+        "criteria": ["baseIntelligence < 70", "studyHabits < 4", "motivation < 4"],
+        "action": "Flag for immediate academic support"
+      },
+      "mediumRisk": {
+        "criteria": ["GPA between 2.0-2.3", "one failing class"],
+        "action": "Assign to study hall"
+      },
+      "lowRisk": {
+        "criteria": ["GPA > 3.0", "good habits"],
+        "action": "Monitor normally"
+      }
+    }
+  },
+
+  "academicSupport": {
+    "description": "Resources you can allocate to help players academically",
+
+    "tutoring": {
+      "individual": {
+        "cost": 200,
+        "costPer": "player per month",
+        "effect": "+0.3 to +0.5 GPA boost",
+        "timeCommitment": "3-5 hours/week for player",
+        "fatigueImpact": "+5 fatigue per week"
+      },
+      "group": {
+        "cost": 500,
+        "costPer": "month (covers up to 10 players)",
+        "effect": "+0.15 to +0.25 GPA boost",
+        "timeCommitment": "2-3 hours/week",
+        "fatigueImpact": "+3 fatigue per week"
+      }
+    },
+
+    "studyHall": {
+      "mandatory": {
+        "description": "Required study hall for at-risk players",
+        "cost": 0,
+        "effect": "+0.1 to +0.2 GPA",
+        "timeCommitment": "1 hour daily",
+        "fatigueImpact": "+2 fatigue per week",
+        "playerMorale": "-5 (they don't like it)"
+      },
+      "optional": {
+        "description": "Open study hall for anyone",
+        "cost": 100,
+        "costPer": "month for supervision",
+        "effect": "+0.05 to +0.15 GPA for attendees"
+      }
+    },
+
+    "academicCoordinator": {
+      "description": "Hire dedicated academic support staff",
+      "cost": 25000,
+      "costPer": "year",
+      "effects": {
+        "allPlayersGPA": "+0.1",
+        "earlyWarning": "Better detection of struggling players",
+        "collegePrep": "+10% to recruiting visibility for good students"
+      }
+    },
+
+    "teacherRelationships": {
+      "description": "AD builds relationships with faculty",
+      "investment": "Time-based, not money",
+      "effects": {
+        "gradeUpdates": "More frequent and accurate",
+        "flexibility": "Makeup work opportunities",
+        "risk": "Can backfire if seen as pressuring teachers"
+      }
+    }
+  },
+
+  "eligibilityEvents": {
+    "gradeCheck": {
+      "trigger": "Every 3 weeks",
+      "outcomes": {
+        "allPassing": "No action needed",
+        "oneF": "Warning, mandatory study hall",
+        "twoFs": "Probation, limited practice",
+        "threeFs": "Ineligible immediately"
+      }
+    },
+
+    "midtermCrisis": {
+      "trigger": "Random event during season",
+      "description": "Star player failing a class",
+      "options": [
+        {"action": "intensive_tutoring", "cost": 500, "successRate": 0.75, "fatigue": "+10"},
+        {"action": "reduce_practice", "cost": 0, "successRate": 0.60, "development": "-20%"},
+        {"action": "hope_for_best", "cost": 0, "successRate": 0.30}
+      ]
+    },
+
+    "seniorSlump": {
+      "trigger": "Spring semester, seniors",
+      "description": "Committed seniors stop caring about grades",
+      "riskFactors": ["already_committed", "low_motivation", "senioritis"],
+      "consequences": "Can lose eligibility for spring sports/track"
+    },
+
+    "academicAward": {
+      "trigger": "End of semester",
+      "criteria": "Team GPA > 3.0",
+      "benefits": {
+        "prestige": "+3",
+        "recruiting": "+5% academic recruit interest",
+        "boosterHappiness": "+5"
+      }
+    }
+  },
+
+  "collegeRecruitingImpact": {
+    "description": "Grades affect recruiting significantly",
+
+    "minimums": {
+      "D1": {"coreGPA": 2.3, "testScores": "Required"},
+      "D2": {"coreGPA": 2.2, "testScores": "Required"},
+      "D3": {"gpa": 2.0, "testScores": "Varies"},
+      "NAIA": {"gpa": 2.0}
+    },
+
+    "advantages": {
+      "highGPA": {
+        "threshold": 3.5,
+        "effects": [
+          "Academic schools more interested (Stanford, Northwestern, Duke)",
+          "Academic scholarship possibilities",
+          "More options if athletic offers dry up"
+        ]
+      }
+    },
+
+    "risks": {
+      "lowGPA": {
+        "threshold": 2.3,
+        "effects": [
+          "D1 offers may be conditional",
+          "May need extra year at prep school",
+          "Limited to junior college initially"
+        ]
+      },
+      "qualifier_issues": {
+        "description": "NCAA Clearinghouse problems",
+        "consequence": "Cannot enroll at D1/D2 as freshman"
+      }
+    }
+  },
+
+  "classScheduling": {
+    "description": "You can influence player class schedules",
+
+    "strategies": {
+      "easySchedule": {
+        "description": "Put struggling players in easier classes",
+        "effects": {
+          "gpa": "+0.3 to +0.5",
+          "coreCredits": "May not count for NCAA",
+          "risk": "Looks bad if discovered"
+        }
+      },
+      "balancedSchedule": {
+        "description": "Standard schedule appropriate for ability",
+        "effects": {
+          "gpa": "Normal",
+          "coreCredits": "On track"
+        }
+      },
+      "challengingSchedule": {
+        "description": "Honors/AP classes for capable players",
+        "effects": {
+          "gpa": "May be slightly lower (harder classes)",
+          "collegePrep": "+15% academic school interest",
+          "development": "-5% football development (more homework)"
+        }
+      }
+    }
+  },
+
+  "semesterTransitions": {
+    "fall": {
+      "timing": "August - December",
+      "footballSeason": "Active",
+      "academicPressure": "High",
+      "managementFocus": "Balance games and grades"
+    },
+    "spring": {
+      "timing": "January - May",
+      "footballSeason": "Offseason (spring practice in April/May)",
+      "academicPressure": "Medium to High",
+      "managementFocus": "Spring sports conflicts, senior slump"
+    }
+  }
+}

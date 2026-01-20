@@ -1,0 +1,365 @@
+{
+  "description": "Game Plan Settings - All offensive, defensive, and special teams tendencies with game logic effects",
+  "version": "1.0",
+
+  "gamePlanOverview": {
+    "screens": [
+      "Offensive and Defensive Schemes",
+      "Edit Formation Tendencies",
+      "Advanced Game Plan Settings"
+    ],
+    "navigation": {
+      "backButton": "Always visible to return to previous screen",
+      "breadcrumbs": "Staff > Game Plan > [Current Section]"
+    }
+  },
+
+  "offensiveScheme": {
+    "playbook": {
+      "description": "Determines what formations are available for use",
+      "canChangeWhen": "ONLY during Game Plan Install in preseason",
+      "options": [
+        {"name": "Balanced", "description": "Mix of run and pass formations", "formationCount": 12},
+        {"name": "Spread", "description": "Pass-heavy, multiple receiver sets", "formationCount": 10},
+        {"name": "Pro Style", "description": "Traditional NFL-style offense", "formationCount": 11},
+        {"name": "Power Run", "description": "Run-heavy, multiple TE/FB sets", "formationCount": 10},
+        {"name": "Air Raid", "description": "Pass-first, 4-5 WR sets", "formationCount": 8},
+        {"name": "West Coast", "description": "Short passes, timing routes", "formationCount": 11},
+        {"name": "Option", "description": "Read option, triple option", "formationCount": 9},
+        {"name": "Pistol", "description": "Hybrid run/pass from pistol", "formationCount": 10}
+      ],
+      "lockedIcon": "padlock - cannot change during season"
+    },
+
+    "playcallStyle": {
+      "description": "Affects which play types are used more in games",
+      "options": [
+        {"name": "Balanced", "runPass": "50/50", "effect": "No tendency adjustments"},
+        {"name": "Pass First", "runPass": "35/65", "effect": "+15% pass plays called"},
+        {"name": "Run Heavy", "runPass": "65/35", "effect": "+15% run plays called"},
+        {"name": "Conservative", "runPass": "55/45", "effect": "Fewer deep passes, more safe plays"},
+        {"name": "Aggressive", "runPass": "40/60", "effect": "More deep shots, trick plays"}
+      ],
+      "displayIcons": ["HC face icon", "OC face icon"]
+    }
+  },
+
+  "defensiveScheme": {
+    "playbook": {
+      "description": "Determines what formations are available for use",
+      "canChangeWhen": "ONLY during Game Plan Install in preseason",
+      "options": [
+        {"name": "4-3", "description": "4 down linemen, 3 LBs", "personnel": "balanced"},
+        {"name": "3-4", "description": "3 down linemen, 4 LBs", "personnel": "LB heavy"},
+        {"name": "4-4 Split", "description": "8 in box, run focused", "personnel": "LB heavy"},
+        {"name": "Nickel", "description": "5 DBs, pass focused", "personnel": "DB heavy"},
+        {"name": "Dime", "description": "6 DBs, prevent packages", "personnel": "DB heavy"},
+        {"name": "3-3-5", "description": "Hybrid, versatile", "personnel": "balanced"},
+        {"name": "46", "description": "Aggressive, blitz heavy", "personnel": "LB heavy"}
+      ],
+      "lockedIcon": "padlock - cannot change during season"
+    },
+
+    "playcallStyle": {
+      "description": "Affects coverage and blitz tendencies",
+      "options": [
+        {"name": "Balanced Man", "coverage": "50% man, 50% zone", "blitzRate": "25%"},
+        {"name": "Aggressive Man", "coverage": "70% man, 30% zone", "blitzRate": "40%"},
+        {"name": "Zone Heavy", "coverage": "30% man, 70% zone", "blitzRate": "20%"},
+        {"name": "Prevent", "coverage": "20% man, 80% zone", "blitzRate": "10%"},
+        {"name": "Blitz Happy", "coverage": "60% man, 40% zone", "blitzRate": "55%"}
+      ]
+    }
+  },
+
+  "formationTendencies": {
+    "description": "Change how frequently each formation is used in your game plan",
+    "header": "Edit offense formation tendencies",
+    "playbookDisplay": "Playbook: [Current Playbook]",
+    "resetButton": "Reset to default",
+
+    "formationWeights": {
+      "description": "Each formation has a minimum and adjustable weight",
+      "weightRange": {"min": 10, "max": 100},
+      "higherWeight": "formation called more often",
+
+      "exampleFormations": [
+        {"name": "I Form - Pro", "personnel": "21 personnel", "minimum": 25, "default": 54},
+        {"name": "Pistol - Weak I", "personnel": "21 personnel", "minimum": 10, "default": 50},
+        {"name": "Pistol - Wing", "personnel": "11 personnel", "minimum": 10, "default": 50},
+        {"name": "Shotgun - Ace", "personnel": "12 personnel", "minimum": 25, "default": 100},
+        {"name": "Shotgun - Empty Trey", "personnel": "01 personnel", "minimum": 25, "default": 100},
+        {"name": "Shotgun - Spread", "personnel": "10 personnel", "minimum": 25, "default": 100},
+        {"name": "Shotgun - Trips", "personnel": "10 personnel", "minimum": 10, "default": 75},
+        {"name": "Singleback - Ace", "personnel": "12 personnel", "minimum": 25, "default": 100},
+        {"name": "Singleback - Trips", "personnel": "11 personnel", "minimum": 25, "default": 100},
+        {"name": "Singleback - Wing Slot", "personnel": "12 personnel", "minimum": 10, "default": 50}
+      ]
+    },
+
+    "personnelKey": {
+      "01": "0 RB, 1 TE, 4 WR",
+      "10": "1 RB, 0 TE, 4 WR",
+      "11": "1 RB, 1 TE, 3 WR",
+      "12": "1 RB, 2 TE, 2 WR",
+      "21": "2 RB, 1 TE, 2 WR",
+      "22": "2 RB, 2 TE, 1 WR"
+    }
+  },
+
+  "advancedGamePlanSettings": {
+    "description": "Configure different strategies and techniques",
+
+    "gameManagement": {
+      "offensiveTempo": {
+        "description": "What tempo to use while you have the ball (does not apply to late game/half situations)",
+        "options": [
+          {"name": "Slow", "effect": "More time off clock, defense can substitute"},
+          {"name": "Normal", "effect": "Standard pace", "default": true},
+          {"name": "Fast", "effect": "Less time for defense to set up, more fatigue"},
+          {"name": "Hurry Up", "effect": "No huddle, defense cannot substitute"}
+        ]
+      },
+
+      "twoPointStrategy": {
+        "description": "Change how aggressive to be when going for two after a touchdown",
+        "options": [
+          {"name": "Conservative", "effect": "Only when required by score"},
+          {"name": "Situational", "effect": "Based on game situation (recommended)", "default": true},
+          {"name": "Aggressive", "effect": "Go for two more often"}
+        ]
+      },
+
+      "fourthDownStrategy": {
+        "description": "Set how aggressive to be when deciding to go for it on 4th down",
+        "options": [
+          {"name": "Conservative", "effect": "Rarely go for it, punt/FG most situations", "default": true},
+          {"name": "Normal", "effect": "Go for it in obvious situations"},
+          {"name": "Aggressive", "effect": "Go for it more often, especially in opponent territory"},
+          {"name": "Very Aggressive", "effect": "Go for it frequently, even in own territory"}
+        ]
+      },
+
+      "onsideKickStrategy": {
+        "description": "Change how often to attempt onside kicks, either only when required or always",
+        "options": [
+          {"name": "Never", "effect": "Never attempt surprise onside"},
+          {"name": "Situational", "effect": "Only when trailing late", "default": true},
+          {"name": "Occasionally", "effect": "Surprise onside 5% of kickoffs"},
+          {"name": "Frequently", "effect": "Surprise onside 15% of kickoffs"}
+        ]
+      }
+    },
+
+    "passing": {
+      "passPlayTendency": {
+        "description": "Change what type of pass plays to call. This will override the default pass play tendency from the scheme above, but some schemes may not allow overrides.",
+        "options": [
+          {"name": "Short", "effect": "More screens, quick outs, checkdowns"},
+          {"name": "Balanced", "effect": "Mix of all pass types", "default": true},
+          {"name": "Medium", "effect": "More intermediate routes, crossers"},
+          {"name": "Deep", "effect": "More deep shots, go routes"}
+        ]
+      },
+
+      "qbPassingMentality": {
+        "description": "Select how aggressive or conservative the QB should be when going through their progression",
+        "options": [
+          {"name": "Very Conservative", "effect": "Check down early, avoid risks", "intRisk": -30},
+          {"name": "Conservative", "effect": "Prefer safe throws", "intRisk": -15},
+          {"name": "Balanced", "effect": "Normal decision making", "default": true},
+          {"name": "Slightly Aggressive", "effect": "Tighter windows accepted", "intRisk": +10},
+          {"name": "Aggressive", "effect": "Force throws into coverage", "intRisk": +25},
+          {"name": "Gunslinger", "effect": "High risk, high reward", "intRisk": +40}
+        ],
+        "gameLogic": {
+          "moreAggressive": "More big plays but more interceptions",
+          "moreConservative": "Fewer turnovers but fewer explosive plays"
+        }
+      },
+
+      "receiverCatchTechnique": {
+        "description": "Select how aggressive or conservative receivers should be when catching the ball during standard downs and situations",
+        "options": [
+          {"name": "Conservative", "effect": "Secure catch, go down", "yacPenalty": -20, "dropRate": -15},
+          {"name": "Balanced", "effect": "Normal catching", "default": true},
+          {"name": "Aggressive", "effect": "RAC focused, fight for YAC", "yacBonus": +15, "dropRate": +10, "fumbleRisk": +5}
+        ]
+      },
+
+      "primaryPassTargets": {
+        "description": "Configure the top 3 pass targets for your QB. These players will be favored when going through progressions.",
+        "slots": [
+          {"slot": 1, "options": ["Auto", "Select Player"]},
+          {"slot": 2, "options": ["Auto", "Select Player"]},
+          {"slot": 3, "options": ["Auto", "Select Player"]}
+        ],
+        "autoLogic": "Based on overall rating and matchup"
+      }
+    },
+
+    "rushing": {
+      "runPlayTendency": {
+        "description": "Change what type of run plays to call. This will override the default run play tendency from the scheme above, but some schemes may not allow overrides.",
+        "options": [
+          {"name": "Inside Focus", "effect": "More dives, traps, iso runs"},
+          {"name": "Balanced", "effect": "Mix of inside and outside runs", "default": true},
+          {"name": "Outside Focus", "effect": "More sweeps, tosses, stretches"},
+          {"name": "Power", "effect": "More power, counter, lead plays"},
+          {"name": "Zone", "effect": "More inside zone, outside zone"}
+        ]
+      },
+
+      "ballCarrierTechnique": {
+        "description": "Select how aggressive or conservative ball carriers should be when running with the ball",
+        "options": [
+          {"name": "Conservative", "effect": "Protect the ball, slide/go down", "fumbleRisk": -40, "breakTackle": -20},
+          {"name": "Normal", "effect": "Standard running style", "default": true},
+          {"name": "Aggressive", "effect": "Fight for extra yards, truck attempts", "fumbleRisk": +25, "breakTackle": +15}
+        ],
+        "gameLogic": {
+          "aggressive": {
+            "positives": ["more broken tackles", "more yards after contact", "more first downs"],
+            "negatives": ["more fumbles", "more injuries"]
+          },
+          "conservative": {
+            "positives": ["fewer fumbles", "protect lead"],
+            "negatives": ["fewer yards per carry", "easier tackles"]
+          }
+        }
+      },
+
+      "qbRunTendency": {
+        "description": "How often to use the QB as a runner when calling run plays",
+        "options": [
+          {"name": "Never", "effect": "No designed QB runs", "qbRunRate": 0},
+          {"name": "Rarely", "effect": "QB runs only in short yardage", "qbRunRate": 5, "default": true},
+          {"name": "Sometimes", "effect": "Occasional QB draws and keepers", "qbRunRate": 15},
+          {"name": "Often", "effect": "Frequent QB runs", "qbRunRate": 25},
+          {"name": "Primary", "effect": "QB is main rushing threat", "qbRunRate": 40}
+        ],
+        "injuryNote": "More QB runs = higher injury risk for QB"
+      },
+
+      "qbScrambleTendency": {
+        "description": "How often the QB should scramble out of passing plays. They will avoid scrambling on 3rd/4th down if it does not yield a 1st down.",
+        "options": [
+          {"name": "Never", "effect": "Stay in pocket, throw away if needed"},
+          {"name": "Rarely", "effect": "Only when wide open lanes"},
+          {"name": "Sometimes", "effect": "Scramble when pressure comes", "default": true},
+          {"name": "Often", "effect": "Look to scramble early"},
+          {"name": "Always", "effect": "First read then run"}
+        ]
+      }
+    },
+
+    "defense": {
+      "tacklingTechnique": {
+        "description": "Change how to approach tackling, with a focus on stripping the ball or just wrapping up",
+        "options": [
+          {"name": "Conservative", "effect": "Wrap up, sure tackles", "missedTackles": -20, "forcedFumbles": -30},
+          {"name": "Balanced", "effect": "Normal tackling", "default": true},
+          {"name": "Aggressive", "effect": "Go for strips and big hits", "missedTackles": +15, "forcedFumbles": +25}
+        ],
+        "gameLogic": {
+          "aggressive": {
+            "positives": ["more forced fumbles", "bigger hits", "intimidation"],
+            "negatives": ["more missed tackles", "more big plays allowed", "more penalties"]
+          }
+        }
+      },
+
+      "passDefenseTechnique": {
+        "description": "Change how passes are defended, either going for aggressive plays or limiting YAC",
+        "options": [
+          {"name": "Play Ball", "effect": "Go for interceptions", "intRate": +20, "yacAllowed": +15},
+          {"name": "Balanced", "effect": "Normal coverage", "default": true},
+          {"name": "Limit YAC", "effect": "Break on ball, immediate tackle", "intRate": -15, "yacAllowed": -25}
+        ]
+      },
+
+      "topReceiverCoverage": {
+        "description": "Change how to approach covering the opposing team's best WR, playing a more balanced approach or making the rest of team beat you",
+        "options": [
+          {"name": "Standard", "effect": "Normal coverage rotation", "default": true},
+          {"name": "Shadow", "effect": "Best CB follows top WR everywhere"},
+          {"name": "Double", "effect": "Bracket coverage on top WR"},
+          {"name": "Ignore", "effect": "Focus help elsewhere, dare them to throw"}
+        ]
+      },
+
+      "qbContain": {
+        "description": "Change how to approach containing the QB, aggressively pursuing sacks or sitting back and limiting big scrambles",
+        "options": [
+          {"name": "Contain", "effect": "Keep QB in pocket, fewer sacks", "sackRate": -25, "scrambleYards": -40},
+          {"name": "Balanced", "effect": "Normal rush", "default": true},
+          {"name": "Maximize Sacks", "effect": "Aggressive rush, may give up scrambles", "sackRate": +30, "scrambleYards": +50}
+        ]
+      }
+    },
+
+    "specialTeams": {
+      "receiveKickPreference": {
+        "description": "Change how to approach receiving kicks, with a preference towards accepting the touchback or making returns",
+        "options": [
+          {"name": "Always Return", "effect": "Return everything, even deep kicks"},
+          {"name": "Standard", "effect": "Return unless deep in end zone", "default": true},
+          {"name": "Conservative", "effect": "Take touchback more often"},
+          {"name": "Always Touchback", "effect": "Fair catch/kneel everything"}
+        ]
+      },
+
+      "receivePuntPreference": {
+        "description": "Change how to approach receiving punts, with a preference towards fair catches or attempting returns. Punt returners will never attempt a return if it lands inside the 10 yd line.",
+        "options": [
+          {"name": "Always Return", "effect": "Return unless inside 10"},
+          {"name": "Standard", "effect": "Return with room, fair catch in traffic", "default": true},
+          {"name": "Conservative", "effect": "Fair catch most punts"},
+          {"name": "Always Fair Catch", "effect": "Never attempt returns"}
+        ]
+      },
+
+      "kickoffPreference": {
+        "description": "Change how to kick off, with a preference towards touchbacks or allowing returns",
+        "options": [
+          {"name": "Kick Short", "effect": "Force returns, higher risk/reward"},
+          {"name": "Standard", "effect": "Normal kickoffs"},
+          {"name": "Kick for Touchbacks", "effect": "Boom it deep for touchbacks", "default": true},
+          {"name": "Squib", "effect": "Squib kicks to avoid big returns"}
+        ]
+      },
+
+      "puntingPreference": {
+        "description": "Change how to punt, with a preference towards minimizing returns or punting deep",
+        "options": [
+          {"name": "Boom It", "effect": "Maximum distance, accept returns"},
+          {"name": "Standard", "effect": "Balance of distance and hangtime"},
+          {"name": "Minimize Return", "effect": "High hangtime, directional punts", "default": true},
+          {"name": "Coffin Corner", "effect": "Pin inside 10, risk touchback/out of bounds"}
+        ]
+      }
+    }
+  },
+
+  "playcallingLevel": {
+    "description": "Combined effectiveness of coaching staff",
+    "calculation": "Higher of (HC offense/defense level) or (OC/DC level), modified by scheme match",
+
+    "offensePlaycallingLevel": {
+      "base": "max(HC_offense, OC_offense)",
+      "schemeMatchBonus": "+3 if coach scheme matches team scheme",
+      "display": "13 Offense playcalling level",
+      "effect": "Higher = better player performance in games (played and simulated)"
+    },
+
+    "defensePlaycallingLevel": {
+      "base": "max(HC_defense, DC_defense)",
+      "schemeMatchBonus": "+3 if coach scheme matches team scheme",
+      "display": "13 Defense playcalling level",
+      "effect": "Higher = better player performance in games (played and simulated)"
+    },
+
+    "maxLevel": 15,
+    "note": "Playcalling levels can go above 10. Base playcalling level is the higher of your HC and OC/DC offense/defense level, but can change by how well the scheme matches coach preferences."
+  }
+}

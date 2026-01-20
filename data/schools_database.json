@@ -1,0 +1,637 @@
+{
+  "description": "School database structure - stores all high schools in the game",
+  "version": "1.0",
+
+  "schoolSchema": {
+    "description": "Schema for individual school entries",
+    "required": ["id", "name", "state", "city", "enrollment", "division"],
+    "fields": {
+      "id": {"type": "string", "description": "Unique identifier: state_city_name"},
+      "name": {"type": "string", "description": "School name without 'High School'"},
+      "fullName": {"type": "string", "description": "Full official name"},
+      "mascot": {"type": "string"},
+      "colors": {"type": "array", "items": "string", "description": "Primary, secondary colors"},
+      "city": {"type": "string"},
+      "state": {"type": "string", "description": "2-letter state code"},
+      "county": {"type": "string"},
+      "section": {"type": "string", "description": "CIF section, UIL district, etc"},
+      "league": {"type": "string", "description": "League/conference name"},
+      "division": {"type": "string", "description": "Current division/class"},
+      "enrollment": {"type": "number", "description": "Current student enrollment"},
+      "schoolType": {"type": "string", "enum": ["public", "private", "charter", "military", "prep"]},
+      "archetype": {"type": "string", "description": "From school_attributes.json schoolTypes"},
+      "founded": {"type": "number", "description": "Year school was founded"},
+      "stadiumName": {"type": "string"},
+      "stadiumCapacity": {"type": "number"},
+      "attributes": {
+        "stadium": {"type": "number", "min": 1, "max": 10},
+        "facilities": {"type": "number", "min": 1, "max": 10},
+        "schoolLife": {"type": "number", "min": 1, "max": 10},
+        "marketing": {"type": "number", "min": 1, "max": 10},
+        "academics": {"type": "number", "min": 1, "max": 10}
+      },
+      "prestige": {"type": "number", "min": 0, "max": 100},
+      "tradition": {"type": "number", "min": 0, "max": 100, "description": "Historical success"},
+      "fanbasePassion": {"type": "string", "enum": ["A+", "A", "B", "C", "D", "F"]},
+      "fanbaseVolatility": {"type": "string", "enum": ["Volatile", "Stable", "Apathetic"]},
+      "rivalries": {"type": "array", "items": {"schoolId": "string", "intensity": "number", "trophyName": "string"}},
+      "history": {
+        "stateChampionships": {"type": "number"},
+        "sectionChampionships": {"type": "number"},
+        "leagueChampionships": {"type": "number"},
+        "playoffAppearances": {"type": "number"},
+        "nflAlumni": {"type": "number"},
+        "d1Signees": {"type": "number", "description": "All-time D1 signees"}
+      },
+      "finances": {
+        "boosterBudget": {"type": "number"},
+        "baseTicketPrice": {"type": "number"},
+        "avgAttendance": {"type": "number"}
+      },
+      "tags": {"type": "array", "description": "Special tags like 'powerhouse', 'historic', 'up-and-coming'"}
+    }
+  },
+
+  "generationConfig": {
+    "description": "How to procedurally generate schools",
+    "enrollmentDistribution": {
+      "small": {"range": [200, 500], "weight": 0.15},
+      "medium": {"range": [501, 1200], "weight": 0.35},
+      "large": {"range": [1201, 2200], "weight": 0.35},
+      "mega": {"range": [2201, 4500], "weight": 0.15}
+    },
+    "attributeGeneration": {
+      "method": "correlatedRandom",
+      "correlations": {
+        "enrollment_stadium": 0.7,
+        "enrollment_facilities": 0.6,
+        "prestige_tradition": 0.85,
+        "prestige_fanbasePassion": 0.65,
+        "schoolType_academics": {"private": 0.3, "public": 0, "prep": 0.5}
+      }
+    },
+    "nameGeneration": {
+      "publicPatterns": [
+        "{City} High School",
+        "{City} {Direction}",
+        "{City} Central",
+        "{County} High School",
+        "{Famous Person} High School"
+      ],
+      "privatePatterns": [
+        "St. {Saint Name}",
+        "{Religious Figure} Prep",
+        "{City} Catholic",
+        "{Name} Academy",
+        "Bishop {Name}"
+      ]
+    }
+  },
+
+  "sampleSchools": {
+    "description": "Fully populated sample schools for reference",
+
+    "schools": [
+      {
+        "id": "ca_santa_ana_mater_dei",
+        "name": "Mater Dei",
+        "fullName": "Mater Dei High School",
+        "mascot": "Monarchs",
+        "colors": ["#CC0000", "#FFFFFF"],
+        "city": "Santa Ana",
+        "state": "CA",
+        "county": "Orange",
+        "section": "CIF Southern Section",
+        "league": "Trinity League",
+        "division": "open",
+        "enrollment": 2100,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1950,
+        "stadiumName": "Santa Ana Stadium",
+        "stadiumCapacity": 10000,
+        "attributes": {
+          "stadium": 9,
+          "facilities": 10,
+          "schoolLife": 8,
+          "marketing": 10,
+          "academics": 7
+        },
+        "prestige": 99,
+        "tradition": 100,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "ca_bellflower_st_john_bosco", "intensity": 100, "trophyName": "Battle for the Bell"},
+          {"schoolId": "ca_anaheim_servite", "intensity": 85, "trophyName": null}
+        ],
+        "history": {
+          "stateChampionships": 12,
+          "sectionChampionships": 25,
+          "leagueChampionships": 40,
+          "playoffAppearances": 50,
+          "nflAlumni": 45,
+          "d1Signees": 350
+        },
+        "finances": {
+          "boosterBudget": 1500000,
+          "baseTicketPrice": 15,
+          "avgAttendance": 8500
+        },
+        "tags": ["powerhouse", "historic", "national_contender", "recruiting_hotbed"]
+      },
+      {
+        "id": "ca_bellflower_st_john_bosco",
+        "name": "St. John Bosco",
+        "fullName": "St. John Bosco High School",
+        "mascot": "Braves",
+        "colors": ["#003366", "#FFD700"],
+        "city": "Bellflower",
+        "state": "CA",
+        "county": "Los Angeles",
+        "section": "CIF Southern Section",
+        "league": "Trinity League",
+        "division": "open",
+        "enrollment": 950,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1940,
+        "stadiumName": "Panish Family Stadium",
+        "stadiumCapacity": 5000,
+        "attributes": {
+          "stadium": 8,
+          "facilities": 10,
+          "schoolLife": 7,
+          "marketing": 9,
+          "academics": 7
+        },
+        "prestige": 97,
+        "tradition": 85,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "ca_santa_ana_mater_dei", "intensity": 100, "trophyName": "Battle for the Bell"}
+        ],
+        "history": {
+          "stateChampionships": 6,
+          "sectionChampionships": 12,
+          "leagueChampionships": 15,
+          "playoffAppearances": 35,
+          "nflAlumni": 25,
+          "d1Signees": 200
+        },
+        "finances": {
+          "boosterBudget": 1200000,
+          "baseTicketPrice": 15,
+          "avgAttendance": 4500
+        },
+        "tags": ["powerhouse", "rising", "national_contender"]
+      },
+      {
+        "id": "ca_concord_de_la_salle",
+        "name": "De La Salle",
+        "fullName": "De La Salle High School",
+        "mascot": "Spartans",
+        "colors": ["#006400", "#FFFFFF"],
+        "city": "Concord",
+        "state": "CA",
+        "county": "Contra Costa",
+        "section": "North Coast Section",
+        "league": "East Bay Athletic League",
+        "division": "open",
+        "enrollment": 1050,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1965,
+        "stadiumName": "Owen Owens Field",
+        "stadiumCapacity": 7500,
+        "attributes": {
+          "stadium": 8,
+          "facilities": 9,
+          "schoolLife": 8,
+          "marketing": 8,
+          "academics": 8
+        },
+        "prestige": 95,
+        "tradition": 100,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "ca_pittsburg_pittsburg", "intensity": 90, "trophyName": null}
+        ],
+        "history": {
+          "stateChampionships": 12,
+          "sectionChampionships": 30,
+          "leagueChampionships": 35,
+          "playoffAppearances": 45,
+          "nflAlumni": 35,
+          "d1Signees": 280
+        },
+        "finances": {
+          "boosterBudget": 900000,
+          "baseTicketPrice": 12,
+          "avgAttendance": 6500
+        },
+        "tags": ["powerhouse", "legendary", "streak_holders"],
+        "notes": "Famous 151-game winning streak (1992-2004)"
+      },
+      {
+        "id": "tx_duncanville_duncanville",
+        "name": "Duncanville",
+        "fullName": "Duncanville High School",
+        "mascot": "Panthers",
+        "colors": ["#006400", "#FFFFFF"],
+        "city": "Duncanville",
+        "state": "TX",
+        "county": "Dallas",
+        "section": "UIL",
+        "league": "District 11-6A",
+        "division": "6a_d1",
+        "enrollment": 4200,
+        "schoolType": "public",
+        "archetype": "football_first",
+        "founded": 1903,
+        "stadiumName": "Panther Stadium",
+        "stadiumCapacity": 12000,
+        "attributes": {
+          "stadium": 9,
+          "facilities": 9,
+          "schoolLife": 6,
+          "marketing": 9,
+          "academics": 5
+        },
+        "prestige": 96,
+        "tradition": 75,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Volatile",
+        "rivalries": [
+          {"schoolId": "tx_desoto_desoto", "intensity": 95, "trophyName": "Best Southwest Championship"}
+        ],
+        "history": {
+          "stateChampionships": 3,
+          "sectionChampionships": 15,
+          "leagueChampionships": 20,
+          "playoffAppearances": 30,
+          "nflAlumni": 20,
+          "d1Signees": 180
+        },
+        "finances": {
+          "boosterBudget": 1800000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 10000
+        },
+        "tags": ["powerhouse", "recruiting_hotbed", "state_contender"]
+      },
+      {
+        "id": "tx_fort_worth_north_crowley",
+        "name": "North Crowley",
+        "fullName": "North Crowley High School",
+        "mascot": "Panthers",
+        "colors": ["#000080", "#FFFFFF"],
+        "city": "Fort Worth",
+        "state": "TX",
+        "county": "Tarrant",
+        "section": "UIL",
+        "league": "District 4-6A",
+        "division": "6a_d1",
+        "enrollment": 3800,
+        "schoolType": "public",
+        "archetype": "blue_collar",
+        "founded": 2003,
+        "stadiumName": "Crowley ISD Stadium",
+        "stadiumCapacity": 11000,
+        "attributes": {
+          "stadium": 8,
+          "facilities": 8,
+          "schoolLife": 6,
+          "marketing": 7,
+          "academics": 5
+        },
+        "prestige": 94,
+        "tradition": 45,
+        "fanbasePassion": "A",
+        "fanbaseVolatility": "Volatile",
+        "rivalries": [
+          {"schoolId": "tx_southlake_southlake_carroll", "intensity": 80, "trophyName": null}
+        ],
+        "history": {
+          "stateChampionships": 1,
+          "sectionChampionships": 5,
+          "leagueChampionships": 8,
+          "playoffAppearances": 15,
+          "nflAlumni": 5,
+          "d1Signees": 60
+        },
+        "finances": {
+          "boosterBudget": 1400000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 9000
+        },
+        "tags": ["rising", "state_champion_2025"]
+      },
+      {
+        "id": "fl_fort_lauderdale_st_thomas_aquinas",
+        "name": "St. Thomas Aquinas",
+        "fullName": "St. Thomas Aquinas High School",
+        "mascot": "Raiders",
+        "colors": ["#CC0000", "#000000"],
+        "city": "Fort Lauderdale",
+        "state": "FL",
+        "county": "Broward",
+        "section": "FHSAA",
+        "league": "Class 3A",
+        "division": "3a",
+        "enrollment": 2400,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1936,
+        "stadiumName": "St. Thomas Aquinas Stadium",
+        "stadiumCapacity": 6000,
+        "attributes": {
+          "stadium": 8,
+          "facilities": 10,
+          "schoolLife": 8,
+          "marketing": 10,
+          "academics": 8
+        },
+        "prestige": 98,
+        "tradition": 95,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "fl_hollywood_chaminade_madonna", "intensity": 85, "trophyName": null}
+        ],
+        "history": {
+          "stateChampionships": 14,
+          "sectionChampionships": 20,
+          "leagueChampionships": 25,
+          "playoffAppearances": 35,
+          "nflAlumni": 55,
+          "d1Signees": 400
+        },
+        "finances": {
+          "boosterBudget": 1600000,
+          "baseTicketPrice": 12,
+          "avgAttendance": 5500
+        },
+        "tags": ["powerhouse", "legendary", "national_champion", "nfl_factory"]
+      },
+      {
+        "id": "ga_buford_buford",
+        "name": "Buford",
+        "fullName": "Buford High School",
+        "mascot": "Wolves",
+        "colors": ["#006400", "#FFFFFF"],
+        "city": "Buford",
+        "state": "GA",
+        "county": "Gwinnett",
+        "section": "GHSA",
+        "league": "Region 8-6A",
+        "division": "6a",
+        "enrollment": 1800,
+        "schoolType": "public",
+        "archetype": "football_first",
+        "founded": 1920,
+        "stadiumName": "Tom Riden Stadium",
+        "stadiumCapacity": 8500,
+        "attributes": {
+          "stadium": 9,
+          "facilities": 9,
+          "schoolLife": 7,
+          "marketing": 8,
+          "academics": 6
+        },
+        "prestige": 95,
+        "tradition": 90,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "ga_loganville_grayson", "intensity": 90, "trophyName": null}
+        ],
+        "history": {
+          "stateChampionships": 13,
+          "sectionChampionships": 18,
+          "leagueChampionships": 25,
+          "playoffAppearances": 32,
+          "nflAlumni": 15,
+          "d1Signees": 120
+        },
+        "finances": {
+          "boosterBudget": 1100000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 7500
+        },
+        "tags": ["powerhouse", "dynasty", "small_town_giant"]
+      },
+      {
+        "id": "oh_cleveland_st_edward",
+        "name": "St. Edward",
+        "fullName": "St. Edward High School",
+        "mascot": "Eagles",
+        "colors": ["#006400", "#FFD700"],
+        "city": "Lakewood",
+        "state": "OH",
+        "county": "Cuyahoga",
+        "section": "OHSAA",
+        "league": "Greater Cleveland Conference",
+        "division": "d1",
+        "enrollment": 950,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1949,
+        "stadiumName": "Lakewood Stadium",
+        "stadiumCapacity": 5000,
+        "attributes": {
+          "stadium": 7,
+          "facilities": 9,
+          "schoolLife": 7,
+          "marketing": 8,
+          "academics": 7
+        },
+        "prestige": 92,
+        "tradition": 88,
+        "fanbasePassion": "A",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [
+          {"schoolId": "oh_cleveland_st_ignatius", "intensity": 100, "trophyName": "Holy War"}
+        ],
+        "history": {
+          "stateChampionships": 15,
+          "sectionChampionships": 22,
+          "leagueChampionships": 30,
+          "playoffAppearances": 35,
+          "nflAlumni": 12,
+          "d1Signees": 150
+        },
+        "finances": {
+          "boosterBudget": 800000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 4500
+        },
+        "tags": ["powerhouse", "historic", "ohio_legend"]
+      },
+      {
+        "id": "al_thompson_thompson",
+        "name": "Thompson",
+        "fullName": "Thompson High School",
+        "mascot": "Warriors",
+        "colors": ["#000080", "#FFD700"],
+        "city": "Alabaster",
+        "state": "AL",
+        "county": "Shelby",
+        "section": "AHSAA",
+        "league": "Region 3-7A",
+        "division": "7a",
+        "enrollment": 2200,
+        "schoolType": "public",
+        "archetype": "football_first",
+        "founded": 1970,
+        "stadiumName": "Warrior Stadium",
+        "stadiumCapacity": 9000,
+        "attributes": {
+          "stadium": 8,
+          "facilities": 9,
+          "schoolLife": 6,
+          "marketing": 8,
+          "academics": 5
+        },
+        "prestige": 94,
+        "tradition": 70,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Volatile",
+        "rivalries": [
+          {"schoolId": "al_hoover_hoover", "intensity": 95, "trophyName": "Shelby County Showdown"}
+        ],
+        "history": {
+          "stateChampionships": 5,
+          "sectionChampionships": 10,
+          "leagueChampionships": 12,
+          "playoffAppearances": 20,
+          "nflAlumni": 8,
+          "d1Signees": 90
+        },
+        "finances": {
+          "boosterBudget": 1300000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 8000
+        },
+        "tags": ["powerhouse", "dynasty", "rising"]
+      },
+      {
+        "id": "la_river_ridge_john_curtis",
+        "name": "John Curtis",
+        "fullName": "John Curtis Christian School",
+        "mascot": "Patriots",
+        "colors": ["#CC0000", "#000080"],
+        "city": "River Ridge",
+        "state": "LA",
+        "county": "Jefferson Parish",
+        "section": "LHSAA",
+        "league": "Division III Select",
+        "division": "select_3",
+        "enrollment": 750,
+        "schoolType": "private",
+        "archetype": "football_first",
+        "founded": 1962,
+        "stadiumName": "John Curtis Stadium",
+        "stadiumCapacity": 5000,
+        "attributes": {
+          "stadium": 7,
+          "facilities": 8,
+          "schoolLife": 7,
+          "marketing": 7,
+          "academics": 7
+        },
+        "prestige": 93,
+        "tradition": 100,
+        "fanbasePassion": "A+",
+        "fanbaseVolatility": "Stable",
+        "rivalries": [],
+        "history": {
+          "stateChampionships": 27,
+          "sectionChampionships": 0,
+          "leagueChampionships": 35,
+          "playoffAppearances": 45,
+          "nflAlumni": 15,
+          "d1Signees": 180
+        },
+        "finances": {
+          "boosterBudget": 700000,
+          "baseTicketPrice": 10,
+          "avgAttendance": 4500
+        },
+        "tags": ["legendary", "most_state_titles", "dynasty"],
+        "notes": "Most state championships in Louisiana history (27)"
+      }
+    ]
+  },
+
+  "stateSchoolCounts": {
+    "description": "Approximate number of football-playing high schools per state",
+    "counts": {
+      "TX": 1420,
+      "CA": 1200,
+      "FL": 640,
+      "GA": 470,
+      "OH": 720,
+      "PA": 680,
+      "AL": 380,
+      "LA": 280,
+      "NJ": 350,
+      "MD": 200,
+      "AZ": 280,
+      "TN": 360,
+      "SC": 220,
+      "NC": 420,
+      "MS": 260,
+      "VA": 320,
+      "MI": 680,
+      "UT": 130,
+      "WA": 380,
+      "IL": 640
+    }
+  },
+
+  "schoolTags": {
+    "description": "Available tags for categorizing schools",
+    "tags": [
+      {"id": "powerhouse", "description": "Perennial top-25 contender"},
+      {"id": "historic", "description": "Rich football tradition"},
+      {"id": "legendary", "description": "All-time great program"},
+      {"id": "rising", "description": "Up-and-coming program"},
+      {"id": "dynasty", "description": "Multiple recent championships"},
+      {"id": "national_contender", "description": "Competes for national rankings"},
+      {"id": "national_champion", "description": "Has won national championship"},
+      {"id": "recruiting_hotbed", "description": "Produces lots of D1 talent"},
+      {"id": "nfl_factory", "description": "Produces NFL players"},
+      {"id": "state_contender", "description": "Annual state title threat"},
+      {"id": "small_town_giant", "description": "Small school, big success"},
+      {"id": "inner_city", "description": "Urban program"},
+      {"id": "prep_school", "description": "Prep/boarding school"},
+      {"id": "military_academy", "description": "Military school"},
+      {"id": "underdog", "description": "Historically struggles but fighting"},
+      {"id": "sleeping_giant", "description": "Has potential, needs investment"}
+    ]
+  },
+
+  "schoolRelationships": {
+    "rivalryIntensity": {
+      "max": 100,
+      "levels": [
+        {"min": 90, "label": "Blood Rivalry", "effects": {"attendance": 1.5, "prestige": 5}},
+        {"min": 70, "label": "Heated Rivalry", "effects": {"attendance": 1.3, "prestige": 3}},
+        {"min": 50, "label": "Rivalry", "effects": {"attendance": 1.2, "prestige": 2}},
+        {"min": 25, "label": "Competitive", "effects": {"attendance": 1.1, "prestige": 1}},
+        {"min": 0, "label": "Standard", "effects": {"attendance": 1.0, "prestige": 0}}
+      ]
+    },
+    "trophyGames": {
+      "description": "Named trophy games between rivals",
+      "examples": [
+        {"name": "Battle for the Bell", "teams": ["ca_santa_ana_mater_dei", "ca_bellflower_st_john_bosco"]},
+        {"name": "Holy War", "teams": ["oh_cleveland_st_edward", "oh_cleveland_st_ignatius"]},
+        {"name": "Best Southwest Championship", "teams": ["tx_duncanville_duncanville", "tx_desoto_desoto"]}
+      ]
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "description": "Sample Player Data Structure - Like the Jesus Andrade card shown",
+  "version": "1.0",
+
+  "player": {
+    "id": "player_2050_andrade_jesus",
+    "schoolId": "nc_indian_trail_sun_valley",
+
+    "header": {
+      "position": "RB",
+      "firstName": "Jesus",
+      "lastName": "Andrade",
+      "class": "Sr",
+      "height": "5' 11\"",
+      "weight": 204,
+      "archetype": "Elusive Back",
+      "overall": 96,
+      "potential": "A+",
+      "durability": "C+",
+      "starRating": 4.0,
+      "nationalRank": 221,
+      "positionRank": 17,
+      "hometown": "Indian Trail, NC",
+      "recruitingClass": 2050,
+      "graduationYear": 2051,
+      "schoolRecordHolder": true,
+      "recordsHeld": 3
+    },
+
+    "attributes": {
+      "athleticism": {
+        "height": "5' 11\"",
+        "weight": 204,
+        "speed": 112,
+        "acceleration": 95,
+        "agility": 97,
+        "evasion": 99,
+        "strength": 87,
+        "jumping": 85,
+        "stamina": 88
+      },
+      "ballSkills": {
+        "ballCarrierVision": 109,
+        "ballSecurity": 92,
+        "catching": 79,
+        "routeRunning": 86,
+        "catchInTraffic": 75,
+        "spectacularCatch": 60,
+        "release": 70
+      },
+      "passing": {
+        "armStrength": 21,
+        "accuracy": 10,
+        "shortAccuracy": 15,
+        "mediumAccuracy": 8,
+        "deepAccuracy": 5,
+        "throwOnRun": 18,
+        "throwUnderPressure": 12,
+        "quarterbackIQ": 31,
+        "playAction": 25
+      },
+      "defense": {
+        "tackling": 49,
+        "hitPower": 45,
+        "blockShedding": 47,
+        "pursuit": 55,
+        "manCoverage": 19,
+        "zoneCoverage": 26,
+        "defensiveIQ": 26,
+        "passRush": 20,
+        "finesseMoves": 30,
+        "powerMoves": 25,
+        "playRecognition": 35
+      },
+      "blocking": {
+        "runBlocking": 57,
+        "passBlocking": 79,
+        "impactBlocking": 50,
+        "leadBlocking": 55
+      },
+      "kickingPunting": {
+        "kickPower": 14,
+        "kickAccuracy": 19,
+        "puntPower": 21,
+        "puntAccuracy": 18
+      },
+      "intangibles": {
+        "awareness": 88,
+        "clutch": 92,
+        "leadership": 78,
+        "discipline": 85,
+        "workEthic": 90,
+        "coachability": 88
+      }
+    },
+
+    "seasonStats": {
+      "2050": {
+        "season": 2050,
+        "class": "Sr",
+        "gamesPlayed": 14,
+        "rushing": {
+          "attempts": 287,
+          "yards": 2156,
+          "touchdowns": 28,
+          "yardsPerCarry": 7.5,
+          "longRun": 78,
+          "fumbles": 2
+        },
+        "receiving": {
+          "targets": 45,
+          "receptions": 38,
+          "yards": 412,
+          "touchdowns": 4,
+          "yardsPerCatch": 10.8,
+          "longReception": 45
+        },
+        "scoring": {
+          "totalTouchdowns": 32,
+          "twoPointConversions": 3,
+          "totalPoints": 198
+        },
+        "awards": ["All-State First Team", "League MVP", "All-American"]
+      },
+      "2049": {
+        "season": 2049,
+        "class": "Jr",
+        "gamesPlayed": 12,
+        "rushing": {
+          "attempts": 198,
+          "yards": 1567,
+          "touchdowns": 18,
+          "yardsPerCarry": 7.9,
+          "longRun": 65,
+          "fumbles": 3
+        },
+        "receiving": {
+          "targets": 32,
+          "receptions": 25,
+          "yards": 278,
+          "touchdowns": 2,
+          "yardsPerCatch": 11.1,
+          "longReception": 38
+        },
+        "awards": ["All-League First Team"]
+      }
+    },
+
+    "careerStats": {
+      "rushing": {
+        "attempts": 485,
+        "yards": 3723,
+        "touchdowns": 46,
+        "yardsPerCarry": 7.7
+      },
+      "receiving": {
+        "receptions": 63,
+        "yards": 690,
+        "touchdowns": 6
+      },
+      "scoring": {
+        "totalTouchdowns": 52,
+        "totalPoints": 320
+      }
+    },
+
+    "schoolRecords": [
+      {"record": "Single Season Rushing Yards", "value": 2156, "year": 2050},
+      {"record": "Single Season Rushing TDs", "value": 28, "year": 2050},
+      {"record": "Career Rushing TDs", "value": 46, "years": "2048-2050"}
+    ],
+
+    "recruiting": {
+      "offers": [
+        {"schoolId": "clemson", "level": "P5", "date": "2050-06-15"},
+        {"schoolId": "nc_state", "level": "P5", "date": "2050-05-20"},
+        {"schoolId": "unc", "level": "P5", "date": "2050-07-01"},
+        {"schoolId": "duke", "level": "P5", "date": "2050-06-28"},
+        {"schoolId": "app_state", "level": "G5", "date": "2050-04-10"}
+      ],
+      "commitment": {
+        "committed": true,
+        "schoolId": "clemson",
+        "schoolName": "Clemson",
+        "commitDate": "2050-08-15",
+        "signed": true,
+        "signDate": "2051-02-01"
+      }
+    },
+
+    "development": {
+      "overallHistory": [
+        {"season": 2047, "class": "Fr", "overall": 68, "potential": "A+"},
+        {"season": 2048, "class": "So", "overall": 78, "potential": "A+"},
+        {"season": 2049, "class": "Jr", "overall": 88, "potential": "A+"},
+        {"season": 2050, "class": "Sr", "overall": 96, "potential": "A+"}
+      ]
+    }
+  }
+}

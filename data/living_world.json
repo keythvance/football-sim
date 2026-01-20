@@ -1,0 +1,357 @@
+{
+  "description": "Living World Engine - Every school in the country simulates simultaneously",
+
+  "worldSimulation": {
+    "description": "The world keeps moving whether you're watching or not",
+
+    "simultaneousSimulation": {
+      "enabled": true,
+      "scope": "All high schools in database",
+      "timing": "Weekly during season",
+      "offseason": "Key events only"
+    },
+
+    "weeklyProcessing": {
+      "order": [
+        {"step": 1, "action": "Simulate all games nationwide", "parallel": true},
+        {"step": 2, "action": "Update all records"},
+        {"step": 3, "action": "Calculate all rankings (national, state, division)"},
+        {"step": 4, "action": "Process injuries across all teams"},
+        {"step": 5, "action": "Update player development"},
+        {"step": 6, "action": "Generate news stories"},
+        {"step": 7, "action": "Process recruiting updates"},
+        {"step": 8, "action": "Calculate playoff implications"}
+      ]
+    }
+  },
+
+  "leagueStructure": {
+    "description": "How leagues and playoffs work",
+
+    "regularSeason": {
+      "weeks": 10,
+      "structure": {
+        "nonLeagueGames": {"weeks": "1-4", "count": 4},
+        "byeWeek": {"week": "varies", "count": 1},
+        "leagueGames": {"weeks": "5-10", "count": 5}
+      }
+    },
+
+    "leaguePlay": {
+      "format": "Round robin within league",
+      "standings": {
+        "tiebreakers": [
+          "Head to head",
+          "Division record",
+          "Common opponents",
+          "Point differential (capped at 21 per game)",
+          "Points allowed",
+          "Coin flip"
+        ]
+      },
+      "leagueChampion": "Best record (or tiebreaker)",
+      "playoffBerths": "Top teams from each league"
+    },
+
+    "playoffStructure": {
+      "california": {
+        "format": "Section Playoffs → State Bowl Games",
+        "sections": 10,
+        "teamsPerSectionDivision": 16,
+        "rounds": [
+          {"name": "First Round", "week": 11},
+          {"name": "Second Round", "week": 12},
+          {"name": "Quarterfinals", "week": 13},
+          {"name": "Semifinals", "week": 14},
+          {"name": "Section Championship", "week": 15},
+          {"name": "State Bowl Games", "week": 16}
+        ],
+        "seeding": "Committee based on record, SOS, results"
+      },
+      "texas": {
+        "format": "UIL State Playoffs",
+        "teamsPerDistrict": 4,
+        "totalTeams": 256,
+        "rounds": [
+          {"name": "Bi-District", "week": 11},
+          {"name": "Area", "week": 12},
+          {"name": "Regional", "week": 13},
+          {"name": "Regional Finals", "week": 14},
+          {"name": "State Semifinals", "week": 15},
+          {"name": "State Championship", "week": 16}
+        ],
+        "venue": "AT&T Stadium for finals"
+      },
+      "florida": {
+        "format": "FHSAA State Playoffs",
+        "rounds": 5,
+        "format": "Regional brackets to state finals"
+      },
+      "georgia": {
+        "format": "GHSA State Playoffs",
+        "teamsPerRegion": 4,
+        "rounds": 5,
+        "venue": "Mercedes-Benz Stadium for finals"
+      }
+    }
+  },
+
+  "rankingsEngine": {
+    "description": "All rankings update weekly",
+
+    "nationalRankings": {
+      "name": "USA Today Super 25",
+      "updateDay": "Sunday",
+      "algorithm": {
+        "components": [
+          {"name": "Record", "weight": 0.25},
+          {"name": "Strength of Schedule", "weight": 0.25},
+          {"name": "Quality Wins", "weight": 0.20},
+          {"name": "Margin of Victory (capped)", "weight": 0.15},
+          {"name": "Recent Performance", "weight": 0.10},
+          {"name": "Eye Test / Voters", "weight": 0.05}
+        ]
+      },
+      "voterBias": {
+        "description": "Slight regional bias in voting",
+        "regions": {
+          "texas": 1.05,
+          "florida": 1.05,
+          "california": 1.03,
+          "georgia": 1.02,
+          "other": 0.95
+        }
+      },
+      "displayChanges": true
+    },
+
+    "stateRankings": {
+      "updateDay": "Sunday",
+      "perState": true,
+      "showClassRankings": true,
+      "showOverallRankings": true
+    },
+
+    "divisionRankings": {
+      "updateDay": "Sunday",
+      "showPlayoffPicture": true,
+      "clinchingScenarios": true
+    },
+
+    "powerRankings": {
+      "name": "MaxPreps Computer Rankings",
+      "type": "Pure algorithm, no human input",
+      "updateDay": "Monday"
+    }
+  },
+
+  "newsGeneration": {
+    "description": "Dynamic news about the football world",
+
+    "newsTypes": {
+      "gameRecaps": {
+        "frequency": "After every game",
+        "content": ["Score", "Key plays", "Star players", "Rankings impact"],
+        "priority": {
+          "yourGames": "always",
+          "nationallyRanked": "always",
+          "stateRanked": "sometimes",
+          "upsets": "always",
+          "yourLeague": "always",
+          "other": "summary only"
+        }
+      },
+      "rankingsNews": {
+        "frequency": "Weekly",
+        "content": ["New #1", "Big movers", "Teams entering/leaving", "Controversy"]
+      },
+      "recruitingNews": {
+        "frequency": "Weekly during season, daily in dead period",
+        "content": ["Commitments", "Decommitments", "Offers", "Visits", "Signing Day"]
+      },
+      "coachingNews": {
+        "frequency": "As events happen",
+        "content": ["Firings", "Hirings", "Retirements", "Contract extensions", "College moves"]
+      },
+      "injuryNews": {
+        "frequency": "As events happen",
+        "content": ["Major injuries", "Returns from injury"],
+        "privacy": "No details on minors, just 'out X weeks'"
+      },
+      "milestonesNews": {
+        "frequency": "As events happen",
+        "content": ["Win milestones", "Records broken", "Streaks", "Historic achievements"]
+      },
+      "offseasonNews": {
+        "frequency": "Key dates",
+        "content": ["Spring practice", "7-on-7 results", "Transfer students", "Coaching carousel"]
+      }
+    },
+
+    "newsFeed": {
+      "display": "Scrolling ticker + full articles",
+      "filtering": ["All", "Your School", "Your State", "National", "Recruiting"],
+      "alerts": {
+        "enabled": true,
+        "types": ["Your opponent news", "Ranking changes", "Your league news"]
+      }
+    }
+  },
+
+  "worldEvents": {
+    "description": "Random and scheduled events that affect the world",
+
+    "scheduledEvents": {
+      "preseason": [
+        {"event": "Preseason Rankings Released", "week": -2},
+        {"event": "Preseason All-State Teams", "week": -1},
+        {"event": "Season Previews", "week": -1}
+      ],
+      "regularSeason": [
+        {"event": "Week 5 Rankings Shakeup", "week": 5},
+        {"event": "Midseason Awards Watch", "week": 6},
+        {"event": "Playoff Picture Takes Shape", "week": 8}
+      ],
+      "postseason": [
+        {"event": "Playoff Brackets Released", "week": 11},
+        {"event": "All-State Teams Announced", "week": 17},
+        {"event": "State Championships", "week": 16},
+        {"event": "National Champion Crowned", "week": 17}
+      ],
+      "offseason": [
+        {"event": "Signing Day", "month": "February"},
+        {"event": "Spring Practice Period", "month": "April-May"},
+        {"event": "7-on-7 Season", "month": "June-July"},
+        {"event": "Fall Camp Opens", "month": "August"}
+      ]
+    },
+
+    "randomEvents": {
+      "positive": [
+        {"event": "Star player commits to local team", "frequency": "rare"},
+        {"event": "Major upset shakes rankings", "frequency": "weekly"},
+        {"event": "Record-breaking performance", "frequency": "monthly"},
+        {"event": "Cinderella playoff run", "frequency": "annual"}
+      ],
+      "negative": [
+        {"event": "Weather cancellation", "frequency": "rare"},
+        {"event": "Star player injury", "frequency": "weekly"},
+        {"event": "Program probation", "frequency": "rare"},
+        {"event": "Coach fired mid-season", "frequency": "monthly"}
+      ],
+      "neutral": [
+        {"event": "Transfer student impact", "frequency": "monthly"},
+        {"event": "Rivalry game chaos", "frequency": "weekly"},
+        {"event": "Recruiting battle", "frequency": "weekly"}
+      ]
+    }
+  },
+
+  "rivalries": {
+    "description": "Rivalry games have extra stakes",
+
+    "rivalryTypes": [
+      {
+        "type": "Historic Rivalry",
+        "description": "Decades-old rivalry, community knows the stakes",
+        "attendanceBonus": 1.5,
+        "intensityBonus": 1.3,
+        "injuryRiskBonus": 1.1
+      },
+      {
+        "type": "Geographic Rivalry",
+        "description": "Nearby schools, shared students/families",
+        "attendanceBonus": 1.3,
+        "intensityBonus": 1.2
+      },
+      {
+        "type": "Division Rivalry",
+        "description": "Competing for same playoff spots",
+        "attendanceBonus": 1.2,
+        "playoffImplications": true
+      },
+      {
+        "type": "New Rivalry",
+        "description": "Recent competitive history created tension",
+        "growthPotential": true
+      }
+    ],
+
+    "rivalryDynamics": {
+      "seriesRecord": "Tracked over time",
+      "braggingRights": "Winner gets trophy/belt",
+      "streakBonus": "+5% intensity per year of streak",
+      "revengeGame": "+10% intensity after loss"
+    }
+  },
+
+  "otherTeamsAI": {
+    "description": "How AI teams make decisions",
+
+    "coachingDecisions": {
+      "playCalling": "Based on coach scheme and player strengths",
+      "gameManagement": "Based on coach gameManagement attribute",
+      "halftimeAdjustments": "Based on coach adaptability"
+    },
+
+    "programDecisions": {
+      "hiring": "Based on prestige, budget, and available candidates",
+      "facilities": "Based on budget surplus and booster pressure",
+      "scheduling": "Based on competitive goals and travel budget"
+    },
+
+    "playerDevelopment": {
+      "rate": "Based on coaching quality and facilities",
+      "variance": "Random variance to create stories"
+    }
+  },
+
+  "dynastyTracking": {
+    "description": "Track program trajectories over time",
+
+    "risingPrograms": {
+      "criteria": ["Consecutive winning seasons", "Facility improvements", "Recruiting wins"],
+      "effects": ["Better recruits interested", "Increased attendance", "Coach poaching risk"]
+    },
+
+    "fallingPrograms": {
+      "criteria": ["Consecutive losing seasons", "Coach departures", "Facility neglect"],
+      "effects": ["Recruits look elsewhere", "Attendance drops", "Budget cuts"]
+    },
+
+    "cinderellaStories": {
+      "description": "Small programs making noise",
+      "criteria": ["Unexpected playoff run", "Upset wins over ranked teams"],
+      "effects": ["National attention", "Recruiting boost", "Community rally"]
+    },
+
+    "historicMoments": {
+      "tracked": [
+        "Longest win streaks",
+        "Biggest upsets",
+        "Record-breaking performances",
+        "Championship droughts ended",
+        "Dynasty runs"
+      ]
+    }
+  },
+
+  "performanceOptimization": {
+    "description": "Making sim run efficiently",
+
+    "strategies": {
+      "batchProcessing": "Simulate games in batches by region",
+      "lazyLoading": "Only fully simulate nearby/relevant teams",
+      "summarization": "Store summary stats, not play-by-play for non-player games",
+      "caching": "Cache team ratings, update only on changes"
+    },
+
+    "detailLevels": {
+      "yourTeam": "Full play-by-play available",
+      "yourLeague": "Drive summaries available",
+      "yourState": "Quarter scores available",
+      "national": "Final scores only",
+      "onDemand": "Can view any game in detail (generates on request)"
+    }
+  }
+}

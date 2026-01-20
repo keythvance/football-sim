@@ -1,0 +1,298 @@
+{
+  "description": "State Athletic Associations and Division Classifications",
+  "version": "1.0",
+  "lastUpdated": "2025-01-17",
+
+  "stateAssociations": {
+    "TX": {
+      "name": "UIL",
+      "fullName": "University Interscholastic League",
+      "website": "uiltexas.org",
+      "divisions": [
+        {"id": "6A-I", "name": "Class 6A Division I", "enrollmentMin": 2225, "description": "Largest schools, split into divisions for playoffs"},
+        {"id": "6A-II", "name": "Class 6A Division II", "enrollmentMin": 2225, "description": "Largest schools, second division"},
+        {"id": "5A-I", "name": "Class 5A Division I", "enrollmentMin": 1300, "enrollmentMax": 2224, "description": "Large schools"},
+        {"id": "5A-II", "name": "Class 5A Division II", "enrollmentMin": 1300, "enrollmentMax": 2224, "description": "Large schools, second division"},
+        {"id": "4A-I", "name": "Class 4A Division I", "enrollmentMin": 545, "enrollmentMax": 1299, "description": "Medium schools"},
+        {"id": "4A-II", "name": "Class 4A Division II", "enrollmentMin": 545, "enrollmentMax": 1299, "description": "Medium schools, second division"},
+        {"id": "3A-I", "name": "Class 3A Division I", "enrollmentMin": 250, "enrollmentMax": 544, "description": "Small schools"},
+        {"id": "3A-II", "name": "Class 3A Division II", "enrollmentMin": 250, "enrollmentMax": 544, "description": "Small schools, second division"},
+        {"id": "2A-I", "name": "Class 2A Division I", "enrollmentMin": 105, "enrollmentMax": 249, "description": "Very small schools"},
+        {"id": "2A-II", "name": "Class 2A Division II", "enrollmentMin": 105, "enrollmentMax": 249, "description": "Very small schools, second division"},
+        {"id": "1A-I", "name": "Class 1A Division I (6-man)", "enrollmentMin": 0, "enrollmentMax": 104, "description": "Smallest schools, 6-man football"},
+        {"id": "1A-II", "name": "Class 1A Division II (6-man)", "enrollmentMin": 0, "enrollmentMax": 104, "description": "Smallest schools, 6-man football"}
+      ],
+      "totalSchools": 1420,
+      "playoffFormat": "State championship in each division",
+      "notes": "Texas has the most high school football programs in the country"
+    },
+
+    "CA": {
+      "name": "CIF",
+      "fullName": "California Interscholastic Federation",
+      "website": "cifstate.org",
+      "sections": [
+        {"id": "SS", "name": "Southern Section", "schools": 580, "description": "Los Angeles, Orange, Riverside, San Bernardino counties"},
+        {"id": "NCS", "name": "North Coast Section", "schools": 150, "description": "San Francisco Bay Area north"},
+        {"id": "SDS", "name": "San Diego Section", "schools": 90, "description": "San Diego County"},
+        {"id": "SJS", "name": "Sac-Joaquin Section", "schools": 170, "description": "Sacramento and Central Valley"},
+        {"id": "CS", "name": "Central Section", "schools": 100, "description": "Fresno area"},
+        {"id": "CCS", "name": "Central Coast Section", "schools": 140, "description": "Silicon Valley, Monterey Bay"},
+        {"id": "OS", "name": "Oakland Section", "schools": 30, "description": "Oakland Unified"},
+        {"id": "SFS", "name": "San Francisco Section", "schools": 20, "description": "San Francisco Unified"},
+        {"id": "LACS", "name": "Los Angeles City Section", "schools": 70, "description": "Los Angeles Unified"},
+        {"id": "NS", "name": "Northern Section", "schools": 50, "description": "Far Northern California"}
+      ],
+      "divisions": [
+        {"id": "Open", "description": "Elite teams (top programs regardless of size)"},
+        {"id": "1", "description": "Division 1 - Largest competitive tier"},
+        {"id": "2", "description": "Division 2"},
+        {"id": "3", "description": "Division 3"},
+        {"id": "4", "description": "Division 4"},
+        {"id": "5", "description": "Division 5"},
+        {"id": "6", "description": "Division 6"},
+        {"id": "7", "description": "Division 7"},
+        {"id": "8", "description": "Division 8 (8-man football in some sections)"}
+      ],
+      "totalSchools": 1200,
+      "playoffFormat": "Section championships, then State Bowl Games",
+      "notes": "Unique Open Division for elite programs. Section champions compete for state titles."
+    },
+
+    "FL": {
+      "name": "FHSAA",
+      "fullName": "Florida High School Athletic Association",
+      "website": "fhsaa.org",
+      "divisions": [
+        {"id": "4A", "name": "Class 4A", "description": "Largest schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Large schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Medium schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Small schools"}
+      ],
+      "totalSchools": 640,
+      "playoffFormat": "District > Region > State",
+      "notes": "Uses competitive balance formula, not just enrollment. Private schools can be moved up."
+    },
+
+    "GA": {
+      "name": "GHSA",
+      "fullName": "Georgia High School Association",
+      "website": "ghsa.net",
+      "divisions": [
+        {"id": "7A", "name": "Class 7A", "enrollmentMin": 2175, "description": "Largest public schools"},
+        {"id": "6A", "name": "Class 6A", "enrollmentMin": 1575, "enrollmentMax": 2174, "description": "Large public schools"},
+        {"id": "5A", "name": "Class 5A", "enrollmentMin": 1175, "enrollmentMax": 1574, "description": "Medium-large public schools"},
+        {"id": "4A", "name": "Class 4A", "enrollmentMin": 875, "enrollmentMax": 1174, "description": "Medium public schools"},
+        {"id": "3A", "name": "Class 3A", "enrollmentMin": 575, "enrollmentMax": 874, "description": "Small-medium public schools"},
+        {"id": "2A", "name": "Class 2A", "enrollmentMin": 275, "enrollmentMax": 574, "description": "Small public schools"},
+        {"id": "A-Private", "name": "Class A Private", "description": "All private schools regardless of size"},
+        {"id": "A-Public", "name": "Class A Public", "enrollmentMax": 274, "description": "Smallest public schools"}
+      ],
+      "totalSchools": 470,
+      "playoffFormat": "State championship in each class",
+      "notes": "Private schools separated into their own classification at Class A level"
+    },
+
+    "OH": {
+      "name": "OHSAA",
+      "fullName": "Ohio High School Athletic Association",
+      "website": "ohsaa.org",
+      "divisions": [
+        {"id": "I", "name": "Division I", "enrollmentMin": 906, "description": "Largest schools"},
+        {"id": "II", "name": "Division II", "enrollmentMin": 561, "enrollmentMax": 905, "description": "Large schools"},
+        {"id": "III", "name": "Division III", "enrollmentMin": 385, "enrollmentMax": 560, "description": "Medium schools"},
+        {"id": "IV", "name": "Division IV", "enrollmentMin": 253, "enrollmentMax": 384, "description": "Small-medium schools"},
+        {"id": "V", "name": "Division V", "enrollmentMin": 164, "enrollmentMax": 252, "description": "Small schools"},
+        {"id": "VI", "name": "Division VI", "enrollmentMin": 98, "enrollmentMax": 163, "description": "Very small schools"},
+        {"id": "VII", "name": "Division VII", "enrollmentMax": 97, "description": "Smallest schools"}
+      ],
+      "regions": 4,
+      "totalSchools": 720,
+      "playoffFormat": "Regional playoffs > State semifinals > State championship",
+      "notes": "Uses competitive balance in addition to enrollment"
+    },
+
+    "AL": {
+      "name": "AHSAA",
+      "fullName": "Alabama High School Athletic Association",
+      "website": "ahsaa.com",
+      "divisions": [
+        {"id": "7A", "name": "Class 7A", "enrollmentMin": 2051, "description": "Largest schools"},
+        {"id": "6A", "name": "Class 6A", "enrollmentMin": 1251, "enrollmentMax": 2050, "description": "Large schools"},
+        {"id": "5A", "name": "Class 5A", "enrollmentMin": 781, "enrollmentMax": 1250, "description": "Medium-large schools"},
+        {"id": "4A", "name": "Class 4A", "enrollmentMin": 501, "enrollmentMax": 780, "description": "Medium schools"},
+        {"id": "3A", "name": "Class 3A", "enrollmentMin": 301, "enrollmentMax": 500, "description": "Small-medium schools"},
+        {"id": "2A", "name": "Class 2A", "enrollmentMin": 151, "enrollmentMax": 300, "description": "Small schools"},
+        {"id": "1A", "name": "Class 1A", "enrollmentMax": 150, "description": "Smallest schools"}
+      ],
+      "totalSchools": 380,
+      "playoffFormat": "State championship in each class",
+      "notes": "Known for intense Friday night football culture"
+    },
+
+    "LA": {
+      "name": "LHSAA",
+      "fullName": "Louisiana High School Athletic Association",
+      "website": "lhsaa.org",
+      "divisions": [
+        {"id": "5A", "name": "Class 5A", "description": "Largest public schools"},
+        {"id": "4A", "name": "Class 4A", "description": "Large public schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium public schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small public schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Smallest public schools"},
+        {"id": "Select", "name": "Select Division", "description": "Private schools - Division I, II, III, IV"}
+      ],
+      "totalSchools": 280,
+      "playoffFormat": "State championship in each class",
+      "notes": "Private schools compete in separate 'Select' division with multiple subdivisions"
+    },
+
+    "MD": {
+      "name": "MPSSAA",
+      "fullName": "Maryland Public Secondary Schools Athletic Association",
+      "website": "mpssaa.org",
+      "divisions": [
+        {"id": "4A", "name": "Class 4A", "description": "Largest public schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Large public schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Medium public schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Small public schools"}
+      ],
+      "privateLeagues": [
+        {"id": "MIAA", "name": "Maryland Interscholastic Athletic Association", "description": "Catholic and private boys schools (A Conference is top tier)"},
+        {"id": "WCAC", "name": "Washington Catholic Athletic Conference", "description": "DC metro Catholic schools"}
+      ],
+      "totalSchools": 200,
+      "notes": "Private schools have their own leagues (MIAA, WCAC) separate from MPSSAA"
+    },
+
+    "OK": {
+      "name": "OSSAA",
+      "fullName": "Oklahoma Secondary School Activities Association",
+      "website": "ossaa.com",
+      "divisions": [
+        {"id": "6A-I", "name": "Class 6A-I", "description": "Largest schools, Division I"},
+        {"id": "6A-II", "name": "Class 6A-II", "description": "Largest schools, Division II"},
+        {"id": "5A", "name": "Class 5A", "description": "Large schools"},
+        {"id": "4A", "name": "Class 4A", "description": "Medium-large schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small schools"},
+        {"id": "A", "name": "Class A", "description": "Very small schools"},
+        {"id": "B", "name": "Class B", "description": "Smallest schools (8-man)"},
+        {"id": "C", "name": "Class C", "description": "Smallest schools (8-man)"}
+      ],
+      "totalSchools": 400,
+      "playoffFormat": "State championship in each class"
+    },
+
+    "TN": {
+      "name": "TSSAA",
+      "fullName": "Tennessee Secondary School Athletic Association",
+      "website": "tssaa.org",
+      "divisions": [
+        {"id": "6A", "name": "Class 6A", "description": "Largest public schools"},
+        {"id": "5A", "name": "Class 5A", "description": "Large public schools"},
+        {"id": "4A", "name": "Class 4A", "description": "Medium-large public schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium public schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small public schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Smallest public schools"},
+        {"id": "DII-AAA", "name": "Division II-AAA", "description": "Largest private schools"},
+        {"id": "DII-AA", "name": "Division II-AA", "description": "Large private schools"},
+        {"id": "DII-A", "name": "Division II-A", "description": "Small private schools"}
+      ],
+      "totalSchools": 360,
+      "notes": "Division II is for private schools"
+    },
+
+    "NC": {
+      "name": "NCHSAA",
+      "fullName": "North Carolina High School Athletic Association",
+      "website": "nchsaa.org",
+      "divisions": [
+        {"id": "4A", "name": "Class 4A", "description": "Largest schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Large schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Medium schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Small schools"}
+      ],
+      "totalSchools": 420,
+      "playoffFormat": "State championship in each class"
+    },
+
+    "AZ": {
+      "name": "AIA",
+      "fullName": "Arizona Interscholastic Association",
+      "website": "aiaonline.org",
+      "divisions": [
+        {"id": "6A", "name": "Class 6A", "description": "Largest schools"},
+        {"id": "5A", "name": "Class 5A", "description": "Large schools"},
+        {"id": "4A", "name": "Class 4A", "description": "Medium-large schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Smallest schools (8-man)"}
+      ],
+      "totalSchools": 280,
+      "playoffFormat": "Open Division (elite) + State championships per class",
+      "notes": "Open Division takes top 8 teams regardless of classification for elite bracket"
+    },
+
+    "IN": {
+      "name": "IHSAA",
+      "fullName": "Indiana High School Athletic Association",
+      "website": "ihsaa.org",
+      "divisions": [
+        {"id": "6A", "name": "Class 6A", "description": "Largest schools"},
+        {"id": "5A", "name": "Class 5A", "description": "Large schools"},
+        {"id": "4A", "name": "Class 4A", "description": "Medium-large schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Smallest schools"}
+      ],
+      "totalSchools": 380,
+      "playoffFormat": "Sectional > Regional > Semi-State > State"
+    },
+
+    "NV": {
+      "name": "NIAA",
+      "fullName": "Nevada Interscholastic Activities Association",
+      "website": "niaa.com",
+      "divisions": [
+        {"id": "5A", "name": "Class 5A", "description": "Largest schools (Las Vegas metro)"},
+        {"id": "4A", "name": "Class 4A", "description": "Large schools"},
+        {"id": "3A", "name": "Class 3A", "description": "Medium schools"},
+        {"id": "2A", "name": "Class 2A", "description": "Small schools"},
+        {"id": "1A", "name": "Class 1A", "description": "Smallest schools"}
+      ],
+      "totalSchools": 130,
+      "notes": "Bishop Gorman dominates 5A. Has won 12+ consecutive state titles."
+    }
+  },
+
+  "schoolDivisionAssignments": {
+    "description": "Key schools with their correct division placements",
+    "assignments": [
+      {"id": "ga_buford_buford", "state": "GA", "division": "6A"},
+      {"id": "md_baltimore_st_frances_academy", "state": "MD", "division": "MIAA-A"},
+      {"id": "nv_las_vegas_bishop_gorman", "state": "NV", "division": "5A"},
+      {"id": "ca_santa_ana_mater_dei", "state": "CA", "section": "SS", "division": "Open"},
+      {"id": "ca_bellflower_st_john_bosco", "state": "CA", "section": "SS", "division": "Open"},
+      {"id": "ca_concord_de_la_salle", "state": "CA", "section": "NCS", "division": "Open"},
+      {"id": "fl_fort_lauderdale_st_thomas_aquinas", "state": "FL", "division": "3A"},
+      {"id": "tx_duncanville_duncanville", "state": "TX", "division": "6A-I"},
+      {"id": "tx_katy_katy", "state": "TX", "division": "6A-II"},
+      {"id": "tx_north_shore_north_shore", "state": "TX", "division": "6A-I"},
+      {"id": "tx_southlake_southlake_carroll", "state": "TX", "division": "6A-I"},
+      {"id": "al_hoover_hoover", "state": "AL", "division": "7A"},
+      {"id": "al_alabaster_thompson", "state": "AL", "division": "7A"},
+      {"id": "oh_lakewood_st_edward", "state": "OH", "division": "I"},
+      {"id": "oh_cleveland_st_ignatius", "state": "OH", "division": "I"},
+      {"id": "la_river_ridge_john_curtis", "state": "LA", "division": "Select-III"},
+      {"id": "la_new_orleans_edna_karr", "state": "LA", "division": "4A"},
+      {"id": "md_hyattsville_dematha", "state": "MD", "division": "WCAC-A"},
+      {"id": "ok_bixby_bixby", "state": "OK", "division": "6A-II"},
+      {"id": "tn_chattanooga_baylor", "state": "TN", "division": "DII-AAA"},
+      {"id": "nc_greensboro_grimsley", "state": "NC", "division": "4A"},
+      {"id": "az_chandler_basha", "state": "AZ", "division": "6A"},
+      {"id": "in_brownsburg_brownsburg", "state": "IN", "division": "6A"},
+      {"id": "fl_bradenton_img_academy", "state": "FL", "division": "Independent"}
+    ]
+  }
+}

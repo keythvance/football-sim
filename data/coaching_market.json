@@ -1,0 +1,390 @@
+{
+  "description": "Full coaching ecosystem - hiring, firing, poaching, contracts, carousel",
+
+  "coachingStaff": {
+    "positions": [
+      {
+        "id": "head_coach",
+        "name": "Head Coach",
+        "required": true,
+        "responsibilities": ["gameManagement", "teamMorale", "recruiting", "programDirection"],
+        "impactAreas": {
+          "gamePrep": 0.30,
+          "inGameAdjustments": 0.35,
+          "playerDevelopment": 0.15,
+          "recruiting": 0.20
+        }
+      },
+      {
+        "id": "offensive_coordinator",
+        "name": "Offensive Coordinator",
+        "required": false,
+        "responsibilities": ["playCalling", "offensiveScheme", "offensivePlayerDev"],
+        "impactAreas": {
+          "offenseRating": 0.40,
+          "offensivePlayerDev": 0.30,
+          "gamePrep": 0.20,
+          "recruiting": 0.10
+        }
+      },
+      {
+        "id": "defensive_coordinator",
+        "name": "Defensive Coordinator",
+        "required": false,
+        "responsibilities": ["defensivePlayCalling", "defensiveScheme", "defensivePlayerDev"],
+        "impactAreas": {
+          "defenseRating": 0.40,
+          "defensivePlayerDev": 0.30,
+          "gamePrep": 0.20,
+          "recruiting": 0.10
+        }
+      },
+      {
+        "id": "position_coach_offense",
+        "name": "Offensive Position Coach",
+        "required": false,
+        "count": 3,
+        "types": ["QB/WR Coach", "OL Coach", "RB/TE Coach"],
+        "impactAreas": {
+          "positionDevelopment": 0.50,
+          "recruiting": 0.20,
+          "gamePrep": 0.30
+        }
+      },
+      {
+        "id": "position_coach_defense",
+        "name": "Defensive Position Coach",
+        "required": false,
+        "count": 3,
+        "types": ["DL Coach", "LB Coach", "DB Coach"],
+        "impactAreas": {
+          "positionDevelopment": 0.50,
+          "recruiting": 0.20,
+          "gamePrep": 0.30
+        }
+      },
+      {
+        "id": "special_teams_coach",
+        "name": "Special Teams Coordinator",
+        "required": false,
+        "impactAreas": {
+          "specialTeamsRating": 0.60,
+          "positionDevelopment": 0.20,
+          "gamePrep": 0.20
+        }
+      },
+      {
+        "id": "strength_coach",
+        "name": "Strength & Conditioning Coach",
+        "required": false,
+        "impactAreas": {
+          "playerStrength": 0.40,
+          "injuryPrevention": 0.30,
+          "stamina": 0.30
+        }
+      }
+    ],
+
+    "staffLimits": {
+      "byDivision": {
+        "d7": {"max": 3, "paid": 1},
+        "d6": {"max": 4, "paid": 2},
+        "d5": {"max": 5, "paid": 3},
+        "d4": {"max": 6, "paid": 4},
+        "d3": {"max": 8, "paid": 5},
+        "d2": {"max": 10, "paid": 7},
+        "d1": {"max": 12, "paid": 9},
+        "open": {"max": 15, "paid": 12}
+      }
+    }
+  },
+
+  "coachAttributes": {
+    "core": {
+      "offense": {"min": 40, "max": 99, "description": "Offensive scheme and play design"},
+      "defense": {"min": 40, "max": 99, "description": "Defensive scheme and play design"},
+      "recruiting": {"min": 40, "max": 99, "description": "Ability to attract talent"},
+      "development": {"min": 40, "max": 99, "description": "Player improvement ability"},
+      "gameManagement": {"min": 40, "max": 99, "description": "In-game decisions, clock, challenges"},
+      "motivation": {"min": 40, "max": 99, "description": "Inspiring players, halftime adjustments"},
+      "discipline": {"min": 40, "max": 99, "description": "Team penalties, off-field issues"}
+    },
+    "personality": {
+      "loyalty": {"min": 1, "max": 10, "description": "Likelihood to stay vs chase offers"},
+      "ambition": {"min": 1, "max": 10, "description": "Drive for advancement"},
+      "adaptability": {"min": 1, "max": 10, "description": "Adjusting schemes to personnel"},
+      "temperament": {"min": 1, "max": 10, "description": "Calm vs fiery"}
+    },
+    "schemes": {
+      "offensive": [
+        "Pro Style", "Spread", "Air Raid", "West Coast", "Option", "Run Heavy", "RPO", "Pistol"
+      ],
+      "defensive": [
+        "4-3", "3-4", "4-2-5", "3-3-5", "Multiple", "Press Man", "Cover 2", "Cover 3"
+      ]
+    }
+  },
+
+  "salaries": {
+    "baseSalaryByDivision": {
+      "headCoach": {
+        "d7": 35000,
+        "d6": 45000,
+        "d5": 55000,
+        "d4": 70000,
+        "d3": 90000,
+        "d2": 120000,
+        "d1": 160000,
+        "open": 220000
+      },
+      "coordinator": {
+        "d7": 0,
+        "d6": 15000,
+        "d5": 25000,
+        "d4": 35000,
+        "d3": 50000,
+        "d2": 70000,
+        "d1": 95000,
+        "open": 130000
+      },
+      "positionCoach": {
+        "d7": 0,
+        "d6": 0,
+        "d5": 8000,
+        "d4": 15000,
+        "d3": 25000,
+        "d2": 40000,
+        "d1": 55000,
+        "open": 75000
+      }
+    },
+    "modifiers": {
+      "experience": {
+        "perYear": 0.02,
+        "max": 0.50
+      },
+      "rating": {
+        "perPoint": 0.01,
+        "baselineRating": 70
+      },
+      "recentSuccess": {
+        "playoffAppearance": 0.05,
+        "titleContender": 0.10,
+        "champion": 0.20
+      }
+    },
+    "bonuses": {
+      "playoffWin": 2500,
+      "divisionTitle": 5000,
+      "sectionTitle": 15000,
+      "stateTitle": 50000,
+      "coachOfYear": 10000
+    }
+  },
+
+  "contracts": {
+    "terms": {
+      "standard": {
+        "years": [1, 2, 3, 4, 5],
+        "buyout": "remainingYears * annualSalary * 0.5"
+      }
+    },
+    "negotiations": {
+      "factors": [
+        {"name": "marketValue", "weight": 0.35},
+        {"name": "loyalty", "weight": 0.20},
+        {"name": "jobSecurity", "weight": 0.15},
+        {"name": "facilityQuality", "weight": 0.15},
+        {"name": "programPrestige", "weight": 0.15}
+      ],
+      "demands": [
+        {"type": "salary", "range": [0.9, 1.5], "description": "Percentage of market rate"},
+        {"type": "years", "range": [1, 5], "description": "Contract length"},
+        {"type": "assistants", "description": "Budget for assistant hires"},
+        {"type": "facilities", "description": "Commitment to facility upgrades"},
+        {"type": "noCompete", "description": "Can't leave for rival school"}
+      ]
+    },
+    "extensions": {
+      "timing": "After successful season or before contract expires",
+      "loyaltyBonus": 0.10,
+      "earlyExtensionDiscount": 0.05
+    }
+  },
+
+  "poaching": {
+    "description": "Other schools trying to hire your coaches",
+
+    "triggerConditions": {
+      "headCoach": [
+        {"condition": "winningRecord", "poachChance": 0.05},
+        {"condition": "playoffAppearance", "poachChance": 0.15},
+        {"condition": "deepPlayoffRun", "poachChance": 0.30},
+        {"condition": "championship", "poachChance": 0.50},
+        {"condition": "multipleChampionships", "poachChance": 0.70}
+      ],
+      "coordinator": [
+        {"condition": "topUnitInSection", "poachChance": 0.10},
+        {"condition": "topUnitInState", "poachChance": 0.25}
+      ]
+    },
+
+    "poachingSchools": {
+      "types": [
+        {"type": "higherDivisionHS", "salaryMultiplier": 1.3, "prestigeBonus": 10},
+        {"type": "outOfStateHS", "salaryMultiplier": 1.2, "relocationBonus": true},
+        {"type": "smallCollege", "salaryMultiplier": 1.8, "prestigeBonus": 25},
+        {"type": "majorCollege", "salaryMultiplier": 3.0, "prestigeBonus": 50, "rarity": 0.05}
+      ]
+    },
+
+    "counterOffer": {
+      "options": [
+        {"type": "matchSalary", "cost": "offerAmount"},
+        {"type": "exceedSalary", "cost": "offerAmount * 1.1"},
+        {"type": "contractExtension", "years": 2},
+        {"type": "facilityPromise", "commitment": "upgrade within 2 years"},
+        {"type": "letThemGo", "cost": 0, "loyalty_hit": -5}
+      ],
+      "successFactors": {
+        "loyalty": 0.30,
+        "moneyDifference": 0.25,
+        "prestigeDifference": 0.20,
+        "familyTies": 0.15,
+        "facilityQuality": 0.10
+      }
+    },
+
+    "notification": {
+      "timing": "December-February (coaching carousel)",
+      "responseWindow": "2 weeks"
+    }
+  },
+
+  "hiring": {
+    "description": "Hiring new coaches",
+
+    "candidatePool": {
+      "sources": [
+        {"type": "otherHSCoaches", "availability": 0.20, "description": "Coaches from other schools"},
+        {"type": "collegeAssistants", "availability": 0.10, "description": "College coaches stepping down"},
+        {"type": "retiredCoaches", "availability": 0.15, "description": "Experienced coaches returning"},
+        {"type": "newCoaches", "availability": 0.40, "description": "First-time coaches"},
+        {"type": "internalPromotion", "availability": 0.15, "description": "Promote assistant"}
+      ]
+    },
+
+    "interviewProcess": {
+      "steps": [
+        {"step": "Review Resume", "reveals": ["experience", "record", "scheme"]},
+        {"step": "Phone Interview", "reveals": ["personality", "communication"]},
+        {"step": "In-Person Interview", "reveals": ["motivation", "fit"]},
+        {"step": "Reference Check", "reveals": ["hidden_traits", "red_flags"]}
+      ],
+      "interviewCost": 500,
+      "maxCandidates": 5
+    },
+
+    "yourPoaching": {
+      "description": "Poach coaches from other schools",
+      "steps": [
+        {"step": "Identify Target", "cost": 0},
+        {"step": "Make Contact", "cost": 1000, "successChance": 0.60},
+        {"step": "Gauge Interest", "reveals": ["currentSalary", "loyalty"]},
+        {"step": "Make Offer", "cost": "varies"},
+        {"step": "Negotiate", "rounds": 3}
+      ],
+      "penalties": {
+        "withinLeague": {"reputationHit": -5, "rivalryIntensity": 10},
+        "withinSection": {"reputationHit": -2}
+      },
+      "tampering": {
+        "chance": 0.10,
+        "penalty": "fine + recruiting restrictions"
+      }
+    }
+  },
+
+  "firing": {
+    "causes": {
+      "performance": {
+        "consecutiveLosingSeasons": 3,
+        "majorUnderperformance": "preseason expectations - actual > 4 wins"
+      },
+      "offField": {
+        "scandal": true,
+        "ncaaViolations": true,
+        "playerSafety": true
+      },
+      "budgetary": {
+        "forced": "budget cuts"
+      }
+    },
+    "process": {
+      "buyout": "per contract terms",
+      "reputation": {
+        "firingForCause": -10,
+        "firingWithoutCause": -3,
+        "respectfulSeparation": 0
+      }
+    },
+    "interimCoach": {
+      "source": "senior assistant",
+      "penalty": -5,
+      "duration": "rest of season"
+    }
+  },
+
+  "coachingCarousel": {
+    "description": "Annual coaching movement period",
+    "timing": {
+      "start": "December 1",
+      "peak": "January",
+      "end": "March 1"
+    },
+    "events": [
+      {"type": "retirement", "averageAge": 62, "announceWindow": "November-December"},
+      {"type": "firing", "timing": "End of season"},
+      {"type": "resignation", "timing": "Any time"},
+      {"type": "poaching", "timing": "December-February"},
+      {"type": "collegeHire", "timing": "December-January"}
+    ],
+    "marketActivity": {
+      "description": "Track all coaching moves league/state/nationwide",
+      "display": "Coaching Carousel News Feed"
+    }
+  },
+
+  "coachDevelopment": {
+    "description": "Coaches improve over time too",
+    "experienceGain": {
+      "perSeason": 1,
+      "playoffBonus": 0.5,
+      "titleBonus": 1
+    },
+    "attributeGrowth": {
+      "youngCoach": 0.03,
+      "midCareer": 0.01,
+      "veteranCoach": 0.005
+    },
+    "regression": {
+      "age": 55,
+      "rate": -0.01,
+      "canBeOffset": "adaptability"
+    }
+  },
+
+  "legacyCoaches": {
+    "description": "Historic/legendary coaches in the game world",
+    "traits": {
+      "highLoyalty": true,
+      "programBuilder": true,
+      "communityIcon": true
+    },
+    "retirement": {
+      "fieldNaming": true,
+      "hallOfFame": true,
+      "donorStatus": true
+    }
+  }
+}

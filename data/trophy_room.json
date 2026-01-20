@@ -1,0 +1,426 @@
+{
+  "description": "Trophy Room System - Display achievements, awards, and program history",
+  "version": "1.0",
+
+  "overview": {
+    "concept": "A visual showcase of your program's achievements. Walk through your trophy room to see championships, awards, retired jerseys, and memorable moments.",
+    "purpose": [
+      "Celebrate program achievements",
+      "Attract recruits (trophy room tour)",
+      "Track historical success",
+      "Provide sense of accomplishment"
+    ],
+    "unlocking": "Trophy room size/quality based on program prestige and achievements"
+  },
+
+  "trophyCases": {
+    "description": "Different display areas in the trophy room",
+
+    "championshipCase": {
+      "name": "Championship Display",
+      "location": "Center of room, most prominent",
+      "contains": {
+        "stateChampionships": {
+          "trophy": "State Championship Trophy",
+          "design": "Large gold trophy with state outline",
+          "perWin": true,
+          "displayInfo": ["Year", "Final score", "Opponent", "Key players"]
+        },
+        "conferenceChampionships": {
+          "trophy": "Conference Championship Trophy",
+          "design": "Silver trophy with conference logo",
+          "perWin": true,
+          "displayInfo": ["Year", "Conference record", "Notable wins"]
+        },
+        "districtChampionships": {
+          "trophy": "District Championship Plaque",
+          "design": "Bronze plaque mounted on wood",
+          "perWin": true
+        },
+        "playoffAppearances": {
+          "display": "Playoff bracket posters",
+          "design": "Framed brackets showing playoff run",
+          "perSeason": true
+        }
+      }
+    },
+
+    "individualAwardsCase": {
+      "name": "Individual Excellence",
+      "location": "Left wall",
+      "contains": {
+        "playerOfYear": {
+          "award": "State Player of the Year",
+          "display": "Photo plaque with stats",
+          "rarity": "Rare - maybe 1-2 in program history"
+        },
+        "allStateSelections": {
+          "award": "All-State Selection",
+          "display": "Framed certificate with photo",
+          "perPlayer": true
+        },
+        "allConference": {
+          "award": "All-Conference Selection",
+          "display": "Group photo by year",
+          "perYear": true
+        },
+        "positionAwards": {
+          "awards": [
+            "Mr. Football (best player in state)",
+            "Best QB Award",
+            "Best RB Award",
+            "Best WR Award",
+            "Best Lineman Award",
+            "Best Defensive Player Award"
+          ],
+          "display": "Individual trophy per award"
+        }
+      }
+    },
+
+    "collegeSuccessCase": {
+      "name": "College & Beyond",
+      "location": "Right wall",
+      "contains": {
+        "collegeSignees": {
+          "display": "Signing day photos wall",
+          "organization": "By year, by college level",
+          "info": ["Player name", "College", "Scholarship type"]
+        },
+        "nflDraftees": {
+          "display": "NFL Draft board",
+          "design": "Mock draft board showing all drafted players",
+          "perPlayer": {
+            "info": ["Round", "Pick", "Team", "NFL career highlights"]
+          }
+        },
+        "nflAccomplishments": {
+          "display": "Pro accomplishment wall",
+          "items": [
+            "Pro Bowl selections",
+            "All-Pro honors",
+            "Super Bowl championships",
+            "NFL records"
+          ]
+        },
+        "collegeAwards": {
+          "display": "College achievement wall",
+          "items": [
+            "All-American selections",
+            "Heisman finalists",
+            "Conference awards",
+            "College championships"
+          ]
+        }
+      }
+    },
+
+    "retiredJerseys": {
+      "name": "Ring of Honor",
+      "location": "Upper perimeter of room",
+      "criteria": {
+        "automatic": [
+          "NFL Pro Bowl selection",
+          "All-American in college",
+          "State Player of the Year",
+          "Multiple state championships as starter"
+        ],
+        "committee": "AD can nominate, community votes"
+      },
+      "display": {
+        "design": "Framed jersey with career stats",
+        "elements": ["Jersey number", "Name", "Years played", "Key achievements"]
+      }
+    },
+
+    "recordsBoard": {
+      "name": "Record Holders",
+      "location": "Back wall",
+      "categories": {
+        "career": [
+          "Career passing yards",
+          "Career rushing yards",
+          "Career receiving yards",
+          "Career touchdowns",
+          "Career tackles",
+          "Career sacks",
+          "Career interceptions",
+          "Games played",
+          "Games started"
+        ],
+        "season": [
+          "Season passing yards",
+          "Season rushing yards",
+          "Season receiving yards",
+          "Season touchdowns",
+          "Season tackles",
+          "Season sacks",
+          "Season interceptions"
+        ],
+        "singleGame": [
+          "Passing yards in a game",
+          "Rushing yards in a game",
+          "Receiving yards in a game",
+          "Touchdowns in a game",
+          "Tackles in a game"
+        ],
+        "team": [
+          "Longest winning streak",
+          "Most points in a season",
+          "Best defensive season (points allowed)",
+          "Most shutouts in a season",
+          "Undefeated seasons"
+        ]
+      },
+      "display": {
+        "design": "Digital scoreboard style",
+        "updates": "Real-time when records broken"
+      }
+    },
+
+    "memorabiliaCase": {
+      "name": "Memorable Moments",
+      "location": "Near entrance",
+      "contains": {
+        "gameFootballs": {
+          "trigger": "State championship wins, rivalry wins, major upsets",
+          "display": "Football on pedestal with game info"
+        },
+        "photographs": {
+          "types": [
+            "Championship celebration photos",
+            "Iconic play photos",
+            "Team photos by year"
+          ]
+        },
+        "historicPrograms": {
+          "description": "Game programs from historic games",
+          "display": "Framed programs"
+        },
+        "newsPaperClippings": {
+          "description": "Headlines from big wins",
+          "display": "Framed newspaper front pages"
+        }
+      }
+    },
+
+    "donorRecognition": {
+      "name": "Donor Wall",
+      "location": "Entrance hallway",
+      "tiers": {
+        "benefactor": {"minimum": 100000, "display": "Large plaque with photo"},
+        "champion": {"minimum": 50000, "display": "Medium plaque"},
+        "patron": {"minimum": 25000, "display": "Small plaque"},
+        "supporter": {"minimum": 10000, "display": "Name on wall"},
+        "contributor": {"minimum": 1000, "display": "Name in book"}
+      },
+      "alumniHighlight": "Special recognition for former players who donate"
+    }
+  },
+
+  "trophyAcquisition": {
+    "description": "How trophies are earned",
+
+    "automaticTrophies": {
+      "stateChampionship": "Win state title game",
+      "conferenceChampionship": "Win conference",
+      "districtTitle": "Win district",
+      "playoffWin": "Win any playoff game",
+      "perfectSeason": "Go undefeated in regular season"
+    },
+
+    "earnedAwards": {
+      "allState": "Player selected by media/coaches",
+      "allConference": "Player selected by conference coaches",
+      "playerOfYear": "Voted by state media"
+    },
+
+    "specialTrophies": {
+      "rivalryTrophy": {
+        "description": "Traveling trophy between rival schools",
+        "creation": "Established when rivalry becomes significant",
+        "display": "Only if currently held"
+      },
+      "tournamentTrophy": {
+        "description": "7-on-7, camp championships, etc.",
+        "significance": "Minor but adds to collection"
+      }
+    }
+  },
+
+  "trophyRoomProgression": {
+    "description": "Trophy room grows with program success",
+
+    "levels": {
+      "starter": {
+        "requirement": "Default",
+        "size": "Small closet-sized room",
+        "capacity": "Basic displays only",
+        "description": "Humble beginnings"
+      },
+      "developing": {
+        "requirement": "10+ total trophies/awards",
+        "size": "Small dedicated room",
+        "capacity": "Multiple cases",
+        "description": "Building history"
+      },
+      "established": {
+        "requirement": "25+ trophies OR state championship",
+        "size": "Medium room",
+        "capacity": "Full displays, retired jerseys",
+        "description": "Respected program"
+      },
+      "prestigious": {
+        "requirement": "50+ trophies AND 3+ state titles",
+        "size": "Large room with antechamber",
+        "capacity": "Complete museum experience",
+        "description": "Historic program"
+      },
+      "legendary": {
+        "requirement": "100+ trophies AND 10+ state titles",
+        "size": "Multi-room complex",
+        "capacity": "Full museum with tours",
+        "description": "One of the greatest programs ever"
+      }
+    },
+
+    "upgrades": {
+      "lightingPackage": {
+        "cost": 15000,
+        "effect": "Professional lighting for displays",
+        "prerequisite": "established level"
+      },
+      "digitalDisplays": {
+        "cost": 25000,
+        "effect": "Interactive screens with stats/video",
+        "prerequisite": "established level"
+      },
+      "climateControl": {
+        "cost": 20000,
+        "effect": "Proper preservation for memorabilia",
+        "prerequisite": "prestigious level"
+      },
+      "virtualTour": {
+        "cost": 10000,
+        "effect": "Online tour for recruits who can't visit",
+        "prerequisite": "developing level"
+      }
+    }
+  },
+
+  "recruitingImpact": {
+    "description": "Trophy room affects recruiting",
+
+    "trophyRoomTour": {
+      "trigger": "During recruit visit",
+      "effects": {
+        "impressionBoost": "+5-15% commitment chance based on room quality",
+        "specificTrophies": {
+          "stateChampionship": "+5% per recent championship (last 5 years)",
+          "nflDraftees": "+3% per NFL player displayed",
+          "collegeSignees": "+1% per recent D1 signee"
+        }
+      }
+    },
+
+    "socialMediaSharing": {
+      "trigger": "Recruits often post trophy room pics",
+      "effect": "Other recruits see program success"
+    }
+  },
+
+  "interactiveFeatures": {
+    "description": "Player interactions with trophy room",
+
+    "viewTrophy": {
+      "action": "Select any trophy",
+      "result": "See full details, stats, photos, story"
+    },
+
+    "playHighlightVideo": {
+      "action": "Select game ball or championship",
+      "result": "Watch key plays from that game",
+      "requirement": "Digital displays upgrade"
+    },
+
+    "comparePlayers": {
+      "action": "Select two players from records board",
+      "result": "Side-by-side career comparison"
+    },
+
+    "shareToSocialMedia": {
+      "action": "In-game social sharing",
+      "result": "Screenshot with achievements"
+    }
+  },
+
+  "achievementTracking": {
+    "description": "Lifetime achievement tracking",
+
+    "adCareerStats": {
+      "tracked": [
+        "Total wins",
+        "State championships",
+        "Conference championships",
+        "Playoff appearances",
+        "NFL players produced",
+        "College signees",
+        "All-state players developed",
+        "Years at school",
+        "Alumni donations received"
+      ]
+    },
+
+    "programStats": {
+      "tracked": [
+        "All-time record",
+        "Championships by decade",
+        "Longest winning streak",
+        "Best season record",
+        "Most points scored in season",
+        "NFL players all-time"
+      ]
+    },
+
+    "milestones": {
+      "100wins": {
+        "reward": "Special trophy",
+        "display": "100 Wins Club plaque"
+      },
+      "250wins": {
+        "reward": "Hall of Fame nomination",
+        "display": "Quarter-century excellence award"
+      },
+      "500wins": {
+        "reward": "Legendary status",
+        "display": "500 Wins monument"
+      },
+      "10stateChampionships": {
+        "reward": "Dynasty designation",
+        "display": "Dynasty banner"
+      }
+    }
+  },
+
+  "specialDisplays": {
+    "dynastyWall": {
+      "trigger": "3+ state championships in 10 years",
+      "display": "Special 'Dynasty' designation on wall"
+    },
+
+    "perfectSeasons": {
+      "trigger": "Undefeated championship season",
+      "display": "Gold-plated team photo with stats"
+    },
+
+    "farewellToLegends": {
+      "trigger": "Legendary player graduates",
+      "display": "Career highlight package in permanent display"
+    },
+
+    "coachLegacy": {
+      "trigger": "AD retires or moves on",
+      "display": "AD's achievements summarized in plaque"
+    }
+  }
+}

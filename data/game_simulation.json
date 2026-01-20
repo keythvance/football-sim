@@ -1,0 +1,254 @@
+{
+  "description": "Game Simulation Engine - How games are simulated play-by-play",
+  "version": "1.0",
+
+  "gameStructure": {
+    "quarters": 4,
+    "quarterLength": 12,
+    "timeUnit": "minutes",
+    "halftimeAfter": 2,
+    "overtime": {
+      "type": "kansas",
+      "startYardLine": 25,
+      "maxOvertimes": 4
+    }
+  },
+
+  "simulationModes": {
+    "instant": {
+      "description": "Instantly generate final score",
+      "showPlays": false,
+      "speed": "instant"
+    },
+    "fastSim": {
+      "description": "Show key plays only (TDs, turnovers, big plays)",
+      "showPlays": "key_only",
+      "speed": "fast"
+    },
+    "plaByPlay": {
+      "description": "Full play-by-play simulation",
+      "showPlays": true,
+      "speed": "normal"
+    },
+    "coached": {
+      "description": "User calls plays, AI simulates execution",
+      "showPlays": true,
+      "speed": "user_controlled"
+    }
+  },
+
+  "playTypes": {
+    "offense": {
+      "run": {
+        "insideRun": ["hbDive", "hbIso", "fbDive", "qbSneak"],
+        "outsideRun": ["hbStretch", "hbToss", "hbSweep", "jet sweep"],
+        "counterRun": ["hbCounter", "powerO", "trap"],
+        "optionRun": ["readOption", "speedOption", "tripleOption"]
+      },
+      "pass": {
+        "shortPass": ["slant", "hitch", "screen", "flat", "drag"],
+        "mediumPass": ["curl", "out", "dig", "crossing", "seam"],
+        "deepPass": ["go", "post", "corner", "deepOut", "streak"],
+        "playAction": ["paBoot", "paRoll", "paDeep"],
+        "rpo": ["rpoSlant", "rpoBubble", "rpoRead"]
+      },
+      "specialTeams": {
+        "fieldGoal": ["fieldGoal"],
+        "punt": ["normalPunt", "poochPunt", "fakeFieldGoal", "fakePunt"],
+        "kickoff": ["normalKickoff", "onsideKick", "squibKick"]
+      }
+    },
+    "defense": {
+      "coverages": ["cover0", "cover1", "cover2", "cover3", "cover4", "cover6"],
+      "blitzes": ["zeroBlitz", "safetyBlitz", "cornerBlitz", "lbBlitz", "delayed"],
+      "fronts": ["baseDefense", "nickel", "dime", "goalLine", "prevent"]
+    }
+  },
+
+  "playOutcomeFactors": {
+    "offenseFactors": {
+      "playerSkills": 0.40,
+      "playCalling": 0.15,
+      "blocking": 0.20,
+      "schemeMatch": 0.10,
+      "homefield": 0.05,
+      "fatigue": 0.05,
+      "weather": 0.05
+    },
+    "defenseFactors": {
+      "playerSkills": 0.40,
+      "playCalling": 0.15,
+      "coverage": 0.15,
+      "passRush": 0.15,
+      "schemeMatch": 0.10,
+      "fatigue": 0.05
+    }
+  },
+
+  "playResults": {
+    "run": {
+      "possibleOutcomes": [
+        {"type": "loss", "yardRange": [-5, -1], "weight": 0.15},
+        {"type": "noGain", "yardRange": [0, 1], "weight": 0.15},
+        {"type": "shortGain", "yardRange": [2, 4], "weight": 0.35},
+        {"type": "mediumGain", "yardRange": [5, 9], "weight": 0.20},
+        {"type": "bigGain", "yardRange": [10, 20], "weight": 0.10},
+        {"type": "explosive", "yardRange": [21, 99], "weight": 0.03},
+        {"type": "fumble", "yardRange": [0, 0], "weight": 0.02}
+      ]
+    },
+    "pass": {
+      "possibleOutcomes": [
+        {"type": "incomplete", "yardRange": [0, 0], "weight": 0.35},
+        {"type": "shortComplete", "yardRange": [1, 9], "weight": 0.30},
+        {"type": "mediumComplete", "yardRange": [10, 19], "weight": 0.15},
+        {"type": "longComplete", "yardRange": [20, 40], "weight": 0.08},
+        {"type": "explosive", "yardRange": [41, 99], "weight": 0.03},
+        {"type": "sack", "yardRange": [-10, -1], "weight": 0.05},
+        {"type": "interception", "yardRange": [0, 0], "weight": 0.03},
+        {"type": "fumble", "yardRange": [0, 0], "weight": 0.01}
+      ]
+    }
+  },
+
+  "driveSimulation": {
+    "startingPositions": {
+      "afterKickoff": {"min": 15, "max": 35, "average": 25},
+      "afterTouchback": 25,
+      "afterSafety": 20,
+      "afterTurnover": "spotOfTurnover"
+    },
+    "driveEndConditions": [
+      "touchdown",
+      "fieldGoal",
+      "fieldGoalMiss",
+      "punt",
+      "turnoverOnDowns",
+      "interception",
+      "fumble",
+      "safety",
+      "endOfHalf",
+      "endOfGame"
+    ]
+  },
+
+  "scoringPlays": {
+    "touchdown": 6,
+    "extraPoint": 1,
+    "twoPointConversion": 2,
+    "fieldGoal": 3,
+    "safety": 2,
+    "defensiveTouchdown": 6,
+    "returnTouchdown": 6
+  },
+
+  "fieldGoalProbability": {
+    "description": "Base probability modified by kicker skill and conditions",
+    "distances": [
+      {"range": "0-19", "baseProbability": 0.99},
+      {"range": "20-29", "baseProbability": 0.95},
+      {"range": "30-39", "baseProbability": 0.85},
+      {"range": "40-49", "baseProbability": 0.70},
+      {"range": "50-54", "baseProbability": 0.50},
+      {"range": "55-59", "baseProbability": 0.30},
+      {"range": "60+", "baseProbability": 0.10}
+    ]
+  },
+
+  "gameEvents": {
+    "injuries": {
+      "chancePerPlay": 0.002,
+      "severityLevels": [
+        {"type": "minor", "gamesOut": 0, "weight": 0.50},
+        {"type": "moderate", "gamesOut": [1, 2], "weight": 0.30},
+        {"type": "serious", "gamesOut": [3, 6], "weight": 0.15},
+        {"type": "seasonEnding", "gamesOut": "season", "weight": 0.05}
+      ]
+    },
+    "penalties": {
+      "offense": [
+        {"type": "falseStart", "yards": 5, "replay": true},
+        {"type": "holding", "yards": 10, "replay": true},
+        {"type": "illegalFormation", "yards": 5, "replay": true},
+        {"type": "ineligibleReceiver", "yards": 5, "replay": true},
+        {"type": "intentionalGrounding", "yards": "spotFoul", "replay": false}
+      ],
+      "defense": [
+        {"type": "offsides", "yards": 5, "replay": true},
+        {"type": "passInterference", "yards": "spotFoul", "replay": false},
+        {"type": "roughingPasser", "yards": 15, "replay": false},
+        {"type": "defensiveHolding", "yards": 5, "replay": false},
+        {"type": "facemasak", "yards": 15, "replay": false}
+      ]
+    },
+    "turnovers": {
+      "interception": {
+        "baseProbability": 0.025,
+        "modifiers": ["qbAccuracy", "defenseIQ", "coverage", "pressure"]
+      },
+      "fumble": {
+        "baseProbability": 0.015,
+        "modifiers": ["ballSecurity", "hitPower", "weather"]
+      }
+    }
+  },
+
+  "momentumSystem": {
+    "description": "Momentum affects play outcomes",
+    "range": [-100, 100],
+    "startingMomentum": 0,
+    "momentumShifts": {
+      "touchdown": 20,
+      "turnover": -25,
+      "bigPlay": 10,
+      "sack": 5,
+      "threeAndOut": 8,
+      "goalLineStand": 15,
+      "missedFieldGoal": -10
+    },
+    "momentumEffects": {
+      "high": {"offenseBoost": 5, "defenseBoost": 3},
+      "low": {"offensePenalty": -5, "defensePenalty": -3}
+    }
+  },
+
+  "weatherEffects": {
+    "clear": {"passAccuracy": 1.0, "kickAccuracy": 1.0, "fumbleChance": 1.0},
+    "rain": {"passAccuracy": 0.85, "kickAccuracy": 0.90, "fumbleChance": 1.3},
+    "heavyRain": {"passAccuracy": 0.70, "kickAccuracy": 0.80, "fumbleChance": 1.6},
+    "snow": {"passAccuracy": 0.80, "kickAccuracy": 0.85, "fumbleChance": 1.2},
+    "wind": {"passAccuracy": 0.90, "kickAccuracy": 0.75, "fumbleChance": 1.0},
+    "extremeCold": {"passAccuracy": 0.90, "kickAccuracy": 0.90, "fumbleChance": 1.2}
+  },
+
+  "homeFieldAdvantage": {
+    "description": "Home team bonuses",
+    "overallBonus": 3,
+    "crowdNoise": {
+      "effectsVisitorPenalties": true,
+      "effectsVisitorCommunication": true
+    },
+    "travelFatigue": {
+      "sameState": 0,
+      "neighborState": -1,
+      "farState": -2
+    }
+  },
+
+  "statisticsTracked": {
+    "team": {
+      "offense": ["totalYards", "rushingYards", "passingYards", "firstDowns", "thirdDownConversions", "fourthDownConversions", "turnovers", "timeOfPossession", "redZoneAttempts", "redZoneTDs"],
+      "defense": ["yardsAllowed", "rushingYardsAllowed", "passingYardsAllowed", "sacks", "interceptions", "fumbleRecoveries", "thirdDownStops"],
+      "specialTeams": ["fieldGoalsMade", "fieldGoalsAttempted", "puntYards", "kickReturnYards", "puntReturnYards"]
+    },
+    "player": {
+      "passing": ["attempts", "completions", "yards", "touchdowns", "interceptions", "sacks", "rating"],
+      "rushing": ["attempts", "yards", "touchdowns", "fumbles", "yardsPerCarry", "longRun"],
+      "receiving": ["targets", "receptions", "yards", "touchdowns", "yardsPerCatch", "longReception"],
+      "defense": ["tackles", "tacklesForLoss", "sacks", "interceptions", "passesDefended", "forcedFumbles", "fumbleRecoveries"],
+      "kicking": ["fgMade", "fgAttempted", "longFG", "xpMade", "xpAttempted", "touchbacks"],
+      "punting": ["punts", "puntYards", "average", "longPunt", "insideTwenty"],
+      "returning": ["kickReturns", "kickReturnYards", "kickReturnTDs", "puntReturns", "puntReturnYards", "puntReturnTDs"]
+    }
+  }
+}

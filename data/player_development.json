@@ -1,0 +1,474 @@
+{
+  "description": "Player Development System - How players grow based on scheme, coaching, and training",
+  "version": "1.0",
+
+  "overview": {
+    "philosophy": "Players develop based on what you emphasize. A Power Run team develops big, strong linemen. A Spread team develops quick, agile ones. Your scheme choice shapes your roster over time.",
+    "timescale": "Freshman arrive raw → Graduate as fully developed (or not)",
+    "factors": ["scheme", "coaching", "facilities", "practice_focus", "game_experience", "offseason_work"]
+  },
+
+  "developmentCycle": {
+    "weekly": {
+      "sources": ["practice", "film_study", "weight_room"],
+      "xp_per_week": {
+        "starter": 25,
+        "rotation": 18,
+        "backup": 10,
+        "scout_team": 5
+      }
+    },
+    "gameDay": {
+      "sources": ["snaps_played", "performance"],
+      "xp_per_game": {
+        "starter_win": 35,
+        "starter_loss": 25,
+        "limited_snaps": 15,
+        "dnp": 0
+      },
+      "performanceBonus": {
+        "excellent_game": "+15 XP",
+        "good_game": "+8 XP",
+        "poor_game": "-5 XP"
+      }
+    },
+    "offseason": {
+      "duration": "5 months",
+      "totalXP": 200,
+      "sources": ["spring_practice", "summer_workouts", "camps", "7on7"]
+    }
+  },
+
+  "attributeGrowth": {
+    "formula": "GrowthPoints = (XP_Earned * DevelopmentTrait * CoachingBonus * SchemeBonus * FacilitiesBonus) / XPRequired",
+
+    "developmentTraits": {
+      "superstar": {"multiplier": 1.5, "rarity": 0.02, "description": "Elite ceiling, rapid growth"},
+      "star": {"multiplier": 1.25, "rarity": 0.08, "description": "High ceiling, good growth"},
+      "impact": {"multiplier": 1.1, "rarity": 0.20, "description": "Above average ceiling"},
+      "normal": {"multiplier": 1.0, "rarity": 0.50, "description": "Standard progression"},
+      "slow": {"multiplier": 0.75, "rarity": 0.20, "description": "Limited ceiling, slow growth"}
+    },
+
+    "coachingBonus": {
+      "formula": "(CoachDevelopmentRating - 70) / 100 + 1",
+      "example": {
+        "90_rated_coach": 1.20,
+        "70_rated_coach": 1.00,
+        "50_rated_coach": 0.80
+      },
+      "positionCoach": {
+        "effect": "Position coach rating affects that position specifically",
+        "bonus": "+10% if elite position coach"
+      }
+    },
+
+    "schemeBonus": {
+      "description": "Players develop faster in attributes their scheme emphasizes",
+      "inSchemeAttribute": 1.3,
+      "neutralAttribute": 1.0,
+      "deEmphasizedAttribute": 0.7,
+      "example": {
+        "power_run_OL_runBlock": 1.3,
+        "power_run_OL_passBlock": 0.7,
+        "air_raid_WR_routeRunning": 1.3,
+        "air_raid_WR_blocking": 0.6
+      }
+    },
+
+    "facilitiesBonus": {
+      "weight_room": {
+        "level_1": 0.85,
+        "level_5": 1.00,
+        "level_10": 1.20
+      },
+      "training_room": {
+        "effect": "Faster recovery, less development time lost to injury"
+      },
+      "film_room": {
+        "effect": "Mental attributes (vision, IQ, anticipation) develop faster",
+        "bonus_per_level": 0.03
+      }
+    }
+  },
+
+  "ageProgression": {
+    "description": "Growth rate varies by age/grade",
+
+    "freshman": {
+      "growthMultiplier": 1.4,
+      "maxGrowthPerSeason": 10,
+      "volatility": "high",
+      "description": "Biggest growth window. Raw but malleable."
+    },
+    "sophomore": {
+      "growthMultiplier": 1.2,
+      "maxGrowthPerSeason": 7,
+      "volatility": "medium",
+      "description": "Still significant growth potential."
+    },
+    "junior": {
+      "growthMultiplier": 1.0,
+      "maxGrowthPerSeason": 5,
+      "volatility": "low",
+      "description": "Refinement phase. Becoming who they'll be."
+    },
+    "senior": {
+      "growthMultiplier": 0.7,
+      "maxGrowthPerSeason": 3,
+      "volatility": "very_low",
+      "description": "Limited growth. Experience and polish."
+    }
+  },
+
+  "physicalDevelopment": {
+    "description": "Height, weight, speed development over HS career",
+
+    "height": {
+      "growthWindow": ["freshman", "sophomore"],
+      "maxGrowth": "2-4 inches over HS career",
+      "genetics": "Height potential set at creation"
+    },
+
+    "weight": {
+      "controllable": true,
+      "description": "Weight is trainable based on program emphasis",
+
+      "bulking": {
+        "target": "Power schemes want heavier linemen",
+        "rate": "5-15 lbs per offseason",
+        "requirements": ["weight_room_emphasis", "nutrition_program"],
+        "sideEffects": {"speed": -1, "agility": -1, "strength": +2, "power": +2}
+      },
+
+      "leaning": {
+        "target": "Spread schemes want lighter, quicker linemen",
+        "rate": "5-10 lbs loss per offseason",
+        "sideEffects": {"speed": +1, "agility": +1, "strength": -1}
+      },
+
+      "naturalGrowth": {
+        "freshman": "+5 to +15 lbs natural",
+        "sophomore": "+5 to +10 lbs",
+        "junior": "+0 to +5 lbs",
+        "senior": "Weight stable"
+      }
+    },
+
+    "speed": {
+      "developable": true,
+      "maxImprovement": "0.3 seconds on 40 over career",
+      "factors": ["track_participation", "speed_training", "weight_management"],
+      "regressionRisk": "Weight gain can reduce speed"
+    },
+
+    "strength": {
+      "highlyDevelopable": true,
+      "growthRate": {
+        "freshman": "Fast gains (newbie effect)",
+        "sophomore": "Good gains",
+        "junior": "Moderate gains",
+        "senior": "Maintenance/small gains"
+      },
+      "requirements": ["weight_room_level", "nutrition", "recovery"]
+    }
+  },
+
+  "practiceFocus": {
+    "description": "Weekly practice emphasis affects development",
+
+    "focusAreas": {
+      "fundamentals": {
+        "description": "Basic technique and football IQ",
+        "benefits": {"all_positions": "+15% technique growth"},
+        "bestFor": "Young teams, early season"
+      },
+      "scheme_install": {
+        "description": "Learning playbook and assignments",
+        "benefits": {"scheme_familiarity": "+20%", "football_iq": "+10%"},
+        "bestFor": "New scheme, new players"
+      },
+      "conditioning": {
+        "description": "Endurance and physical fitness",
+        "benefits": {"stamina": "+20%", "injury_resistance": "+10%"},
+        "sideEffects": {"fatigue_risk": "+5%"},
+        "bestFor": "Preseason, two-way players"
+      },
+      "position_specific": {
+        "description": "Position drills and technique",
+        "benefits": {"primary_attributes": "+25%"},
+        "bestFor": "Developing key players"
+      },
+      "game_prep": {
+        "description": "Scout team, opponent preparation",
+        "benefits": {"weekly_performance": "+5%", "development": "-10%"},
+        "bestFor": "Big games, playoff push"
+      },
+      "strength_training": {
+        "description": "Weight room emphasis",
+        "benefits": {"strength": "+25%", "power": "+20%"},
+        "bestFor": "Power teams, offseason"
+      }
+    },
+
+    "weeklySchedule": {
+      "description": "Allocate practice time across focus areas",
+      "totalHours": 20,
+      "distribution": {
+        "example_power_team": {
+          "strength_training": 6,
+          "fundamentals": 4,
+          "scheme_install": 3,
+          "position_specific": 4,
+          "game_prep": 3
+        },
+        "example_spread_team": {
+          "conditioning": 4,
+          "scheme_install": 5,
+          "position_specific": 5,
+          "game_prep": 4,
+          "fundamentals": 2
+        }
+      }
+    }
+  },
+
+  "weightRoomPrograms": {
+    "description": "Different strength programs for different schemes",
+
+    "powerProgram": {
+      "name": "Power Program",
+      "targetSchemes": ["power_run", "smashmouth", "wing_t"],
+      "emphasis": {
+        "squat": "heavy",
+        "deadlift": "heavy",
+        "bench": "heavy",
+        "power_clean": "moderate"
+      },
+      "effects": {
+        "strength": "+25%",
+        "power": "+20%",
+        "weight_gain": "+8 lbs/offseason",
+        "speed": "-5%",
+        "agility": "-5%"
+      },
+      "idealFor": "OL, FB, DL, LB"
+    },
+
+    "athleticProgram": {
+      "name": "Athletic Program",
+      "targetSchemes": ["spread", "spread_option", "pistol"],
+      "emphasis": {
+        "olympic_lifts": "heavy",
+        "plyometrics": "heavy",
+        "speed_work": "heavy",
+        "squat": "moderate"
+      },
+      "effects": {
+        "speed": "+15%",
+        "agility": "+20%",
+        "explosion": "+20%",
+        "strength": "+10%"
+      },
+      "idealFor": "WR, RB, DB, QB"
+    },
+
+    "balancedProgram": {
+      "name": "Balanced Program",
+      "targetSchemes": ["pro_style", "west_coast"],
+      "emphasis": {
+        "all_areas": "moderate"
+      },
+      "effects": {
+        "all_physical_attributes": "+12%"
+      }
+    },
+
+    "skillProgram": {
+      "name": "Skill Position Program",
+      "targetSchemes": ["air_raid", "run_and_shoot"],
+      "emphasis": {
+        "speed_training": "heavy",
+        "agility_drills": "heavy",
+        "hands_work": "heavy",
+        "strength": "light"
+      },
+      "effects": {
+        "speed": "+20%",
+        "agility": "+25%",
+        "catching": "+15%",
+        "strength": "+5%"
+      },
+      "idealFor": "WR, RB, DB"
+    }
+  },
+
+  "multiSportImpact": {
+    "description": "Other sports affect football development",
+
+    "basketball": {
+      "season": "winter",
+      "benefits": {
+        "jumping": "+10%",
+        "agility": "+8%",
+        "hands": "+5%"
+      },
+      "drawbacks": {
+        "football_specific_training": "-20%",
+        "weight_gain": "-5 lbs offseason"
+      },
+      "idealFor": ["WR", "TE", "DB"]
+    },
+
+    "track": {
+      "season": "spring",
+      "benefits": {
+        "speed": "+15%",
+        "acceleration": "+12%",
+        "conditioning": "+20%"
+      },
+      "drawbacks": {
+        "strength_training": "-15%",
+        "spring_football": "missed"
+      },
+      "idealFor": ["WR", "RB", "DB"]
+    },
+
+    "wrestling": {
+      "season": "winter",
+      "benefits": {
+        "strength": "+12%",
+        "balance": "+15%",
+        "toughness": "+10%",
+        "technique": "+10%"
+      },
+      "drawbacks": {
+        "weight_management": "complex",
+        "injury_risk": "+10%"
+      },
+      "idealFor": ["LB", "DL", "OL"]
+    },
+
+    "baseball": {
+      "season": "spring",
+      "benefits": {
+        "arm_strength": "+8%",
+        "hands": "+10%",
+        "coordination": "+8%"
+      },
+      "drawbacks": {
+        "arm_overuse_risk": "+15%",
+        "spring_football": "missed"
+      },
+      "idealFor": ["QB", "DB"]
+    }
+  },
+
+  "developmentMilestones": {
+    "description": "Key development checkpoints",
+
+    "freshman_year": {
+      "goals": ["learn_system", "physical_foundation", "identify_position"],
+      "typicalRole": "JV or scout team",
+      "expectedGrowth": "8-10 OVR points possible"
+    },
+
+    "sophomore_year": {
+      "goals": ["varsity_contribution", "scheme_mastery_basics", "strength_gains"],
+      "typicalRole": "Rotation or starter",
+      "expectedGrowth": "5-7 OVR points"
+    },
+
+    "junior_year": {
+      "goals": ["become_leader", "refine_technique", "college_exposure"],
+      "typicalRole": "Starter, potential star",
+      "expectedGrowth": "3-5 OVR points",
+      "recruiting": "Offers start coming"
+    },
+
+    "senior_year": {
+      "goals": ["peak_performance", "mentor_younger", "finish_strong"],
+      "typicalRole": "Star player, captain",
+      "expectedGrowth": "2-3 OVR points",
+      "recruiting": "Commitment decisions"
+    }
+  },
+
+  "developmentEvents": {
+    "description": "Random events that affect development",
+
+    "positive": [
+      {
+        "event": "growth_spurt",
+        "effect": "+2 inches height, +15 lbs",
+        "timing": "Freshman/Sophomore",
+        "rarity": "uncommon"
+      },
+      {
+        "event": "breakout_camp",
+        "effect": "+3 to key attribute, +1 star rating",
+        "timing": "Summer",
+        "rarity": "rare"
+      },
+      {
+        "event": "elite_training",
+        "effect": "+5% all attribute development",
+        "timing": "Offseason",
+        "trigger": "Booster funded personal training"
+      },
+      {
+        "event": "position_change_success",
+        "effect": "Player thrives at new position",
+        "trigger": "Moved to better-fitting position"
+      }
+    ],
+
+    "negative": [
+      {
+        "event": "plateau",
+        "effect": "-50% development for season",
+        "timing": "Any",
+        "rarity": "uncommon"
+      },
+      {
+        "event": "injury_setback",
+        "effect": "-2 to injured attribute, -25% development",
+        "trigger": "Major injury"
+      },
+      {
+        "event": "academic_ineligibility",
+        "effect": "Miss games, reduced development",
+        "trigger": "Low GPA"
+      },
+      {
+        "event": "attitude_problem",
+        "effect": "-20% development, team chemistry impact",
+        "trigger": "Low coachability + success"
+      }
+    ]
+  },
+
+  "seniorDevelopmentDilemma": {
+    "description": "Seniors develop slowly but you need them to win now",
+
+    "options": {
+      "play_seniors": {
+        "benefit": "Win now with experienced players",
+        "cost": "Underclassmen don't develop as fast"
+      },
+      "develop_youth": {
+        "benefit": "Build for future",
+        "cost": "May lose games this year"
+      },
+      "balanced": {
+        "description": "Mix playing time based on situation",
+        "complexity": "Requires active roster management"
+      }
+    },
+
+    "dynastyBuilding": {
+      "note": "Great programs have a pipeline. Freshmen learn behind sophomores who push juniors who challenge seniors.",
+      "depthChartPhilosophy": "Always have next year's starter getting reps"
+    }
+  }
+}

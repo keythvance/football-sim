@@ -1,0 +1,386 @@
+{
+  "description": "Player Development System - How players grow and improve over their high school career",
+  "version": "1.0",
+
+  "developmentOverview": {
+    "description": "Players develop through practice, games, training, and natural physical maturation",
+    "developmentPeriods": [
+      {"period": "offseason", "duration": "6 months", "focusAreas": ["strength", "skills", "scheme"]},
+      {"period": "fall_camp", "duration": "3 weeks", "focusAreas": ["conditioning", "technique", "teamwork"]},
+      {"period": "regular_season", "duration": "10 weeks", "focusAreas": ["game_experience", "refinement"]},
+      {"period": "playoffs", "duration": "1-5 weeks", "focusAreas": ["peak_performance"]}
+    ]
+  },
+
+  "developmentFactors": {
+    "potential": {
+      "description": "Player's ceiling - determines max attribute values",
+      "effect": "Higher potential = higher ceiling, faster development",
+      "grades": {
+        "A+": {"ceilingBonus": 15, "devSpeed": 1.5},
+        "A": {"ceilingBonus": 12, "devSpeed": 1.35},
+        "A-": {"ceilingBonus": 10, "devSpeed": 1.25},
+        "B+": {"ceilingBonus": 8, "devSpeed": 1.15},
+        "B": {"ceilingBonus": 5, "devSpeed": 1.05},
+        "B-": {"ceilingBonus": 3, "devSpeed": 1.0},
+        "C+": {"ceilingBonus": 2, "devSpeed": 0.95},
+        "C": {"ceilingBonus": 1, "devSpeed": 0.9},
+        "C-": {"ceilingBonus": 0, "devSpeed": 0.85},
+        "D": {"ceilingBonus": -2, "devSpeed": 0.75},
+        "F": {"ceilingBonus": -5, "devSpeed": 0.6}
+      }
+    },
+
+    "workEthic": {
+      "description": "How hard player works in practice and training",
+      "effect": "Multiplier on all development gains",
+      "levels": {
+        "elite": {"multiplier": 1.4, "range": [90, 99]},
+        "high": {"multiplier": 1.2, "range": [75, 89]},
+        "average": {"multiplier": 1.0, "range": [50, 74]},
+        "low": {"multiplier": 0.8, "range": [25, 49]},
+        "poor": {"multiplier": 0.5, "range": [0, 24]}
+      }
+    },
+
+    "coachability": {
+      "description": "How well player responds to coaching",
+      "effect": "Bonus to technique and mental attribute development",
+      "levels": {
+        "elite": {"bonus": 3, "range": [90, 99]},
+        "high": {"bonus": 2, "range": [75, 89]},
+        "average": {"bonus": 0, "range": [50, 74]},
+        "low": {"bonus": -1, "range": [25, 49]},
+        "poor": {"bonus": -3, "range": [0, 24]}
+      }
+    },
+
+    "coachSkill": {
+      "description": "Position coach's ability to develop players",
+      "effect": "Bonus to attribute development for that position group",
+      "calculation": "coachDevelopmentRating / 10 = bonus points per development cycle"
+    },
+
+    "playingTime": {
+      "description": "Snaps and game experience accelerate development",
+      "effect": "More playing time = faster development",
+      "levels": {
+        "starter": {"gameXPMultiplier": 1.5, "minSnaps": 40},
+        "rotation": {"gameXPMultiplier": 1.2, "minSnaps": 20},
+        "backup": {"gameXPMultiplier": 0.8, "minSnaps": 5},
+        "scout_team": {"gameXPMultiplier": 0.5, "minSnaps": 0}
+      }
+    },
+
+    "facilities": {
+      "description": "Quality of training facilities",
+      "effect": "Bonus to physical attribute development",
+      "levels": {
+        "elite": {"physicalBonus": 3, "injuryReduction": 0.2},
+        "good": {"physicalBonus": 2, "injuryReduction": 0.1},
+        "average": {"physicalBonus": 0, "injuryReduction": 0},
+        "poor": {"physicalBonus": -1, "injuryReduction": -0.1},
+        "terrible": {"physicalBonus": -3, "injuryReduction": -0.2}
+      }
+    }
+  },
+
+  "physicalMaturation": {
+    "description": "Natural physical development during high school years",
+
+    "byClass": {
+      "freshman": {
+        "heightGrowth": {"min": 0, "max": 4, "unit": "inches"},
+        "weightGain": {"min": 5, "max": 25, "unit": "lbs"},
+        "speedGain": {"min": 2, "max": 8},
+        "strengthGain": {"min": 3, "max": 10}
+      },
+      "sophomore": {
+        "heightGrowth": {"min": 0, "max": 3, "unit": "inches"},
+        "weightGain": {"min": 5, "max": 20, "unit": "lbs"},
+        "speedGain": {"min": 1, "max": 6},
+        "strengthGain": {"min": 3, "max": 12}
+      },
+      "junior": {
+        "heightGrowth": {"min": 0, "max": 2, "unit": "inches"},
+        "weightGain": {"min": 0, "max": 15, "unit": "lbs"},
+        "speedGain": {"min": 0, "max": 4},
+        "strengthGain": {"min": 2, "max": 10}
+      },
+      "senior": {
+        "heightGrowth": {"min": 0, "max": 1, "unit": "inches"},
+        "weightGain": {"min": 0, "max": 10, "unit": "lbs"},
+        "speedGain": {"min": 0, "max": 2},
+        "strengthGain": {"min": 1, "max": 8}
+      }
+    },
+
+    "lateBloomers": {
+      "description": "Some players develop physically later than others",
+      "chance": 0.15,
+      "effect": "Major physical gains in junior/senior year",
+      "bonuses": {
+        "heightGrowth": {"additional": 3},
+        "speedGain": {"additional": 5},
+        "strengthGain": {"additional": 8}
+      }
+    },
+
+    "earlyDevelopers": {
+      "description": "Some players mature physically early",
+      "chance": 0.15,
+      "effect": "Dominant as underclassmen, less growth later",
+      "bonuses": {
+        "freshman_sophomore": {"multiplier": 1.5},
+        "junior_senior": {"multiplier": 0.7}
+      }
+    }
+  },
+
+  "skillDevelopment": {
+    "description": "Development of football skills and technique",
+
+    "developmentTypes": {
+      "practice": {
+        "frequency": "weekly during season, daily in offseason",
+        "baseGain": {"min": 0.1, "max": 0.5},
+        "affectedAttributes": "position-specific skills"
+      },
+      "gameExperience": {
+        "frequency": "per game played",
+        "baseGain": {"min": 0.2, "max": 1.0},
+        "affectedAttributes": ["awareness", "clutch", "position-specific"]
+      },
+      "filmStudy": {
+        "frequency": "weekly",
+        "baseGain": {"min": 0.1, "max": 0.3},
+        "affectedAttributes": ["awareness", "playRecognition", "IQ stats"]
+      },
+      "specialTraining": {
+        "frequency": "scheduled",
+        "baseGain": {"min": 0.5, "max": 2.0},
+        "affectedAttributes": "targeted attribute",
+        "cost": "training budget"
+      }
+    },
+
+    "positionSpecificDevelopment": {
+      "QB": {
+        "primaryAttributes": ["accuracy", "armStrength", "quarterbackIQ", "throwOnRun"],
+        "secondaryAttributes": ["awareness", "clutch", "leadership"],
+        "trainingDrills": ["footwork", "reading_defenses", "timing_routes", "pocket_presence"]
+      },
+      "RB": {
+        "primaryAttributes": ["ballCarrierVision", "evasion", "speed", "ballSecurity"],
+        "secondaryAttributes": ["catching", "passBlocking", "strength"],
+        "trainingDrills": ["cutting", "pass_protection", "ball_security", "route_running"]
+      },
+      "WR": {
+        "primaryAttributes": ["routeRunning", "catching", "speed", "release"],
+        "secondaryAttributes": ["catchInTraffic", "spectacularCatch", "runBlocking"],
+        "trainingDrills": ["route_tree", "hand_catching", "contested_catches", "releases"]
+      },
+      "OL": {
+        "primaryAttributes": ["passBlocking", "runBlocking", "strength", "awareness"],
+        "secondaryAttributes": ["impactBlocking", "agility"],
+        "trainingDrills": ["punch_timing", "footwork", "combination_blocks", "pull_blocks"]
+      },
+      "DL": {
+        "primaryAttributes": ["passRush", "blockShedding", "strength", "tackling"],
+        "secondaryAttributes": ["finesseMoves", "powerMoves", "pursuit"],
+        "trainingDrills": ["get_off", "hand_fighting", "gap_discipline", "rush_moves"]
+      },
+      "LB": {
+        "primaryAttributes": ["tackling", "playRecognition", "pursuit", "blockShedding"],
+        "secondaryAttributes": ["zoneCoverage", "manCoverage", "passRush"],
+        "trainingDrills": ["read_keys", "fill_gaps", "zone_drops", "blitz_timing"]
+      },
+      "CB": {
+        "primaryAttributes": ["manCoverage", "speed", "agility", "playRecognition"],
+        "secondaryAttributes": ["zoneCoverage", "tackling", "catching"],
+        "trainingDrills": ["backpedal", "hip_turn", "press_technique", "ball_skills"]
+      },
+      "S": {
+        "primaryAttributes": ["zoneCoverage", "tackling", "playRecognition", "speed"],
+        "secondaryAttributes": ["manCoverage", "hitPower", "catching"],
+        "trainingDrills": ["deep_half", "run_support", "reading_qb", "tackling_angles"]
+      },
+      "K": {
+        "primaryAttributes": ["kickPower", "kickAccuracy", "clutch"],
+        "secondaryAttributes": ["stamina"],
+        "trainingDrills": ["leg_strength", "accuracy_targets", "pressure_kicks"]
+      },
+      "P": {
+        "primaryAttributes": ["puntPower", "puntAccuracy"],
+        "secondaryAttributes": ["stamina", "awareness"],
+        "trainingDrills": ["hang_time", "directional_punting", "pooch_punts"]
+      }
+    }
+  },
+
+  "developmentEvents": {
+    "description": "Random events that affect player development",
+
+    "positiveEvents": [
+      {
+        "event": "breakout_game",
+        "trigger": "exceptional_game_performance",
+        "effect": {"confidence": 5, "clutch": 3, "awarenessBonus": 2},
+        "message": "{player} had a breakout performance!"
+      },
+      {
+        "event": "film_room_dedication",
+        "trigger": "high_coachability + random",
+        "effect": {"awarenessBonus": 3, "playRecognitionBonus": 3},
+        "message": "{player} has been spending extra time in the film room."
+      },
+      {
+        "event": "strength_gains",
+        "trigger": "offseason + high_work_ethic",
+        "effect": {"strengthBonus": 4, "weight": 5},
+        "message": "{player} made impressive gains in the weight room."
+      },
+      {
+        "event": "speed_improvement",
+        "trigger": "track_participation or speed_training",
+        "effect": {"speedBonus": 3, "accelerationBonus": 2},
+        "message": "{player} has noticeably improved their speed."
+      },
+      {
+        "event": "mentor_relationship",
+        "trigger": "senior_leader + underclassman",
+        "effect": {"leadershipBonus": 3, "awarenessBonus": 2},
+        "message": "{senior} has taken {player} under their wing."
+      },
+      {
+        "event": "elite_camp_performance",
+        "trigger": "summer_camp_attendance",
+        "effect": {"overallBonus": 2, "recruitingBoost": 10},
+        "message": "{player} impressed at an elite camp this summer."
+      }
+    ],
+
+    "negativeEvents": [
+      {
+        "event": "confidence_loss",
+        "trigger": "multiple_bad_games",
+        "effect": {"confidencePenalty": -5, "clutchPenalty": -3},
+        "message": "{player} is struggling with confidence."
+      },
+      {
+        "event": "academic_issues",
+        "trigger": "random + low_discipline",
+        "effect": {"practiceTimeLost": 2, "developmentPenalty": -1},
+        "message": "{player} is dealing with academic issues."
+      },
+      {
+        "event": "minor_injury_setback",
+        "trigger": "durability + random",
+        "effect": {"physicalDevPenalty": -2, "missedPractice": 1},
+        "message": "{player} is dealing with a minor injury setback."
+      },
+      {
+        "event": "attitude_problems",
+        "trigger": "low_coachability + random",
+        "effect": {"developmentPenalty": -2, "teamChemistryPenalty": -1},
+        "message": "{player} has had some attitude issues in practice."
+      },
+      {
+        "event": "offseason_neglect",
+        "trigger": "low_work_ethic",
+        "effect": {"conditioningPenalty": -3, "strengthPenalty": -2},
+        "message": "{player} did not put in the work this offseason."
+      }
+    ]
+  },
+
+  "positionChanges": {
+    "description": "Moving players to new positions",
+
+    "commonChanges": [
+      {"from": "QB", "to": "WR", "success_rate": 0.70, "adjustment_time": "1 season"},
+      {"from": "QB", "to": "S", "success_rate": 0.60, "adjustment_time": "1 season"},
+      {"from": "RB", "to": "LB", "success_rate": 0.65, "adjustment_time": "half season"},
+      {"from": "RB", "to": "S", "success_rate": 0.70, "adjustment_time": "half season"},
+      {"from": "WR", "to": "CB", "success_rate": 0.75, "adjustment_time": "half season"},
+      {"from": "TE", "to": "DE", "success_rate": 0.70, "adjustment_time": "1 season"},
+      {"from": "OL", "to": "DL", "success_rate": 0.80, "adjustment_time": "half season"},
+      {"from": "LB", "to": "S", "success_rate": 0.65, "adjustment_time": "half season"},
+      {"from": "S", "to": "LB", "success_rate": 0.60, "adjustment_time": "half season"}
+    ],
+
+    "conversionProcess": {
+      "initialPenalty": {"overall": -5, "position_skills": -10},
+      "learningCurve": {
+        "week1-4": {"penalty": -8},
+        "week5-8": {"penalty": -4},
+        "week9+": {"penalty": -2},
+        "fullSeason": {"penalty": 0}
+      },
+      "successFactors": [
+        "athleticism",
+        "coachability",
+        "football_IQ",
+        "physical_profile_fit"
+      ]
+    }
+  },
+
+  "developmentProgression": {
+    "description": "Expected overall progression through high school",
+
+    "typicalProgression": {
+      "5star": {
+        "freshman": {"overall": [70, 78]},
+        "sophomore": {"overall": [78, 85]},
+        "junior": {"overall": [85, 92]},
+        "senior": {"overall": [90, 99]}
+      },
+      "4star": {
+        "freshman": {"overall": [62, 70]},
+        "sophomore": {"overall": [70, 78]},
+        "junior": {"overall": [78, 86]},
+        "senior": {"overall": [84, 92]}
+      },
+      "3star": {
+        "freshman": {"overall": [55, 62]},
+        "sophomore": {"overall": [62, 70]},
+        "junior": {"overall": [70, 78]},
+        "senior": {"overall": [76, 84]}
+      },
+      "2star": {
+        "freshman": {"overall": [48, 55]},
+        "sophomore": {"overall": [55, 62]},
+        "junior": {"overall": [62, 70]},
+        "senior": {"overall": [68, 76]}
+      },
+      "1star": {
+        "freshman": {"overall": [40, 50]},
+        "sophomore": {"overall": [48, 58]},
+        "junior": {"overall": [55, 65]},
+        "senior": {"overall": [60, 72]}
+      }
+    }
+  },
+
+  "collegeReadiness": {
+    "description": "Preparing players for college football",
+
+    "readinessFactors": {
+      "physicalReadiness": {"weight": 0.30, "attributes": ["size", "speed", "strength"]},
+      "skillReadiness": {"weight": 0.30, "attributes": ["position_skills", "technique"]},
+      "mentalReadiness": {"weight": 0.20, "attributes": ["awareness", "coachability", "discipline"]},
+      "productionReadiness": {"weight": 0.20, "attributes": ["stats", "awards", "big_game_performance"]}
+    },
+
+    "collegeProjections": {
+      "P5_starter": {"minReadiness": 85, "minOverall": 88},
+      "P5_contributor": {"minReadiness": 75, "minOverall": 82},
+      "G5_starter": {"minReadiness": 70, "minOverall": 78},
+      "G5_contributor": {"minReadiness": 60, "minOverall": 72},
+      "FCS": {"minReadiness": 50, "minOverall": 68},
+      "D2": {"minReadiness": 40, "minOverall": 62},
+      "D3": {"minReadiness": 30, "minOverall": 55}
+    }
+  }
+}

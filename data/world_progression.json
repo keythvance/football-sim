@@ -1,0 +1,413 @@
+{
+  "description": "World Progression System - 100 years of high school football evolution (2000-2100)",
+  "version": "1.0",
+
+  "timelineConfig": {
+    "startYear": 2000,
+    "endYear": 2100,
+    "totalYears": 100,
+    "gameEnders": [
+      "reach_2100",
+      "ad_hired_to_college",
+      "ad_fired_and_unhirable",
+      "ad_retirement",
+      "player_quits"
+    ]
+  },
+
+  "eraDefinitions": {
+    "description": "Different eras have different rules, technology, and culture",
+
+    "earlyDigital": {
+      "years": "2000-2010",
+      "characteristics": {
+        "recruiting": "Film by DVD, limited internet recruiting",
+        "communication": "Phone calls, letters, faxes",
+        "rankings": "Rivals dominant, 247 emerging",
+        "socialMedia": "MySpace era, minimal impact",
+        "offenses": "Pro style still dominant, spread emerging",
+        "transferRules": "Very restrictive"
+      },
+      "powerhouses": "Traditional powers still dominant",
+      "newSchoolsEmerging": "Low rate"
+    },
+
+    "socialMediaRise": {
+      "years": "2011-2020",
+      "characteristics": {
+        "recruiting": "Twitter recruiting explodes",
+        "communication": "DMs, Instagram, texting",
+        "rankings": "247 becomes gold standard",
+        "socialMedia": "Huge impact on recruiting",
+        "offenses": "Spread revolution complete, RPO emerges",
+        "transferRules": "Loosening"
+      },
+      "changes": [
+        "National recruiting expands",
+        "Players have personal brands",
+        "Commits announce via social media"
+      ],
+      "newSchoolsEmerging": "Moderate rate"
+    },
+
+    "modern": {
+      "years": "2021-2040",
+      "characteristics": {
+        "recruiting": "Fully digital, AI film analysis",
+        "communication": "Instant, multi-platform",
+        "rankings": "On3 NIL valuations matter",
+        "socialMedia": "Essential for programs",
+        "offenses": "RPO dominant, tempo wars",
+        "transferRules": "Very loose - one free transfer"
+      },
+      "changes": [
+        "NIL-adjacent booster activity",
+        "Transfer portal mentality starts in HS",
+        "Analytics fully integrated"
+      ],
+      "newSchoolsEmerging": "High rate in growing areas"
+    },
+
+    "nearFuture": {
+      "years": "2041-2060",
+      "characteristics": {
+        "recruiting": "VR campus visits",
+        "technology": "Advanced analytics, wearables",
+        "socialMedia": "Holographic content",
+        "offenses": "Unknown - procedurally generated trends",
+        "transferRules": "Very fluid movement"
+      },
+      "projections": [
+        "Climate affects game locations/times",
+        "Suburban growth creates new powerhouses",
+        "Traditional powers may decline or adapt"
+      ],
+      "newSchoolsEmerging": "Based on population simulation"
+    },
+
+    "farFuture": {
+      "years": "2061-2100",
+      "characteristics": {
+        "description": "Procedurally generated based on simulation",
+        "technology": "Speculative",
+        "society": "Extrapolated from trends"
+      },
+      "flexibility": "Game allows for unexpected evolution"
+    }
+  },
+
+  "populationGrowth": {
+    "description": "Cities grow and shrink, affecting schools",
+
+    "growthFactors": {
+      "economicDevelopment": {
+        "effect": "New industries bring families",
+        "examples": ["tech_hubs", "energy_sector", "logistics"]
+      },
+      "climatePatterns": {
+        "effect": "Migration to/from certain regions",
+        "sunbelt": "Continued growth",
+        "rustbelt": "Mixed - some revival"
+      },
+      "housingDevelopment": {
+        "effect": "New subdivisions = new students",
+        "tracking": "Per-school enrollment changes"
+      }
+    },
+
+    "populationEvents": {
+      "newSubdivision": {
+        "trigger": "Population growth in area",
+        "effect": "+200-500 students over 5 years",
+        "talentImpact": "+10-20% incoming class quality"
+      },
+      "factoryClosure": {
+        "trigger": "Economic downturn",
+        "effect": "-100-300 students over 3 years",
+        "talentImpact": "Families move away"
+      },
+      "gentrification": {
+        "trigger": "Urban renewal",
+        "effect": "Demographic shift, may lose or gain talent"
+      }
+    }
+  },
+
+  "newSchoolCreation": {
+    "description": "New high schools emerge as populations grow",
+
+    "triggerConditions": {
+      "enrollment": "Existing schools exceed 3000-4000",
+      "population": "Area population growth > threshold",
+      "planning": "School district announces new school"
+    },
+
+    "newSchoolProcess": {
+      "announcement": {
+        "timing": "3-5 years before opening",
+        "effect": "News event, anticipation builds"
+      },
+      "zoneRedrawing": {
+        "timing": "2 years before",
+        "effect": "Some players rezoned to new school",
+        "drama": "Can split up families, teams"
+      },
+      "staffHiring": {
+        "timing": "1-2 years before",
+        "opportunity": "You could apply to be founding AD"
+      },
+      "opening": {
+        "year": "First year of operation",
+        "roster": "Mix of transfers and freshmen",
+        "facilities": "Usually brand new"
+      }
+    },
+
+    "newSchoolTypes": {
+      "suburbanGrowth": {
+        "location": "New suburban development",
+        "facilities": "Modern, well-funded",
+        "talentPool": "Growing rapidly",
+        "competition": "Steals from nearby schools"
+      },
+      "schoolSplit": {
+        "location": "Mega-school divided",
+        "facilities": "Varies",
+        "talentPool": "Immediate but split",
+        "rivalry": "Instant rivalry with parent school"
+      },
+      "urbanRenewal": {
+        "location": "Rebuilt inner city school",
+        "facilities": "Modern",
+        "talentPool": "Depends on area",
+        "challenge": "Building culture from scratch"
+      }
+    },
+
+    "newSchoolImpact": {
+      "onExistingSchools": {
+        "enrollment": "-10-30% if in same zone",
+        "talent": "May lose key players to new school",
+        "rivalry": "Natural rival emerges"
+      },
+      "onState": {
+        "divisionalignment": "May trigger reclassification",
+        "playoffs": "New bracket considerations"
+      }
+    }
+  },
+
+  "schoolDecline": {
+    "description": "Schools can decline or close",
+
+    "declineFactors": {
+      "populationLoss": {
+        "trigger": "Area loses families",
+        "effect": "Enrollment drops, talent pool shrinks"
+      },
+      "economicCollapse": {
+        "trigger": "Major employer leaves",
+        "effect": "Rapid decline possible"
+      },
+      "whiteFlightReversal": {
+        "trigger": "Demographic shifts",
+        "effect": "Traditional powers may decline"
+      }
+    },
+
+    "declineEvents": {
+      "enrollmentDrop": {
+        "trigger": "School loses 20%+ students",
+        "effect": "Division reclassification down"
+      },
+      "budgetCuts": {
+        "trigger": "Economic issues",
+        "effect": "Facilities degrade, staff cuts"
+      },
+      "programCollapse": {
+        "trigger": "Multiple losing seasons + low enrollment",
+        "effect": "May drop to 8-man or close program"
+      }
+    }
+  },
+
+  "dynastyRise": {
+    "description": "New powerhouses emerge over time",
+
+    "howNewPowersRise": {
+      "greatCoach": {
+        "factor": "Elite coach builds program",
+        "timeline": "5-10 years to become power"
+      },
+      "populationBoom": {
+        "factor": "Area grows rapidly",
+        "timeline": "5-15 years as talent pool grows"
+      },
+      "facilityInvestment": {
+        "factor": "Major booster builds elite facilities",
+        "timeline": "3-5 years to attract talent"
+      },
+      "feederSuccess": {
+        "factor": "Youth programs produce talent",
+        "timeline": "8-12 years as kids grow up"
+      }
+    },
+
+    "dynastyIndicators": {
+      "emerging": "3+ playoff appearances in 5 years",
+      "established": "State championship + consistent success",
+      "dynasty": "Multiple championships, national recognition"
+    }
+  },
+
+  "gameplayEvolution": {
+    "description": "How football itself changes over 100 years",
+
+    "ruleChanges": {
+      "description": "Rules evolve for safety and fairness",
+      "examples": [
+        {"year": 2005, "change": "Horse collar tackle banned"},
+        {"year": 2010, "change": "Targeting rules introduced"},
+        {"year": 2015, "change": "Kickoff rules modified"},
+        {"year": 2020, "change": "Overtime rules adjusted"}
+      ],
+      "futureProjection": "More safety rules, possible contact limits"
+    },
+
+    "schemeEvolution": {
+      "description": "Offensive and defensive trends",
+      "cycles": [
+        "Spread revolution (2000-2015)",
+        "RPO era (2015-2030)",
+        "Counter-spread defense (2020-2035)",
+        "Future cycles procedurally generated"
+      ]
+    },
+
+    "athleteEvolution": {
+      "description": "Players get bigger, faster, stronger",
+      "trend": "+2% athleticism per decade on average",
+      "examples": {
+        "2000_lineman": {"avgWeight": 265, "avgSpeed": 5.2},
+        "2020_lineman": {"avgWeight": 285, "avgSpeed": 5.0},
+        "2040_lineman": {"avgWeight": 300, "avgSpeed": 4.85}
+      }
+    }
+  },
+
+  "adCareerProgression": {
+    "description": "Your career over the 100-year span",
+
+    "careerArc": {
+      "starting": {
+        "options": ["small_school_ad", "medium_school_ad", "large_school_assistant"],
+        "age_range": "25-40"
+      },
+      "building": {
+        "timeline": "5-15 years",
+        "goal": "Establish reputation, win championships"
+      },
+      "peak": {
+        "timeline": "10-25 years",
+        "status": "Running elite program or climbing ladder"
+      },
+      "legend": {
+        "timeline": "25+ years",
+        "status": "Name on buildings, Hall of Fame candidate"
+      }
+    },
+
+    "careerEndings": {
+      "collegeHire": {
+        "trigger": "College program offers AD position",
+        "requirements": ["high_prestige", "championships", "nfl_alumni"],
+        "ending": "Game ends with ceremony, move to college"
+      },
+      "retirement": {
+        "trigger": "Choose to retire",
+        "timing": "Any time after 20+ years",
+        "ending": "Retirement ceremony, legacy summary"
+      },
+      "fired": {
+        "trigger": "Multiple losing seasons, scandals",
+        "consequence": "Must find new job or retire"
+      },
+      "healthIssues": {
+        "trigger": "Random event after age 60",
+        "consequence": "Forced retirement"
+      }
+    },
+
+    "generationalPlay": {
+      "description": "Play long enough to see former players' kids",
+      "timeline": "20+ years in same area",
+      "effect": "Legacy recruiting - 'My dad played for you'",
+      "rarity": "Meaningful narrative event"
+    }
+  },
+
+  "historicalEvents": {
+    "description": "Major events that affect the game world",
+
+    "scripted2000s": [
+      {"year": 2001, "event": "Post-9/11 patriotism affects high school sports"},
+      {"year": 2005, "event": "Katrina - Louisiana programs devastated"},
+      {"year": 2008, "event": "Economic crash affects school budgets"}
+    ],
+
+    "scripted2010s": [
+      {"year": 2011, "event": "Social media recruiting explodes"},
+      {"year": 2015, "event": "Transfer rules begin loosening"},
+      {"year": 2020, "event": "COVID - Season affected"}
+    ],
+
+    "scripted2020s": [
+      {"year": 2021, "event": "NIL era begins at college, affects HS recruiting"},
+      {"year": 2024, "event": "Transfer portal mentality reaches HS"}
+    ],
+
+    "proceduralFuture": {
+      "description": "After 2025, events are procedurally generated",
+      "types": [
+        "Economic_boom_or_bust",
+        "Natural_disaster",
+        "Rule_change",
+        "Technology_shift",
+        "Demographic_change"
+      ]
+    }
+  },
+
+  "legacyTracking": {
+    "description": "Your legacy over 100 years",
+
+    "metrics": {
+      "wins": "Total career wins",
+      "championships": "State titles",
+      "nflPlayers": "Players who made NFL",
+      "collegeSignees": "Total D1 signees",
+      "donations": "Total alumni donations received",
+      "facilitiesBuilt": "Facilities you built/upgraded",
+      "coachesDeveloped": "Assistants who became HCs"
+    },
+
+    "milestones": {
+      "100wins": "Century Club",
+      "250wins": "Legend status",
+      "500wins": "All-time great",
+      "10championships": "Dynasty builder",
+      "50nflPlayers": "Talent factory"
+    },
+
+    "hallOfFame": {
+      "stateHOF": {
+        "requirement": "200+ wins, championships, longevity",
+        "timing": "5 years after retirement"
+      },
+      "nationalRecognition": {
+        "requirement": "Elite metrics across categories",
+        "rarity": "Very few achieve"
+      }
+    }
+  }
+}

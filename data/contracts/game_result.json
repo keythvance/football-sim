@@ -1,0 +1,263 @@
+{
+  "description": "Game Result Contract - Complete game package with header, box score, key plays",
+  "version": "1.0",
+
+  "schema": {
+    "gameId": {"type": "string", "format": "YYYY_WXX_AWAY_HOME", "example": "2025_W05_duncanville_desoto"},
+
+    "header": {
+      "season": {"type": "number", "required": true},
+      "week": {"type": "number", "required": true},
+      "date": {"type": "string", "format": "YYYY-MM-DD"},
+      "dayOfWeek": {"type": "string", "enum": ["Thursday", "Friday", "Saturday"]},
+      "kickoffTime": {"type": "string", "format": "HH:MM"},
+      "location": {"type": "string", "description": "Stadium name"},
+      "city": {"type": "string"},
+      "state": {"type": "string"},
+      "weather": {
+        "condition": {"type": "string", "enum": ["Clear", "Cloudy", "Rain", "Snow", "Wind", "Hot", "Cold"]},
+        "temperature": {"type": "number"},
+        "windMph": {"type": "number"},
+        "precipitation": {"type": "boolean"}
+      },
+      "attendance": {"type": "number"},
+      "gameType": {"type": "string", "enum": ["regular", "league", "rivalry", "playoff", "state_championship", "national"]},
+      "playoffRound": {"type": "string", "nullable": true},
+      "rivalryName": {"type": "string", "nullable": true},
+      "bettingLine": {"type": "number", "nullable": true, "description": "Spread, negative = home favored"}
+    },
+
+    "teams": {
+      "home": {
+        "schoolId": {"type": "string", "required": true},
+        "name": {"type": "string"},
+        "mascot": {"type": "string"},
+        "record": {"type": "string", "format": "W-L"},
+        "leagueRecord": {"type": "string", "format": "W-L"},
+        "division": {"type": "string"},
+        "nationalRank": {"type": "number", "nullable": true},
+        "stateRank": {"type": "number", "nullable": true}
+      },
+      "away": {
+        "schoolId": {"type": "string", "required": true},
+        "name": {"type": "string"},
+        "mascot": {"type": "string"},
+        "record": {"type": "string", "format": "W-L"},
+        "leagueRecord": {"type": "string", "format": "W-L"},
+        "division": {"type": "string"},
+        "nationalRank": {"type": "number", "nullable": true},
+        "stateRank": {"type": "number", "nullable": true}
+      }
+    },
+
+    "score": {
+      "home": {
+        "final": {"type": "number", "required": true},
+        "q1": {"type": "number"},
+        "q2": {"type": "number"},
+        "q3": {"type": "number"},
+        "q4": {"type": "number"},
+        "ot": {"type": "number", "default": 0}
+      },
+      "away": {
+        "final": {"type": "number", "required": true},
+        "q1": {"type": "number"},
+        "q2": {"type": "number"},
+        "q3": {"type": "number"},
+        "q4": {"type": "number"},
+        "ot": {"type": "number", "default": 0}
+      },
+      "overtime": {"type": "boolean", "default": false},
+      "otPeriods": {"type": "number", "default": 0}
+    },
+
+    "teamBoxScore": {
+      "description": "Box score stats for each team",
+      "home": {"$ref": "#/definitions/teamStats"},
+      "away": {"$ref": "#/definitions/teamStats"}
+    },
+
+    "keyPlays": {
+      "description": "Important plays that shaped the game",
+      "type": "array",
+      "items": {
+        "quarter": {"type": "number"},
+        "timeRemaining": {"type": "string", "format": "MM:SS"},
+        "team": {"type": "string"},
+        "playType": {"type": "string", "enum": ["touchdown", "field_goal", "interception", "fumble", "turnover_on_downs", "safety", "blocked_kick", "special_teams_td", "4th_down_stop", "2pt_conversion"]},
+        "description": {"type": "string"},
+        "playerId": {"type": "string", "nullable": true},
+        "yards": {"type": "number", "nullable": true},
+        "scoreBefore": {"type": "string", "format": "AWAY-HOME"},
+        "scoreAfter": {"type": "string", "format": "AWAY-HOME"},
+        "momentum": {"type": "number", "min": -10, "max": 10, "description": "Impact on game momentum"}
+      }
+    },
+
+    "drives": {
+      "description": "Optional drive summary",
+      "type": "array",
+      "items": {
+        "team": {"type": "string"},
+        "startQuarter": {"type": "number"},
+        "startYardline": {"type": "number"},
+        "plays": {"type": "number"},
+        "yards": {"type": "number"},
+        "timeOfPossession": {"type": "string", "format": "MM:SS"},
+        "result": {"type": "string", "enum": ["touchdown", "field_goal", "punt", "interception", "fumble", "turnover_on_downs", "end_of_half", "safety", "missed_fg"]}
+      }
+    },
+
+    "gameNotes": {
+      "description": "Narrative tags for news generation",
+      "tags": {"type": "array", "items": {"type": "string"}},
+      "possibleTags": [
+        "upset", "blowout", "comeback", "defensive_battle", "shootout",
+        "rivalry_game", "playoff_elimination", "championship_clinching",
+        "record_breaking", "perfect_season_intact", "first_loss",
+        "weather_impacted", "injury_impacted", "qb_duel", "ground_game_dominant"
+      ],
+      "headlinePlay": {"type": "string", "description": "One-sentence summary of defining moment"},
+      "playerOfGame": {"type": "string", "description": "PlayerId of standout performer"}
+    }
+  },
+
+  "definitions": {
+    "teamStats": {
+      "totalYards": {"type": "number"},
+      "totalPlays": {"type": "number"},
+      "yardsPerPlay": {"type": "number", "computed": true},
+
+      "passing": {
+        "completions": {"type": "number"},
+        "attempts": {"type": "number"},
+        "yards": {"type": "number"},
+        "touchdowns": {"type": "number"},
+        "interceptions": {"type": "number"},
+        "sacksAllowed": {"type": "number"},
+        "sackYardsLost": {"type": "number"},
+        "longestPass": {"type": "number"}
+      },
+
+      "rushing": {
+        "attempts": {"type": "number"},
+        "yards": {"type": "number"},
+        "touchdowns": {"type": "number"},
+        "fumbles": {"type": "number"},
+        "fumblesLost": {"type": "number"},
+        "longestRush": {"type": "number"}
+      },
+
+      "conversions": {
+        "thirdDownAtt": {"type": "number"},
+        "thirdDownConv": {"type": "number"},
+        "fourthDownAtt": {"type": "number"},
+        "fourthDownConv": {"type": "number"}
+      },
+
+      "redZone": {
+        "trips": {"type": "number"},
+        "touchdowns": {"type": "number"},
+        "fieldGoals": {"type": "number"}
+      },
+
+      "turnovers": {
+        "total": {"type": "number"},
+        "interceptions": {"type": "number"},
+        "fumblesLost": {"type": "number"}
+      },
+
+      "penalties": {
+        "count": {"type": "number"},
+        "yards": {"type": "number"}
+      },
+
+      "timeOfPossession": {"type": "string", "format": "MM:SS"},
+
+      "explosivePlays": {
+        "plays10Plus": {"type": "number"},
+        "plays20Plus": {"type": "number"},
+        "plays40Plus": {"type": "number"}
+      },
+
+      "firstDowns": {
+        "total": {"type": "number"},
+        "rushing": {"type": "number"},
+        "passing": {"type": "number"},
+        "penalty": {"type": "number"}
+      }
+    }
+  },
+
+  "example": {
+    "gameId": "2025_W10_duncanville_desoto",
+    "header": {
+      "season": 2025,
+      "week": 10,
+      "date": "2025-10-31",
+      "dayOfWeek": "Friday",
+      "kickoffTime": "19:30",
+      "location": "Eagle Stadium",
+      "city": "DeSoto",
+      "state": "TX",
+      "weather": {
+        "condition": "Clear",
+        "temperature": 68,
+        "windMph": 8,
+        "precipitation": false
+      },
+      "attendance": 12500,
+      "gameType": "rivalry",
+      "rivalryName": "Best Southwest Championship"
+    },
+    "teams": {
+      "home": {
+        "schoolId": "tx_desoto_desoto",
+        "name": "DeSoto",
+        "mascot": "Eagles",
+        "record": "8-1",
+        "leagueRecord": "5-0",
+        "division": "6a_d1",
+        "nationalRank": 15,
+        "stateRank": 5
+      },
+      "away": {
+        "schoolId": "tx_duncanville_duncanville",
+        "name": "Duncanville",
+        "mascot": "Panthers",
+        "record": "9-0",
+        "leagueRecord": "5-0",
+        "division": "6a_d1",
+        "nationalRank": 8,
+        "stateRank": 3
+      }
+    },
+    "score": {
+      "home": {"final": 35, "q1": 7, "q2": 14, "q3": 7, "q4": 7},
+      "away": {"final": 42, "q1": 14, "q2": 7, "q3": 14, "q4": 7}
+    },
+    "teamBoxScore": {
+      "home": {
+        "totalYards": 385,
+        "totalPlays": 62,
+        "passing": {"completions": 18, "attempts": 29, "yards": 245, "touchdowns": 3, "interceptions": 1},
+        "rushing": {"attempts": 28, "yards": 140, "touchdowns": 2, "fumblesLost": 0},
+        "turnovers": {"total": 1, "interceptions": 1, "fumblesLost": 0},
+        "timeOfPossession": "24:15"
+      },
+      "away": {
+        "totalYards": 425,
+        "totalPlays": 58,
+        "passing": {"completions": 22, "attempts": 31, "yards": 285, "touchdowns": 4, "interceptions": 0},
+        "rushing": {"attempts": 25, "yards": 140, "touchdowns": 2, "fumblesLost": 1},
+        "turnovers": {"total": 1, "interceptions": 0, "fumblesLost": 1},
+        "timeOfPossession": "23:45"
+      }
+    },
+    "gameNotes": {
+      "tags": ["rivalry_game", "shootout", "qb_duel"],
+      "headlinePlay": "Duncanville QB throws game-winning TD with 1:42 remaining",
+      "playerOfGame": "tx_duncanville_qb_williams"
+    }
+  }
+}

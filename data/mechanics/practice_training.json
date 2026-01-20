@@ -1,0 +1,540 @@
+{
+  "description": "Practice and Training System - How teams prepare and develop during the season",
+  "version": "1.0",
+
+  "practiceOverview": {
+    "description": "Practice structure varies by time of year",
+    "periods": {
+      "offseason": {
+        "duration": "January - May",
+        "focusAreas": ["strength", "conditioning", "individual skills"],
+        "practicesPerWeek": 3,
+        "maxHoursPerDay": 2
+      },
+      "summerWorkouts": {
+        "duration": "June - July",
+        "focusAreas": ["conditioning", "7on7", "team chemistry"],
+        "practicesPerWeek": 4,
+        "maxHoursPerDay": 3
+      },
+      "fallCamp": {
+        "duration": "August (2-3 weeks)",
+        "focusAreas": ["full pads", "scheme installation", "competition"],
+        "practicesPerWeek": 6,
+        "maxHoursPerDay": 4,
+        "twoPracticeDays": 3
+      },
+      "regularSeason": {
+        "duration": "Late August - November",
+        "focusAreas": ["game prep", "maintenance", "adjustments"],
+        "practicesPerWeek": 4,
+        "maxHoursPerDay": 2.5
+      },
+      "playoffs": {
+        "duration": "November - December",
+        "focusAreas": ["opponent specific", "situational", "peak performance"],
+        "practicesPerWeek": 4,
+        "maxHoursPerDay": 2
+      }
+    }
+  },
+
+  "weeklySchedule": {
+    "description": "Typical in-season weekly practice schedule (Friday games)",
+    "gameWeek": {
+      "sunday": {
+        "type": "off",
+        "activities": ["rest", "film review optional"]
+      },
+      "monday": {
+        "type": "practice",
+        "focus": "recovery",
+        "intensity": "low",
+        "activities": ["film review", "walkthrough", "light conditioning"],
+        "duration": 90,
+        "padLevel": "none"
+      },
+      "tuesday": {
+        "type": "practice",
+        "focus": "installation",
+        "intensity": "high",
+        "activities": ["new plays", "full team reps", "scout team work"],
+        "duration": 120,
+        "padLevel": "full"
+      },
+      "wednesday": {
+        "type": "practice",
+        "focus": "competition",
+        "intensity": "high",
+        "activities": ["team periods", "situational drills", "red zone"],
+        "duration": 120,
+        "padLevel": "full"
+      },
+      "thursday": {
+        "type": "practice",
+        "focus": "polish",
+        "intensity": "medium",
+        "activities": ["run through", "special teams", "mental prep"],
+        "duration": 90,
+        "padLevel": "shells"
+      },
+      "friday": {
+        "type": "gameday",
+        "activities": ["walkthrough", "pre-game routine", "GAME"]
+      },
+      "saturday": {
+        "type": "off",
+        "activities": ["rest", "recovery"]
+      }
+    }
+  },
+
+  "practiceStructure": {
+    "description": "How a single practice session is structured",
+    "segments": [
+      {
+        "name": "warmup",
+        "duration": 15,
+        "activities": ["stretching", "dynamic warmup", "position flex"]
+      },
+      {
+        "name": "individualPeriod",
+        "duration": 20,
+        "activities": ["position-specific drills", "technique work"],
+        "developmentBonus": {"positionSkills": 1.5}
+      },
+      {
+        "name": "groupPeriod",
+        "duration": 20,
+        "activities": ["offensive line vs d-line", "DBs vs WRs", "LBs vs RBs"],
+        "developmentBonus": {"combinedSkills": 1.2}
+      },
+      {
+        "name": "teamPeriod",
+        "duration": 30,
+        "activities": ["full 11v11", "situational football"],
+        "developmentBonus": {"footballIQ": 1.3, "experience": 1.0}
+      },
+      {
+        "name": "specialTeams",
+        "duration": 15,
+        "activities": ["kickoff", "punt", "FG/PAT"],
+        "developmentBonus": {"specialTeamsSkills": 1.5}
+      },
+      {
+        "name": "conditioning",
+        "duration": 15,
+        "activities": ["sprints", "gassers", "position-specific conditioning"],
+        "developmentBonus": {"stamina": 1.5, "speed": 0.5}
+      }
+    ]
+  },
+
+  "trainingFocus": {
+    "description": "Coaches can allocate training focus to different areas",
+    "focusAreas": {
+      "strength": {
+        "description": "Weight room emphasis",
+        "develops": ["strength", "power", "durability"],
+        "injuryRisk": "low",
+        "fatigueImpact": "medium"
+      },
+      "speed": {
+        "description": "Track work, agility drills",
+        "develops": ["speed", "acceleration", "agility"],
+        "injuryRisk": "medium",
+        "fatigueImpact": "high"
+      },
+      "conditioning": {
+        "description": "Stamina and endurance",
+        "develops": ["stamina", "fourthQuarterPerformance"],
+        "injuryRisk": "low",
+        "fatigueImpact": "high"
+      },
+      "technique": {
+        "description": "Position-specific skills",
+        "develops": ["positionSkills", "consistency"],
+        "injuryRisk": "medium",
+        "fatigueImpact": "medium"
+      },
+      "scheme": {
+        "description": "Learning playbook, assignments",
+        "develops": ["footballIQ", "playRecognition"],
+        "injuryRisk": "low",
+        "fatigueImpact": "low"
+      },
+      "teamwork": {
+        "description": "Chemistry, communication",
+        "develops": ["chemistry", "leadership"],
+        "injuryRisk": "low",
+        "fatigueImpact": "low"
+      }
+    },
+    "allocationRules": {
+      "totalPoints": 100,
+      "minPerArea": 5,
+      "maxPerArea": 40,
+      "defaultDistribution": {
+        "strength": 15,
+        "speed": 15,
+        "conditioning": 15,
+        "technique": 25,
+        "scheme": 20,
+        "teamwork": 10
+      }
+    }
+  },
+
+  "positionDrills": {
+    "description": "Specific drills for each position group",
+
+    "quarterback": {
+      "drills": [
+        {"name": "Drop Back Footwork", "develops": ["footwork", "pocketPresence"], "duration": 10},
+        {"name": "Throwing Progression", "develops": ["accuracy", "armStrength"], "duration": 15},
+        {"name": "Read Progression", "develops": ["decision making", "vision"], "duration": 15},
+        {"name": "Scramble Drill", "develops": ["mobility", "throwOnRun"], "duration": 10},
+        {"name": "Red Zone Reads", "develops": ["touchdownThrows", "timing"], "duration": 10},
+        {"name": "Two Minute Drill", "develops": ["clockManagement", "composure"], "duration": 15}
+      ]
+    },
+
+    "runningBack": {
+      "drills": [
+        {"name": "Vision Drill", "develops": ["vision", "patience"], "duration": 10},
+        {"name": "Cut Drill", "develops": ["agility", "cutAbility"], "duration": 10},
+        {"name": "Ball Security", "develops": ["ballCarrierVision", "fumbleAvoidance"], "duration": 10},
+        {"name": "Pass Protection", "develops": ["passBlock", "blitzPickup"], "duration": 15},
+        {"name": "Route Running", "develops": ["routeRunning", "catching"], "duration": 10},
+        {"name": "Goal Line", "develops": ["power", "lowerBodyStrength"], "duration": 10}
+      ]
+    },
+
+    "wideReceiver": {
+      "drills": [
+        {"name": "Release Drill", "develops": ["release", "pressBeat"], "duration": 10},
+        {"name": "Route Tree", "develops": ["routeRunning", "sharpness"], "duration": 15},
+        {"name": "Catching Drill", "develops": ["catching", "concentration"], "duration": 15},
+        {"name": "RAC Drill", "develops": ["yac", "breakTackle"], "duration": 10},
+        {"name": "Back Shoulder", "develops": ["adjustment", "bodyControl"], "duration": 10},
+        {"name": "Blocking", "develops": ["runBlock", "effort"], "duration": 10}
+      ]
+    },
+
+    "offensiveLine": {
+      "drills": [
+        {"name": "Stance and Start", "develops": ["technique", "explosion"], "duration": 10},
+        {"name": "Pass Set", "develops": ["passBlock", "footwork"], "duration": 15},
+        {"name": "Combo Blocks", "develops": ["runBlock", "teamwork"], "duration": 15},
+        {"name": "Pull Drill", "develops": ["mobility", "leadBlock"], "duration": 10},
+        {"name": "Hand Placement", "develops": ["technique", "strength"], "duration": 10},
+        {"name": "Communication", "develops": ["football IQ", "lineCallls"], "duration": 10}
+      ]
+    },
+
+    "defensiveLine": {
+      "drills": [
+        {"name": "Get Off Drill", "develops": ["firstStep", "explosion"], "duration": 10},
+        {"name": "Pass Rush Moves", "develops": ["passRush", "technique"], "duration": 15},
+        {"name": "Gap Control", "develops": ["runDefense", "discipline"], "duration": 15},
+        {"name": "Hand Fighting", "develops": ["strength", "technique"], "duration": 10},
+        {"name": "Pursuit Angles", "develops": ["pursuitAngle", "motor"], "duration": 10},
+        {"name": "Stunts/Twists", "develops": ["teamwork", "timing"], "duration": 10}
+      ]
+    },
+
+    "linebacker": {
+      "drills": [
+        {"name": "Read and React", "develops": ["playRecognition", "instincts"], "duration": 15},
+        {"name": "Shed Blocks", "develops": ["blockShed", "strength"], "duration": 10},
+        {"name": "Zone Drops", "develops": ["zoneCoverage", "awareness"], "duration": 15},
+        {"name": "Man Coverage", "develops": ["manCoverage", "hip fluidity"], "duration": 10},
+        {"name": "Blitz Drill", "develops": ["blitz", "timing"], "duration": 10},
+        {"name": "Tackling Circuit", "develops": ["tackling", "form"], "duration": 15}
+      ]
+    },
+
+    "defensiveBack": {
+      "drills": [
+        {"name": "Backpedal Drill", "develops": ["technique", "balance"], "duration": 10},
+        {"name": "Press Technique", "develops": ["pressCoverage", "jam"], "duration": 10},
+        {"name": "Break on Ball", "develops": ["ballSkills", "closing"], "duration": 15},
+        {"name": "Zone Reads", "develops": ["zoneCoverage", "awareness"], "duration": 15},
+        {"name": "Man Mirror", "develops": ["manCoverage", "hipFlip"], "duration": 15},
+        {"name": "Tackle Drill", "develops": ["tackling", "openField"], "duration": 10}
+      ]
+    },
+
+    "specialTeams": {
+      "kicker": [
+        {"name": "Field Goal Range", "develops": ["accuracy", "power"], "duration": 20},
+        {"name": "Kickoff Height/Distance", "develops": ["hangTime", "distance"], "duration": 15},
+        {"name": "Pressure Kicks", "develops": ["clutch", "composure"], "duration": 15}
+      ],
+      "punter": [
+        {"name": "Hang Time Drill", "develops": ["hangTime", "consistency"], "duration": 15},
+        {"name": "Directional Punting", "develops": ["accuracy", "placement"], "duration": 15},
+        {"name": "Pooch Punts", "develops": ["touch", "placement"], "duration": 10}
+      ],
+      "longSnapper": [
+        {"name": "Snap Accuracy", "develops": ["accuracy", "consistency"], "duration": 15},
+        {"name": "Snap Speed", "develops": ["velocity", "timing"], "duration": 10}
+      ]
+    }
+  },
+
+  "practiceIntensity": {
+    "description": "Intensity affects development and injury risk",
+    "levels": {
+      "walkthrough": {
+        "developmentMultiplier": 0.3,
+        "injuryRisk": 0.001,
+        "fatigueGeneration": 5,
+        "padLevel": "none"
+      },
+      "light": {
+        "developmentMultiplier": 0.6,
+        "injuryRisk": 0.005,
+        "fatigueGeneration": 15,
+        "padLevel": "helmets"
+      },
+      "medium": {
+        "developmentMultiplier": 0.85,
+        "injuryRisk": 0.015,
+        "fatigueGeneration": 30,
+        "padLevel": "shells"
+      },
+      "high": {
+        "developmentMultiplier": 1.0,
+        "injuryRisk": 0.03,
+        "fatigueGeneration": 50,
+        "padLevel": "full"
+      },
+      "gameSpeed": {
+        "developmentMultiplier": 1.2,
+        "injuryRisk": 0.05,
+        "fatigueGeneration": 70,
+        "padLevel": "full"
+      }
+    }
+  },
+
+  "fatigueSystem": {
+    "description": "Managing player fatigue throughout the season",
+    "maxFatigue": 100,
+    "fatigueThresholds": {
+      "fresh": {"range": [0, 20], "performanceModifier": 1.0},
+      "rested": {"range": [21, 40], "performanceModifier": 0.98},
+      "normal": {"range": [41, 60], "performanceModifier": 0.95},
+      "tired": {"range": [61, 80], "performanceModifier": 0.90},
+      "exhausted": {"range": [81, 100], "performanceModifier": 0.80, "injuryRiskMultiplier": 2.0}
+    },
+    "recovery": {
+      "perDayOff": 20,
+      "perLightPractice": 5,
+      "perMediumPractice": -10,
+      "perHighPractice": -25,
+      "perGame": -40
+    }
+  },
+
+  "practiceSquad": {
+    "description": "How scout team and depth players factor in",
+    "scoutTeam": {
+      "purpose": "Simulate opponent schemes",
+      "benefits": {
+        "starterBenefit": "Better prep for opponent tendencies",
+        "scoutBenefit": "Game reps, development opportunity"
+      },
+      "requirements": {
+        "minPlayers": 11,
+        "preferredPlayers": "JV, underclassmen, backups"
+      }
+    },
+    "repDistribution": {
+      "starters": {"teamReps": 0.60, "developmentPriority": "high"},
+      "backups": {"teamReps": 0.25, "developmentPriority": "medium"},
+      "depth": {"teamReps": 0.15, "developmentPriority": "low"}
+    }
+  },
+
+  "filmStudy": {
+    "description": "Film review and mental preparation",
+    "filmSessions": {
+      "selfFilm": {
+        "frequency": "daily",
+        "duration": 30,
+        "develops": ["technique", "selfAwareness"],
+        "effectiveness": {"baseBonus": 2, "footballIQMultiplier": 0.1}
+      },
+      "opponentFilm": {
+        "frequency": "3x per week",
+        "duration": 45,
+        "develops": ["playRecognition", "preparation"],
+        "effectiveness": {"prepBonus": 5, "footballIQMultiplier": 0.15}
+      },
+      "teamMeetings": {
+        "frequency": "daily",
+        "duration": 30,
+        "develops": ["scheme knowledge", "communication"],
+        "effectiveness": {"schemeBonus": 3}
+      }
+    },
+    "mentalReps": {
+      "description": "Visualization and playbook study",
+      "homeStudy": {
+        "available": true,
+        "maxHoursPerDay": 2,
+        "developmentBonus": {"footballIQ": 0.5, "schemeKnowledge": 0.8}
+      }
+    }
+  },
+
+  "strengthAndConditioning": {
+    "description": "Weight room and conditioning program",
+
+    "weightRoom": {
+      "exercises": {
+        "upperBody": [
+          {"name": "Bench Press", "develops": ["upperBodyStrength", "power"]},
+          {"name": "Incline Press", "develops": ["upperBodyStrength", "chest"]},
+          {"name": "Pull Ups", "develops": ["backStrength", "grip"]},
+          {"name": "Rows", "develops": ["backStrength", "posture"]},
+          {"name": "Shoulder Press", "develops": ["shoulderStrength", "stability"]}
+        ],
+        "lowerBody": [
+          {"name": "Squat", "develops": ["lowerBodyStrength", "power"]},
+          {"name": "Deadlift", "develops": ["fullBodyStrength", "explosiveness"]},
+          {"name": "Power Clean", "develops": ["explosiveness", "athleticism"]},
+          {"name": "Leg Press", "develops": ["lowerBodyStrength", "quadStrength"]},
+          {"name": "Lunges", "develops": ["balance", "singleLegStrength"]}
+        ],
+        "core": [
+          {"name": "Planks", "develops": ["coreStrength", "stability"]},
+          {"name": "Rotational Work", "develops": ["coreStrength", "power"]},
+          {"name": "Hanging Leg Raises", "develops": ["coreStrength", "hipFlexors"]}
+        ]
+      },
+      "programTypes": {
+        "strength": {"reps": "3-5", "sets": "4-5", "focus": "maxStrength"},
+        "power": {"reps": "3-5", "sets": "3-4", "focus": "explosiveness"},
+        "hypertrophy": {"reps": "8-12", "sets": "3-4", "focus": "muscleGain"},
+        "maintenance": {"reps": "6-8", "sets": "3", "focus": "inSeason"}
+      }
+    },
+
+    "conditioningProgram": {
+      "types": {
+        "aerobic": {
+          "exercises": ["distance running", "tempo runs", "bike"],
+          "develops": ["stamina", "recovery"],
+          "frequency": "2-3x per week offseason"
+        },
+        "anaerobic": {
+          "exercises": ["sprints", "gassers", "shuttles"],
+          "develops": ["speed endurance", "fourthQuarterLegs"],
+          "frequency": "3-4x per week"
+        },
+        "positionSpecific": {
+          "linemen": {"focus": "short bursts, power movements"},
+          "skillPlayers": {"focus": "longer sprints, change of direction"},
+          "qbs": {"focus": "footwork, scramble conditioning"}
+        }
+      }
+    }
+  },
+
+  "practiceEvents": {
+    "description": "Random events that can occur during practice",
+
+    "positiveEvents": [
+      {
+        "event": "breakoutPractice",
+        "description": "Player has exceptional practice",
+        "chance": 0.05,
+        "effect": {"developmentBoost": 2.0, "confidenceBoost": 5}
+      },
+      {
+        "event": "leadershipMoment",
+        "description": "Player shows leadership qualities",
+        "chance": 0.03,
+        "effect": {"leadershipBoost": 3, "teamMoraleBoost": 2}
+      },
+      {
+        "event": "schemeClick",
+        "description": "Player fully grasps offensive/defensive scheme",
+        "chance": 0.04,
+        "effect": {"footballIQBoost": 5, "schemeKnowledgeBoost": 10}
+      },
+      {
+        "event": "competitionWin",
+        "description": "Player wins starting job competition",
+        "chance": 0.02,
+        "effect": {"confidenceBoost": 10, "motivationBoost": 5}
+      }
+    ],
+
+    "negativeEvents": [
+      {
+        "event": "practiceInjury",
+        "description": "Player gets injured in practice",
+        "chance": 0.02,
+        "effect": {"missedTime": "varies", "developmentLoss": true}
+      },
+      {
+        "event": "poorEffort",
+        "description": "Player shows lack of effort",
+        "chance": 0.03,
+        "effect": {"developmentPenalty": 0.5, "coachOpinionDrop": 5}
+      },
+      {
+        "event": "disciplineIssue",
+        "description": "Player has discipline problem",
+        "chance": 0.02,
+        "effect": {"suspension": "possible", "teamMoraleDrop": 2}
+      },
+      {
+        "event": "frustration",
+        "description": "Player frustrated with role/development",
+        "chance": 0.04,
+        "effect": {"moraleDrop": 5, "transferRisk": true}
+      }
+    ]
+  },
+
+  "practiceReports": {
+    "description": "Feedback provided after each practice",
+    "reports": {
+      "dailyReport": {
+        "includes": ["practiceGrade", "standoutPlayers", "concernPlayers", "injuries"],
+        "gradeScale": {"A": "Excellent", "B": "Good", "C": "Average", "D": "Poor", "F": "Terrible"}
+      },
+      "weeklyReport": {
+        "includes": ["weekProgress", "depthChartChanges", "injuryUpdates", "developmentProgress"],
+        "recommendations": true
+      },
+      "positionReport": {
+        "includes": ["positionGroupGrade", "starterPerformance", "backupProgress", "concernAreas"],
+        "frequency": "weekly"
+      }
+    }
+  },
+
+  "coachingImpact": {
+    "description": "How coach attributes affect practice effectiveness",
+    "factors": {
+      "positionCoachDevelopment": {
+        "description": "Position coach skill affects individual drill effectiveness",
+        "formula": "baseDevelopment * (1 + (coachSkill / 100))"
+      },
+      "coordinatorScheme": {
+        "description": "Coordinator skill affects team period effectiveness",
+        "formula": "baseDevelopment * (1 + (coordinatorSkill / 150))"
+      },
+      "headCoachMotivation": {
+        "description": "HC motivation affects overall practice intensity",
+        "formula": "intensity * (1 + (motivation / 200))"
+      }
+    }
+  }
+}

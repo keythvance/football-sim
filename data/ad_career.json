@@ -1,0 +1,380 @@
+{
+  "description": "Athletic Director career mode - YOU are the AD building programs and your legacy",
+
+  "careerStart": {
+    "description": "Choose how to begin your career",
+
+    "startingOptions": [
+      {
+        "id": "bottom_up",
+        "name": "Ground Floor",
+        "description": "Start at a small D7 program with minimal resources. Build from nothing.",
+        "difficulty": "Hard",
+        "startingSchool": {
+          "division": "d7",
+          "prestige": [10, 20],
+          "budget": [30000, 50000],
+          "facilities": "level 1-2"
+        },
+        "benefits": ["Full creative control", "Nowhere to go but up", "Maximum satisfaction if successful"],
+        "challenges": ["Limited budget", "Poor facilities", "Weak talent pipeline"]
+      },
+      {
+        "id": "mid_major",
+        "name": "Mid-Major",
+        "description": "Take over a D4-D5 program with moderate expectations.",
+        "difficulty": "Medium",
+        "startingSchool": {
+          "division": ["d4", "d5"],
+          "prestige": [35, 50],
+          "budget": [100000, 175000],
+          "facilities": "level 2-3"
+        },
+        "benefits": ["Balanced challenge", "Some resources to work with", "Room for growth"],
+        "challenges": ["Expectations exist", "Competition is real", "Need results within 3 years"]
+      },
+      {
+        "id": "sleeping_giant",
+        "name": "Sleeping Giant",
+        "description": "Revive a once-proud D2-D3 program that has fallen on hard times.",
+        "difficulty": "Medium-Hard",
+        "startingSchool": {
+          "division": ["d2", "d3"],
+          "prestige": [40, 55],
+          "historicalPrestige": [70, 85],
+          "budget": [150000, 250000],
+          "facilities": "level 3-4 (aging)"
+        },
+        "benefits": ["Good facilities (need updating)", "Historical recruiting base", "Community wants success"],
+        "challenges": ["High expectations", "Outdated facilities", "Ghosts of past success"]
+      },
+      {
+        "id": "powerhouse",
+        "name": "Maintain the Dynasty",
+        "description": "Take over an elite D1/Open Division program. The only direction is down.",
+        "difficulty": "Different Kind of Hard",
+        "startingSchool": {
+          "division": ["d1", "open"],
+          "prestige": [80, 95],
+          "budget": [350000, 600000],
+          "facilities": "level 5-7"
+        },
+        "benefits": ["Elite talent", "Great facilities", "Strong pipeline", "Big budget"],
+        "challenges": ["Championship or bust", "Coaches get poached", "Every game is your opponent's Super Bowl"]
+      },
+      {
+        "id": "custom",
+        "name": "Custom Start",
+        "description": "Choose any school in the database to begin your career.",
+        "difficulty": "Varies",
+        "options": ["Select specific school", "Select state then school", "Random assignment"]
+      }
+    ],
+
+    "createYourAD": {
+      "personalInfo": {
+        "name": "string",
+        "age": {"min": 25, "max": 55, "default": 35},
+        "background": [
+          {"type": "Former Player", "bonus": "+5 player relations"},
+          {"type": "Former Coach", "bonus": "+5 coaching evaluation"},
+          {"type": "Business Background", "bonus": "+5 financial management"},
+          {"type": "Academic Background", "bonus": "+5 compliance, +5 academics"},
+          {"type": "Local Legend", "bonus": "+10 community relations at home state schools"}
+        ]
+      }
+    }
+  },
+
+  "adAttributes": {
+    "core": {
+      "leadership": {"min": 40, "max": 99, "description": "Inspiring staff and building culture"},
+      "financialAcumen": {"min": 40, "max": 99, "description": "Budget management, fundraising"},
+      "talentEvaluation": {"min": 40, "max": 99, "description": "Evaluating coaches and players"},
+      "negotiation": {"min": 40, "max": 99, "description": "Contract talks, sponsorship deals"},
+      "publicRelations": {"min": 40, "max": 99, "description": "Media, community, boosters"},
+      "strategicVision": {"min": 40, "max": 99, "description": "Long-term program building"}
+    },
+    "development": {
+      "perSeason": 1,
+      "maxGrowth": 3,
+      "growthFactors": ["success", "experience", "mentorship"]
+    }
+  },
+
+  "reputation": {
+    "description": "Your reputation follows you throughout your career",
+
+    "reputationScore": {
+      "min": 0,
+      "max": 100,
+      "starting": {
+        "bottomUp": 30,
+        "midMajor": 45,
+        "sleepingGiant": 50,
+        "powerhouse": 65
+      }
+    },
+
+    "reputationFactors": {
+      "positive": [
+        {"event": "Winning season", "impact": 2},
+        {"event": "Playoff appearance", "impact": 4},
+        {"event": "Deep playoff run", "impact": 6},
+        {"event": "Division title", "impact": 5},
+        {"event": "Section title", "impact": 8},
+        {"event": "State title", "impact": 15},
+        {"event": "Program turnaround", "impact": 10},
+        {"event": "Facility upgrade completed", "impact": 3},
+        {"event": "Major endorsement signed", "impact": 4},
+        {"event": "Clean compliance record", "impact": 1},
+        {"event": "Academic excellence", "impact": 3},
+        {"event": "D1 signee", "impact": 2},
+        {"event": "NFL draft pick", "impact": 5},
+        {"event": "Coach developed to college job", "impact": 4}
+      ],
+      "negative": [
+        {"event": "Losing season", "impact": -2},
+        {"event": "Major underperformance", "impact": -5},
+        {"event": "Budget deficit", "impact": -4},
+        {"event": "Compliance violation", "impact": -10},
+        {"event": "Player safety incident", "impact": -15},
+        {"event": "Coach scandal", "impact": -8},
+        {"event": "Booster conflict", "impact": -3},
+        {"event": "Media controversy", "impact": -5},
+        {"event": "Fired from job", "impact": -12},
+        {"event": "Quit mid-season", "impact": -20}
+      ]
+    },
+
+    "reputationTiers": [
+      {"tier": "Unknown", "min": 0, "max": 25, "jobAccess": "D6-D7 only"},
+      {"tier": "Emerging", "min": 26, "max": 40, "jobAccess": "D4-D7"},
+      {"tier": "Respected", "min": 41, "max": 55, "jobAccess": "D3-D7"},
+      {"tier": "Established", "min": 56, "max": 70, "jobAccess": "D2-D7"},
+      {"tier": "Highly Regarded", "min": 71, "max": 85, "jobAccess": "All HS jobs"},
+      {"tier": "Elite", "min": 86, "max": 95, "jobAccess": "All HS + small college interest"},
+      {"tier": "Legendary", "min": 96, "max": 100, "jobAccess": "Any job + Hall of Fame track"}
+    ]
+  },
+
+  "jobMarket": {
+    "description": "Navigate the AD job market",
+
+    "jobOffers": {
+      "timing": "End of season / coaching carousel period",
+      "factors": [
+        {"factor": "reputation", "weight": 0.35},
+        {"factor": "recentSuccess", "weight": 0.30},
+        {"factor": "currentDivision", "weight": 0.15},
+        {"factor": "specialization", "weight": 0.10},
+        {"factor": "connections", "weight": 0.10}
+      ],
+      "offerChance": {
+        "afterTitle": 0.70,
+        "afterPlayoffs": 0.40,
+        "afterWinning": 0.20,
+        "afterLosing": 0.05
+      }
+    },
+
+    "jobTypes": [
+      {
+        "type": "Lateral Move",
+        "description": "Same division, different school",
+        "salaryChange": [-5, 10],
+        "reputationImpact": -2
+      },
+      {
+        "type": "Step Up",
+        "description": "Higher division opportunity",
+        "salaryChange": [15, 40],
+        "reputationImpact": 5
+      },
+      {
+        "type": "Step Down",
+        "description": "Lower division (usually for specific program)",
+        "salaryChange": [-20, 0],
+        "reputationImpact": -5
+      },
+      {
+        "type": "Dream Job",
+        "description": "Elite program or alma mater",
+        "salaryChange": [20, 100],
+        "reputationImpact": 10
+      },
+      {
+        "type": "Rescue Mission",
+        "description": "Program in crisis needs savior",
+        "salaryChange": [10, 30],
+        "reputationImpact": 0,
+        "highRiskHighReward": true
+      },
+      {
+        "type": "College Opportunity",
+        "description": "Small college AD or assistant AD",
+        "salaryChange": [50, 150],
+        "reputationImpact": 15,
+        "requiresReputation": 85
+      }
+    ],
+
+    "applyingForJobs": {
+      "description": "Pursue openings you're interested in",
+      "steps": [
+        {"step": "View Open Positions", "filter": ["division", "state", "prestige"]},
+        {"step": "Submit Application", "cost": 0, "successChance": "based on reputation vs job tier"},
+        {"step": "Interview", "reveals": ["schoolDetails", "expectations", "challenges"]},
+        {"step": "Negotiate", "factors": ["salary", "budget", "facilities commitment", "contract length"]},
+        {"step": "Accept/Decline", "loyalty_impact": "varies"}
+      ]
+    },
+
+    "stayingPut": {
+      "description": "Declining offers has benefits",
+      "loyaltyBonus": 5,
+      "boosterApproval": 10,
+      "contractExtension": "often offered"
+    }
+  },
+
+  "adResponsibilities": {
+    "description": "What you control as AD",
+
+    "hiring": {
+      "headCoach": "Full control",
+      "assistants": "Approve hires, set budget",
+      "support_staff": "Approve hires"
+    },
+    "budget": {
+      "allocation": "Distribute funds across departments",
+      "fundraising": "Approve and oversee campaigns",
+      "sponsorships": "Negotiate deals"
+    },
+    "facilities": {
+      "upgrades": "Approve and prioritize projects",
+      "maintenance": "Allocate maintenance budget"
+    },
+    "scheduling": {
+      "nonLeague": "Approve opponent selection",
+      "nationalGames": "Approve travel/showcase games",
+      "homeGames": "Set ticket prices"
+    },
+    "compliance": {
+      "oversight": "Ensure rules are followed",
+      "investigations": "Handle any issues"
+    },
+    "communityRelations": {
+      "boosters": "Maintain relationships",
+      "media": "Approve statements",
+      "alumni": "Coordinate events"
+    }
+  },
+
+  "careerMilestones": {
+    "achievements": [
+      {"name": "First Winning Season", "requirement": "Above .500", "reward": "+3 reputation"},
+      {"name": "First Playoff Berth", "requirement": "Make playoffs", "reward": "+5 reputation"},
+      {"name": "First Title", "requirement": "Win any championship", "reward": "+10 reputation"},
+      {"name": "Program Builder", "requirement": "Improve program 3+ divisions", "reward": "+15 reputation"},
+      {"name": "Dynasty", "requirement": "3 titles at one school", "reward": "+20 reputation"},
+      {"name": "50 Wins", "requirement": "Career wins", "reward": "Bronze Plaque"},
+      {"name": "100 Wins", "requirement": "Career wins", "reward": "Silver Plaque"},
+      {"name": "200 Wins", "requirement": "Career wins", "reward": "Gold Plaque"},
+      {"name": "500 Wins", "requirement": "Career wins", "reward": "Platinum Plaque"},
+      {"name": "Pipeline Builder", "requirement": "10 D1 signees at one school", "reward": "+10 reputation"},
+      {"name": "NFL Factory", "requirement": "3 NFL draft picks from one school", "reward": "+15 reputation"},
+      {"name": "Facility Master", "requirement": "Max out all facilities", "reward": "+10 prestige"},
+      {"name": "Financial Wizard", "requirement": "Triple program budget", "reward": "+5 reputation"}
+    ],
+
+    "hallOfFame": {
+      "requirements": {
+        "minimumYears": 20,
+        "minimumWins": 200,
+        "championships": 3,
+        "reputation": 90
+      },
+      "benefits": ["Permanent legacy", "Statue at school", "Annual recognition", "Scholarship named after you"]
+    }
+  },
+
+  "relationships": {
+    "description": "Manage relationships with key stakeholders",
+
+    "stakeholders": {
+      "principal": {
+        "importance": "high",
+        "concerns": ["academics", "compliance", "community image"],
+        "meetingFrequency": "monthly"
+      },
+      "superintendent": {
+        "importance": "medium",
+        "concerns": ["budget", "facilities", "district image"],
+        "meetingFrequency": "quarterly"
+      },
+      "schoolBoard": {
+        "importance": "medium",
+        "concerns": ["budget approval", "major decisions"],
+        "meetingFrequency": "as needed"
+      },
+      "boosterPresident": {
+        "importance": "high",
+        "concerns": ["winning", "facilities", "tradition"],
+        "meetingFrequency": "weekly"
+      },
+      "headCoach": {
+        "importance": "critical",
+        "concerns": ["support", "resources", "autonomy"],
+        "meetingFrequency": "daily"
+      },
+      "media": {
+        "importance": "medium",
+        "concerns": ["access", "stories", "transparency"],
+        "meetingFrequency": "weekly"
+      },
+      "alumni": {
+        "importance": "medium",
+        "concerns": ["tradition", "recognition", "involvement"],
+        "meetingFrequency": "events"
+      }
+    },
+
+    "relationshipHealth": {
+      "scale": [1, 100],
+      "thresholds": {
+        "hostile": [0, 20],
+        "strained": [21, 40],
+        "neutral": [41, 60],
+        "positive": [61, 80],
+        "excellent": [81, 100]
+      },
+      "consequences": {
+        "hostile": ["potential firing", "budget cuts", "public criticism"],
+        "strained": ["reduced support", "media scrutiny"],
+        "neutral": ["standard operations"],
+        "positive": ["increased support", "benefit of doubt"],
+        "excellent": ["full backing", "extra resources", "job security"]
+      }
+    }
+  },
+
+  "careerEndings": {
+    "retirement": {
+      "minimumAge": 55,
+      "benefits": ["Legacy preserved", "Hall of Fame consideration", "Advisory role option"]
+    },
+    "firing": {
+      "causes": ["consecutive losing", "major scandal", "budget disaster", "stakeholder revolt"],
+      "impact": {"reputation": -15, "cooldown": "1 season"}
+    },
+    "resignation": {
+      "graceful": {"reputation": -3, "can_return": "immediately"},
+      "midSeason": {"reputation": -15, "can_return": "2 seasons"}
+    },
+    "collegeMove": {
+      "description": "Leave HS for college opportunity",
+      "impact": {"reputation": 10, "hs_legacy": "preserved"}
+    }
+  }
+}

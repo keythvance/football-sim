@@ -1,0 +1,923 @@
+/**
+ * =============================================================================
+ * HIGH SCHOOL FOOTBALL SIM - Stats & Schedule Styles
+ * =============================================================================
+ *
+ * @file        stats-schedule.css
+ * @version     1.0.0
+ * @description Styles for stats display and schedule view components
+ *
+ * SECTIONS:
+ *   0. Page Controls & Tabs
+ *   1. Team Stats Display
+ *   2. Game Log
+ *   3. Leaderboards
+ *   4. Box Score
+ *   5. Schedule Display
+ *   6. Upcoming Game Preview
+ *   7. Standings Table
+ *   8. Weekly Schedule
+ * =============================================================================
+ */
+
+/* =============================================================================
+   0. PAGE CONTROLS & TABS
+   ============================================================================= */
+
+.schedule-controls,
+.stats-controls {
+    margin-bottom: 20px;
+}
+
+.schedule-tabs,
+.stats-tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--bg-card);
+    padding: 8px;
+    border-radius: var(--radius-md);
+}
+
+.schedule-tab,
+.stats-tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.schedule-tab:hover,
+.stats-tab:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.schedule-tab.active,
+.stats-tab.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.upcoming-game-section,
+.schedule-section,
+.weekly-section,
+.stats-section {
+    margin-bottom: 20px;
+}
+
+/* =============================================================================
+   1. TEAM STATS DISPLAY
+   ============================================================================= */
+
+.team-stats-display {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.team-stats-display .stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.team-stats-display .stats-header h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.team-stats-display .stats-header .record {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-section {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.stat-section h4 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-row .stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.stat-row .stat-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.stat-row .stat-value.good {
+    color: var(--accent-green);
+}
+
+.stat-row .stat-value.bad {
+    color: var(--accent-red);
+}
+
+.no-stats {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* =============================================================================
+   2. GAME LOG
+   ============================================================================= */
+
+.game-log {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.game-log h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.game-log-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.game-log-table th,
+.game-log-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.game-log-table th {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.game-log-table td {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.game-log-table tr.win .result {
+    color: var(--accent-green);
+    font-weight: 700;
+}
+
+.game-log-table tr.loss .result {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+/* =============================================================================
+   3. LEADERBOARDS
+   ============================================================================= */
+
+.leaderboards {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.leaderboard-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.lb-tab {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all var(--transition-fast);
+}
+
+.lb-tab:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.lb-tab.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.leaderboard-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.leaderboard-column h4 {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.leader-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.leader-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.leader-list li:last-child {
+    border-bottom: none;
+}
+
+.leader-list .rank {
+    width: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.leader-list .player-name {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.leader-list .player-pos {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.leader-list .stat-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-blue);
+    min-width: 40px;
+    text-align: right;
+}
+
+.leader-list .no-data {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* =============================================================================
+   4. BOX SCORE
+   ============================================================================= */
+
+.box-score {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.box-score-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.box-score-header .team {
+    text-align: center;
+}
+
+.box-score-header .team-name {
+    display: block;
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.box-score-header .score {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.box-score-header .vs {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.box-score-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.box-score-table th,
+.box-score-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.box-score-table th:first-child,
+.box-score-table td:first-child {
+    text-align: left;
+}
+
+.box-score-table th {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* =============================================================================
+   5. SCHEDULE DISPLAY
+   ============================================================================= */
+
+.schedule-display {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.schedule-header h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.schedule-header .season-year {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.schedule-game {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--border-color);
+    transition: all var(--transition-fast);
+}
+
+.schedule-game:hover {
+    background: var(--bg-hover);
+}
+
+.schedule-game.win {
+    border-left-color: var(--accent-green);
+}
+
+.schedule-game.loss {
+    border-left-color: var(--accent-red);
+}
+
+.schedule-game.current {
+    background: var(--bg-hover);
+    border: 1px solid var(--accent-blue);
+    border-left: 4px solid var(--accent-blue);
+}
+
+.schedule-game .game-week {
+    min-width: 80px;
+}
+
+.schedule-game .week-num {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.schedule-game .game-type {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.schedule-game .game-opponent {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-game .opponent-name {
+    display: block;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.schedule-game .opponent-rating {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.schedule-game .game-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.schedule-game .game-location i {
+    font-size: 10px;
+}
+
+.schedule-game .game-result {
+    min-width: 70px;
+    text-align: right;
+}
+
+.schedule-game .result-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.schedule-game .result-badge.win {
+    background: rgba(72, 187, 120, 0.2);
+    color: var(--accent-green);
+}
+
+.schedule-game .result-badge.loss {
+    background: rgba(245, 101, 101, 0.2);
+    color: var(--accent-red);
+}
+
+.schedule-game .result-score {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.schedule-game .result-pending {
+    color: var(--text-muted);
+}
+
+.schedule-empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.schedule-empty i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.schedule-empty .hint {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* =============================================================================
+   6. UPCOMING GAME PREVIEW
+   ============================================================================= */
+
+.upcoming-game-preview {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.preview-header .preview-week {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.preview-header .preview-type {
+    font-size: 12px;
+    color: var(--accent-blue);
+    background: rgba(66, 153, 225, 0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+}
+
+.matchup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+}
+
+.team-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.team-preview.away {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.team-preview .team-logo-placeholder {
+    width: 48px;
+    height: 48px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.team-preview .team-name {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.team-preview .team-mascot {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.team-preview .team-record {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.matchup-vs {
+    padding: 0 16px;
+}
+
+.matchup-vs .at-symbol {
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+.preview-details {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.preview-details .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.preview-details .detail-item i {
+    color: var(--text-muted);
+}
+
+.upcoming-game-empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+}
+
+/* =============================================================================
+   7. STANDINGS TABLE
+   ============================================================================= */
+
+.standings-table-container {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.standings-header {
+    margin-bottom: 16px;
+}
+
+.standings-header h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.standings-table th,
+.standings-table td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.standings-table th {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.standings-table th.team,
+.standings-table td.team {
+    text-align: left;
+    padding-left: 12px;
+}
+
+.standings-table td {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.standings-table td.rank {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.standings-table .team-name {
+    display: block;
+    font-weight: 500;
+}
+
+.standings-table .team-mascot {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.standings-table tr.my-team {
+    background: rgba(66, 153, 225, 0.1);
+}
+
+.standings-table tr.my-team td {
+    color: var(--accent-blue);
+}
+
+.standings-table .streak.win-streak {
+    color: var(--accent-green);
+}
+
+.standings-table .streak.loss-streak {
+    color: var(--accent-red);
+}
+
+.standings-empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.standings-empty .hint {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* =============================================================================
+   8. WEEKLY SCHEDULE
+   ============================================================================= */
+
+.weekly-schedule {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.weekly-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.weekly-header h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.weekly-header .game-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.weekly-games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weekly-game {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.weekly-game:hover {
+    background: var(--bg-hover);
+}
+
+.weekly-game.my-game {
+    border: 1px solid var(--accent-blue);
+    background: rgba(66, 153, 225, 0.05);
+}
+
+.weekly-game .away-team,
+.weekly-game .home-team {
+    flex: 1;
+}
+
+.weekly-game .away-team {
+    text-align: right;
+    padding-right: 12px;
+}
+
+.weekly-game .home-team {
+    text-align: left;
+    padding-left: 12px;
+}
+
+.weekly-game .team-name {
+    display: block;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.weekly-game .team-record {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.weekly-game .game-info {
+    min-width: 80px;
+    text-align: center;
+    padding: 0 12px;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+}
+
+.weekly-game .game-score {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.weekly-game .game-score .winner {
+    color: var(--accent-green);
+}
+
+.weekly-game .game-time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.weekly-game .game-type {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.more-games {
+    text-align: center;
+    padding: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.weekly-schedule-empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ============================================================================= */
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leaderboard-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .matchup {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .team-preview.away {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .standings-table th.conf,
+    .standings-table td.conf,
+    .standings-table th.streak,
+    .standings-table td.streak {
+        display: none;
+    }
+
+    .schedule-game {
+        flex-wrap: wrap;
+    }
+
+    .schedule-game .game-result {
+        width: 100%;
+        text-align: left;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-color);
+    }
+}

@@ -1,0 +1,110 @@
+{
+  "lastUpdated": "2025-12",
+  "source": "247Sports, ESPN, On3/Rivals, USA Today HSS",
+  "recruitingClasses": {
+    "2025": {
+      "description": "Current seniors signing to colleges",
+      "topRecruitingStates": [
+        {"state": "TX", "blueChips": 45, "totalRanked": 85},
+        {"state": "FL", "blueChips": 42, "totalRanked": 78},
+        {"state": "GA", "blueChips": 35, "totalRanked": 62},
+        {"state": "CA", "blueChips": 32, "totalRanked": 58},
+        {"state": "AL", "blueChips": 18, "totalRanked": 35},
+        {"state": "OH", "blueChips": 15, "totalRanked": 32},
+        {"state": "LA", "blueChips": 14, "totalRanked": 28},
+        {"state": "NC", "blueChips": 10, "totalRanked": 24},
+        {"state": "PA", "blueChips": 9, "totalRanked": 22},
+        {"state": "TN", "blueChips": 8, "totalRanked": 20}
+      ]
+    },
+    "2026": {
+      "description": "Current juniors being recruited",
+      "topProspects": [
+        {
+          "name": "Jackson Cantwell",
+          "position": "OT",
+          "stars": 5,
+          "height": "6-7",
+          "weight": 320,
+          "state": "FL",
+          "commitment": "Miami",
+          "ranking": 1
+        },
+        {
+          "name": "Jared Curtis",
+          "position": "QB",
+          "stars": 5,
+          "height": "6-3",
+          "weight": 205,
+          "state": "TN",
+          "commitment": "Vanderbilt",
+          "ranking": 2
+        },
+        {
+          "name": "Faizon Brandon",
+          "position": "QB",
+          "stars": 5,
+          "height": "6-4",
+          "weight": 210,
+          "state": "GA",
+          "commitment": null,
+          "ranking": 3
+        },
+        {
+          "name": "Zion Elee",
+          "position": "OL",
+          "stars": 5,
+          "height": "6-6",
+          "weight": 305,
+          "state": "PA",
+          "commitment": null,
+          "ranking": 4
+        },
+        {
+          "name": "Brock Harris",
+          "position": "TE",
+          "stars": 5,
+          "height": "6-7",
+          "weight": 240,
+          "state": "UT",
+          "commitment": "BYU",
+          "ranking": 5
+        },
+        {
+          "name": "Ryder Lyons",
+          "position": "QB",
+          "stars": 5,
+          "height": "6-2",
+          "weight": 195,
+          "state": "CA",
+          "commitment": "BYU",
+          "ranking": 6
+        }
+      ],
+      "topRecruitingTeams": [
+        {"school": "Miami", "commits": 18, "avgRating": 94.2},
+        {"school": "Georgia", "commits": 22, "avgRating": 93.8},
+        {"school": "BYU", "commits": 15, "avgRating": 91.5},
+        {"school": "Ohio State", "commits": 20, "avgRating": 93.1},
+        {"school": "Alabama", "commits": 19, "avgRating": 92.9},
+        {"school": "USC", "commits": 17, "avgRating": 92.4},
+        {"school": "Texas", "commits": 21, "avgRating": 92.0}
+      ]
+    }
+  },
+  "recruitingRatingSystem": {
+    "description": "Star rating system used for player evaluation",
+    "ratings": [
+      {"stars": 5, "description": "Elite prospect, future NFL player", "percentage": "Top 0.5%"},
+      {"stars": 4, "description": "All-American caliber, P5 starter", "percentage": "Top 2%"},
+      {"stars": 3, "description": "High-major prospect, rotational player", "percentage": "Top 10%"},
+      {"stars": 2, "description": "Solid prospect, developmental", "percentage": "Top 25%"},
+      {"stars": 1, "description": "Walk-on caliber", "percentage": "Remaining"}
+    ]
+  },
+  "positionCategories": {
+    "offense": ["QB", "RB", "WR", "TE", "OT", "OG", "C", "ATH"],
+    "defense": ["EDGE", "DT", "LB", "CB", "S"],
+    "special": ["K", "P", "LS"]
+  }
+}

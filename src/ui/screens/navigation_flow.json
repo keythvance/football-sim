@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "name": "UI Navigation Flow",
+    "description": "Complete navigation pathway from Main Menu to Player College Offers",
+    "version": "1.0"
+  },
+
+  "navigation_tree": {
+    "main_menu": {
+      "id": "main_menu",
+      "name": "Main Menu",
+      "options": [
+        {"id": "my_team", "label": "My Team", "icon": "users", "navigates_to": "my_team_hub"},
+        {"id": "play_game", "label": "Play Game", "icon": "play", "navigates_to": "game_setup"},
+        {"id": "schedule", "label": "Schedule", "icon": "calendar", "navigates_to": "schedule_screen"},
+        {"id": "recruiting", "label": "Recruiting", "icon": "search", "navigates_to": "recruiting_hub"},
+        {"id": "coaches_locker", "label": "Coaches Locker Room", "icon": "briefcase", "navigates_to": "coaches_locker"},
+        {"id": "trophy_room", "label": "Trophy Room", "icon": "trophy", "navigates_to": "trophy_room"},
+        {"id": "settings", "label": "Settings", "icon": "cog", "navigates_to": "settings"}
+      ]
+    },
+
+    "my_team_hub": {
+      "id": "my_team_hub",
+      "name": "My Team",
+      "back_button": "main_menu",
+      "options": [
+        {"id": "roster", "label": "Roster", "icon": "list", "navigates_to": "roster_screen"},
+        {"id": "depth_chart", "label": "Depth Chart", "icon": "layers", "navigates_to": "depth_chart"},
+        {"id": "staff", "label": "Coaching Staff", "icon": "users", "navigates_to": "staff_screen"},
+        {"id": "facilities", "label": "Facilities", "icon": "building", "navigates_to": "facilities"},
+        {"id": "team_stats", "label": "Team Stats", "icon": "chart", "navigates_to": "team_stats"}
+      ]
+    },
+
+    "roster_screen": {
+      "id": "roster_screen",
+      "name": "Roster",
+      "back_button": "my_team_hub",
+      "layout": "player_list",
+      "description": "View all players on your roster. Click any player to see their full profile.",
+      "filters": [
+        {"id": "all", "label": "All Players"},
+        {"id": "offense", "label": "Offense"},
+        {"id": "defense", "label": "Defense"},
+        {"id": "special_teams", "label": "Special Teams"},
+        {"id": "seniors", "label": "Seniors"},
+        {"id": "juniors", "label": "Juniors"},
+        {"id": "sophomores", "label": "Sophomores"},
+        {"id": "freshmen", "label": "Freshmen"}
+      ],
+      "sort_options": [
+        {"id": "overall", "label": "Overall", "default": true},
+        {"id": "position", "label": "Position"},
+        {"id": "name", "label": "Name"},
+        {"id": "class", "label": "Class"},
+        {"id": "offers", "label": "College Offers"}
+      ],
+      "list_item_displays": [
+        "jersey_number",
+        "name",
+        "position",
+        "class",
+        "overall",
+        "offers_count_badge"
+      ],
+      "click_action": {
+        "navigates_to": "player_profile",
+        "passes_data": "player_id"
+      }
+    },
+
+    "player_profile": {
+      "id": "player_profile",
+      "name": "Player Profile",
+      "back_button": "roster_screen",
+      "layout": "tabbed_profile",
+      "header": {
+        "displays": [
+          "player_photo",
+          "name",
+          "position",
+          "jersey_number",
+          "class",
+          "overall_rating",
+          "star_rating",
+          "archetype"
+        ]
+      },
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "icon": "info",
+          "default": true,
+          "content": "player_overview_tab"
+        },
+        {
+          "id": "attributes",
+          "label": "Attributes",
+          "icon": "chart-bar",
+          "content": "player_attributes_tab"
+        },
+        {
+          "id": "stats",
+          "label": "Stats",
+          "icon": "clipboard",
+          "content": "player_stats_tab"
+        },
+        {
+          "id": "recruiting",
+          "label": "Recruiting",
+          "icon": "graduation-cap",
+          "content": "player_recruiting_tab",
+          "badge": "offers_count",
+          "highlight_if": "has_offers"
+        },
+        {
+          "id": "development",
+          "label": "Development",
+          "icon": "trending-up",
+          "content": "player_development_tab"
+        }
+      ]
+    }
+  },
+
+  "tab_content_definitions": {
+    "player_overview_tab": {
+      "sections": [
+        {
+          "name": "Quick Info",
+          "fields": ["height", "weight", "hometown", "gpa", "archetype"]
+        },
+        {
+          "name": "Key Attributes",
+          "fields": ["top_5_attributes_for_position"]
+        },
+        {
+          "name": "Season Highlights",
+          "fields": ["key_stats_this_season", "awards"]
+        }
+      ]
+    },
+
+    "player_attributes_tab": {
+      "sections": [
+        {
+          "name": "Physical",
+          "fields": ["speed", "acceleration", "agility", "strength", "stamina"]
+        },
+        {
+          "name": "Position Skills",
+          "fields": ["position_specific_attributes"]
+        },
+        {
+          "name": "Intangibles",
+          "fields": ["awareness", "clutch", "discipline", "coachability"]
+        }
+      ]
+    },
+
+    "player_stats_tab": {
+      "sections": [
+        {
+          "name": "This Season",
+          "fields": ["current_season_stats"]
+        },
+        {
+          "name": "Career",
+          "fields": ["career_stats"]
+        },
+        {
+          "name": "Game Log",
+          "fields": ["last_5_games"]
+        }
+      ]
+    },
+
+    "player_recruiting_tab": {
+      "description": "THE KEY TAB - Shows college offers and recruitment status",
+      "sections": [
+        {
+          "id": "recruiting_status",
+          "name": "Recruiting Status",
+          "fields": [
+            {
+              "id": "star_rating",
+              "label": "Star Rating",
+              "display": "stars_visual",
+              "example": "4 stars"
+            },
+            {
+              "id": "national_rank",
+              "label": "National Rank",
+              "display": "text",
+              "example": "#221"
+            },
+            {
+              "id": "position_rank",
+              "label": "Position Rank",
+              "display": "text",
+              "example": "#17 RB"
+            },
+            {
+              "id": "state_rank",
+              "label": "State Rank",
+              "display": "text",
+              "example": "#12 in Texas"
+            }
+          ]
+        },
+        {
+          "id": "commitment_status",
+          "name": "Commitment Status",
+          "fields": [
+            {
+              "id": "status",
+              "display": "badge",
+              "options": ["Uncommitted", "Committed", "Signed"]
+            },
+            {
+              "id": "committed_to",
+              "label": "Committed To",
+              "display": "college_logo_and_name",
+              "visible_if": "status != uncommitted"
+            },
+            {
+              "id": "commit_date",
+              "label": "Commit Date",
+              "visible_if": "status != uncommitted"
+            }
+          ]
+        },
+        {
+          "id": "college_offers",
+          "name": "College Offers",
+          "description": "List of all scholarship offers received",
+          "layout": "offer_cards_list",
+          "empty_state": {
+            "message": "No college offers yet",
+            "sub_message": "Keep developing and performing to attract attention!"
+          },
+          "offer_card_displays": [
+            "college_logo",
+            "college_name",
+            "conference",
+            "offer_date",
+            "college_prestige_stars"
+          ],
+          "sort_by": "prestige_desc",
+          "actions": [
+            {
+              "id": "view_college",
+              "label": "View School",
+              "navigates_to": "college_profile"
+            }
+          ]
+        },
+        {
+          "id": "send_tape_cta",
+          "name": "Need More Exposure?",
+          "visible_if": "class in [Junior, Senior] AND overall >= 60",
+          "content": {
+            "message": "Help this player get noticed by college coaches",
+            "button": {
+              "label": "Send Tape to Colleges",
+              "navigates_to": "send_tape_screen",
+              "passes_data": "player_id"
+            }
+          }
+        }
+      ]
+    },
+
+    "player_development_tab": {
+      "sections": [
+        {
+          "name": "Growth Chart",
+          "fields": ["overall_by_year_chart"]
+        },
+        {
+          "name": "Potential",
+          "fields": ["potential_rating", "ceiling_projection"]
+        },
+        {
+          "name": "Development Focus",
+          "fields": ["current_training_focus", "recent_improvements"]
+        }
+      ]
+    }
+  }
+}

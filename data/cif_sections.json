@@ -1,0 +1,214 @@
+{
+  "state": "California",
+  "governingBody": "CIF",
+  "sections": [
+    {
+      "id": "cif_southern",
+      "name": "CIF Southern Section",
+      "shortName": "CIF-SS",
+      "region": "Southern California",
+      "divisions": 14,
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "Trinity League",
+          "tier": "elite",
+          "description": "Nationally ranked as toughest HS league",
+          "teams": ["Mater Dei", "St. John Bosco", "Santa Margarita", "Orange Lutheran", "Servite", "JSerra"]
+        },
+        {
+          "name": "Big VIII League",
+          "tier": "powerhouse",
+          "teams": ["Corona Centennial", "Norco", "Roosevelt", "Corona"]
+        },
+        {
+          "name": "South Coast League",
+          "tier": "strong",
+          "teams": ["Mission Viejo", "San Clemente", "San Juan Hills", "Tesoro"]
+        },
+        {
+          "name": "Sunset League",
+          "tier": "strong",
+          "teams": ["Edison", "Los Alamitos", "Fountain Valley", "Huntington Beach"]
+        },
+        {
+          "name": "Pac-5 League",
+          "tier": "competitive",
+          "teams": ["Long Beach Poly", "Serra (Gardena)", "St. Paul", "Cathedral"]
+        }
+      ]
+    },
+    {
+      "id": "cif_la_city",
+      "name": "CIF Los Angeles City Section",
+      "shortName": "CIF-LACS",
+      "region": "Los Angeles City",
+      "divisions": ["Open Division", "Division I", "Division II", "Division III", "8-Man"],
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "Marine League",
+          "tier": "strong",
+          "teams": ["San Pedro", "Banning", "Narbonne", "Carson"]
+        },
+        {
+          "name": "Coliseum League",
+          "tier": "competitive",
+          "teams": ["Crenshaw", "Dorsey", "Manual Arts", "Jefferson"]
+        },
+        {
+          "name": "City Section",
+          "tier": "competitive",
+          "teams": ["Birmingham", "Granada Hills", "Palisades", "Taft"]
+        }
+      ]
+    },
+    {
+      "id": "cif_north_coast",
+      "name": "North Coast Section",
+      "shortName": "NCS",
+      "region": "San Francisco Bay Area",
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "East Bay Athletic League",
+          "tier": "elite",
+          "teams": ["De La Salle", "California", "Monte Vista", "San Ramon Valley", "Foothill", "Amador Valley"]
+        },
+        {
+          "name": "Bay Valley Athletic League",
+          "tier": "competitive",
+          "teams": ["Clayton Valley Charter", "Liberty", "Freedom", "Heritage"]
+        },
+        {
+          "name": "West Catholic Athletic League",
+          "tier": "strong",
+          "teams": ["Bellarmine", "St. Francis", "Valley Christian", "Mitty"]
+        }
+      ]
+    },
+    {
+      "id": "cif_san_diego",
+      "name": "San Diego Section",
+      "shortName": "CIF-SDS",
+      "region": "San Diego County",
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "Avocado League",
+          "tier": "strong",
+          "teams": ["Oceanside", "Mission Hills", "Carlsbad", "Torrey Pines", "La Costa Canyon"]
+        },
+        {
+          "name": "Western League",
+          "tier": "powerhouse",
+          "teams": ["Lincoln", "Madison", "Point Loma", "Cathedral Catholic"]
+        },
+        {
+          "name": "Metro Conference",
+          "tier": "competitive",
+          "teams": ["Helix", "Grossmont", "Granite Hills", "Steele Canyon"]
+        }
+      ]
+    },
+    {
+      "id": "cif_central",
+      "name": "CIF Central Section",
+      "shortName": "CIF-CS",
+      "region": "Central Valley",
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "Tri-River Athletic Conference",
+          "tier": "strong",
+          "teams": ["Clovis", "Clovis West", "Clovis North", "Buchanan", "Central (Fresno)"]
+        },
+        {
+          "name": "West Yosemite League",
+          "tier": "competitive",
+          "teams": ["Bakersfield", "Liberty (Bakersfield)", "Stockdale", "Centennial (Bakersfield)"]
+        }
+      ]
+    },
+    {
+      "id": "cif_sac_joaquin",
+      "name": "Sac-Joaquin Section",
+      "shortName": "CIF-SJS",
+      "region": "Sacramento/San Joaquin Valley",
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "Delta League",
+          "tier": "strong",
+          "teams": ["Folsom", "Oak Ridge", "Granite Bay", "Del Oro"]
+        },
+        {
+          "name": "Metro Athletic League",
+          "tier": "competitive",
+          "teams": ["Grant", "McClatchy", "Christian Brothers", "Sheldon"]
+        }
+      ]
+    },
+    {
+      "id": "cif_central_coast",
+      "name": "Central Coast Section",
+      "shortName": "CCS",
+      "region": "Central Coast / South Bay Area",
+      "hasOpenDivision": true,
+      "majorLeagues": [
+        {
+          "name": "West Catholic Athletic League",
+          "tier": "strong",
+          "teams": ["Serra (San Mateo)", "Bellarmine", "St. Francis", "Valley Christian", "Mitty", "Riordan"]
+        },
+        {
+          "name": "De Anza League",
+          "tier": "competitive",
+          "teams": ["Los Gatos", "Palo Alto", "Mountain View", "Wilcox"]
+        }
+      ]
+    },
+    {
+      "id": "cif_northern",
+      "name": "Northern Section",
+      "shortName": "CIF-NS",
+      "region": "Northern California",
+      "hasOpenDivision": false,
+      "majorLeagues": [
+        {
+          "name": "Eastern Athletic League",
+          "tier": "competitive",
+          "teams": ["Pleasant Valley", "Chico", "Shasta", "Enterprise"]
+        }
+      ]
+    },
+    {
+      "id": "cif_oakland",
+      "name": "Oakland Section",
+      "shortName": "OAL",
+      "region": "Oakland",
+      "hasOpenDivision": false,
+      "majorLeagues": [
+        {
+          "name": "Oakland Athletic League",
+          "tier": "competitive",
+          "teams": ["McClymonds", "Oakland Tech", "Oakland", "Skyline"]
+        }
+      ]
+    },
+    {
+      "id": "cif_san_francisco",
+      "name": "San Francisco Section",
+      "shortName": "CIF-SF",
+      "region": "San Francisco",
+      "hasOpenDivision": false,
+      "majorLeagues": [
+        {
+          "name": "Academic Athletic Association",
+          "tier": "competitive",
+          "teams": ["Lincoln (SF)", "Balboa", "Washington (SF)", "Lowell"]
+        }
+      ]
+    }
+  ]
+}

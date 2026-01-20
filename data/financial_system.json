@@ -1,0 +1,324 @@
+{
+  "description": "Program financial management - budget, equipment, endorsements, revenue",
+
+  "budgetCategories": {
+    "revenue": {
+      "sources": [
+        {
+          "id": "ticket_sales",
+          "name": "Ticket Sales",
+          "description": "Game day attendance revenue",
+          "baseAmount": "stadiumCapacity * avgTicketPrice * homeGames * fillRate",
+          "factors": ["stadiumCapacity", "ticketPrice", "winningRecord", "rivalryGames"]
+        },
+        {
+          "id": "concessions",
+          "name": "Concessions",
+          "description": "Food and merchandise at games",
+          "baseAmount": "attendance * 8",
+          "factors": ["attendance", "concessionsQuality"]
+        },
+        {
+          "id": "booster_club",
+          "name": "Booster Club Donations",
+          "description": "Annual donations from supporters",
+          "baseAmount": "prestige * 1000 + wins * 2500",
+          "factors": ["prestige", "recentSuccess", "communityEngagement"]
+        },
+        {
+          "id": "district_funding",
+          "name": "District Funding",
+          "description": "School district athletic budget allocation",
+          "baseAmount": "enrollment * 50",
+          "factors": ["enrollment", "districtWealth"]
+        },
+        {
+          "id": "state_playoff_share",
+          "name": "Playoff Revenue Share",
+          "description": "Revenue from playoff appearances",
+          "perRound": [10000, 25000, 50000, 100000, 200000]
+        },
+        {
+          "id": "national_game_payout",
+          "name": "National Game Appearance Fee",
+          "description": "Payout for traveling to play marquee matchups",
+          "baseAmount": 25000,
+          "multipliers": {
+            "top25Opponent": 2.0,
+            "top10Opponent": 3.0,
+            "televised": 1.5
+          }
+        }
+      ]
+    },
+    "expenses": {
+      "fixed": [
+        {
+          "id": "coaching_salaries",
+          "name": "Coaching Staff Salaries",
+          "description": "Head coach + assistants",
+          "baseByDivision": {
+            "open": 450000,
+            "d1": 350000,
+            "d2": 275000,
+            "d3": 200000,
+            "d4": 150000,
+            "d5": 100000,
+            "d6": 75000,
+            "d7": 50000
+          }
+        },
+        {
+          "id": "equipment_maintenance",
+          "name": "Equipment Maintenance",
+          "description": "Annual upkeep of existing equipment",
+          "baseAmount": 15000
+        },
+        {
+          "id": "facility_maintenance",
+          "name": "Facility Maintenance",
+          "description": "Stadium, locker room, field upkeep",
+          "baseAmount": "facilityLevel * 5000"
+        },
+        {
+          "id": "insurance",
+          "name": "Insurance & Medical",
+          "description": "Player insurance and medical staff",
+          "baseAmount": 25000
+        }
+      ],
+      "variable": [
+        {
+          "id": "travel",
+          "name": "Travel Expenses",
+          "description": "Bus/plane for away games",
+          "perGame": {
+            "local": 500,
+            "inSection": 2000,
+            "inState": 5000,
+            "outOfState": 25000,
+            "crossCountry": 75000
+          }
+        },
+        {
+          "id": "recruiting",
+          "name": "Recruiting Budget",
+          "description": "Scouting, camps, showcases",
+          "optional": true,
+          "tiers": {
+            "none": 0,
+            "basic": 10000,
+            "standard": 25000,
+            "elite": 50000
+          }
+        }
+      ]
+    }
+  },
+
+  "endorsements": {
+    "description": "Sponsorship deals that provide equipment and/or money",
+    "availableDeals": [
+      {
+        "id": "nike",
+        "company": "Nike",
+        "tier": "elite",
+        "requirements": {
+          "minPrestige": 80,
+          "minDivision": "d2",
+          "minNationalRank": 100
+        },
+        "benefits": {
+          "annualCash": 100000,
+          "equipmentDiscount": 0.5,
+          "freeUniforms": true,
+          "prestigeBonus": 10
+        }
+      },
+      {
+        "id": "adidas",
+        "company": "Adidas",
+        "tier": "elite",
+        "requirements": {
+          "minPrestige": 75,
+          "minDivision": "d2"
+        },
+        "benefits": {
+          "annualCash": 85000,
+          "equipmentDiscount": 0.45,
+          "freeUniforms": true,
+          "prestigeBonus": 8
+        }
+      },
+      {
+        "id": "under_armour",
+        "company": "Under Armour",
+        "tier": "major",
+        "requirements": {
+          "minPrestige": 60,
+          "minDivision": "d3"
+        },
+        "benefits": {
+          "annualCash": 50000,
+          "equipmentDiscount": 0.35,
+          "freeUniforms": false,
+          "prestigeBonus": 5
+        }
+      },
+      {
+        "id": "riddell",
+        "company": "Riddell",
+        "tier": "equipment",
+        "type": "helmets",
+        "requirements": {
+          "minPrestige": 40
+        },
+        "benefits": {
+          "annualCash": 15000,
+          "helmetDiscount": 0.4,
+          "safetyRatingBonus": 5
+        }
+      },
+      {
+        "id": "gatorade",
+        "company": "Gatorade",
+        "tier": "beverage",
+        "requirements": {
+          "minPrestige": 50,
+          "minAttendance": 3000
+        },
+        "benefits": {
+          "annualCash": 20000,
+          "freeHydration": true,
+          "staminaBonus": 2
+        }
+      },
+      {
+        "id": "local_car_dealer",
+        "company": "Local Auto Dealership",
+        "tier": "local",
+        "requirements": {
+          "minPrestige": 20
+        },
+        "benefits": {
+          "annualCash": 10000,
+          "coachVehicle": true
+        }
+      },
+      {
+        "id": "local_bank",
+        "company": "Community Bank",
+        "tier": "local",
+        "requirements": {
+          "minPrestige": 15
+        },
+        "benefits": {
+          "annualCash": 7500,
+          "scoreboard_ad": true
+        }
+      },
+      {
+        "id": "local_restaurant",
+        "company": "Local Restaurant Chain",
+        "tier": "local",
+        "requirements": {
+          "minPrestige": 10
+        },
+        "benefits": {
+          "annualCash": 5000,
+          "teamMeals": 10
+        }
+      }
+    ],
+    "contractLength": {
+      "local": 1,
+      "equipment": 2,
+      "major": 3,
+      "elite": 4
+    }
+  },
+
+  "equipment": {
+    "categories": [
+      {
+        "id": "helmets",
+        "name": "Helmets",
+        "description": "Player safety helmets",
+        "tiers": [
+          {"level": 1, "name": "Basic", "cost": 15000, "safetyRating": 60, "durability": 2},
+          {"level": 2, "name": "Standard", "cost": 30000, "safetyRating": 75, "durability": 3},
+          {"level": 3, "name": "Premium", "cost": 50000, "safetyRating": 85, "durability": 4},
+          {"level": 4, "name": "Elite (Riddell SpeedFlex)", "cost": 80000, "safetyRating": 95, "durability": 5}
+        ],
+        "impactOnInjuries": -0.1
+      },
+      {
+        "id": "pads",
+        "name": "Shoulder Pads & Pads",
+        "description": "Protective padding",
+        "tiers": [
+          {"level": 1, "name": "Basic", "cost": 10000, "protection": 60},
+          {"level": 2, "name": "Standard", "cost": 20000, "protection": 75},
+          {"level": 3, "name": "Premium", "cost": 35000, "protection": 85},
+          {"level": 4, "name": "Elite", "cost": 55000, "protection": 95}
+        ],
+        "impactOnInjuries": -0.08
+      },
+      {
+        "id": "uniforms",
+        "name": "Uniforms",
+        "description": "Jerseys, pants, cleats",
+        "tiers": [
+          {"level": 1, "name": "Basic", "cost": 8000, "prestigeBonus": 0, "recruitingBonus": 0},
+          {"level": 2, "name": "Standard", "cost": 18000, "prestigeBonus": 2, "recruitingBonus": 1},
+          {"level": 3, "name": "Premium", "cost": 35000, "prestigeBonus": 5, "recruitingBonus": 3},
+          {"level": 4, "name": "Elite Custom", "cost": 60000, "prestigeBonus": 10, "recruitingBonus": 5}
+        ]
+      },
+      {
+        "id": "training_equipment",
+        "name": "Training Equipment",
+        "description": "Sleds, dummies, weights",
+        "tiers": [
+          {"level": 1, "name": "Basic", "cost": 15000, "developmentBonus": 0},
+          {"level": 2, "name": "Standard", "cost": 40000, "developmentBonus": 5},
+          {"level": 3, "name": "Premium", "cost": 75000, "developmentBonus": 10},
+          {"level": 4, "name": "Elite", "cost": 125000, "developmentBonus": 15}
+        ]
+      },
+      {
+        "id": "medical",
+        "name": "Medical & Recovery",
+        "description": "Training room, ice baths, rehab",
+        "tiers": [
+          {"level": 1, "name": "Basic", "cost": 10000, "recoveryBonus": 0, "injuryReduction": 0},
+          {"level": 2, "name": "Standard", "cost": 30000, "recoveryBonus": 10, "injuryReduction": 5},
+          {"level": 3, "name": "Premium", "cost": 60000, "recoveryBonus": 20, "injuryReduction": 10},
+          {"level": 4, "name": "Elite", "cost": 100000, "recoveryBonus": 30, "injuryReduction": 15}
+        ]
+      },
+      {
+        "id": "video_equipment",
+        "name": "Film & Video",
+        "description": "Game film, analysis tools",
+        "tiers": [
+          {"level": 1, "name": "Basic (Handheld)", "cost": 2000, "prepBonus": 0},
+          {"level": 2, "name": "Standard (End Zone Tower)", "cost": 8000, "prepBonus": 3},
+          {"level": 3, "name": "Premium (Hudl Ready)", "cost": 20000, "prepBonus": 7},
+          {"level": 4, "name": "Elite (Full Analytics)", "cost": 45000, "prepBonus": 12}
+        ]
+      }
+    ]
+  },
+
+  "startingBudgets": {
+    "d7": {"cash": 25000, "annualBudget": 50000},
+    "d6": {"cash": 40000, "annualBudget": 75000},
+    "d5": {"cash": 60000, "annualBudget": 100000},
+    "d4": {"cash": 85000, "annualBudget": 150000},
+    "d3": {"cash": 120000, "annualBudget": 200000},
+    "d2": {"cash": 175000, "annualBudget": 275000},
+    "d1": {"cash": 250000, "annualBudget": 350000},
+    "open": {"cash": 400000, "annualBudget": 500000}
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "description": "Roster management, player attributes, injuries, and development",
+
+  "rosterLimits": {
+    "varsity": {
+      "maxPlayers": 55,
+      "minPlayers": 25,
+      "grades": ["12", "11", "10", "9"],
+      "dressedForGame": 45
+    },
+    "jv": {
+      "maxPlayers": 45,
+      "grades": ["11", "10", "9"],
+      "feedsVarsity": true
+    },
+    "freshman": {
+      "maxPlayers": 40,
+      "grades": ["9"],
+      "feedsJV": true
+    }
+  },
+
+  "positions": {
+    "offense": {
+      "QB": {"count": 3, "starters": 1, "importance": 10},
+      "RB": {"count": 4, "starters": 1, "importance": 8},
+      "FB": {"count": 2, "starters": 1, "importance": 4},
+      "WR": {"count": 6, "starters": 3, "importance": 7},
+      "TE": {"count": 3, "starters": 1, "importance": 6},
+      "LT": {"count": 2, "starters": 1, "importance": 8},
+      "LG": {"count": 2, "starters": 1, "importance": 7},
+      "C": {"count": 2, "starters": 1, "importance": 7},
+      "RG": {"count": 2, "starters": 1, "importance": 7},
+      "RT": {"count": 2, "starters": 1, "importance": 8}
+    },
+    "defense": {
+      "DE": {"count": 4, "starters": 2, "importance": 7},
+      "DT": {"count": 4, "starters": 2, "importance": 7},
+      "OLB": {"count": 4, "starters": 2, "importance": 7},
+      "MLB": {"count": 3, "starters": 1, "importance": 8},
+      "CB": {"count": 5, "starters": 2, "importance": 8},
+      "FS": {"count": 2, "starters": 1, "importance": 7},
+      "SS": {"count": 2, "starters": 1, "importance": 7}
+    },
+    "specialTeams": {
+      "K": {"count": 1, "starters": 1, "importance": 5},
+      "P": {"count": 1, "starters": 1, "importance": 4},
+      "LS": {"count": 1, "starters": 1, "importance": 3}
+    }
+  },
+
+  "playerAttributes": {
+    "physical": {
+      "speed": {"min": 40, "max": 99, "description": "Straight line speed"},
+      "acceleration": {"min": 40, "max": 99, "description": "Burst and quickness"},
+      "agility": {"min": 40, "max": 99, "description": "Change of direction"},
+      "strength": {"min": 40, "max": 99, "description": "Power and physicality"},
+      "stamina": {"min": 40, "max": 99, "description": "Endurance through game"},
+      "toughness": {"min": 40, "max": 99, "description": "Playing through contact"},
+      "height": {"min": 62, "max": 78, "unit": "inches"},
+      "weight": {"min": 140, "max": 320, "unit": "lbs"}
+    },
+    "mental": {
+      "awareness": {"min": 40, "max": 99, "description": "Football IQ, reads"},
+      "discipline": {"min": 40, "max": 99, "description": "Assignment focus, no penalties"},
+      "clutch": {"min": 40, "max": 99, "description": "Performance in big moments"},
+      "motor": {"min": 40, "max": 99, "description": "Effort and hustle"},
+      "coachability": {"min": 40, "max": 99, "description": "How fast they learn/develop"}
+    },
+    "positionSpecific": {
+      "QB": {
+        "armStrength": {"min": 40, "max": 99},
+        "accuracy_short": {"min": 40, "max": 99},
+        "accuracy_medium": {"min": 40, "max": 99},
+        "accuracy_deep": {"min": 40, "max": 99},
+        "decisionMaking": {"min": 40, "max": 99},
+        "pocketPresence": {"min": 40, "max": 99},
+        "scrambling": {"min": 40, "max": 99}
+      },
+      "RB": {
+        "vision": {"min": 40, "max": 99},
+        "elusiveness": {"min": 40, "max": 99},
+        "breakTackle": {"min": 40, "max": 99},
+        "carrying": {"min": 40, "max": 99},
+        "catching": {"min": 40, "max": 99},
+        "passBlock": {"min": 40, "max": 99}
+      },
+      "WR": {
+        "routeRunning": {"min": 40, "max": 99},
+        "catching": {"min": 40, "max": 99},
+        "catchInTraffic": {"min": 40, "max": 99},
+        "release": {"min": 40, "max": 99},
+        "yacAbility": {"min": 40, "max": 99},
+        "blocking": {"min": 40, "max": 99}
+      },
+      "TE": {
+        "routeRunning": {"min": 40, "max": 99},
+        "catching": {"min": 40, "max": 99},
+        "runBlocking": {"min": 40, "max": 99},
+        "passBlocking": {"min": 40, "max": 99}
+      },
+      "OL": {
+        "passBlock": {"min": 40, "max": 99},
+        "runBlock": {"min": 40, "max": 99},
+        "footwork": {"min": 40, "max": 99},
+        "anchor": {"min": 40, "max": 99},
+        "pulling": {"min": 40, "max": 99}
+      },
+      "DL": {
+        "passRush": {"min": 40, "max": 99},
+        "runStuff": {"min": 40, "max": 99},
+        "technique": {"min": 40, "max": 99},
+        "handUsage": {"min": 40, "max": 99},
+        "penetration": {"min": 40, "max": 99}
+      },
+      "LB": {
+        "tackling": {"min": 40, "max": 99},
+        "pursuit": {"min": 40, "max": 99},
+        "coverage": {"min": 40, "max": 99},
+        "blitzing": {"min": 40, "max": 99},
+        "playRecognition": {"min": 40, "max": 99}
+      },
+      "CB": {
+        "manCoverage": {"min": 40, "max": 99},
+        "zoneCoverage": {"min": 40, "max": 99},
+        "pressing": {"min": 40, "max": 99},
+        "ballSkills": {"min": 40, "max": 99},
+        "tackling": {"min": 40, "max": 99}
+      },
+      "S": {
+        "zoneCoverage": {"min": 40, "max": 99},
+        "manCoverage": {"min": 40, "max": 99},
+        "tackling": {"min": 40, "max": 99},
+        "hitPower": {"min": 40, "max": 99},
+        "playRecognition": {"min": 40, "max": 99},
+        "ballSkills": {"min": 40, "max": 99}
+      },
+      "K": {
+        "kickPower": {"min": 40, "max": 99},
+        "kickAccuracy": {"min": 40, "max": 99},
+        "clutch": {"min": 40, "max": 99}
+      },
+      "P": {
+        "puntPower": {"min": 40, "max": 99},
+        "puntAccuracy": {"min": 40, "max": 99},
+        "hangTime": {"min": 40, "max": 99}
+      }
+    }
+  },
+
+  "playerDevelopment": {
+    "factors": [
+      {"factor": "practice", "weeklyGain": 0.2, "description": "Regular practice participation"},
+      {"factor": "coachingQuality", "multiplier": 1.5, "description": "Better coaches = faster development"},
+      {"factor": "facilities", "multiplier": 1.3, "description": "Better facilities help development"},
+      {"factor": "gameReps", "weeklyGain": 0.5, "description": "Playing time accelerates growth"},
+      {"factor": "coachability", "multiplier": "attribute/50", "description": "High coachability = faster gains"},
+      {"factor": "grade", "multipliers": {"9": 1.4, "10": 1.2, "11": 1.0, "12": 0.7}}
+    ],
+    "maxWeeklyGain": 2,
+    "offseasonDevelopment": {
+      "baseGain": 3,
+      "workoutBonus": 2,
+      "campBonus": 2
+    }
+  },
+
+  "injuries": {
+    "types": [
+      {
+        "id": "minor_bruise",
+        "name": "Bruise/Contusion",
+        "severity": 1,
+        "minWeeks": 0,
+        "maxWeeks": 1,
+        "chance": 0.15
+      },
+      {
+        "id": "ankle_sprain",
+        "name": "Ankle Sprain",
+        "severity": 2,
+        "minWeeks": 1,
+        "maxWeeks": 3,
+        "chance": 0.08,
+        "affectsAttributes": ["speed", "agility", "acceleration"]
+      },
+      {
+        "id": "hamstring",
+        "name": "Hamstring Strain",
+        "severity": 2,
+        "minWeeks": 2,
+        "maxWeeks": 4,
+        "chance": 0.06,
+        "affectsAttributes": ["speed", "acceleration"]
+      },
+      {
+        "id": "shoulder",
+        "name": "Shoulder Injury",
+        "severity": 3,
+        "minWeeks": 2,
+        "maxWeeks": 6,
+        "chance": 0.05,
+        "affectsAttributes": ["strength", "throwing_related"]
+      },
+      {
+        "id": "concussion",
+        "name": "Concussion",
+        "severity": 3,
+        "minWeeks": 1,
+        "maxWeeks": 4,
+        "chance": 0.04,
+        "requiresClearance": true
+      },
+      {
+        "id": "knee_sprain",
+        "name": "Knee Sprain (MCL/LCL)",
+        "severity": 3,
+        "minWeeks": 3,
+        "maxWeeks": 6,
+        "chance": 0.04,
+        "affectsAttributes": ["speed", "agility", "acceleration"]
+      },
+      {
+        "id": "broken_bone",
+        "name": "Broken Bone (Hand/Arm)",
+        "severity": 4,
+        "minWeeks": 4,
+        "maxWeeks": 8,
+        "chance": 0.02
+      },
+      {
+        "id": "acl_tear",
+        "name": "ACL Tear",
+        "severity": 5,
+        "minWeeks": 26,
+        "maxWeeks": 52,
+        "chance": 0.01,
+        "seasonEnding": true,
+        "affectsAttributes": ["speed", "agility", "acceleration"],
+        "permanentReduction": 5
+      }
+    ],
+    "injuryChanceFactors": [
+      {"factor": "fatigue", "multiplier": 1.5, "description": "Tired players get hurt more"},
+      {"factor": "lowToughness", "multiplier": 1.3, "description": "Less tough = more injuries"},
+      {"factor": "poorEquipment", "multiplier": 1.4, "description": "Bad gear increases risk"},
+      {"factor": "turfVsGrass", "multiplier": 0.9, "description": "Turf slightly safer"},
+      {"factor": "coldWeather", "multiplier": 1.1, "description": "Cold increases muscle injuries"}
+    ],
+    "recovery": {
+      "baseRecoveryRate": 1.0,
+      "medicalFacilityBonus": 0.3,
+      "trainersBonus": 0.2
+    }
+  },
+
+  "recruiting": {
+    "description": "Incoming freshmen each year",
+    "incomingClassSize": {
+      "min": 15,
+      "max": 35,
+      "basedOn": ["enrollment", "prestige", "recentSuccess"]
+    },
+    "talentDistribution": {
+      "elite": {"chance": 0.02, "overallRange": [80, 90]},
+      "good": {"chance": 0.15, "overallRange": [70, 79]},
+      "average": {"chance": 0.50, "overallRange": [55, 69]},
+      "belowAverage": {"chance": 0.25, "overallRange": [45, 54]},
+      "project": {"chance": 0.08, "overallRange": [40, 44]}
+    },
+    "prestigeBonus": {
+      "description": "Higher prestige = better incoming talent",
+      "perPrestigePoint": 0.5
+    }
+  },
+
+  "playerProgression": {
+    "grades": {
+      "9": {"label": "Freshman", "typicalRole": "JV/Development"},
+      "10": {"label": "Sophomore", "typicalRole": "JV Starter/Varsity Reserve"},
+      "11": {"label": "Junior", "typicalRole": "Varsity Rotation/Starter"},
+      "12": {"label": "Senior", "typicalRole": "Varsity Starter/Leader"}
+    },
+    "graduation": {
+      "timing": "End of Season",
+      "collegeProspects": {
+        "factors": ["overall", "potential", "production", "measurables"],
+        "D1Threshold": 85,
+        "D2Threshold": 75,
+        "D3Threshold": 65
+      }
+    }
+  },
+
+  "playerPersonality": {
+    "traits": [
+      {"id": "team_leader", "name": "Team Leader", "effect": "Boosts team morale +5"},
+      {"id": "clutch_performer", "name": "Clutch Performer", "effect": "+10 to clutch situations"},
+      {"id": "practice_player", "name": "Practice Player", "effect": "+50% development, -10% game performance"},
+      {"id": "game_changer", "name": "Game Changer", "effect": "+15% big play chance"},
+      {"id": "locker_room_cancer", "name": "Locker Room Issue", "effect": "Team morale -3"},
+      {"id": "injury_prone", "name": "Injury Prone", "effect": "+50% injury chance"},
+      {"id": "iron_man", "name": "Iron Man", "effect": "-30% injury chance"},
+      {"id": "slow_starter", "name": "Slow Starter", "effect": "-10% first half, +10% second half"},
+      {"id": "film_junkie", "name": "Film Junkie", "effect": "+20% awareness development"}
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "description": "Tier 2 States - Moderate detail (NJ, MD, AZ, TN, SC, NC, MS, VA, MI, UT, WA, IL)",
+
+  "newJersey": {
+    "state": "NJ",
+    "stateName": "New Jersey",
+    "association": "NJSIAA",
+    "fullName": "New Jersey State Interscholastic Athletic Association",
+    "allAmericanSelections": 48,
+    "tier": "competitive",
+    "notableFeature": "Catholic school powerhouses, NYC/Philly pipeline",
+    "divisions": [
+      {"id": "group5", "name": "Group 5", "tier": 1, "minEnrollment": 1260, "competitionLevel": 95},
+      {"id": "group4", "name": "Group 4", "tier": 2, "minEnrollment": 840, "competitionLevel": 85},
+      {"id": "group3", "name": "Group 3", "tier": 3, "minEnrollment": 550, "competitionLevel": 75},
+      {"id": "group2", "name": "Group 2", "tier": 4, "minEnrollment": 350, "competitionLevel": 65},
+      {"id": "group1", "name": "Group 1", "tier": 5, "minEnrollment": 0, "competitionLevel": 55},
+      {"id": "non_public_a", "name": "Non-Public A", "tier": 1, "type": "private", "competitionLevel": 100},
+      {"id": "non_public_b", "name": "Non-Public B", "tier": 2, "type": "private", "competitionLevel": 85}
+    ],
+    "powerhouses": [
+      {"name": "Don Bosco Prep", "city": "Ramsey", "mascot": "Ironmen", "division": "non_public_a", "baseRating": 95},
+      {"name": "Bergen Catholic", "city": "Oradell", "mascot": "Crusaders", "division": "non_public_a", "baseRating": 94},
+      {"name": "St. Peter's Prep", "city": "Jersey City", "mascot": "Marauders", "division": "non_public_a", "baseRating": 93},
+      {"name": "St. Joseph Regional", "city": "Montvale", "mascot": "Green Knights", "division": "non_public_a", "baseRating": 91},
+      {"name": "Seton Hall Prep", "city": "West Orange", "mascot": "Pirates", "division": "non_public_a", "baseRating": 88},
+      {"name": "DePaul Catholic", "city": "Wayne", "mascot": "Spartans", "division": "non_public_a", "baseRating": 87},
+      {"name": "Williamstown", "city": "Williamstown", "mascot": "Braves", "division": "group5", "baseRating": 86},
+      {"name": "Irvington", "city": "Irvington", "mascot": "Blue Knights", "division": "group4", "baseRating": 85}
+    ]
+  },
+
+  "maryland": {
+    "state": "MD",
+    "stateName": "Maryland",
+    "association": "MPSSAA",
+    "fullName": "Maryland Public Secondary Schools Athletic Association",
+    "allAmericanSelections": 32,
+    "tier": "competitive",
+    "notableFeature": "D.C. metro talent, St. Frances Academy dominates",
+    "divisions": [
+      {"id": "4a", "name": "Class 4A", "tier": 1, "minEnrollment": 1800, "competitionLevel": 90},
+      {"id": "3a", "name": "Class 3A", "tier": 2, "minEnrollment": 1200, "competitionLevel": 80},
+      {"id": "2a", "name": "Class 2A", "tier": 3, "minEnrollment": 700, "competitionLevel": 70},
+      {"id": "1a", "name": "Class 1A", "tier": 4, "minEnrollment": 0, "competitionLevel": 60},
+      {"id": "miaa_a", "name": "MIAA A Conference", "tier": 1, "type": "private", "competitionLevel": 100, "notes": "Private school league"}
+    ],
+    "powerhouses": [
+      {"name": "St. Frances Academy", "city": "Baltimore", "mascot": "Panthers", "division": "miaa_a", "baseRating": 97, "notes": "Plays national schedule, perennial top 5"},
+      {"name": "DeMatha", "city": "Hyattsville", "mascot": "Stags", "division": "miaa_a", "baseRating": 94, "notes": "Historic program"},
+      {"name": "Gonzaga", "city": "Washington D.C.", "mascot": "Eagles", "division": "miaa_a", "baseRating": 91, "notes": "D.C. school, plays in MD leagues"},
+      {"name": "Good Counsel", "city": "Olney", "mascot": "Falcons", "division": "miaa_a", "baseRating": 89},
+      {"name": "St. John's", "city": "Washington D.C.", "mascot": "Cadets", "division": "miaa_a", "baseRating": 88},
+      {"name": "Gilman", "city": "Baltimore", "mascot": "Greyhounds", "division": "miaa_a", "baseRating": 86},
+      {"name": "Wise", "city": "Upper Marlboro", "mascot": "Pumas", "division": "4a", "baseRating": 85},
+      {"name": "Quince Orchard", "city": "Gaithersburg", "mascot": "Cougars", "division": "4a", "baseRating": 84}
+    ]
+  },
+
+  "arizona": {
+    "state": "AZ",
+    "stateName": "Arizona",
+    "association": "AIA",
+    "fullName": "Arizona Interscholastic Association",
+    "allAmericanSelections": 42,
+    "tier": "competitive",
+    "notableFeature": "Chandler-area dominance, year-round weather",
+    "divisions": [
+      {"id": "open", "name": "Open Division", "tier": 1, "competitionLevel": 100, "inviteOnly": true},
+      {"id": "6a", "name": "6A Conference", "tier": 2, "minEnrollment": 2000, "competitionLevel": 95},
+      {"id": "5a", "name": "5A Conference", "tier": 3, "minEnrollment": 1400, "competitionLevel": 85},
+      {"id": "4a", "name": "4A Conference", "tier": 4, "minEnrollment": 900, "competitionLevel": 75},
+      {"id": "3a", "name": "3A Conference", "tier": 5, "minEnrollment": 450, "competitionLevel": 65},
+      {"id": "2a", "name": "2A Conference", "tier": 6, "minEnrollment": 200, "competitionLevel": 55},
+      {"id": "1a", "name": "1A Conference", "tier": 7, "minEnrollment": 0, "competitionLevel": 45}
+    ],
+    "powerhouses": [
+      {"name": "Chandler", "city": "Chandler", "mascot": "Wolves", "division": "open", "baseRating": 95},
+      {"name": "Hamilton", "city": "Chandler", "mascot": "Huskies", "division": "open", "baseRating": 94},
+      {"name": "Saguaro", "city": "Scottsdale", "mascot": "Sabercats", "division": "4a", "baseRating": 93, "notes": "Small school dynasty"},
+      {"name": "Centennial", "city": "Peoria", "mascot": "Coyotes", "division": "5a", "baseRating": 90},
+      {"name": "Highland", "city": "Gilbert", "mascot": "Hawks", "division": "6a", "baseRating": 89},
+      {"name": "Pinnacle", "city": "Phoenix", "mascot": "Pioneers", "division": "6a", "baseRating": 88},
+      {"name": "Chaparral", "city": "Scottsdale", "mascot": "Firebirds", "division": "6a", "baseRating": 87},
+      {"name": "Basha", "city": "Chandler", "mascot": "Bears", "division": "6a", "baseRating": 86}
+    ]
+  },
+
+  "tennessee": {
+    "state": "TN",
+    "stateName": "Tennessee",
+    "association": "TSSAA",
+    "fullName": "Tennessee Secondary School Athletic Association",
+    "allAmericanSelections": 40,
+    "tier": "competitive",
+    "notableFeature": "Memphis powerhouses, SEC pipeline",
+    "divisions": [
+      {"id": "6a", "name": "Division I Class 6A", "tier": 1, "minEnrollment": 2000, "competitionLevel": 100},
+      {"id": "5a", "name": "Division I Class 5A", "tier": 2, "minEnrollment": 1200, "competitionLevel": 90},
+      {"id": "4a", "name": "Division I Class 4A", "tier": 3, "minEnrollment": 800, "competitionLevel": 80},
+      {"id": "3a", "name": "Division I Class 3A", "tier": 4, "minEnrollment": 450, "competitionLevel": 70},
+      {"id": "2a", "name": "Division I Class 2A", "tier": 5, "minEnrollment": 250, "competitionLevel": 60},
+      {"id": "1a", "name": "Division I Class 1A", "tier": 6, "minEnrollment": 0, "competitionLevel": 50},
+      {"id": "d2_aa", "name": "Division II-AA", "tier": 1, "type": "private", "competitionLevel": 95},
+      {"id": "d2_a", "name": "Division II-A", "tier": 2, "type": "private", "competitionLevel": 80}
+    ],
+    "powerhouses": [
+      {"name": "Maryville", "city": "Maryville", "mascot": "Rebels", "division": "6a", "baseRating": 94, "notes": "State title machine"},
+      {"name": "Oakland", "city": "Murfreesboro", "mascot": "Patriots", "division": "6a", "baseRating": 93},
+      {"name": "Alcoa", "city": "Alcoa", "mascot": "Tornadoes", "division": "3a", "baseRating": 91, "notes": "Small school dynasty"},
+      {"name": "Whitehaven", "city": "Memphis", "mascot": "Tigers", "division": "6a", "baseRating": 90},
+      {"name": "Briarcrest", "city": "Eads", "mascot": "Saints", "division": "d2_aa", "baseRating": 89, "notes": "Michael Oher's school"},
+      {"name": "MBA", "city": "Nashville", "mascot": "Big Red", "division": "d2_aa", "baseRating": 88},
+      {"name": "Brentwood Academy", "city": "Brentwood", "mascot": "Eagles", "division": "d2_aa", "baseRating": 87},
+      {"name": "Ensworth", "city": "Nashville", "mascot": "Tigers", "division": "d2_aa", "baseRating": 86}
+    ]
+  },
+
+  "southCarolina": {
+    "state": "SC",
+    "stateName": "South Carolina",
+    "association": "SCHSL",
+    "fullName": "South Carolina High School League",
+    "allAmericanSelections": 38,
+    "tier": "competitive",
+    "notableFeature": "Growing talent base, SEC/ACC pipeline",
+    "divisions": [
+      {"id": "5a", "name": "Class 5A", "tier": 1, "minEnrollment": 1600, "competitionLevel": 100},
+      {"id": "4a", "name": "Class 4A", "tier": 2, "minEnrollment": 1000, "competitionLevel": 90},
+      {"id": "3a", "name": "Class 3A", "tier": 3, "minEnrollment": 600, "competitionLevel": 80},
+      {"id": "2a", "name": "Class 2A", "tier": 4, "minEnrollment": 300, "competitionLevel": 70},
+      {"id": "1a", "name": "Class 1A", "tier": 5, "minEnrollment": 0, "competitionLevel": 60}
+    ],
+    "powerhouses": [
+      {"name": "Dutch Fork", "city": "Irmo", "mascot": "Silver Foxes", "division": "5a", "baseRating": 93},
+      {"name": "Gaffney", "city": "Gaffney", "mascot": "Indians", "division": "5a", "baseRating": 91},
+      {"name": "South Pointe", "city": "Rock Hill", "mascot": "Stallions", "division": "4a", "baseRating": 90},
+      {"name": "Northwestern", "city": "Rock Hill", "mascot": "Trojans", "division": "5a", "baseRating": 88},
+      {"name": "T.L. Hanna", "city": "Anderson", "mascot": "Yellow Jackets", "division": "5a", "baseRating": 87},
+      {"name": "Fort Dorchester", "city": "North Charleston", "mascot": "Patriots", "division": "5a", "baseRating": 86}
+    ]
+  },
+
+  "northCarolina": {
+    "state": "NC",
+    "stateName": "North Carolina",
+    "association": "NCHSAA",
+    "fullName": "North Carolina High School Athletic Association",
+    "allAmericanSelections": 35,
+    "tier": "competitive",
+    "notableFeature": "ACC territory, Charlotte growth",
+    "divisions": [
+      {"id": "4a", "name": "Class 4A", "tier": 1, "minEnrollment": 1600, "competitionLevel": 100},
+      {"id": "4aa", "name": "Class 4AA", "tier": 1, "minEnrollment": 1600, "competitionLevel": 95},
+      {"id": "3a", "name": "Class 3A", "tier": 2, "minEnrollment": 1000, "competitionLevel": 85},
+      {"id": "3aa", "name": "Class 3AA", "tier": 2, "minEnrollment": 1000, "competitionLevel": 80},
+      {"id": "2a", "name": "Class 2A", "tier": 3, "minEnrollment": 500, "competitionLevel": 70},
+      {"id": "2aa", "name": "Class 2AA", "tier": 3, "minEnrollment": 500, "competitionLevel": 65},
+      {"id": "1a", "name": "Class 1A", "tier": 4, "minEnrollment": 0, "competitionLevel": 55},
+      {"id": "1aa", "name": "Class 1AA", "tier": 4, "minEnrollment": 0, "competitionLevel": 50}
+    ],
+    "powerhouses": [
+      {"name": "Mallard Creek", "city": "Charlotte", "mascot": "Mavericks", "division": "4a", "baseRating": 92},
+      {"name": "Vance", "city": "Charlotte", "mascot": "Cougars", "division": "4a", "baseRating": 90},
+      {"name": "Grimsley", "city": "Greensboro", "mascot": "Whirlies", "division": "4a", "baseRating": 89},
+      {"name": "Charlotte Catholic", "city": "Charlotte", "mascot": "Cougars", "division": "3aa", "baseRating": 88},
+      {"name": "Hough", "city": "Cornelius", "mascot": "Huskies", "division": "4a", "baseRating": 87},
+      {"name": "Reidsville", "city": "Reidsville", "mascot": "Rams", "division": "2a", "baseRating": 86}
+    ]
+  },
+
+  "mississippi": {
+    "state": "MS",
+    "stateName": "Mississippi",
+    "association": "MHSAA",
+    "fullName": "Mississippi High School Activities Association",
+    "allAmericanSelections": 45,
+    "tier": "competitive",
+    "notableFeature": "SEC country, small state big talent",
+    "divisions": [
+      {"id": "7a", "name": "Class 7A", "tier": 1, "competitionLevel": 100},
+      {"id": "6a", "name": "Class 6A", "tier": 2, "competitionLevel": 90},
+      {"id": "5a", "name": "Class 5A", "tier": 3, "competitionLevel": 80},
+      {"id": "4a", "name": "Class 4A", "tier": 4, "competitionLevel": 70},
+      {"id": "3a", "name": "Class 3A", "tier": 5, "competitionLevel": 60},
+      {"id": "2a", "name": "Class 2A", "tier": 6, "competitionLevel": 50},
+      {"id": "1a", "name": "Class 1A", "tier": 7, "competitionLevel": 40}
+    ],
+    "powerhouses": [
+      {"name": "South Panola", "city": "Batesville", "mascot": "Tigers", "division": "6a", "baseRating": 92},
+      {"name": "Brandon", "city": "Brandon", "mascot": "Bulldogs", "division": "7a", "baseRating": 90},
+      {"name": "Oxford", "city": "Oxford", "mascot": "Chargers", "division": "6a", "baseRating": 89},
+      {"name": "Oak Grove", "city": "Hattiesburg", "mascot": "Warriors", "division": "7a", "baseRating": 88},
+      {"name": "Madison Central", "city": "Madison", "mascot": "Jaguars", "division": "7a", "baseRating": 87},
+      {"name": "West Point", "city": "West Point", "mascot": "Green Wave", "division": "5a", "baseRating": 86}
+    ]
+  },
+
+  "virginia": {
+    "state": "VA",
+    "stateName": "Virginia",
+    "association": "VHSL",
+    "fullName": "Virginia High School League",
+    "allAmericanSelections": 30,
+    "tier": "competitive",
+    "notableFeature": "D.C. metro and Hampton Roads talent",
+    "divisions": [
+      {"id": "class6", "name": "Class 6", "tier": 1, "minEnrollment": 2150, "competitionLevel": 100},
+      {"id": "class5", "name": "Class 5", "tier": 2, "minEnrollment": 1300, "competitionLevel": 90},
+      {"id": "class4", "name": "Class 4", "tier": 3, "minEnrollment": 850, "competitionLevel": 80},
+      {"id": "class3", "name": "Class 3", "tier": 4, "minEnrollment": 475, "competitionLevel": 70},
+      {"id": "class2", "name": "Class 2", "tier": 5, "minEnrollment": 250, "competitionLevel": 60},
+      {"id": "class1", "name": "Class 1", "tier": 6, "minEnrollment": 0, "competitionLevel": 50}
+    ],
+    "powerhouses": [
+      {"name": "Highland Springs", "city": "Highland Springs", "mascot": "Springers", "division": "class5", "baseRating": 92},
+      {"name": "Oscar Smith", "city": "Chesapeake", "mascot": "Tigers", "division": "class6", "baseRating": 91},
+      {"name": "Lake Taylor", "city": "Norfolk", "mascot": "Titans", "division": "class4", "baseRating": 90},
+      {"name": "Westfield", "city": "Chantilly", "mascot": "Bulldogs", "division": "class6", "baseRating": 88},
+      {"name": "Centreville", "city": "Clifton", "mascot": "Wildcats", "division": "class6", "baseRating": 87},
+      {"name": "Phoebus", "city": "Hampton", "mascot": "Phantoms", "division": "class3", "baseRating": 86, "notes": "Historic program"}
+    ]
+  },
+
+  "michigan": {
+    "state": "MI",
+    "stateName": "Michigan",
+    "association": "MHSAA",
+    "fullName": "Michigan High School Athletic Association",
+    "allAmericanSelections": 28,
+    "tier": "competitive",
+    "notableFeature": "Big Ten territory, Detroit talent",
+    "divisions": [
+      {"id": "d1", "name": "Division 1", "tier": 1, "minEnrollment": 1400, "competitionLevel": 100},
+      {"id": "d2", "name": "Division 2", "tier": 2, "minEnrollment": 900, "competitionLevel": 90},
+      {"id": "d3", "name": "Division 3", "tier": 3, "minEnrollment": 550, "competitionLevel": 80},
+      {"id": "d4", "name": "Division 4", "tier": 4, "minEnrollment": 350, "competitionLevel": 70},
+      {"id": "d5", "name": "Division 5", "tier": 5, "minEnrollment": 220, "competitionLevel": 60},
+      {"id": "d6", "name": "Division 6", "tier": 6, "minEnrollment": 140, "competitionLevel": 50},
+      {"id": "d7", "name": "Division 7", "tier": 7, "minEnrollment": 75, "competitionLevel": 40},
+      {"id": "d8", "name": "Division 8", "tier": 8, "minEnrollment": 0, "competitionLevel": 30}
+    ],
+    "powerhouses": [
+      {"name": "Cass Tech", "city": "Detroit", "mascot": "Technicians", "division": "d1", "baseRating": 93},
+      {"name": "West Bloomfield", "city": "West Bloomfield", "mascot": "Lakers", "division": "d1", "baseRating": 91},
+      {"name": "Belleville", "city": "Belleville", "mascot": "Tigers", "division": "d1", "baseRating": 92},
+      {"name": "Muskegon", "city": "Muskegon", "mascot": "Big Reds", "division": "d3", "baseRating": 90},
+      {"name": "Detroit King", "city": "Detroit", "mascot": "Crusaders", "division": "d2", "baseRating": 89},
+      {"name": "Warren De La Salle", "city": "Warren", "mascot": "Pilots", "division": "d2", "baseRating": 88}
+    ]
+  },
+
+  "utah": {
+    "state": "UT",
+    "stateName": "Utah",
+    "association": "UHSAA",
+    "fullName": "Utah High School Activities Association",
+    "allAmericanSelections": 22,
+    "tier": "developing",
+    "notableFeature": "Corner Canyon dynasty, BYU pipeline",
+    "divisions": [
+      {"id": "6a", "name": "Class 6A", "tier": 1, "minEnrollment": 2000, "competitionLevel": 100},
+      {"id": "5a", "name": "Class 5A", "tier": 2, "minEnrollment": 1300, "competitionLevel": 90},
+      {"id": "4a", "name": "Class 4A", "tier": 3, "minEnrollment": 700, "competitionLevel": 80},
+      {"id": "3a", "name": "Class 3A", "tier": 4, "minEnrollment": 350, "competitionLevel": 70},
+      {"id": "2a", "name": "Class 2A", "tier": 5, "minEnrollment": 150, "competitionLevel": 60},
+      {"id": "1a", "name": "Class 1A", "tier": 6, "minEnrollment": 0, "competitionLevel": 50}
+    ],
+    "powerhouses": [
+      {"name": "Corner Canyon", "city": "Draper", "mascot": "Chargers", "division": "6a", "baseRating": 94, "notes": "Dominant dynasty, multiple state titles"},
+      {"name": "Lone Peak", "city": "Highland", "mascot": "Knights", "division": "6a", "baseRating": 90},
+      {"name": "Skyridge", "city": "Lehi", "mascot": "Falcons", "division": "6a", "baseRating": 89},
+      {"name": "American Fork", "city": "American Fork", "mascot": "Cavemen", "division": "6a", "baseRating": 87},
+      {"name": "Timpview", "city": "Provo", "mascot": "Thunderbirds", "division": "5a", "baseRating": 88},
+      {"name": "Brighton", "city": "Cottonwood Heights", "mascot": "Bengals", "division": "6a", "baseRating": 86}
+    ]
+  },
+
+  "washington": {
+    "state": "WA",
+    "stateName": "Washington",
+    "association": "WIAA",
+    "fullName": "Washington Interscholastic Activities Association",
+    "allAmericanSelections": 18,
+    "tier": "developing",
+    "notableFeature": "Growing West Coast presence, Seattle area",
+    "divisions": [
+      {"id": "4a", "name": "Class 4A", "tier": 1, "minEnrollment": 1450, "competitionLevel": 100},
+      {"id": "3a", "name": "Class 3A", "tier": 2, "minEnrollment": 900, "competitionLevel": 90},
+      {"id": "2a", "name": "Class 2A", "tier": 3, "minEnrollment": 450, "competitionLevel": 80},
+      {"id": "1a", "name": "Class 1A", "tier": 4, "minEnrollment": 200, "competitionLevel": 70},
+      {"id": "2b", "name": "Class 2B", "tier": 5, "minEnrollment": 100, "competitionLevel": 60},
+      {"id": "1b", "name": "Class 1B", "tier": 6, "minEnrollment": 0, "competitionLevel": 50}
+    ],
+    "powerhouses": [
+      {"name": "Eastside Catholic", "city": "Sammamish", "mascot": "Crusaders", "division": "3a", "baseRating": 92},
+      {"name": "Graham-Kapowsin", "city": "Graham", "mascot": "Eagles", "division": "4a", "baseRating": 90},
+      {"name": "Lake Stevens", "city": "Lake Stevens", "mascot": "Vikings", "division": "4a", "baseRating": 89},
+      {"name": "Bellevue", "city": "Bellevue", "mascot": "Wolverines", "division": "3a", "baseRating": 88},
+      {"name": "O'Dea", "city": "Seattle", "mascot": "Fighting Irish", "division": "3a", "baseRating": 87},
+      {"name": "Camas", "city": "Camas", "mascot": "Papermakers", "division": "4a", "baseRating": 86}
+    ]
+  },
+
+  "illinois": {
+    "state": "IL",
+    "stateName": "Illinois",
+    "association": "IHSA",
+    "fullName": "Illinois High School Association",
+    "allAmericanSelections": 35,
+    "tier": "competitive",
+    "notableFeature": "Chicago talent, Big Ten pipeline",
+    "divisions": [
+      {"id": "8a", "name": "Class 8A", "tier": 1, "minEnrollment": 2620, "competitionLevel": 100},
+      {"id": "7a", "name": "Class 7A", "tier": 2, "minEnrollment": 1950, "competitionLevel": 95},
+      {"id": "6a", "name": "Class 6A", "tier": 3, "minEnrollment": 1400, "competitionLevel": 90},
+      {"id": "5a", "name": "Class 5A", "tier": 4, "minEnrollment": 1000, "competitionLevel": 85},
+      {"id": "4a", "name": "Class 4A", "tier": 5, "minEnrollment": 650, "competitionLevel": 80},
+      {"id": "3a", "name": "Class 3A", "tier": 6, "minEnrollment": 400, "competitionLevel": 70},
+      {"id": "2a", "name": "Class 2A", "tier": 7, "minEnrollment": 200, "competitionLevel": 60},
+      {"id": "1a", "name": "Class 1A", "tier": 8, "minEnrollment": 0, "competitionLevel": 50}
+    ],
+    "powerhouses": [
+      {"name": "Simeon", "city": "Chicago", "mascot": "Wolverines", "division": "5a", "baseRating": 92},
+      {"name": "East St. Louis", "city": "East St. Louis", "mascot": "Flyers", "division": "6a", "baseRating": 93, "notes": "Historic program"},
+      {"name": "Mount Carmel", "city": "Chicago", "mascot": "Caravan", "division": "7a", "baseRating": 90},
+      {"name": "Loyola", "city": "Wilmette", "mascot": "Ramblers", "division": "8a", "baseRating": 89},
+      {"name": "Lincoln-Way East", "city": "Frankfort", "mascot": "Griffins", "division": "8a", "baseRating": 88},
+      {"name": "Cary-Grove", "city": "Cary", "mascot": "Trojans", "division": "6a", "baseRating": 87},
+      {"name": "Marist", "city": "Chicago", "mascot": "RedHawks", "division": "8a", "baseRating": 86},
+      {"name": "Providence Catholic", "city": "New Lenox", "mascot": "Celtics", "division": "5a", "baseRating": 85}
+    ]
+  }
+}

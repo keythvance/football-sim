@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>User: arn:aws:iam::019115613759:user/fastly/fastly.s3.images is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::mxp-site-images-production" because no identity-based policy allows the s3:ListBucket action</Message><RequestId>QRPC99QH64W9G773</RequestId><HostId>Q/ePMC9GsKOfATMPcKP5d7TR8wcp6BT/sDt0uTXhovzRgFfgbqWwkNgY6Ia3UUduS+zUvgDiI8YzCeq5slLVWfWUM/+1k2Vn</HostId></Error>

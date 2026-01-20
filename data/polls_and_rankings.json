@@ -1,0 +1,269 @@
+{
+  "description": "Multiple ranking/poll systems - MaxPreps, USA Today, ESPN, On3",
+
+  "nationalPolls": {
+    "usaTodaySuper25": {
+      "id": "usa_today",
+      "name": "USA Today Super 25",
+      "shortName": "USA Today",
+      "icon": "newspaper",
+      "color": "#0033a0",
+      "maxRanked": 25,
+      "updateFrequency": "weekly",
+      "methodology": "Human voters (media)",
+      "weight": 0.30,
+      "biases": {
+        "blueBloodBonus": 0.05,
+        "recencyBias": 0.10,
+        "regionalism": true
+      }
+    },
+    "maxPreps": {
+      "id": "maxpreps",
+      "name": "MaxPreps Xcellent 25",
+      "shortName": "MaxPreps",
+      "icon": "computer",
+      "color": "#e31837",
+      "maxRanked": 25,
+      "updateFrequency": "weekly",
+      "methodology": "Computer algorithm",
+      "weight": 0.30,
+      "factors": {
+        "record": 0.25,
+        "strengthOfSchedule": 0.30,
+        "marginOfVictory": 0.20,
+        "commonOpponents": 0.15,
+        "playerRatings": 0.10
+      }
+    },
+    "espn": {
+      "id": "espn",
+      "name": "ESPN 300",
+      "shortName": "ESPN",
+      "icon": "broadcast",
+      "color": "#cc0000",
+      "maxRanked": 300,
+      "updateFrequency": "weekly",
+      "methodology": "Editorial + metrics",
+      "weight": 0.20,
+      "notes": "Also ranks top 300 nationally"
+    },
+    "on3": {
+      "id": "on3",
+      "name": "On3 National Rankings",
+      "shortName": "On3",
+      "icon": "chart",
+      "color": "#1a1a1a",
+      "maxRanked": 50,
+      "updateFrequency": "weekly",
+      "methodology": "Consensus + analytics",
+      "weight": 0.20,
+      "features": ["Industry consensus", "Recruiting integration"]
+    }
+  },
+
+  "compositeRanking": {
+    "name": "Consensus Ranking",
+    "description": "Weighted average of all major polls",
+    "calculation": "Sum of (poll_rank * poll_weight) / total_weights",
+    "display": "Shows individual poll rankings + consensus"
+  },
+
+  "pollVotes": {
+    "description": "Track poll votes received",
+    "display": {
+      "firstPlaceVotes": "number",
+      "totalPoints": "number",
+      "previousRank": "number",
+      "peakRank": "number this season"
+    },
+    "votingSystem": {
+      "firstPlace": 25,
+      "secondPlace": 24,
+      "lastPlace": 1
+    }
+  },
+
+  "statePolls": {
+    "perState": true,
+    "types": [
+      {"type": "Overall", "description": "Best teams in state regardless of class"},
+      {"type": "ByClassification", "description": "Rankings within each division/class"}
+    ],
+    "sources": ["State media poll", "MaxPreps state", "Local newspaper polls"]
+  },
+
+  "allAmericanGames": {
+    "description": "Prestigious all-star games for top seniors",
+
+    "games": [
+      {
+        "id": "aa_bowl",
+        "name": "All-American Bowl",
+        "shortName": "AA Bowl",
+        "network": "NBC",
+        "location": "San Antonio, TX",
+        "venue": "Alamodome",
+        "prestige": 100,
+        "rosterSize": 100,
+        "format": "East vs West",
+        "timing": "January",
+        "requirements": {
+          "minOverall": 88,
+          "minStars": 4,
+          "seniorOnly": true
+        },
+        "benefits": {
+          "playerPrestige": 25,
+          "programPrestige": 5,
+          "recruiting": 10
+        }
+      },
+      {
+        "id": "us_army",
+        "name": "U.S. Army All-American Bowl",
+        "shortName": "Army Bowl",
+        "prestige": 95,
+        "rosterSize": 90,
+        "location": "San Antonio, TX",
+        "format": "East vs West"
+      },
+      {
+        "id": "under_armour",
+        "name": "Under Armour All-America Game",
+        "shortName": "UA All-America",
+        "prestige": 90,
+        "rosterSize": 80,
+        "location": "Orlando, FL"
+      },
+      {
+        "id": "polynesian_bowl",
+        "name": "Polynesian Bowl",
+        "shortName": "Poly Bowl",
+        "prestige": 70,
+        "rosterSize": 50,
+        "location": "Honolulu, HI",
+        "specialty": "Players with Polynesian heritage"
+      },
+      {
+        "id": "adidas",
+        "name": "Adidas All-American Bowl",
+        "shortName": "Adidas Bowl",
+        "prestige": 65,
+        "rosterSize": 60
+      }
+    ],
+
+    "selectionProcess": {
+      "timing": "November-December of senior year",
+      "factors": [
+        {"factor": "playerOverall", "weight": 0.35},
+        {"factor": "recruitingRank", "weight": 0.30},
+        {"factor": "production", "weight": 0.20},
+        {"factor": "programPrestige", "weight": 0.10},
+        {"factor": "nationalExposure", "weight": 0.05}
+      ]
+    },
+
+    "inviteNotification": {
+      "display": "NEWS: [Player Name] invited to [All-American Game]!",
+      "playerReaction": "acceptance or decline",
+      "programEffect": "+5 recruiting, +3 prestige"
+    }
+  },
+
+  "allStateTeams": {
+    "description": "State-level postseason honors",
+    "levels": [
+      {"level": "First Team All-State", "prestigeBonus": 15},
+      {"level": "Second Team All-State", "prestigeBonus": 10},
+      {"level": "Honorable Mention", "prestigeBonus": 5}
+    ],
+    "perPosition": true,
+    "announcementTiming": "End of playoffs",
+    "selectionFactors": ["stats", "teamSuccess", "film", "reputation"]
+  },
+
+  "allLeagueTeams": {
+    "description": "League/conference honors",
+    "levels": [
+      {"level": "First Team All-League", "prestigeBonus": 8},
+      {"level": "Second Team All-League", "prestigeBonus": 5}
+    ],
+    "perPosition": true
+  },
+
+  "playerOfTheYear": {
+    "awards": [
+      {
+        "id": "mr_football",
+        "name": "Mr. Football",
+        "scope": "state",
+        "perState": true,
+        "prestigeBonus": 25,
+        "description": "Best player in the state"
+      },
+      {
+        "id": "offensive_poty",
+        "name": "Offensive Player of the Year",
+        "scope": "state",
+        "perState": true,
+        "prestigeBonus": 20
+      },
+      {
+        "id": "defensive_poty",
+        "name": "Defensive Player of the Year",
+        "scope": "state",
+        "perState": true,
+        "prestigeBonus": 20
+      },
+      {
+        "id": "gatorade_poty",
+        "name": "Gatorade Player of the Year",
+        "scope": "state",
+        "perState": true,
+        "prestigeBonus": 22,
+        "academicRequirement": true
+      },
+      {
+        "id": "national_poty",
+        "name": "National High School Player of the Year",
+        "scope": "national",
+        "prestigeBonus": 50,
+        "rarity": "1 per year"
+      }
+    ],
+    "awardWatch": {
+      "description": "Track players in contention during season",
+      "displayRankings": true,
+      "weeklyUpdates": true
+    }
+  },
+
+  "coachOfTheYear": {
+    "awards": [
+      {"scope": "league", "prestigeBonus": 5},
+      {"scope": "section", "prestigeBonus": 10},
+      {"scope": "state", "prestigeBonus": 20},
+      {"scope": "national", "prestigeBonus": 40}
+    ]
+  },
+
+  "rankingsDisplay": {
+    "teamPage": {
+      "showAllPolls": true,
+      "showConsensus": true,
+      "showPreviousRank": true,
+      "showPeakRank": true,
+      "showWeeksRanked": true
+    },
+    "sidebar": {
+      "showCompositeOnly": true,
+      "expandable": true
+    },
+    "newsPage": {
+      "showPollMovement": true,
+      "highlightBigMovers": true
+    }
+  }
+}

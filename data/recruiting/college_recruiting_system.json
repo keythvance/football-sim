@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "name": "College Recruiting System",
+    "description": "How colleges discover, evaluate, and offer high school players",
+    "version": "1.0"
+  },
+
+  "recruiting_calendar": {
+    "dead_period": {
+      "dates": ["July 1 - July 25"],
+      "description": "No contact between coaches and recruits"
+    },
+    "evaluation_period": {
+      "dates": ["April 15 - May 31", "September - November (game days)"],
+      "description": "Coaches can watch but not contact off-campus"
+    },
+    "quiet_period": {
+      "dates": ["Most of the year"],
+      "description": "Coaches can contact, recruits must visit campus"
+    },
+    "contact_period": {
+      "dates": ["December 1 - January 15"],
+      "description": "Coaches can visit recruits off-campus"
+    },
+    "early_signing_day": {
+      "date": "December (3rd Wednesday)",
+      "week": 15,
+      "description": "First opportunity to sign National Letter of Intent"
+    },
+    "national_signing_day": {
+      "date": "February (1st Wednesday)",
+      "week": 1,
+      "description": "Traditional signing day"
+    },
+    "late_signing_period": {
+      "date": "April - May",
+      "description": "Final opportunity for uncommitted players"
+    }
+  },
+
+  "player_star_ratings": {
+    "5_star": {
+      "overall_range": [90, 99],
+      "percentage": "0.5%",
+      "description": "Elite prospect - top 30-50 nationally",
+      "typical_offers": ["SEC", "Big Ten", "Big 12", "ACC"],
+      "offer_count_range": [20, 40]
+    },
+    "4_star": {
+      "overall_range": [80, 89],
+      "percentage": "3%",
+      "description": "Blue chip prospect - top 300 nationally",
+      "typical_offers": ["Power 4", "Top Group of 5"],
+      "offer_count_range": [10, 25]
+    },
+    "3_star": {
+      "overall_range": [70, 79],
+      "percentage": "15%",
+      "description": "Solid D1 prospect",
+      "typical_offers": ["Group of 5", "Lower Power 4"],
+      "offer_count_range": [3, 12]
+    },
+    "2_star": {
+      "overall_range": [60, 69],
+      "percentage": "30%",
+      "description": "FCS or preferred walk-on",
+      "typical_offers": ["FCS", "Ivy League"],
+      "offer_count_range": [0, 5]
+    },
+    "unranked": {
+      "overall_range": [0, 59],
+      "percentage": "51.5%",
+      "description": "No D1 interest, possible D2/D3/JUCO",
+      "typical_offers": [],
+      "offer_count_range": [0, 1]
+    }
+  },
+
+  "how_players_get_discovered": {
+    "automatic_scouting": {
+      "description": "Colleges automatically scout based on player performance",
+      "factors": [
+        "Player overall rating",
+        "Player stats (TDs, yards, tackles, etc.)",
+        "Team success (playoffs, championships)",
+        "School prestige",
+        "Position need at college"
+      ]
+    },
+    "send_tape_feature": {
+      "description": "Player can request coach to send film to colleges",
+      "location": "Coaches Locker Room > Send Tape",
+      "options": [
+        {
+          "name": "Send to Local Schools",
+          "range": "100 mile radius",
+          "cost": 0,
+          "colleges_contacted": 5,
+          "success_boost": "+5% chance of evaluation"
+        },
+        {
+          "name": "Send to Regional Schools",
+          "range": "State + bordering states",
+          "cost": 0,
+          "colleges_contacted": 15,
+          "success_boost": "+3% chance of evaluation"
+        },
+        {
+          "name": "Send to Conference",
+          "range": "Specific conference (SEC, Big Ten, etc.)",
+          "cost": 0,
+          "colleges_contacted": 20,
+          "success_boost": "+2% chance of evaluation"
+        },
+        {
+          "name": "National Blast",
+          "range": "All 200 colleges",
+          "cost": 0,
+          "colleges_contacted": 200,
+          "success_boost": "+1% chance of evaluation",
+          "note": "Spam approach - less effective per school"
+        }
+      ],
+      "cooldown": "Once per month per player",
+      "requirements": "Player must have highlight-worthy stats"
+    },
+    "camp_invites": {
+      "description": "Top prospects get invited to college camps",
+      "trigger": "3+ star players in June",
+      "effect": "Exposure to multiple college coaches at once"
+    }
+  },
+
+  "offer_system": {
+    "when_offers_happen": {
+      "freshman": {
+        "eligible": false,
+        "note": "NCAA rules - no offers to freshmen"
+      },
+      "sophomore": {
+        "eligible": true,
+        "frequency": "Rare - only 5-star prospects",
+        "typical_month": "Spring"
+      },
+      "junior": {
+        "eligible": true,
+        "frequency": "Common - most offers happen here",
+        "typical_month": "Year-round after junior film"
+      },
+      "senior": {
+        "eligible": true,
+        "frequency": "Late bloomers and camp standouts",
+        "typical_month": "Fall season"
+      }
+    },
+    "offer_news_story": {
+      "template": "{player_name} ({position}, {school}) receives offer from {college}!",
+      "details": [
+        "This is {player}'s {offer_count}th D1 offer",
+        "{college} joins {other_schools} in recruiting the {star_rating}-star {position}"
+      ]
+    },
+    "offer_appears_in_profile": {
+      "section": "Recruiting",
+      "displays": [
+        "Total offers: X",
+        "Schools: [list with logos]",
+        "Top offer: {highest_prestige_school}",
+        "Commitment status: Open / Committed to {school}"
+      ]
+    }
+  },
+
+  "commitment_system": {
+    "verbal_commitment": {
+      "description": "Non-binding pledge to attend",
+      "can_decommit": true,
+      "typical_timing": "Summer before senior year"
+    },
+    "official_visits": {
+      "limit": 5,
+      "duration": "48 hours",
+      "timing": "Senior year",
+      "effect": "Increases chance player picks that school"
+    },
+    "signing": {
+      "early_signing_day": {
+        "binding": true,
+        "percentage_who_sign": "75%"
+      },
+      "national_signing_day": {
+        "binding": true,
+        "percentage_who_sign": "20%"
+      },
+      "late_period": {
+        "binding": true,
+        "percentage_who_sign": "5%"
+      }
+    }
+  },
+
+  "decision_factors": {
+    "what_players_consider": [
+      {
+        "factor": "College Prestige",
+        "weight": 25,
+        "description": "Higher prestige = more attractive"
+      },
+      {
+        "factor": "Distance from Home",
+        "weight": 15,
+        "description": "Some prefer close, some want to leave"
+      },
+      {
+        "factor": "Playing Time",
+        "weight": 20,
+        "description": "Lower prestige schools may offer starting role"
+      },
+      {
+        "factor": "Academics",
+        "weight": 10,
+        "description": "Some players prioritize education"
+      },
+      {
+        "factor": "NFL Pipeline",
+        "weight": 15,
+        "description": "Schools that produce NFL players"
+      },
+      {
+        "factor": "Relationship with Coach",
+        "weight": 15,
+        "description": "Built through visits and communication"
+      }
+    ]
+  },
+
+  "signing_day_events": {
+    "early_signing_day": {
+      "news_stories": [
+        "{player} signs with {college} - {school}'s {position} heading to the {conference}!",
+        "SIGNING DAY: {count} players from {state} sign D1 letters of intent",
+        "{college} lands {star_rating}-star {position} {player} from {school}"
+      ],
+      "ceremony": {
+        "description": "Hat ceremony for committed players",
+        "ui": "Player picks from table of hats, puts on chosen school's hat"
+      }
+    },
+    "national_signing_day": {
+      "news_stories": [
+        "National Signing Day: {player} makes it official with {college}",
+        "{school} sends {count} players to college football",
+        "Where are they going? Full signing day tracker for {state}"
+      ]
+    }
+  },
+
+  "alumni_tracking": {
+    "description": "Track former players through college careers",
+    "stored_data": {
+      "player_name": "string",
+      "high_school": "reference to HS",
+      "graduation_year": "number",
+      "college": "reference to college",
+      "college_stats": {
+        "games_played": 0,
+        "starts": 0,
+        "stats_by_position": {}
+      },
+      "college_achievements": [
+        "All-Conference",
+        "All-American",
+        "Heisman Finalist",
+        "National Champion"
+      ],
+      "nfl_draft": {
+        "drafted": false,
+        "round": null,
+        "pick": null,
+        "team": null
+      }
+    },
+    "news_stories": {
+      "college_success": [
+        "Former {school} star {player} named {conference} Player of the Week!",
+        "{player} ({school} '22) wins National Championship with {college}!",
+        "Remember him? {player} from {school} now starting at {college}"
+      ],
+      "nfl_draft": [
+        "{player} ({school} '20 / {college} '24) selected in NFL Draft!",
+        "From {city} to the League: {player}'s journey from {school} to the NFL"
+      ]
+    }
+  },
+
+  "coaches_locker_room_ui": {
+    "send_tape_screen": {
+      "title": "Send Film to Colleges",
+      "description": "Help your players get recruited by sending their highlight tape",
+      "sections": [
+        {
+          "name": "Select Player",
+          "type": "dropdown",
+          "filter": "Juniors and Seniors with 65+ overall"
+        },
+        {
+          "name": "Player Stats Preview",
+          "displays": [
+            "Current offers: X",
+            "Star rating: X-star",
+            "Season highlights: X TDs, X yards, etc."
+          ]
+        },
+        {
+          "name": "Send Options",
+          "buttons": [
+            "Send to Local Schools (5 schools)",
+            "Send to Regional Schools (15 schools)",
+            "Send to {Conference} (20 schools)",
+            "National Blast (200 schools)"
+          ]
+        },
+        {
+          "name": "Recent Activity",
+          "displays": "Last sent: {date} to {target}"
+        }
+      ],
+      "back_button": true
+    },
+    "recruiting_board": {
+      "title": "Recruiting Board",
+      "description": "Track all your players' college recruitment",
+      "columns": [
+        "Player",
+        "Pos",
+        "OVR",
+        "Stars",
+        "Offers",
+        "Top School",
+        "Status"
+      ],
+      "filters": [
+        "All Players",
+        "Seniors",
+        "Juniors",
+        "Committed",
+        "Uncommitted"
+      ],
+      "back_button": true
+    }
+  }
+}

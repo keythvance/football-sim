@@ -1,0 +1,346 @@
+{
+  "description": "Coaches Market - Hiring, Firing, and Available Coaches Pool",
+  "version": "1.0",
+
+  "coachesMarket": {
+    "description": "Pool of available coaches for hire",
+    "accessibleFrom": ["Staff Management", "Offseason Hub"],
+    "filters": {
+      "position": ["HC", "OC", "DC", "Position Coach"],
+      "archetype": ["all archetypes"],
+      "minLevel": "slider 1-50",
+      "maxSalary": "budget range",
+      "preferredScheme": ["offensive schemes", "defensive schemes"]
+    },
+    "sortBy": ["level", "salary", "offense", "defense", "training", "recruiting", "age"]
+  },
+
+  "marketPool": {
+    "description": "How available coaches are generated",
+
+    "poolSize": {
+      "headCoaches": {"min": 15, "max": 30},
+      "coordinators": {"min": 25, "max": 50},
+      "positionCoaches": {"min": 40, "max": 80}
+    },
+
+    "poolRefresh": {
+      "timing": "annual (offseason)",
+      "newCoachesAdded": "10-20 per cycle",
+      "retiredRemoved": "based on age",
+      "hiredRemoved": "when hired by any team"
+    },
+
+    "coachGeneration": {
+      "levelDistribution": {
+        "level1to10": 0.30,
+        "level11to20": 0.35,
+        "level21to30": 0.20,
+        "level31to40": 0.10,
+        "level41to50": 0.05
+      },
+      "ageDistribution": {
+        "25to35": 0.25,
+        "36to45": 0.35,
+        "46to55": 0.25,
+        "56to65": 0.12,
+        "66to75": 0.03
+      }
+    }
+  },
+
+  "hiringProcess": {
+    "description": "Steps to hire a coach",
+
+    "steps": [
+      {
+        "step": 1,
+        "name": "Browse Market",
+        "action": "View available coaches, filter by needs"
+      },
+      {
+        "step": 2,
+        "name": "View Profile",
+        "action": "See full coach card, attributes, history, skill badges"
+      },
+      {
+        "step": 3,
+        "name": "Check Interest",
+        "action": "See if coach is interested in your program",
+        "factors": ["program prestige", "salary offer", "location", "facilities"]
+      },
+      {
+        "step": 4,
+        "name": "Make Offer",
+        "action": "Propose contract terms",
+        "terms": ["salary", "contract length", "bonuses", "buyout"]
+      },
+      {
+        "step": 5,
+        "name": "Negotiation",
+        "action": "Coach may accept, counter, or decline",
+        "outcomes": ["accepted", "counter offer", "declined", "took other job"]
+      },
+      {
+        "step": 6,
+        "name": "Hire Complete",
+        "action": "Coach joins staff, removed from market"
+      }
+    ]
+  },
+
+  "coachInterest": {
+    "description": "Factors that determine if a coach wants your job",
+
+    "interestFactors": {
+      "programPrestige": {
+        "weight": 0.25,
+        "description": "How respected is your program"
+      },
+      "salaryOffer": {
+        "weight": 0.25,
+        "description": "How competitive is the pay"
+      },
+      "facilities": {
+        "weight": 0.15,
+        "description": "Quality of facilities"
+      },
+      "location": {
+        "weight": 0.10,
+        "description": "Geographic preference"
+      },
+      "winningPotential": {
+        "weight": 0.15,
+        "description": "Roster talent, recruiting base"
+      },
+      "jobSecurity": {
+        "weight": 0.10,
+        "description": "AD patience, contract terms"
+      }
+    },
+
+    "interestLevels": {
+      "veryInterested": {"threshold": 80, "acceptChance": 0.90},
+      "interested": {"threshold": 60, "acceptChance": 0.70},
+      "neutral": {"threshold": 40, "acceptChance": 0.40},
+      "reluctant": {"threshold": 20, "acceptChance": 0.15},
+      "notInterested": {"threshold": 0, "acceptChance": 0.02}
+    }
+  },
+
+  "firingProcess": {
+    "description": "How to fire a coach",
+
+    "firingSteps": [
+      {
+        "step": 1,
+        "name": "Select Coach",
+        "action": "Go to Staff Management, select coach to fire"
+      },
+      {
+        "step": 2,
+        "name": "Review Buyout",
+        "action": "See buyout cost based on remaining contract"
+      },
+      {
+        "step": 3,
+        "name": "Confirm Firing",
+        "action": "Confirm decision, pay buyout"
+      },
+      {
+        "step": 4,
+        "name": "Coach Removed",
+        "action": "Position now vacant, coach returns to market"
+      }
+    ],
+
+    "buyoutCalculation": {
+      "withoutCause": "remaining years × annual salary × 0.75",
+      "withCause": "0 (violations, misconduct)",
+      "mutualAgreement": "negotiated, typically 25-50%"
+    },
+
+    "firingConsequences": {
+      "budgetImpact": "buyout paid from budget",
+      "staffMorale": "-10 to -25 depending on popularity",
+      "recruitingImpact": "commits may decommit if coach was their recruiter",
+      "playerMorale": "-5 to -15 for players recruited by that coach"
+    }
+  },
+
+  "contractNegotiation": {
+    "description": "Contract terms and negotiation",
+
+    "contractTerms": {
+      "salary": {
+        "headCoach": {"min": 15000, "max": 200000},
+        "coordinator": {"min": 8000, "max": 100000},
+        "positionCoach": {"min": 3000, "max": 40000}
+      },
+      "length": {
+        "min": 1,
+        "max": 5,
+        "typical": 3,
+        "unit": "years"
+      },
+      "bonuses": {
+        "leagueChampionship": "5-15% of salary",
+        "stateChampionship": "15-30% of salary",
+        "coachOfYear": "5-10% of salary",
+        "playoffAppearance": "3-8% of salary"
+      },
+      "buyout": {
+        "coachLeaving": "50-100% of remaining",
+        "schoolFiring": "50-100% of remaining"
+      }
+    },
+
+    "negotiationFactors": {
+      "coachLeverage": [
+        "high level/rating",
+        "other offers",
+        "championship history",
+        "in-demand archetype"
+      ],
+      "schoolLeverage": [
+        "high prestige",
+        "great facilities",
+        "talent-rich area",
+        "job stability"
+      ]
+    },
+
+    "counterOfferChance": {
+      "lowball": 0.90,
+      "belowMarket": 0.60,
+      "atMarket": 0.30,
+      "aboveMarket": 0.10,
+      "premium": 0.02
+    }
+  },
+
+  "coachSearch": {
+    "description": "When you need to find a coach",
+
+    "searchTriggers": [
+      "fired a coach",
+      "coach left for another job",
+      "coach retired",
+      "expanding staff",
+      "new position created"
+    ],
+
+    "searchFilters": {
+      "position": {
+        "options": ["Head Coach", "Offensive Coordinator", "Defensive Coordinator", "QB Coach", "RB Coach", "WR Coach", "OL Coach", "DL Coach", "LB Coach", "DB Coach", "ST Coordinator"],
+        "required": true
+      },
+      "level": {
+        "options": "range slider 1-50",
+        "default": "any"
+      },
+      "salary": {
+        "options": "max budget slider",
+        "default": "any"
+      },
+      "archetype": {
+        "options": "list of archetypes for position",
+        "default": "any"
+      },
+      "scheme": {
+        "options": "offensive or defensive schemes",
+        "default": "any"
+      },
+      "age": {
+        "options": "range 25-75",
+        "default": "any"
+      }
+    },
+
+    "searchResults": {
+      "display": "list or card view",
+      "info": ["name", "level", "archetype", "key attributes", "salary demand", "interest level"],
+      "sortable": true,
+      "detailView": "full coach card on click"
+    }
+  },
+
+  "staffManagement": {
+    "description": "Managing your current coaching staff",
+
+    "staffScreen": {
+      "displays": [
+        "HC at top center",
+        "OC on left, DC on right",
+        "Position coaches below"
+      ],
+      "eachCoachShows": [
+        "portrait",
+        "name",
+        "position",
+        "archetype",
+        "level",
+        "age",
+        "key attribute (offense/defense)",
+        "preferred scheme"
+      ]
+    },
+
+    "staffActions": {
+      "viewProfile": "See full coach card",
+      "editContract": "Renegotiate terms",
+      "promote": "Move to higher position (if qualified)",
+      "demote": "Move to lower position",
+      "fire": "Release from staff",
+      "assignDuties": "Set responsibilities"
+    },
+
+    "navigation": {
+      "backButton": "Return to previous screen",
+      "fromGamePlan": "Back arrow to return from scheme view",
+      "breadcrumbs": "Show navigation path"
+    }
+  },
+
+  "sampleMarketCoaches": {
+    "description": "Example coaches in the market",
+    "coaches": [
+      {
+        "name": "Marcus Williams",
+        "position": "HC",
+        "archetype": "Offensive Genius",
+        "level": 28,
+        "age": 47,
+        "attributes": {"offense": 9, "defense": 3, "training": 8, "recruiting": 8},
+        "scheme": {"offense": "Spread / Pass First", "defense": "3-4 / Zone"},
+        "salaryDemand": 85000,
+        "badges": ["QB Whisperer", "Professor", "WR Developer", "Expert Trainer"],
+        "history": {"record": "87-34", "championships": 2}
+      },
+      {
+        "name": "David Chen",
+        "position": "DC",
+        "archetype": "Pressure Specialist",
+        "level": 24,
+        "age": 41,
+        "attributes": {"offense": 2, "defense": 10, "training": 6, "recruiting": 6},
+        "scheme": {"offense": "Balanced", "defense": "4-3 / Aggressive Man"},
+        "salaryDemand": 45000,
+        "badges": ["DL Developer", "Dominate Blocks", "Pass Rusher Recruiter", "Set the Tone"],
+        "history": {"record": "as DC: 5 years", "championships": 1}
+      },
+      {
+        "name": "Terrell Jackson",
+        "position": "OC",
+        "archetype": "Ground Game Specialist",
+        "level": 19,
+        "age": 36,
+        "attributes": {"offense": 8, "defense": 2, "training": 5, "recruiting": 4},
+        "scheme": {"offense": "Power Run / Run Heavy", "defense": "4-4 / Balanced"},
+        "salaryDemand": 32000,
+        "badges": ["RB Developer", "OL Developer", "Expert Trainer"],
+        "history": {"record": "as OC: 4 years", "championships": 0}
+      }
+    ]
+  }
+}

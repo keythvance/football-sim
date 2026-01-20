@@ -1,0 +1,187 @@
+{
+  "description": "Game simulation engine - calculates match outcomes",
+
+  "gameStructure": {
+    "quarters": 4,
+    "minutesPerQuarter": 12,
+    "playClock": 40,
+    "halftime": true,
+    "overtime": {
+      "type": "Kansas",
+      "startYardLine": 25,
+      "maxOvertimes": 4
+    }
+  },
+
+  "simModes": {
+    "instant": {
+      "description": "Immediate result with box score",
+      "detail": "low"
+    },
+    "quick": {
+      "description": "Key plays and scoring drives shown",
+      "detail": "medium"
+    },
+    "detailed": {
+      "description": "Play-by-play with decisions",
+      "detail": "high",
+      "allowPlayCalling": true
+    }
+  },
+
+  "teamRatingCalculation": {
+    "offense": {
+      "weight": 0.45,
+      "components": {
+        "qbRating": 0.25,
+        "skillPosition": 0.30,
+        "offensiveLine": 0.25,
+        "schemeFit": 0.10,
+        "depth": 0.10
+      }
+    },
+    "defense": {
+      "weight": 0.40,
+      "components": {
+        "frontSeven": 0.35,
+        "secondary": 0.30,
+        "schemeFit": 0.15,
+        "depth": 0.10,
+        "bigPlayPrevention": 0.10
+      }
+    },
+    "specialTeams": {
+      "weight": 0.10,
+      "components": {
+        "kicking": 0.40,
+        "punting": 0.25,
+        "coverage": 0.20,
+        "returns": 0.15
+      }
+    },
+    "intangibles": {
+      "weight": 0.05,
+      "components": {
+        "coaching": 0.40,
+        "homeField": 0.25,
+        "momentum": 0.20,
+        "rivalry": 0.15
+      }
+    }
+  },
+
+  "playTypes": {
+    "offense": {
+      "run": {
+        "inside": {"baseYards": 3.5, "bigPlayChance": 0.08},
+        "outside": {"baseYards": 4.0, "bigPlayChance": 0.12},
+        "draw": {"baseYards": 3.0, "bigPlayChance": 0.06},
+        "option": {"baseYards": 4.5, "bigPlayChance": 0.15, "fumbleRisk": 0.03},
+        "qbRun": {"baseYards": 5.0, "bigPlayChance": 0.18, "injuryRisk": 0.02}
+      },
+      "pass": {
+        "short": {"baseYards": 5.0, "completionRate": 0.70, "intRisk": 0.02},
+        "medium": {"baseYards": 12.0, "completionRate": 0.55, "intRisk": 0.03},
+        "deep": {"baseYards": 30.0, "completionRate": 0.35, "intRisk": 0.04},
+        "screen": {"baseYards": 6.0, "completionRate": 0.75, "intRisk": 0.01},
+        "playAction": {"baseYards": 15.0, "completionRate": 0.60, "intRisk": 0.025}
+      },
+      "special": {
+        "fieldGoal": {"baseSuccessRate": 0.75, "distanceModifier": -0.02},
+        "punt": {"baseYards": 40, "hangTime": 4.2},
+        "onside": {"successRate": 0.15}
+      }
+    }
+  },
+
+  "gameEvents": {
+    "turnoverChance": {
+      "fumble": 0.015,
+      "interception": 0.025,
+      "fumbleRecovery": 0.50
+    },
+    "penalties": {
+      "offenseRate": 0.06,
+      "defenseRate": 0.05,
+      "commonPenalties": [
+        {"type": "False Start", "yards": 5, "offense": true},
+        {"type": "Holding", "yards": 10, "offense": true},
+        {"type": "Pass Interference", "yards": "spot", "defense": true},
+        {"type": "Offsides", "yards": 5, "defense": true},
+        {"type": "Roughing the Passer", "yards": 15, "defense": true},
+        {"type": "Facemask", "yards": 15, "either": true},
+        {"type": "Unsportsmanlike", "yards": 15, "either": true}
+      ]
+    },
+    "injuryChancePerPlay": 0.002,
+    "weatherImpact": {
+      "rain": {"passAccuracy": -0.10, "fumbleChance": 1.3},
+      "wind": {"passAccuracy": -0.15, "kickAccuracy": -0.20, "puntDistance": -5},
+      "cold": {"injuryChance": 1.1},
+      "heat": {"staminaDrain": 1.3}
+    }
+  },
+
+  "homeFieldAdvantage": {
+    "base": 3,
+    "factors": {
+      "stadiumCapacity": {"per1000": 0.5, "max": 5},
+      "attendance": {"fillRateBonus": 2},
+      "rivalryGame": 2,
+      "playoffGame": -1
+    }
+  },
+
+  "momentum": {
+    "description": "Momentum swings affect performance",
+    "triggers": [
+      {"event": "touchdown", "swing": 10},
+      {"event": "turnover", "swing": 15},
+      {"event": "bigPlay", "swing": 8},
+      {"event": "fourthDownStop", "swing": 12},
+      {"event": "sack", "swing": 5},
+      {"event": "fieldGoalMiss", "swing": 7}
+    ],
+    "maxMomentum": 25,
+    "decayPerDrive": 3
+  },
+
+  "scoreCalculation": {
+    "touchdownChance": "driveSuccess * redZoneEfficiency",
+    "fieldGoalChance": "1 - touchdownChance * 0.6",
+    "twoPointConversion": {
+      "defaultChance": 0.48,
+      "whenToAttempt": ["down8", "down2", "lateGameStrategy"]
+    }
+  },
+
+  "statTracking": {
+    "team": [
+      "totalYards", "rushYards", "passYards", "firstDowns",
+      "thirdDownConversions", "fourthDownConversions",
+      "turnovers", "sacks", "penalties", "penaltyYards",
+      "timeOfPossession", "redZoneAttempts", "redZoneTDs"
+    ],
+    "player": {
+      "QB": ["passAttempts", "completions", "passYards", "passTDs", "interceptions", "rushAttempts", "rushYards", "rushTDs", "sacksTaken", "qbRating"],
+      "RB": ["rushAttempts", "rushYards", "rushTDs", "receptions", "recYards", "recTDs", "fumbles"],
+      "WR": ["targets", "receptions", "recYards", "recTDs", "drops", "yacYards"],
+      "TE": ["targets", "receptions", "recYards", "recTDs", "pancakeBlocks"],
+      "OL": ["pancakeBlocks", "sacksAllowed", "penaltiesCommitted"],
+      "DL": ["tackles", "tacklesForLoss", "sacks", "qbHits", "forcedFumbles"],
+      "LB": ["tackles", "tacklesForLoss", "sacks", "passDefensed", "interceptions", "forcedFumbles"],
+      "DB": ["tackles", "passDefensed", "interceptions", "intYards", "intTDs", "targetsAllowed", "completionsAllowed"],
+      "K": ["fgAttempts", "fgMade", "fgLong", "xpAttempts", "xpMade", "kickoffs", "touchbacks"],
+      "P": ["punts", "puntYards", "puntAvg", "puntLong", "insideTwenty", "touchbacks"]
+    }
+  },
+
+  "seasonStats": {
+    "recordTracking": ["wins", "losses", "divisionRecord", "homeRecord", "awayRecord", "vsRanked"],
+    "streaks": ["winStreak", "loseStreak", "homeWinStreak"],
+    "rankings": {
+      "updateFrequency": "weekly",
+      "factors": ["record", "strengthOfSchedule", "pointDifferential", "qualityWins"]
+    }
+  }
+}

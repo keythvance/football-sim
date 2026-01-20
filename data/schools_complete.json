@@ -1,0 +1,1809 @@
+{
+  "description": "Complete Schools Database - All schools with ratings, rivalries, divisions, and state placements",
+  "version": "1.0",
+  "lastUpdated": "2025-01-17",
+  "source": "MaxPreps ratings and historical data",
+
+  "ratingSystem": {
+    "description": "How MaxPreps ratings convert to game overall ratings",
+    "maxprepsScale": {"min": 0, "max": 100},
+    "gameScale": {"min": 50, "max": 99},
+    "conversion": "gameRating = 50 + (maxprepsRating / 100) * 49",
+    "notes": [
+      "Top 25 nationally = 90+ overall",
+      "State championship contender = 85-89 overall",
+      "Playoff team = 75-84 overall",
+      "Average program = 65-74 overall",
+      "Rebuilding program = 55-64 overall"
+    ]
+  },
+
+  "schools": [
+    {
+      "id": "ga_buford_buford",
+      "name": "Buford",
+      "fullName": "Buford High School",
+      "mascot": "Wolves",
+      "colors": ["#006633", "#FFFFFF"],
+      "city": "Buford",
+      "state": "GA",
+      "section": "GHSA",
+      "division": "6A",
+      "enrollment": 1850,
+      "schoolType": "public",
+      "nationalRank": 1,
+      "maxprepsRating": 99.5,
+      "overall": 99,
+      "prestige": 98,
+      "tradition": 95,
+      "logoFile": "buford_wolves_GA.gif",
+      "rivalries": [
+        {"opponent": "ga_loganville_grayson", "name": "Gwinnett Rivalry", "intensity": 90, "trophy": null},
+        {"opponent": "ga_jefferson_jefferson", "name": "Classic City Clash", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 13,
+        "nflAlumni": 15,
+        "recentRecord": "14-1"
+      },
+      "tags": ["powerhouse", "dynasty", "national_contender"]
+    },
+    {
+      "id": "md_baltimore_st_frances_academy",
+      "name": "St. Frances Academy",
+      "fullName": "St. Frances Academy",
+      "mascot": "Panthers",
+      "colors": ["#000000", "#FFD700"],
+      "city": "Baltimore",
+      "state": "MD",
+      "section": "MIAA",
+      "division": "A Conference",
+      "enrollment": 250,
+      "schoolType": "private",
+      "nationalRank": 2,
+      "maxprepsRating": 98.8,
+      "overall": 98,
+      "prestige": 95,
+      "tradition": 75,
+      "logoFile": "st_frances_academy_panthers_MD.gif",
+      "rivalries": [
+        {"opponent": "md_hyattsville_dematha", "name": "DMV Showdown", "intensity": 95, "trophy": null},
+        {"opponent": "dc_washington_gonzaga", "name": "Catholic League Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 8,
+        "nflAlumni": 12,
+        "recentRecord": "13-0"
+      },
+      "tags": ["powerhouse", "rising", "nfl_factory", "national_contender"]
+    },
+    {
+      "id": "nv_las_vegas_bishop_gorman",
+      "name": "Bishop Gorman",
+      "fullName": "Bishop Gorman High School",
+      "mascot": "Gaels",
+      "colors": ["#003366", "#CC0000"],
+      "city": "Las Vegas",
+      "state": "NV",
+      "section": "NIAA",
+      "division": "5A",
+      "enrollment": 1100,
+      "schoolType": "private",
+      "nationalRank": 3,
+      "maxprepsRating": 97.5,
+      "overall": 98,
+      "prestige": 97,
+      "tradition": 90,
+      "logoFile": "bishop_gorman_gaels_NV.gif",
+      "rivalries": [
+        {"opponent": "nv_las_vegas_liberty", "name": "Vegas Showdown", "intensity": 85, "trophy": null},
+        {"opponent": "ca_santa_ana_mater_dei", "name": "National Showcase", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 13,
+        "nflAlumni": 25,
+        "recentRecord": "12-2"
+      },
+      "tags": ["powerhouse", "dynasty", "recruiting_hotbed", "national_contender"]
+    },
+    {
+      "id": "ca_rancho_santa_margarita_santa_margarita",
+      "name": "Santa Margarita",
+      "fullName": "Santa Margarita Catholic High School",
+      "mascot": "Eagles",
+      "colors": ["#003399", "#FFD700"],
+      "city": "Rancho Santa Margarita",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Trinity League",
+      "division": "1",
+      "enrollment": 1700,
+      "schoolType": "private",
+      "nationalRank": 4,
+      "maxprepsRating": 96.8,
+      "overall": 97,
+      "prestige": 92,
+      "tradition": 85,
+      "logoFile": "santa_margarita_eagles_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_santa_ana_mater_dei", "name": "Trinity League Battle", "intensity": 90, "trophy": null},
+        {"opponent": "ca_bellflower_st_john_bosco", "name": "Trinity League Battle", "intensity": 88, "trophy": null},
+        {"opponent": "ca_anaheim_servite", "name": "Trinity League Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 3,
+        "nflAlumni": 8,
+        "recentRecord": "13-1"
+      },
+      "tags": ["powerhouse", "rising", "state_contender"]
+    },
+    {
+      "id": "ga_carrollton_carrollton",
+      "name": "Carrollton",
+      "fullName": "Carrollton High School",
+      "mascot": "Trojans",
+      "colors": ["#CC0000", "#000000"],
+      "city": "Carrollton",
+      "state": "GA",
+      "section": "GHSA",
+      "division": "6A",
+      "enrollment": 2200,
+      "schoolType": "public",
+      "nationalRank": 5,
+      "maxprepsRating": 95.2,
+      "overall": 97,
+      "prestige": 88,
+      "tradition": 82,
+      "logoFile": "carrollton_trojans_GA.gif",
+      "rivalries": [
+        {"opponent": "ga_newnan_newnan", "name": "Coweta County Clash", "intensity": 90, "trophy": null},
+        {"opponent": "ga_rome_rome", "name": "Northwest Georgia Battle", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 5,
+        "nflAlumni": 10,
+        "recentRecord": "14-1"
+      },
+      "tags": ["powerhouse", "rising", "state_contender"]
+    },
+    {
+      "id": "la_new_orleans_edna_karr",
+      "name": "Edna Karr",
+      "fullName": "Edna Karr High School",
+      "mascot": "Cougars",
+      "colors": ["#800020", "#FFD700"],
+      "city": "New Orleans",
+      "state": "LA",
+      "section": "LHSAA",
+      "division": "4A",
+      "enrollment": 950,
+      "schoolType": "public",
+      "nationalRank": 6,
+      "maxprepsRating": 94.8,
+      "overall": 96,
+      "prestige": 90,
+      "tradition": 85,
+      "logoFile": "edna_karr_cougars_LA.gif",
+      "rivalries": [
+        {"opponent": "la_new_orleans_warren_easton", "name": "NOLA Showdown", "intensity": 95, "trophy": null},
+        {"opponent": "la_new_orleans_st_augustine", "name": "Crescent City Classic", "intensity": 90, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 8,
+        "nflAlumni": 15,
+        "recentRecord": "13-1"
+      },
+      "tags": ["powerhouse", "dynasty", "nfl_factory"]
+    },
+    {
+      "id": "fl_bradenton_img_academy",
+      "name": "IMG Academy",
+      "fullName": "IMG Academy",
+      "mascot": "Ascenders",
+      "colors": ["#000000", "#FFD700"],
+      "city": "Bradenton",
+      "state": "FL",
+      "section": "Independent",
+      "division": "National",
+      "enrollment": 1200,
+      "schoolType": "prep",
+      "nationalRank": 7,
+      "maxprepsRating": 94.5,
+      "overall": 96,
+      "prestige": 95,
+      "tradition": 70,
+      "logoFile": "img_academy_ascenders_FL.gif",
+      "rivalries": [],
+      "history": {
+        "stateChampionships": 0,
+        "nflAlumni": 30,
+        "recentRecord": "9-1"
+      },
+      "tags": ["prep_school", "recruiting_hotbed", "nfl_factory", "national_contender"],
+      "notes": "National schedule, not eligible for state playoffs"
+    },
+    {
+      "id": "ca_corona_centennial",
+      "name": "Centennial",
+      "fullName": "Centennial High School",
+      "mascot": "Huskies",
+      "colors": ["#003366", "#C0C0C0"],
+      "city": "Corona",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Big VIII League",
+      "division": "1",
+      "enrollment": 3200,
+      "schoolType": "public",
+      "nationalRank": 8,
+      "maxprepsRating": 93.8,
+      "overall": 96,
+      "prestige": 92,
+      "tradition": 88,
+      "logoFile": "centennial_huskies_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_corona_corona", "name": "Corona Cup", "intensity": 95, "trophy": "Corona Cup"},
+        {"opponent": "ca_norco_norco", "name": "Big VIII Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 4,
+        "nflAlumni": 12,
+        "recentRecord": "12-2"
+      },
+      "tags": ["powerhouse", "state_contender", "recruiting_hotbed"]
+    },
+    {
+      "id": "ca_santa_ana_mater_dei",
+      "name": "Mater Dei",
+      "fullName": "Mater Dei High School",
+      "mascot": "Monarchs",
+      "colors": ["#CC0000", "#FFFFFF"],
+      "city": "Santa Ana",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Trinity League",
+      "division": "1",
+      "enrollment": 2100,
+      "schoolType": "private",
+      "nationalRank": 9,
+      "maxprepsRating": 93.2,
+      "overall": 96,
+      "prestige": 99,
+      "tradition": 100,
+      "logoFile": "mater_dei_monarchs_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_bellflower_st_john_bosco", "name": "Battle for the Bell", "intensity": 100, "trophy": "The Bell"},
+        {"opponent": "ca_anaheim_servite", "name": "Trinity League Battle", "intensity": 90, "trophy": null},
+        {"opponent": "ca_rancho_santa_margarita_santa_margarita", "name": "Trinity League Battle", "intensity": 88, "trophy": null},
+        {"opponent": "ca_long_beach_poly", "name": "SoCal Classic", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 12,
+        "nflAlumni": 50,
+        "recentRecord": "11-3"
+      },
+      "tags": ["legendary", "powerhouse", "national_champion", "nfl_factory", "recruiting_hotbed"]
+    },
+    {
+      "id": "fl_fort_lauderdale_st_thomas_aquinas",
+      "name": "St. Thomas Aquinas",
+      "fullName": "St. Thomas Aquinas High School",
+      "mascot": "Raiders",
+      "colors": ["#CC0000", "#000000"],
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "section": "FHSAA",
+      "division": "3A",
+      "enrollment": 2400,
+      "schoolType": "private",
+      "nationalRank": 10,
+      "maxprepsRating": 92.5,
+      "overall": 95,
+      "prestige": 98,
+      "tradition": 95,
+      "logoFile": "st_thomas_aquinas_raiders_FL.gif",
+      "rivalries": [
+        {"opponent": "fl_hollywood_chaminade_madonna", "name": "Broward Catholic Clash", "intensity": 90, "trophy": null},
+        {"opponent": "fl_miami_northwestern", "name": "South Florida Showdown", "intensity": 85, "trophy": null},
+        {"opponent": "fl_miami_central", "name": "Dade-Broward Battle", "intensity": 82, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 14,
+        "nflAlumni": 60,
+        "recentRecord": "12-2"
+      },
+      "tags": ["legendary", "powerhouse", "national_champion", "nfl_factory"]
+    },
+    {
+      "id": "ga_thomasville_thomas_county_central",
+      "name": "Thomas County Central",
+      "fullName": "Thomas County Central High School",
+      "mascot": "Yellow Jackets",
+      "colors": ["#FFD700", "#000000"],
+      "city": "Thomasville",
+      "state": "GA",
+      "section": "GHSA",
+      "division": "4A",
+      "enrollment": 1400,
+      "schoolType": "public",
+      "nationalRank": 11,
+      "maxprepsRating": 91.8,
+      "overall": 95,
+      "prestige": 82,
+      "tradition": 78,
+      "logoFile": "thomas_county_central_yellow_jackets_GA.gif",
+      "rivalries": [
+        {"opponent": "ga_cairo_cairo", "name": "South Georgia Rivalry", "intensity": 88, "trophy": null},
+        {"opponent": "ga_valdosta_valdosta", "name": "Southwest Georgia Classic", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 3,
+        "nflAlumni": 5,
+        "recentRecord": "14-1"
+      },
+      "tags": ["rising", "state_contender"]
+    },
+    {
+      "id": "nc_greensboro_grimsley",
+      "name": "Grimsley",
+      "fullName": "Grimsley High School",
+      "mascot": "Whirlies",
+      "colors": ["#800000", "#FFD700"],
+      "city": "Greensboro",
+      "state": "NC",
+      "section": "NCHSAA",
+      "division": "4A",
+      "enrollment": 2100,
+      "schoolType": "public",
+      "nationalRank": 12,
+      "maxprepsRating": 91.2,
+      "overall": 95,
+      "prestige": 85,
+      "tradition": 88,
+      "logoFile": "grimsley_whirlies_NC.gif",
+      "rivalries": [
+        {"opponent": "nc_greensboro_page", "name": "City Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "nc_high_point_central", "name": "Triad Battle", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 10,
+        "nflAlumni": 8,
+        "recentRecord": "14-1"
+      },
+      "tags": ["historic", "state_contender"]
+    },
+    {
+      "id": "ga_loganville_grayson",
+      "name": "Grayson",
+      "fullName": "Grayson High School",
+      "mascot": "Rams",
+      "colors": ["#002366", "#C0C0C0"],
+      "city": "Loganville",
+      "state": "GA",
+      "section": "GHSA",
+      "division": "7A",
+      "enrollment": 2800,
+      "schoolType": "public",
+      "nationalRank": 13,
+      "maxprepsRating": 90.8,
+      "overall": 95,
+      "prestige": 90,
+      "tradition": 75,
+      "logoFile": "grayson_rams_GA.gif",
+      "rivalries": [
+        {"opponent": "ga_buford_buford", "name": "Gwinnett Rivalry", "intensity": 90, "trophy": null},
+        {"opponent": "ga_snellville_brookwood", "name": "Gwinnett County Clash", "intensity": 88, "trophy": null},
+        {"opponent": "ga_suwanee_north_gwinnett", "name": "Gwinnett Showdown", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 12,
+        "recentRecord": "12-2"
+      },
+      "tags": ["powerhouse", "recruiting_hotbed", "state_contender"]
+    },
+    {
+      "id": "md_hyattsville_dematha",
+      "name": "DeMatha",
+      "fullName": "DeMatha Catholic High School",
+      "mascot": "Stags",
+      "colors": ["#003366", "#CC0000"],
+      "city": "Hyattsville",
+      "state": "MD",
+      "section": "WCAC",
+      "division": "A",
+      "enrollment": 900,
+      "schoolType": "private",
+      "nationalRank": 14,
+      "maxprepsRating": 90.5,
+      "overall": 94,
+      "prestige": 95,
+      "tradition": 98,
+      "logoFile": "dematha_stags_MD.gif",
+      "rivalries": [
+        {"opponent": "md_baltimore_st_frances_academy", "name": "DMV Showdown", "intensity": 95, "trophy": null},
+        {"opponent": "dc_washington_gonzaga", "name": "WCAC Rivalry", "intensity": 92, "trophy": null},
+        {"opponent": "md_largo_good_counsel", "name": "WCAC Rivalry", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 15,
+        "nflAlumni": 35,
+        "recentRecord": "10-2"
+      },
+      "tags": ["legendary", "historic", "nfl_factory"]
+    },
+    {
+      "id": "ok_bixby_bixby",
+      "name": "Bixby",
+      "fullName": "Bixby High School",
+      "mascot": "Spartans",
+      "colors": ["#006633", "#FFD700"],
+      "city": "Bixby",
+      "state": "OK",
+      "section": "OSSAA",
+      "division": "6A-II",
+      "enrollment": 2200,
+      "schoolType": "public",
+      "nationalRank": 15,
+      "maxprepsRating": 90.0,
+      "overall": 94,
+      "prestige": 88,
+      "tradition": 70,
+      "logoFile": "bixby_spartans_OK.gif",
+      "rivalries": [
+        {"opponent": "ok_jenks_jenks", "name": "Tulsa Suburbs Showdown", "intensity": 95, "trophy": "Backyard Bowl"},
+        {"opponent": "ok_broken_arrow_broken_arrow", "name": "Tulsa Metro Battle", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 5,
+        "nflAlumni": 3,
+        "recentRecord": "14-0"
+      },
+      "tags": ["dynasty", "rising", "state_contender"]
+    },
+    {
+      "id": "tn_chattanooga_baylor",
+      "name": "Baylor School",
+      "fullName": "Baylor School",
+      "mascot": "Red Raiders",
+      "colors": ["#CC0000", "#000000"],
+      "city": "Chattanooga",
+      "state": "TN",
+      "section": "TSSAA",
+      "division": "D-II AAA",
+      "enrollment": 1100,
+      "schoolType": "private",
+      "nationalRank": 16,
+      "maxprepsRating": 89.5,
+      "overall": 94,
+      "prestige": 88,
+      "tradition": 90,
+      "logoFile": "baylor_red_raiders_TN.gif",
+      "rivalries": [
+        {"opponent": "tn_chattanooga_mccallie", "name": "Chattanooga Rivalry", "intensity": 100, "trophy": null},
+        {"opponent": "tn_nashville_mba", "name": "Private School Classic", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 6,
+        "nflAlumni": 8,
+        "recentRecord": "13-1"
+      },
+      "tags": ["prep_school", "historic", "state_contender"]
+    },
+    {
+      "id": "ca_chatsworth_sierra_canyon",
+      "name": "Sierra Canyon",
+      "fullName": "Sierra Canyon School",
+      "mascot": "Trailblazers",
+      "colors": ["#000000", "#FFD700"],
+      "city": "Chatsworth",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Mission League",
+      "division": "2",
+      "enrollment": 1100,
+      "schoolType": "private",
+      "nationalRank": 17,
+      "maxprepsRating": 89.0,
+      "overall": 94,
+      "prestige": 85,
+      "tradition": 65,
+      "logoFile": "sierra_canyon_trailblazers_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_woodland_hills_chaminade", "name": "San Fernando Valley Battle", "intensity": 85, "trophy": null},
+        {"opponent": "ca_encino_crespi", "name": "Mission League Rivalry", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 5,
+        "recentRecord": "12-2"
+      },
+      "tags": ["rising", "recruiting_hotbed", "celebrity_school"]
+    },
+    {
+      "id": "ca_bellflower_st_john_bosco",
+      "name": "St. John Bosco",
+      "fullName": "St. John Bosco High School",
+      "mascot": "Braves",
+      "colors": ["#003366", "#FFD700"],
+      "city": "Bellflower",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Trinity League",
+      "division": "1",
+      "enrollment": 950,
+      "schoolType": "private",
+      "nationalRank": 18,
+      "maxprepsRating": 88.5,
+      "overall": 93,
+      "prestige": 97,
+      "tradition": 85,
+      "logoFile": "st_john_bosco_braves_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_santa_ana_mater_dei", "name": "Battle for the Bell", "intensity": 100, "trophy": "The Bell"},
+        {"opponent": "ca_anaheim_servite", "name": "Trinity League Battle", "intensity": 88, "trophy": null},
+        {"opponent": "ca_rancho_santa_margarita_santa_margarita", "name": "Trinity League Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 6,
+        "nflAlumni": 28,
+        "recentRecord": "10-4"
+      },
+      "tags": ["powerhouse", "national_contender", "nfl_factory"]
+    },
+    {
+      "id": "ga_fairburn_creekside",
+      "name": "Creekside",
+      "fullName": "Creekside High School",
+      "mascot": "Seminoles",
+      "colors": ["#800020", "#FFD700"],
+      "city": "Fairburn",
+      "state": "GA",
+      "section": "GHSA",
+      "division": "7A",
+      "enrollment": 2400,
+      "schoolType": "public",
+      "nationalRank": 19,
+      "maxprepsRating": 88.0,
+      "overall": 93,
+      "prestige": 75,
+      "tradition": 50,
+      "logoFile": "creekside_seminoles_GA.gif",
+      "rivalries": [
+        {"opponent": "ga_college_park_westlake", "name": "South Fulton Battle", "intensity": 90, "trophy": null},
+        {"opponent": "ga_atlanta_booker_t_washington", "name": "Metro Atlanta Classic", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 3,
+        "recentRecord": "14-1"
+      },
+      "tags": ["rising", "up-and-coming"]
+    },
+    {
+      "id": "al_pinson_clay_chalkville",
+      "name": "Clay-Chalkville",
+      "fullName": "Clay-Chalkville High School",
+      "mascot": "Cougars",
+      "colors": ["#000080", "#FFD700"],
+      "city": "Pinson",
+      "state": "AL",
+      "section": "AHSAA",
+      "division": "6A",
+      "enrollment": 1600,
+      "schoolType": "public",
+      "nationalRank": 20,
+      "maxprepsRating": 87.5,
+      "overall": 93,
+      "prestige": 85,
+      "tradition": 75,
+      "logoFile": "clay_chalkville_cougars_AL.gif",
+      "rivalries": [
+        {"opponent": "al_birmingham_ramsay", "name": "Birmingham Metro Rivalry", "intensity": 85, "trophy": null},
+        {"opponent": "al_birmingham_parker", "name": "Jefferson County Battle", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 4,
+        "nflAlumni": 8,
+        "recentRecord": "13-1"
+      },
+      "tags": ["rising", "state_contender"]
+    },
+    {
+      "id": "tx_dallas_south_oak_cliff",
+      "name": "South Oak Cliff",
+      "fullName": "South Oak Cliff High School",
+      "mascot": "Bears",
+      "colors": ["#FFD700", "#000000"],
+      "city": "Dallas",
+      "state": "TX",
+      "section": "UIL",
+      "division": "5A-II",
+      "enrollment": 1500,
+      "schoolType": "public",
+      "nationalRank": 21,
+      "maxprepsRating": 87.0,
+      "overall": 93,
+      "prestige": 82,
+      "tradition": 80,
+      "logoFile": "south_oak_cliff_bears_TX.gif",
+      "rivalries": [
+        {"opponent": "tx_dallas_kimball", "name": "South Dallas Showdown", "intensity": 95, "trophy": null},
+        {"opponent": "tx_dallas_carter", "name": "Dallas ISD Battle", "intensity": 90, "trophy": null},
+        {"opponent": "tx_dallas_lincoln", "name": "Oak Cliff Classic", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 3,
+        "nflAlumni": 20,
+        "recentRecord": "14-2"
+      },
+      "tags": ["rising", "dynasty", "inner_city"]
+    },
+    {
+      "id": "in_brownsburg_brownsburg",
+      "name": "Brownsburg",
+      "fullName": "Brownsburg High School",
+      "mascot": "Bulldogs",
+      "colors": ["#000080", "#FFD700"],
+      "city": "Brownsburg",
+      "state": "IN",
+      "section": "IHSAA",
+      "division": "6A",
+      "enrollment": 2800,
+      "schoolType": "public",
+      "nationalRank": 22,
+      "maxprepsRating": 86.5,
+      "overall": 92,
+      "prestige": 80,
+      "tradition": 70,
+      "logoFile": "brownsburg_bulldogs_IN.gif",
+      "rivalries": [
+        {"opponent": "in_avon_avon", "name": "Hendricks County Rivalry", "intensity": 92, "trophy": null},
+        {"opponent": "in_zionsville_zionsville", "name": "Suburban Showdown", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 4,
+        "recentRecord": "14-1"
+      },
+      "tags": ["rising", "state_contender"]
+    },
+    {
+      "id": "tx_desoto_desoto",
+      "name": "DeSoto",
+      "fullName": "DeSoto High School",
+      "mascot": "Eagles",
+      "colors": ["#800020", "#C0C0C0"],
+      "city": "DeSoto",
+      "state": "TX",
+      "section": "UIL",
+      "division": "6A-I",
+      "enrollment": 2600,
+      "schoolType": "public",
+      "nationalRank": 23,
+      "maxprepsRating": 86.0,
+      "overall": 92,
+      "prestige": 90,
+      "tradition": 78,
+      "logoFile": "desoto_eagles_TX.gif",
+      "rivalries": [
+        {"opponent": "tx_duncanville_duncanville", "name": "Best Southwest Championship", "intensity": 100, "trophy": "Best Southwest Trophy"},
+        {"opponent": "tx_cedar_hill_cedar_hill", "name": "District Rivalry", "intensity": 88, "trophy": null},
+        {"opponent": "tx_lancaster_lancaster", "name": "Ellis County Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 15,
+        "recentRecord": "11-2"
+      },
+      "tags": ["powerhouse", "recruiting_hotbed", "state_contender"]
+    },
+    {
+      "id": "az_chandler_basha",
+      "name": "Basha",
+      "fullName": "Basha High School",
+      "mascot": "Bears",
+      "colors": ["#4B0082", "#FFD700"],
+      "city": "Chandler",
+      "state": "AZ",
+      "section": "AIA",
+      "division": "6A",
+      "enrollment": 3200,
+      "schoolType": "public",
+      "nationalRank": 24,
+      "maxprepsRating": 85.5,
+      "overall": 92,
+      "prestige": 82,
+      "tradition": 65,
+      "logoFile": "basha_bears_AZ.gif",
+      "rivalries": [
+        {"opponent": "az_chandler_chandler", "name": "Chandler Clash", "intensity": 95, "trophy": null},
+        {"opponent": "az_chandler_hamilton", "name": "East Valley Showdown", "intensity": 90, "trophy": null},
+        {"opponent": "az_gilbert_higley", "name": "Suburban Battle", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 5,
+        "recentRecord": "13-1"
+      },
+      "tags": ["rising", "state_contender"]
+    },
+    {
+      "id": "fl_jacksonville_raines",
+      "name": "Raines",
+      "fullName": "William M. Raines High School",
+      "mascot": "Vikings",
+      "colors": ["#4B0082", "#FFD700"],
+      "city": "Jacksonville",
+      "state": "FL",
+      "section": "FHSAA",
+      "division": "3A",
+      "enrollment": 1000,
+      "schoolType": "public",
+      "nationalRank": 25,
+      "maxprepsRating": 85.0,
+      "overall": 92,
+      "prestige": 85,
+      "tradition": 90,
+      "logoFile": "raines_vikings_FL.gif",
+      "rivalries": [
+        {"opponent": "fl_jacksonville_lee", "name": "Gateway Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "fl_jacksonville_ribault", "name": "Northside Battle", "intensity": 92, "trophy": null},
+        {"opponent": "fl_jacksonville_first_coast", "name": "Jacksonville Showdown", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 7,
+        "nflAlumni": 25,
+        "recentRecord": "12-2"
+      },
+      "tags": ["historic", "nfl_factory", "inner_city"]
+    },
+    {
+      "id": "ca_concord_de_la_salle",
+      "name": "De La Salle",
+      "fullName": "De La Salle High School",
+      "mascot": "Spartans",
+      "colors": ["#006400", "#FFFFFF"],
+      "city": "Concord",
+      "state": "CA",
+      "section": "North Coast Section",
+      "league": "East Bay Athletic League",
+      "division": "Open",
+      "enrollment": 1050,
+      "schoolType": "private",
+      "nationalRank": 26,
+      "maxprepsRating": 84.5,
+      "overall": 91,
+      "prestige": 95,
+      "tradition": 100,
+      "logoFile": "de_la_salle_spartans_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_pittsburg_pittsburg", "name": "Rivalry Renewed", "intensity": 92, "trophy": null},
+        {"opponent": "ca_antioch_antioch", "name": "East Bay Battle", "intensity": 85, "trophy": null},
+        {"opponent": "ca_concord_clayton_valley", "name": "Concord Classic", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 12,
+        "nflAlumni": 40,
+        "recentRecord": "10-3"
+      },
+      "tags": ["legendary", "streak_holders", "national_champion"],
+      "notes": "Famous 151-game winning streak (1992-2004)"
+    },
+    {
+      "id": "ca_folsom_folsom",
+      "name": "Folsom",
+      "fullName": "Folsom High School",
+      "mascot": "Bulldogs",
+      "colors": ["#000080", "#FFD700"],
+      "city": "Folsom",
+      "state": "CA",
+      "section": "Sac-Joaquin Section",
+      "league": "Sierra Foothill League",
+      "division": "1",
+      "enrollment": 2200,
+      "schoolType": "public",
+      "nationalRank": 27,
+      "maxprepsRating": 84.0,
+      "overall": 91,
+      "prestige": 88,
+      "tradition": 75,
+      "logoFile": "folsom_bulldogs_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_granite_bay_granite_bay", "name": "Folsom Lake Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "ca_elk_grove_elk_grove", "name": "Sacramento Suburbs Battle", "intensity": 85, "trophy": null},
+        {"opponent": "ca_roseville_oakmont", "name": "Sierra Foothill Showdown", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 5,
+        "nflAlumni": 5,
+        "recentRecord": "11-2"
+      },
+      "tags": ["powerhouse", "state_contender"]
+    },
+    {
+      "id": "ca_orange_orange_lutheran",
+      "name": "Orange Lutheran",
+      "fullName": "Orange Lutheran High School",
+      "mascot": "Lancers",
+      "colors": ["#FF6600", "#000000"],
+      "city": "Orange",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Trinity League",
+      "division": "1",
+      "enrollment": 1400,
+      "schoolType": "private",
+      "nationalRank": 28,
+      "maxprepsRating": 83.5,
+      "overall": 91,
+      "prestige": 82,
+      "tradition": 70,
+      "logoFile": "orange_lutheran_lancers_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_santa_ana_mater_dei", "name": "Trinity League Battle", "intensity": 85, "trophy": null},
+        {"opponent": "ca_bellflower_st_john_bosco", "name": "Trinity League Battle", "intensity": 82, "trophy": null},
+        {"opponent": "ca_anaheim_servite", "name": "Orange County Catholic", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 3,
+        "recentRecord": "9-4"
+      },
+      "tags": ["rising", "private"]
+    },
+    {
+      "id": "ca_mission_viejo_mission_viejo",
+      "name": "Mission Viejo",
+      "fullName": "Mission Viejo High School",
+      "mascot": "Diablos",
+      "colors": ["#800000", "#FFD700"],
+      "city": "Mission Viejo",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "South Coast League",
+      "division": "2",
+      "enrollment": 2800,
+      "schoolType": "public",
+      "nationalRank": 29,
+      "maxprepsRating": 83.0,
+      "overall": 91,
+      "prestige": 85,
+      "tradition": 88,
+      "logoFile": "mission_viejo_diablos_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_trabuco_canyon_trabuco_hills", "name": "Mission League Rivalry", "intensity": 92, "trophy": null},
+        {"opponent": "ca_san_juan_capistrano_jserra", "name": "South County Classic", "intensity": 85, "trophy": null},
+        {"opponent": "ca_aliso_viejo_aliso_niguel", "name": "South Coast Showdown", "intensity": 80, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 5,
+        "nflAlumni": 12,
+        "recentRecord": "11-2"
+      },
+      "tags": ["historic", "state_contender"]
+    },
+    {
+      "id": "ca_san_francisco_archbishop_riordan",
+      "name": "Archbishop Riordan",
+      "fullName": "Archbishop Riordan High School",
+      "mascot": "Crusaders",
+      "colors": ["#800000", "#FFD700"],
+      "city": "San Francisco",
+      "state": "CA",
+      "section": "CIF Central Coast Section",
+      "league": "West Catholic Athletic League",
+      "division": "1",
+      "enrollment": 700,
+      "schoolType": "private",
+      "nationalRank": 30,
+      "maxprepsRating": 82.5,
+      "overall": 90,
+      "prestige": 78,
+      "tradition": 82,
+      "logoFile": "archbishop_riordan_crusaders_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_san_francisco_sacred_heart", "name": "Bruce Mahoney Game", "intensity": 100, "trophy": "Bruce Mahoney Trophy"},
+        {"opponent": "ca_burlingame_serra", "name": "WCAL Rivalry", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 5,
+        "recentRecord": "12-1"
+      },
+      "tags": ["rising", "private"]
+    },
+    {
+      "id": "ca_san_diego_cathedral_catholic",
+      "name": "Cathedral Catholic",
+      "fullName": "Cathedral Catholic High School",
+      "mascot": "Dons",
+      "colors": ["#006633", "#FFD700"],
+      "city": "San Diego",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Western League",
+      "division": "Open",
+      "enrollment": 1700,
+      "schoolType": "private",
+      "nationalRank": 31,
+      "maxprepsRating": 82.0,
+      "overall": 90,
+      "prestige": 88,
+      "tradition": 80,
+      "logoFile": "cathedral_catholic_dons_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_la_jolla_st_augustine", "name": "San Diego Catholic Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "ca_san_diego_madison", "name": "San Diego Classic", "intensity": 82, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 4,
+        "nflAlumni": 8,
+        "recentRecord": "10-3"
+      },
+      "tags": ["powerhouse", "state_contender"]
+    },
+    {
+      "id": "ca_fresno_central_east",
+      "name": "Central East",
+      "fullName": "Fresno Central East High School",
+      "mascot": "Bengals",
+      "colors": ["#FF6600", "#000000"],
+      "city": "Fresno",
+      "state": "CA",
+      "section": "CIF Central Section",
+      "league": "Tri-City Athletic League",
+      "division": "1",
+      "enrollment": 2100,
+      "schoolType": "public",
+      "nationalRank": 32,
+      "maxprepsRating": 81.5,
+      "overall": 90,
+      "prestige": 75,
+      "tradition": 60,
+      "logoFile": "central_east_bengals_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_fresno_central", "name": "Fresno City Rivalry", "intensity": 92, "trophy": null},
+        {"opponent": "ca_fresno_bullard", "name": "Fresno Showdown", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 0,
+        "nflAlumni": 2,
+        "recentRecord": "13-1"
+      },
+      "tags": ["rising", "up-and-coming"]
+    },
+    {
+      "id": "ca_el_cajon_granite_hills",
+      "name": "Granite Hills",
+      "fullName": "Granite Hills High School",
+      "mascot": "Eagles",
+      "colors": ["#003366", "#FFD700"],
+      "city": "El Cajon",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Grossmont Hills League",
+      "division": "2",
+      "enrollment": 2600,
+      "schoolType": "public",
+      "nationalRank": 33,
+      "maxprepsRating": 81.0,
+      "overall": 90,
+      "prestige": 72,
+      "tradition": 70,
+      "logoFile": "granite_hills_eagles_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_el_cajon_grossmont", "name": "East County Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "ca_la_mesa_helix", "name": "Grossmont League Battle", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 2,
+        "recentRecord": "11-2"
+      },
+      "tags": ["rising"]
+    },
+    {
+      "id": "ca_los_alamitos_los_alamitos",
+      "name": "Los Alamitos",
+      "fullName": "Los Alamitos High School",
+      "mascot": "Griffins",
+      "colors": ["#006633", "#FFFFFF"],
+      "city": "Los Alamitos",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Surf League",
+      "division": "2",
+      "enrollment": 3100,
+      "schoolType": "public",
+      "nationalRank": 34,
+      "maxprepsRating": 80.5,
+      "overall": 89,
+      "prestige": 82,
+      "tradition": 78,
+      "logoFile": "los_alamitos_griffins_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_fountain_valley_fountain_valley", "name": "Surf League Showdown", "intensity": 88, "trophy": null},
+        {"opponent": "ca_long_beach_wilson", "name": "Orange-LA County Battle", "intensity": 82, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 6,
+        "recentRecord": "10-2"
+      },
+      "tags": ["rising", "state_contender"]
+    },
+    {
+      "id": "ca_san_marcos_mission_hills",
+      "name": "Mission Hills",
+      "fullName": "Mission Hills High School",
+      "mascot": "Grizzlies",
+      "colors": ["#000080", "#CC0000"],
+      "city": "San Marcos",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Avocado League",
+      "division": "1",
+      "enrollment": 2800,
+      "schoolType": "public",
+      "nationalRank": 35,
+      "maxprepsRating": 80.0,
+      "overall": 89,
+      "prestige": 78,
+      "tradition": 68,
+      "logoFile": "mission_hills_grizzlies_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_vista_vista", "name": "North County Rivalry", "intensity": 90, "trophy": null},
+        {"opponent": "ca_oceanside_oceanside", "name": "Avocado League Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 3,
+        "recentRecord": "10-3"
+      },
+      "tags": ["state_contender"]
+    },
+    {
+      "id": "ca_anaheim_servite",
+      "name": "Servite",
+      "fullName": "Servite High School",
+      "mascot": "Friars",
+      "colors": ["#800000", "#FFD700"],
+      "city": "Anaheim",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Trinity League",
+      "division": "1",
+      "enrollment": 950,
+      "schoolType": "private",
+      "nationalRank": 36,
+      "maxprepsRating": 79.5,
+      "overall": 89,
+      "prestige": 90,
+      "tradition": 92,
+      "logoFile": "servite_friars_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_santa_ana_mater_dei", "name": "Trinity League Battle", "intensity": 92, "trophy": null},
+        {"opponent": "ca_bellflower_st_john_bosco", "name": "Trinity League Battle", "intensity": 88, "trophy": null},
+        {"opponent": "ca_santa_ana_mater_dei", "name": "Anchor Down Rivalry", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 3,
+        "nflAlumni": 15,
+        "recentRecord": "8-5"
+      },
+      "tags": ["historic", "private"]
+    },
+    {
+      "id": "ca_carlsbad_carlsbad",
+      "name": "Carlsbad",
+      "fullName": "Carlsbad High School",
+      "mascot": "Lancers",
+      "colors": ["#000080", "#FFD700"],
+      "city": "Carlsbad",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Avocado League",
+      "division": "1",
+      "enrollment": 3200,
+      "schoolType": "public",
+      "nationalRank": 37,
+      "maxprepsRating": 79.0,
+      "overall": 89,
+      "prestige": 80,
+      "tradition": 75,
+      "logoFile": "carlsbad_lancers_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_carlsbad_la_costa_canyon", "name": "Carlsbad City Rivalry", "intensity": 98, "trophy": null},
+        {"opponent": "ca_oceanside_el_camino", "name": "Coastal Classic", "intensity": 82, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 4,
+        "recentRecord": "9-3"
+      },
+      "tags": ["state_contender"]
+    },
+    {
+      "id": "ca_san_clemente_san_clemente",
+      "name": "San Clemente",
+      "fullName": "San Clemente High School",
+      "mascot": "Tritons",
+      "colors": ["#4B0082", "#FFD700"],
+      "city": "San Clemente",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "South Coast League",
+      "division": "3",
+      "enrollment": 3300,
+      "schoolType": "public",
+      "nationalRank": 38,
+      "maxprepsRating": 78.5,
+      "overall": 88,
+      "prestige": 78,
+      "tradition": 72,
+      "logoFile": "san_clemente_tritons_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_san_juan_capistrano_dana_hills", "name": "South OC Rivalry", "intensity": 90, "trophy": null},
+        {"opponent": "ca_mission_viejo_mission_viejo", "name": "South County Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 3,
+        "recentRecord": "10-2"
+      },
+      "tags": ["rising"]
+    },
+    {
+      "id": "ca_carlsbad_la_costa_canyon",
+      "name": "La Costa Canyon",
+      "fullName": "La Costa Canyon High School",
+      "mascot": "Mavericks",
+      "colors": ["#003366", "#FFD700"],
+      "city": "Carlsbad",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Avocado League",
+      "division": "1",
+      "enrollment": 2600,
+      "schoolType": "public",
+      "nationalRank": 39,
+      "maxprepsRating": 78.0,
+      "overall": 88,
+      "prestige": 82,
+      "tradition": 70,
+      "logoFile": "la_costa_canyon_mavericks_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_carlsbad_carlsbad", "name": "Carlsbad City Rivalry", "intensity": 98, "trophy": null},
+        {"opponent": "ca_san_marcos_mission_hills", "name": "Avocado League Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 4,
+        "recentRecord": "9-3"
+      },
+      "tags": ["rising"]
+    },
+    {
+      "id": "ca_murrieta_murrieta_valley",
+      "name": "Murrieta Valley",
+      "fullName": "Murrieta Valley High School",
+      "mascot": "Nighthawks",
+      "colors": ["#800020", "#C0C0C0"],
+      "city": "Murrieta",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Southwestern League",
+      "division": "3",
+      "enrollment": 3000,
+      "schoolType": "public",
+      "nationalRank": 40,
+      "maxprepsRating": 77.5,
+      "overall": 88,
+      "prestige": 75,
+      "tradition": 65,
+      "logoFile": "murrieta_valley_nighthawks_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_murrieta_murrieta_mesa", "name": "Murrieta City Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "ca_temecula_chaparral", "name": "Southwest Showdown", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 0,
+        "nflAlumni": 2,
+        "recentRecord": "10-2"
+      },
+      "tags": ["rising"]
+    },
+    {
+      "id": "ca_pittsburg_pittsburg",
+      "name": "Pittsburg",
+      "fullName": "Pittsburg High School",
+      "mascot": "Pirates",
+      "colors": ["#4B0082", "#FFD700"],
+      "city": "Pittsburg",
+      "state": "CA",
+      "section": "North Coast Section",
+      "league": "Bay Valley Athletic League",
+      "division": "1",
+      "enrollment": 3200,
+      "schoolType": "public",
+      "nationalRank": 41,
+      "maxprepsRating": 77.0,
+      "overall": 88,
+      "prestige": 80,
+      "tradition": 82,
+      "logoFile": "pittsburg_pirates_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_concord_de_la_salle", "name": "Rivalry Renewed", "intensity": 92, "trophy": null},
+        {"opponent": "ca_antioch_antioch", "name": "East County Classic", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 3,
+        "nflAlumni": 8,
+        "recentRecord": "10-3"
+      },
+      "tags": ["historic", "state_contender"]
+    },
+    {
+      "id": "ca_stockton_st_marys",
+      "name": "St. Mary's",
+      "fullName": "St. Mary's High School",
+      "mascot": "Rams",
+      "colors": ["#003366", "#FFD700"],
+      "city": "Stockton",
+      "state": "CA",
+      "section": "Sac-Joaquin Section",
+      "league": "Tri-City Athletic League",
+      "division": "2",
+      "enrollment": 800,
+      "schoolType": "private",
+      "nationalRank": 42,
+      "maxprepsRating": 76.5,
+      "overall": 87,
+      "prestige": 78,
+      "tradition": 80,
+      "logoFile": "st_marys_rams_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_stockton_lincoln", "name": "Stockton Rivalry", "intensity": 90, "trophy": null},
+        {"opponent": "ca_stockton_stagg", "name": "Stockton Classic", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 3,
+        "recentRecord": "10-2"
+      },
+      "tags": ["private"]
+    },
+    {
+      "id": "ca_el_dorado_hills_oak_ridge",
+      "name": "Oak Ridge",
+      "fullName": "Oak Ridge High School",
+      "mascot": "Trojans",
+      "colors": ["#000080", "#FFD700"],
+      "city": "El Dorado Hills",
+      "state": "CA",
+      "section": "Sac-Joaquin Section",
+      "league": "Sierra Foothill League",
+      "division": "1",
+      "enrollment": 2400,
+      "schoolType": "public",
+      "nationalRank": 43,
+      "maxprepsRating": 76.0,
+      "overall": 87,
+      "prestige": 75,
+      "tradition": 70,
+      "logoFile": "oak_ridge_trojans_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_folsom_folsom", "name": "Sierra Foothill Showdown", "intensity": 90, "trophy": null},
+        {"opponent": "ca_granite_bay_granite_bay", "name": "Placer County Battle", "intensity": 82, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 2,
+        "recentRecord": "9-3"
+      },
+      "tags": ["rising"]
+    },
+    {
+      "id": "ca_san_diego_lincoln",
+      "name": "Lincoln",
+      "fullName": "Lincoln High School",
+      "mascot": "Hornets",
+      "colors": ["#800000", "#FFD700"],
+      "city": "San Diego",
+      "state": "CA",
+      "section": "CIF San Diego Section",
+      "league": "Eastern League",
+      "division": "2",
+      "enrollment": 2200,
+      "schoolType": "public",
+      "nationalRank": 44,
+      "maxprepsRating": 75.5,
+      "overall": 87,
+      "prestige": 78,
+      "tradition": 85,
+      "logoFile": "lincoln_hornets_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_san_diego_morse", "name": "Southeast San Diego Rivalry", "intensity": 92, "trophy": null},
+        {"opponent": "ca_san_diego_point_loma", "name": "City Battle", "intensity": 85, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 2,
+        "nflAlumni": 8,
+        "recentRecord": "9-3"
+      },
+      "tags": ["historic", "inner_city"]
+    },
+    {
+      "id": "ca_oxnard_pacifica",
+      "name": "Pacifica",
+      "fullName": "Pacifica High School",
+      "mascot": "Tritons",
+      "colors": ["#4B0082", "#FFD700"],
+      "city": "Oxnard",
+      "state": "CA",
+      "section": "CIF Southern Section",
+      "league": "Pacific View League",
+      "division": "4",
+      "enrollment": 2800,
+      "schoolType": "public",
+      "nationalRank": 45,
+      "maxprepsRating": 75.0,
+      "overall": 87,
+      "prestige": 72,
+      "tradition": 68,
+      "logoFile": "pacifica_tritons_CA.gif",
+      "rivalries": [
+        {"opponent": "ca_oxnard_oxnard", "name": "Oxnard City Rivalry", "intensity": 95, "trophy": null},
+        {"opponent": "ca_oxnard_rio_mesa", "name": "Pacific View Showdown", "intensity": 88, "trophy": null}
+      ],
+      "history": {
+        "stateChampionships": 1,
+        "nflAlumni": 3,
+        "recentRecord": "10-2"
+      },
+      "tags": ["rising"]
+    }
+  ],
+
+  "additionalPowerhouses": {
+    "description": "Top programs not in the scraped data but essential for completeness",
+    "schools": [
+      {
+        "id": "tx_duncanville_duncanville",
+        "name": "Duncanville",
+        "fullName": "Duncanville High School",
+        "mascot": "Panthers",
+        "colors": ["#006400", "#FFFFFF"],
+        "city": "Duncanville",
+        "state": "TX",
+        "section": "UIL",
+        "division": "6A-I",
+        "enrollment": 4200,
+        "schoolType": "public",
+        "overall": 96,
+        "prestige": 96,
+        "tradition": 80,
+        "rivalries": [
+          {"opponent": "tx_desoto_desoto", "name": "Best Southwest Championship", "intensity": 100, "trophy": "Best Southwest Trophy"},
+          {"opponent": "tx_cedar_hill_cedar_hill", "name": "Dallas Suburbs Showdown", "intensity": 88, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 3,
+          "nflAlumni": 22,
+          "recentRecord": "14-1"
+        },
+        "tags": ["powerhouse", "recruiting_hotbed"]
+      },
+      {
+        "id": "tx_southlake_southlake_carroll",
+        "name": "Southlake Carroll",
+        "fullName": "Southlake Carroll High School",
+        "mascot": "Dragons",
+        "colors": ["#006400", "#FFD700"],
+        "city": "Southlake",
+        "state": "TX",
+        "section": "UIL",
+        "division": "6A-I",
+        "enrollment": 3800,
+        "schoolType": "public",
+        "overall": 92,
+        "prestige": 95,
+        "tradition": 95,
+        "rivalries": [
+          {"opponent": "tx_keller_keller", "name": "Tarrant County Rivalry", "intensity": 90, "trophy": null},
+          {"opponent": "tx_arlington_lamar", "name": "Dallas-Fort Worth Classic", "intensity": 85, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 8,
+          "nflAlumni": 15,
+          "recentRecord": "11-3"
+        },
+        "tags": ["dynasty", "legendary", "state_contender"]
+      },
+      {
+        "id": "tx_katy_katy",
+        "name": "Katy",
+        "fullName": "Katy High School",
+        "mascot": "Tigers",
+        "colors": ["#CC0000", "#FFFFFF"],
+        "city": "Katy",
+        "state": "TX",
+        "section": "UIL",
+        "division": "6A-II",
+        "enrollment": 3200,
+        "schoolType": "public",
+        "overall": 94,
+        "prestige": 97,
+        "tradition": 98,
+        "rivalries": [
+          {"opponent": "tx_katy_tompkins", "name": "Katy ISD Rivalry", "intensity": 90, "trophy": null},
+          {"opponent": "tx_katy_cinco_ranch", "name": "Katy Classic", "intensity": 88, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 9,
+          "nflAlumni": 25,
+          "recentRecord": "12-2"
+        },
+        "tags": ["legendary", "dynasty", "state_contender"]
+      },
+      {
+        "id": "tx_north_shore_north_shore",
+        "name": "North Shore",
+        "fullName": "North Shore Senior High School",
+        "mascot": "Mustangs",
+        "colors": ["#800020", "#FFD700"],
+        "city": "Houston",
+        "state": "TX",
+        "section": "UIL",
+        "division": "6A-I",
+        "enrollment": 4100,
+        "schoolType": "public",
+        "overall": 95,
+        "prestige": 94,
+        "tradition": 85,
+        "rivalries": [
+          {"opponent": "tx_channelview_channelview", "name": "East Harris County Battle", "intensity": 92, "trophy": null},
+          {"opponent": "tx_houston_atascocita", "name": "District Rivalry", "intensity": 88, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 4,
+          "nflAlumni": 12,
+          "recentRecord": "13-1"
+        },
+        "tags": ["powerhouse", "dynasty"]
+      },
+      {
+        "id": "al_hoover_hoover",
+        "name": "Hoover",
+        "fullName": "Hoover High School",
+        "mascot": "Buccaneers",
+        "colors": ["#CC0000", "#000000"],
+        "city": "Hoover",
+        "state": "AL",
+        "section": "AHSAA",
+        "division": "7A",
+        "enrollment": 2800,
+        "schoolType": "public",
+        "overall": 93,
+        "prestige": 92,
+        "tradition": 90,
+        "rivalries": [
+          {"opponent": "al_alabaster_thompson", "name": "Shelby County Showdown", "intensity": 100, "trophy": null},
+          {"opponent": "al_vestavia_hills_vestavia_hills", "name": "Over the Mountain Rivalry", "intensity": 88, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 12,
+          "nflAlumni": 18,
+          "recentRecord": "10-3"
+        },
+        "tags": ["legendary", "dynasty", "mtv_famous"],
+        "notes": "Featured on MTV's Two-A-Days"
+      },
+      {
+        "id": "al_alabaster_thompson",
+        "name": "Thompson",
+        "fullName": "Thompson High School",
+        "mascot": "Warriors",
+        "colors": ["#000080", "#FFD700"],
+        "city": "Alabaster",
+        "state": "AL",
+        "section": "AHSAA",
+        "division": "7A",
+        "enrollment": 2200,
+        "schoolType": "public",
+        "overall": 96,
+        "prestige": 94,
+        "tradition": 75,
+        "rivalries": [
+          {"opponent": "al_hoover_hoover", "name": "Shelby County Showdown", "intensity": 100, "trophy": null},
+          {"opponent": "al_birmingham_mountain_brook", "name": "Metro Birmingham Battle", "intensity": 82, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 5,
+          "nflAlumni": 10,
+          "recentRecord": "14-0"
+        },
+        "tags": ["dynasty", "rising", "state_champion"]
+      },
+      {
+        "id": "oh_cleveland_st_ignatius",
+        "name": "St. Ignatius",
+        "fullName": "St. Ignatius High School",
+        "mascot": "Wildcats",
+        "colors": ["#003366", "#FFD700"],
+        "city": "Cleveland",
+        "state": "OH",
+        "section": "OHSAA",
+        "division": "I",
+        "enrollment": 1500,
+        "schoolType": "private",
+        "overall": 92,
+        "prestige": 93,
+        "tradition": 95,
+        "rivalries": [
+          {"opponent": "oh_lakewood_st_edward", "name": "Holy War", "intensity": 100, "trophy": "Holy War Trophy"},
+          {"opponent": "oh_cincinnati_elder", "name": "GCL Rivalry", "intensity": 88, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 12,
+          "nflAlumni": 15,
+          "recentRecord": "11-2"
+        },
+        "tags": ["legendary", "historic", "state_contender"]
+      },
+      {
+        "id": "oh_lakewood_st_edward",
+        "name": "St. Edward",
+        "fullName": "St. Edward High School",
+        "mascot": "Eagles",
+        "colors": ["#006400", "#FFD700"],
+        "city": "Lakewood",
+        "state": "OH",
+        "section": "OHSAA",
+        "division": "I",
+        "enrollment": 950,
+        "schoolType": "private",
+        "overall": 93,
+        "prestige": 92,
+        "tradition": 90,
+        "rivalries": [
+          {"opponent": "oh_cleveland_st_ignatius", "name": "Holy War", "intensity": 100, "trophy": "Holy War Trophy"},
+          {"opponent": "oh_cincinnati_moeller", "name": "Ohio Catholic Showdown", "intensity": 85, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 15,
+          "nflAlumni": 12,
+          "recentRecord": "12-1"
+        },
+        "tags": ["powerhouse", "state_contender"]
+      },
+      {
+        "id": "ca_long_beach_poly",
+        "name": "Long Beach Poly",
+        "fullName": "Long Beach Polytechnic High School",
+        "mascot": "Jackrabbits",
+        "colors": ["#006400", "#FFD700"],
+        "city": "Long Beach",
+        "state": "CA",
+        "section": "CIF Southern Section",
+        "league": "Moore League",
+        "division": "1",
+        "enrollment": 4500,
+        "schoolType": "public",
+        "overall": 90,
+        "prestige": 95,
+        "tradition": 100,
+        "rivalries": [
+          {"opponent": "ca_long_beach_jordan", "name": "Long Beach Showdown", "intensity": 95, "trophy": null},
+          {"opponent": "ca_santa_ana_mater_dei", "name": "SoCal Classic", "intensity": 85, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 8,
+          "nflAlumni": 70,
+          "recentRecord": "8-4"
+        },
+        "tags": ["legendary", "nfl_factory", "historic"],
+        "notes": "Called 'Sports Illustrated High School of the Century' - produced most NFL players of any high school"
+      },
+      {
+        "id": "fl_miami_northwestern",
+        "name": "Northwestern",
+        "fullName": "Miami Northwestern Senior High School",
+        "mascot": "Bulls",
+        "colors": ["#CC0000", "#000000"],
+        "city": "Miami",
+        "state": "FL",
+        "section": "FHSAA",
+        "division": "2A",
+        "enrollment": 1800,
+        "schoolType": "public",
+        "overall": 91,
+        "prestige": 90,
+        "tradition": 92,
+        "rivalries": [
+          {"opponent": "fl_miami_central", "name": "Miami Dade Rivalry", "intensity": 95, "trophy": null},
+          {"opponent": "fl_miami_jackson", "name": "Inner City Classic", "intensity": 90, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 5,
+          "nflAlumni": 35,
+          "recentRecord": "11-2"
+        },
+        "tags": ["historic", "nfl_factory", "inner_city"]
+      },
+      {
+        "id": "fl_miami_central",
+        "name": "Miami Central",
+        "fullName": "Miami Central Senior High School",
+        "mascot": "Rockets",
+        "colors": ["#FF6600", "#000000"],
+        "city": "Miami",
+        "state": "FL",
+        "section": "FHSAA",
+        "division": "2A",
+        "enrollment": 1600,
+        "schoolType": "public",
+        "overall": 92,
+        "prestige": 88,
+        "tradition": 85,
+        "rivalries": [
+          {"opponent": "fl_miami_northwestern", "name": "Miami Dade Rivalry", "intensity": 95, "trophy": null},
+          {"opponent": "fl_miami_booker_t_washington", "name": "Liberty City Battle", "intensity": 92, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 6,
+          "nflAlumni": 25,
+          "recentRecord": "12-1"
+        },
+        "tags": ["powerhouse", "nfl_factory", "inner_city"]
+      },
+      {
+        "id": "la_river_ridge_john_curtis",
+        "name": "John Curtis",
+        "fullName": "John Curtis Christian School",
+        "mascot": "Patriots",
+        "colors": ["#CC0000", "#000080"],
+        "city": "River Ridge",
+        "state": "LA",
+        "section": "LHSAA",
+        "division": "Division III",
+        "enrollment": 750,
+        "schoolType": "private",
+        "overall": 93,
+        "prestige": 93,
+        "tradition": 100,
+        "rivalries": [
+          {"opponent": "la_new_orleans_newman", "name": "Private School Showdown", "intensity": 85, "trophy": null}
+        ],
+        "history": {
+          "stateChampionships": 27,
+          "nflAlumni": 15,
+          "recentRecord": "13-1"
+        },
+        "tags": ["legendary", "most_state_titles"],
+        "notes": "Most state championships in Louisiana history (27)"
+      }
+    ]
+  },
+
+  "famousRivalries": {
+    "description": "Well-known rivalry games with trophy names",
+    "rivalries": [
+      {
+        "name": "Battle for the Bell",
+        "teams": ["ca_santa_ana_mater_dei", "ca_bellflower_st_john_bosco"],
+        "trophy": "The Bell",
+        "state": "CA",
+        "intensity": 100,
+        "description": "Premier high school football rivalry in America. Two national powers in the same league."
+      },
+      {
+        "name": "Holy War",
+        "teams": ["oh_lakewood_st_edward", "oh_cleveland_st_ignatius"],
+        "trophy": "Holy War Trophy",
+        "state": "OH",
+        "intensity": 100,
+        "description": "Historic Catholic school rivalry in Cleveland, dating back decades."
+      },
+      {
+        "name": "Best Southwest Championship",
+        "teams": ["tx_duncanville_duncanville", "tx_desoto_desoto"],
+        "trophy": "Best Southwest Trophy",
+        "state": "TX",
+        "intensity": 100,
+        "description": "Dallas-area powerhouses compete annually for regional supremacy."
+      },
+      {
+        "name": "Bruce Mahoney Game",
+        "teams": ["ca_san_francisco_archbishop_riordan", "ca_san_francisco_sacred_heart"],
+        "trophy": "Bruce Mahoney Trophy",
+        "state": "CA",
+        "intensity": 100,
+        "description": "San Francisco's oldest and most storied prep football rivalry."
+      },
+      {
+        "name": "Shelby County Showdown",
+        "teams": ["al_hoover_hoover", "al_alabaster_thompson"],
+        "trophy": null,
+        "state": "AL",
+        "intensity": 100,
+        "description": "Alabama's premier rivalry between two state powerhouses."
+      },
+      {
+        "name": "Corona Cup",
+        "teams": ["ca_corona_centennial", "ca_corona_corona"],
+        "trophy": "Corona Cup",
+        "state": "CA",
+        "intensity": 95,
+        "description": "City rivalry between two consistently ranked programs."
+      },
+      {
+        "name": "Backyard Bowl",
+        "teams": ["ok_bixby_bixby", "ok_jenks_jenks"],
+        "trophy": "Backyard Bowl Trophy",
+        "state": "OK",
+        "intensity": 95,
+        "description": "Tulsa-area suburban rivalry between Oklahoma powers."
+      },
+      {
+        "name": "151 Streak Breaker",
+        "teams": ["ca_concord_de_la_salle", "ca_long_beach_poly"],
+        "trophy": null,
+        "state": "CA",
+        "intensity": 90,
+        "description": "Long Beach Poly ended De La Salle's famous 151-game win streak in 2004."
+      }
+    ]
+  },
+
+  "stateAssociations": {
+    "description": "State athletic association info for division placement",
+    "associations": {
+      "TX": {
+        "name": "UIL",
+        "fullName": "University Interscholastic League",
+        "divisions": ["6A-I", "6A-II", "5A-I", "5A-II", "4A-I", "4A-II", "3A-I", "3A-II", "2A-I", "2A-II", "1A-I", "1A-II"],
+        "enrollmentBased": true,
+        "notes": "Largest state association. 6A has 250+ schools alone."
+      },
+      "CA": {
+        "name": "CIF",
+        "fullName": "California Interscholastic Federation",
+        "sections": ["Southern Section", "North Coast Section", "San Diego Section", "Sac-Joaquin Section", "Central Section", "Central Coast Section", "Oakland Section", "San Francisco Section", "Los Angeles City Section", "Northern Section"],
+        "divisions": ["Open", "1", "2", "3", "4", "5", "6", "7", "8"],
+        "notes": "Divided into sections with separate playoffs. Open Division for elite teams."
+      },
+      "FL": {
+        "name": "FHSAA",
+        "fullName": "Florida High School Athletic Association",
+        "divisions": ["4A", "3A", "2A", "1A"],
+        "notes": "Uses competitive balance formula, not just enrollment."
+      },
+      "GA": {
+        "name": "GHSA",
+        "fullName": "Georgia High School Association",
+        "divisions": ["7A", "6A", "5A", "4A", "3A", "2A", "A Private", "A Public"],
+        "notes": "Private schools separated at A classification."
+      },
+      "OH": {
+        "name": "OHSAA",
+        "fullName": "Ohio High School Athletic Association",
+        "divisions": ["I", "II", "III", "IV", "V", "VI", "VII"],
+        "notes": "Uses competitive balance with enrollment."
+      },
+      "AL": {
+        "name": "AHSAA",
+        "fullName": "Alabama High School Athletic Association",
+        "divisions": ["7A", "6A", "5A", "4A", "3A", "2A", "1A"],
+        "notes": "Enrollment-based classification."
+      },
+      "LA": {
+        "name": "LHSAA",
+        "fullName": "Louisiana High School Athletic Association",
+        "divisions": ["5A", "4A", "3A", "2A", "1A", "Select"],
+        "notes": "Select division for private schools."
+      }
+    }
+  }
+}

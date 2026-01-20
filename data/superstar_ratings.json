@@ -1,0 +1,298 @@
+{
+  "description": "Superstar Rating System - Elite players can exceed 100 OVR",
+  "version": "1.0",
+
+  "ratingScale": {
+    "overview": {
+      "min": 40,
+      "max": 120,
+      "average": 65,
+      "aboveAverage": 75,
+      "elite": 85,
+      "superstar": 95,
+      "generational": 105,
+      "legendary": 115
+    },
+
+    "tiers": {
+      "40-54": {
+        "label": "Below Average",
+        "description": "Developmental player, limited varsity impact",
+        "frequency": "15% of players",
+        "collegeProspect": "Walk-on at best"
+      },
+      "55-64": {
+        "label": "Average",
+        "description": "Solid role player, can contribute",
+        "frequency": "30% of players",
+        "collegeProspect": "D3, some D2 interest"
+      },
+      "65-74": {
+        "label": "Above Average",
+        "description": "Quality starter, productive player",
+        "frequency": "25% of players",
+        "collegeProspect": "D2, low-major D1"
+      },
+      "75-84": {
+        "label": "Very Good",
+        "description": "Impact player, all-league caliber",
+        "frequency": "15% of players",
+        "collegeProspect": "D1 offers, mid-major"
+      },
+      "85-94": {
+        "label": "Elite",
+        "description": "All-state caliber, dominant at position",
+        "frequency": "10% of players",
+        "collegeProspect": "P5 offers, high-major D1"
+      },
+      "95-99": {
+        "label": "Superstar",
+        "description": "Best player in the state at position",
+        "frequency": "3% of players",
+        "collegeProspect": "4-5 star recruit"
+      },
+      "100-109": {
+        "label": "Generational",
+        "description": "One of the best in the country. Game-wrecker.",
+        "frequency": "1% of players",
+        "collegeProspect": "5-star, top 50 nationally",
+        "examples": ["Trevor Lawrence in HS", "Jadeveon Clowney in HS"]
+      },
+      "110-120": {
+        "label": "Legendary",
+        "description": "Once in a decade talent. Unfair advantage.",
+        "frequency": "0.1% of players",
+        "collegeProspect": "#1 overall recruit",
+        "examples": ["Bo Jackson mythical level", "Derrick Henry at Yulee"]
+      }
+    }
+  },
+
+  "howToReach100Plus": {
+    "requirements": {
+      "basePotential": "Must have A+ potential grade",
+      "developmentTrait": "Must have 'superstar' or 'star' development trait",
+      "physicalGifts": "Elite athletic measurables",
+      "coachingAndFacilities": "Quality development environment helps",
+      "experience": "Usually takes 2-3 years of development"
+    },
+
+    "typical100PlusPath": {
+      "freshman": "Arrives at 70-75 OVR with A+ potential",
+      "sophomore": "Develops to 80-85 OVR, emerging star",
+      "junior": "Reaches 90-95 OVR, state recognition",
+      "senior": "Peaks at 100-110 OVR, national recruit"
+    },
+
+    "rarity": {
+      "100plus_per_state": "5-15 players per year",
+      "110plus_per_state": "1-3 players per year",
+      "115plus_per_state": "0-1 players per year (most years 0)",
+      "120_ever": "Mythical - maybe 1 per decade nationally"
+    }
+  },
+
+  "attributeScaling": {
+    "description": "Individual attributes also scale to 120",
+
+    "whatItMeans": {
+      "100Speed": "Elite NFL combine speed (4.3-4.4 40)",
+      "110Speed": "Olympic sprinter level (4.2 40)",
+      "120Speed": "Usain Bolt with pads - unrealistic",
+      "100Strength": "College-ready strength",
+      "110Strength": "NFL-ready strength as a HS senior",
+      "100ThrowPower": "Can make any NFL throw",
+      "110ThrowPower": "Josh Allen arm as a HS senior"
+    },
+
+    "realism": {
+      "mostAttributes": "Cap around 95-99 for HS players",
+      "rareAttributes": "100-105 possible for physical freaks",
+      "legendary": "110+ should be once-in-a-generation",
+      "120": "Essentially impossible - reserved for game balance"
+    }
+  },
+
+  "gameplayImpact": {
+    "normal85vs65": {
+      "difference": "20 OVR gap",
+      "onField": "85 OVR player clearly better, wins most matchups",
+      "gameImpact": "All-league player vs average starter"
+    },
+
+    "elite95vs85": {
+      "difference": "10 OVR gap",
+      "onField": "95 dominates, double-team required",
+      "gameImpact": "All-state vs all-league"
+    },
+
+    "generational105vs95": {
+      "difference": "10 OVR gap",
+      "onField": "105 is unblockable/uncoverable 1-on-1",
+      "gameImpact": "National recruit vs state star",
+      "schemeImpact": "Opponent must game-plan specifically for this player"
+    },
+
+    "legendary115vs105": {
+      "difference": "10 OVR gap",
+      "onField": "115 warps the game. Cannot be stopped, only contained.",
+      "gameImpact": "Once-in-a-generation talent",
+      "mediaImpact": "National attention, ESPN features"
+    }
+  },
+
+  "superstarEvents": {
+    "description": "Special events for 100+ OVR players",
+
+    "nationalAttention": {
+      "trigger": "Player reaches 100 OVR",
+      "effects": [
+        "National recruiting sites feature player",
+        "College coaches visit weekly",
+        "Media requests increase",
+        "+10 program prestige"
+      ]
+    },
+
+    "gameWrecker": {
+      "trigger": "105+ OVR player in game",
+      "effects": [
+        "Opponents scheme specifically against them",
+        "Double teams / chips on every play",
+        "Still produces despite attention"
+      ]
+    },
+
+    "collegeCommitmentSpectacle": {
+      "trigger": "110+ OVR player commits",
+      "effects": [
+        "National news coverage",
+        "ESPN commitment special",
+        "+15 program prestige",
+        "Recruiting boost for program"
+      ]
+    },
+
+    "draftWatch": {
+      "trigger": "110+ OVR senior",
+      "effects": [
+        "NFL scouts attend games",
+        "Draft projections start appearing",
+        "Pressure to perform increases"
+      ]
+    }
+  },
+
+  "balanceConsiderations": {
+    "description": "Why we allow 100+ OVR",
+
+    "realism": {
+      "argument": "Some HS players ARE that much better",
+      "examples": [
+        "Clowney was unblockable",
+        "Trevor Lawrence was perfect",
+        "Derrick Henry ran for 4,000+ yards senior year"
+      ]
+    },
+
+    "gameplay": {
+      "rarity": "100+ players are RARE - maybe 1-2 per roster ever",
+      "acquisition": "Hard to get - must develop or be lucky with incoming class",
+      "competition": "Other top programs have them too",
+      "balance": "One superstar doesn't guarantee wins - need team"
+    },
+
+    "excitement": {
+      "specialFeeling": "Having a 110 OVR player should feel SPECIAL",
+      "storyGeneration": "Creates narratives and memorable moments",
+      "replayability": "Chasing that generational talent"
+    }
+  },
+
+  "potentialGradeExplained": {
+    "description": "Potential determines ceiling, not guaranteed outcome",
+
+    "grades": {
+      "A+": {
+        "ceiling": 115,
+        "guaranteedFloor": 80,
+        "likelihood100Plus": "High if developed well"
+      },
+      "A": {
+        "ceiling": 105,
+        "guaranteedFloor": 75,
+        "likelihood100Plus": "Moderate with good development"
+      },
+      "A-": {
+        "ceiling": 98,
+        "guaranteedFloor": 72,
+        "likelihood100Plus": "Low, possible"
+      },
+      "B+": {
+        "ceiling": 92,
+        "guaranteedFloor": 68,
+        "likelihood100Plus": "Very rare"
+      },
+      "B": {
+        "ceiling": 88,
+        "guaranteedFloor": 65,
+        "likelihood100Plus": "Nearly impossible"
+      },
+      "B-": {
+        "ceiling": 84,
+        "guaranteedFloor": 62
+      },
+      "C+": {
+        "ceiling": 80,
+        "guaranteedFloor": 58
+      },
+      "C": {
+        "ceiling": 76,
+        "guaranteedFloor": 55
+      },
+      "C-": {
+        "ceiling": 72,
+        "guaranteedFloor": 52
+      },
+      "D": {
+        "ceiling": 68,
+        "guaranteedFloor": 48
+      },
+      "F": {
+        "ceiling": 62,
+        "guaranteedFloor": 40
+      }
+    },
+
+    "reachingCeiling": {
+      "requirements": [
+        "Superstar or Star development trait",
+        "Quality coaching",
+        "Good facilities",
+        "No major injuries",
+        "Full 4-year development",
+        "Proper scheme fit"
+      ],
+      "reality": "Most players reach 80-90% of ceiling"
+    }
+  },
+
+  "recruitingStars": {
+    "description": "How OVR maps to recruiting stars",
+
+    "mapping": {
+      "5star": {"ovrRange": "95-120", "nationalRank": "Top 300"},
+      "4star": {"ovrRange": "85-94", "nationalRank": "301-1000"},
+      "3star": {"ovrRange": "75-84", "nationalRank": "1001-2500"},
+      "2star": {"ovrRange": "65-74", "nationalRank": "Regional recruit"},
+      "1star": {"ovrRange": "55-64", "collegeLevel": "D2/D3"},
+      "unranked": {"ovrRange": "below 55", "collegeLevel": "Walk-on or no college"}
+    },
+
+    "projectedVsActual": {
+      "note": "Junior year OVR used for initial ranking",
+      "development": "Senior year can change star rating",
+      "lateBloomers": "Some 3-stars become 5-stars senior year"
+    }
+  }
+}

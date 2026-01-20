@@ -1,0 +1,312 @@
+{
+  "description": "High School Football Recruiting System - How players are recruited to your program",
+  "version": "1.0",
+
+  "recruitingOverview": {
+    "description": "Unlike college recruiting, high school gets players from feeder middle schools and the local community",
+    "sources": [
+      "Feeder middle schools (8th graders becoming freshmen)",
+      "Transfers from other high schools",
+      "Students moving into district",
+      "Private school recruiting (can recruit outside district)"
+    ]
+  },
+
+  "incomingFreshmenClass": {
+    "description": "Each year, new freshmen join based on your school's feeder system",
+
+    "classGeneration": {
+      "baseClassSize": {
+        "small": {"min": 15, "max": 25},
+        "medium": {"min": 25, "max": 40},
+        "large": {"min": 40, "max": 60},
+        "mega": {"min": 60, "max": 80}
+      },
+      "talentDistribution": {
+        "description": "Based on school prestige, location, and facilities",
+        "elite5Star": {"baseChance": 0.01, "prestigeModifier": 0.005},
+        "4Star": {"baseChance": 0.05, "prestigeModifier": 0.02},
+        "3Star": {"baseChance": 0.15, "prestigeModifier": 0.05},
+        "2Star": {"baseChance": 0.35, "prestigeModifier": 0.03},
+        "1Star": {"baseChance": 0.44, "prestigeModifier": -0.05}
+      }
+    },
+
+    "feederSchools": {
+      "description": "Middle schools that send students to your high school",
+      "feederQuality": {
+        "elite": {"talentBonus": 15, "classBonus": 10},
+        "good": {"talentBonus": 8, "classBonus": 5},
+        "average": {"talentBonus": 0, "classBonus": 0},
+        "poor": {"talentBonus": -5, "classBonus": -3}
+      },
+      "feederRelationship": {
+        "strong": {"yieldRate": 0.95, "scoutingBonus": 20},
+        "good": {"yieldRate": 0.85, "scoutingBonus": 10},
+        "neutral": {"yieldRate": 0.70, "scoutingBonus": 0},
+        "weak": {"yieldRate": 0.50, "scoutingBonus": -10}
+      }
+    }
+  },
+
+  "scoutingSystem": {
+    "description": "Evaluate incoming talent before they arrive",
+
+    "scoutingMethods": {
+      "middleSchoolVisits": {
+        "cost": 50,
+        "timeRequired": "1 week",
+        "accuracyBonus": 15,
+        "revealsAttributes": ["speed", "size", "athleticism"]
+      },
+      "youthLeagueFilm": {
+        "cost": 25,
+        "timeRequired": "2 days",
+        "accuracyBonus": 10,
+        "revealsAttributes": ["position skills", "football IQ"]
+      },
+      "summerCampEvaluation": {
+        "cost": 100,
+        "timeRequired": "1 week",
+        "accuracyBonus": 25,
+        "revealsAttributes": ["all physical", "coachability", "work ethic"]
+      },
+      "personalWorkout": {
+        "cost": 75,
+        "timeRequired": "1 day",
+        "accuracyBonus": 20,
+        "revealsAttributes": ["specific position skills", "potential"]
+      }
+    },
+
+    "scoutingAccuracy": {
+      "description": "How accurate your evaluation is vs actual player ability",
+      "baseAccuracy": 60,
+      "modifiers": {
+        "scoutingStaff": {"perPoint": 0.5, "max": 15},
+        "scoutingBudget": {"perLevel": 3, "max": 10},
+        "coachExperience": {"perLevel": 1, "max": 10},
+        "scoutingMethod": {"varies": true}
+      },
+      "uncertaintyRange": {
+        "overall": {"low": -8, "high": 8},
+        "potential": {"canMiss": true, "gradeVariance": 1}
+      }
+    },
+
+    "hiddenGems": {
+      "description": "Underrated players who develop into stars",
+      "baseChance": 0.05,
+      "factors": [
+        "Late physical development",
+        "Position change success",
+        "Exceptional work ethic",
+        "Scheme fit"
+      ]
+    }
+  },
+
+  "privateSchoolRecruiting": {
+    "description": "Private schools can recruit players from outside their geographic area",
+    "enabled": "schoolType === 'private'",
+
+    "recruitingArea": {
+      "local": {"radius": 25, "visitCost": 0},
+      "regional": {"radius": 100, "visitCost": 100},
+      "statewide": {"radius": "state", "visitCost": 250},
+      "national": {"radius": "national", "visitCost": 500, "requiresEliteStatus": true}
+    },
+
+    "recruitingActions": {
+      "homeVisit": {
+        "cost": 150,
+        "interestBoost": 15,
+        "timeRequired": "1 day",
+        "limit": "10 per month"
+      },
+      "campusVisit": {
+        "cost": 50,
+        "interestBoost": 20,
+        "timeRequired": "1 day",
+        "limit": "unlimited"
+      },
+      "offerScholarship": {
+        "cost": 0,
+        "interestBoost": 25,
+        "description": "Private schools can offer tuition assistance"
+      },
+      "coachCall": {
+        "cost": 0,
+        "interestBoost": 5,
+        "timeRequired": "30 minutes",
+        "limit": "3 per week per recruit"
+      }
+    },
+
+    "competingSchools": {
+      "description": "Other schools recruiting the same player",
+      "factors": [
+        "School prestige",
+        "Recent success (championships)",
+        "Playing time opportunity",
+        "Facilities quality",
+        "College placement history",
+        "Distance from home",
+        "Family connections"
+      ]
+    }
+  },
+
+  "transferPortal": {
+    "description": "Players transferring from other schools",
+
+    "transferWindows": {
+      "summer": {"start": "June 1", "end": "July 31"},
+      "winter": {"start": "December 15", "end": "January 15"}
+    },
+
+    "transferReasons": [
+      {"reason": "family_move", "weight": 0.40, "immediateEligibility": true},
+      {"reason": "playing_time", "weight": 0.25, "sitOutPeriod": "varies by state"},
+      {"reason": "coaching_change", "weight": 0.15, "immediateEligibility": true},
+      {"reason": "discipline_issue", "weight": 0.10, "redFlag": true},
+      {"reason": "academic", "weight": 0.05, "academicRequirement": true},
+      {"reason": "athletics_upgrade", "weight": 0.05, "sitOutPeriod": "1 year"}
+    ],
+
+    "transferEligibility": {
+      "description": "State rules vary on transfer eligibility",
+      "publicToPublic": {
+        "sameDistrict": "immediate",
+        "differentDistrict": "sit out half season or full season"
+      },
+      "publicToPrivate": "often immediate",
+      "privateToPublic": "often sit out 1 year",
+      "privateToPrivate": "immediate with release"
+    },
+
+    "pursuingTransfers": {
+      "findTransfers": {
+        "cost": 100,
+        "reveals": "list of available transfers in region"
+      },
+      "contactTransfer": {
+        "cost": 50,
+        "interestBoost": 10
+      },
+      "offerSpot": {
+        "cost": 0,
+        "interestBoost": 30
+      }
+    }
+  },
+
+  "recruitInterest": {
+    "description": "How interested a recruit is in your program",
+
+    "interestLevels": {
+      "committed": {"range": [90, 100], "color": "green", "lockIn": true},
+      "veryInterested": {"range": [70, 89], "color": "lightgreen"},
+      "interested": {"range": [50, 69], "color": "yellow"},
+      "considering": {"range": [30, 49], "color": "orange"},
+      "unlikely": {"range": [10, 29], "color": "red"},
+      "notInterested": {"range": [0, 9], "color": "gray"}
+    },
+
+    "interestFactors": {
+      "programPrestige": {"weight": 0.20, "description": "Overall program reputation"},
+      "recentSuccess": {"weight": 0.15, "description": "Championships, playoff runs"},
+      "playingTime": {"weight": 0.20, "description": "Opportunity to start/play"},
+      "collegePlacement": {"weight": 0.15, "description": "History of sending players to college"},
+      "facilities": {"weight": 0.10, "description": "Weight room, field, locker room"},
+      "location": {"weight": 0.10, "description": "Distance from home"},
+      "relationships": {"weight": 0.10, "description": "Coach relationships, friends on team"}
+    }
+  },
+
+  "commitmentProcess": {
+    "description": "How recruits commit to your program",
+
+    "stages": [
+      {"stage": "prospect", "description": "On your radar, no contact"},
+      {"stage": "contacted", "description": "Initial contact made"},
+      {"stage": "interested", "description": "Mutual interest established"},
+      {"stage": "visited", "description": "Has visited campus/attended practice"},
+      {"stage": "offered", "description": "Formal spot offered on team"},
+      {"stage": "committed", "description": "Verbal commitment to attend"},
+      {"stage": "enrolled", "description": "Officially enrolled, on roster"}
+    ],
+
+    "decommitment": {
+      "chance": 0.10,
+      "factors": [
+        "Coaching change",
+        "Better opportunity elsewhere",
+        "Academic issues",
+        "Family situation change"
+      ]
+    }
+  },
+
+  "recruitingCalendar": {
+    "description": "Key dates in the recruiting cycle",
+
+    "timeline": [
+      {"month": "January", "activities": ["Evaluate current roster", "Identify needs"]},
+      {"month": "February", "activities": ["Begin scouting 8th graders", "Winter transfer window ends"]},
+      {"month": "March", "activities": ["Middle school visits", "Spring evaluations"]},
+      {"month": "April", "activities": ["Spring practice", "Invite prospects"]},
+      {"month": "May", "activities": ["Final middle school evaluations", "Offers go out"]},
+      {"month": "June", "activities": ["Summer camps", "Transfer window opens", "Official visits"]},
+      {"month": "July", "activities": ["7-on-7 tournaments", "Commitment period", "Transfer window ends"]},
+      {"month": "August", "activities": ["Fall camp", "Freshmen join team", "Final roster set"]}
+    ]
+  },
+
+  "recruitingBudget": {
+    "description": "Resources allocated to recruiting",
+
+    "budgetCategories": {
+      "scouting": {"description": "Evaluating talent", "minAllocation": 0.20},
+      "visits": {"description": "Travel to see recruits", "minAllocation": 0.15},
+      "hosting": {"description": "Bringing recruits to campus", "minAllocation": 0.15},
+      "camps": {"description": "Running summer camps", "minAllocation": 0.20},
+      "marketing": {"description": "Program promotion", "minAllocation": 0.10}
+    },
+
+    "budgetLevels": {
+      "tier1": {"annual": 5000, "description": "Small program"},
+      "tier2": {"annual": 15000, "description": "Average program"},
+      "tier3": {"annual": 35000, "description": "Competitive program"},
+      "tier4": {"annual": 75000, "description": "Powerhouse program"},
+      "tier5": {"annual": 150000, "description": "Elite national program"}
+    }
+  },
+
+  "classRankings": {
+    "description": "How incoming classes are ranked",
+
+    "calculation": {
+      "formula": "(sum of recruit star ratings * position value weights) + (class size bonus) + (top prospect bonus)",
+      "positionValues": {
+        "QB": 1.5,
+        "RB": 1.2,
+        "WR": 1.1,
+        "TE": 1.0,
+        "OL": 1.3,
+        "DL": 1.3,
+        "LB": 1.2,
+        "CB": 1.1,
+        "S": 1.0,
+        "K": 0.5,
+        "P": 0.5
+      }
+    },
+
+    "rankingDisplay": {
+      "state": "Top class in state",
+      "regional": "Top class in region",
+      "national": "Top class nationally"
+    }
+  }
+}

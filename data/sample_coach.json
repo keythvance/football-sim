@@ -1,0 +1,252 @@
+{
+  "description": "Sample Coach Data Structure - Like the Kevin Morton card shown",
+  "version": "1.0",
+
+  "coach": {
+    "id": "coach_morton_kevin",
+
+    "header": {
+      "role": "HC",
+      "firstName": "Kevin",
+      "lastName": "Morton",
+      "title": "Pure CEO",
+      "level": 30,
+      "age": 59,
+      "hometown": "Barstow, CA",
+      "offensiveScheme": "Balanced / Pass First",
+      "defensiveScheme": "4-3",
+      "defensiveStyle": "Aggressive Man"
+    },
+
+    "attributes": {
+      "offense": {
+        "playDesign": 88,
+        "playCalling": 92,
+        "qbDevelopment": 95,
+        "rbDevelopment": 89,
+        "wrDevelopment": 91,
+        "olDevelopment": 85
+      },
+      "defense": {
+        "schemeDesign": 82,
+        "adjustments": 85,
+        "dlDevelopment": 80,
+        "lbDevelopment": 83,
+        "dbDevelopment": 81
+      },
+      "specialTeams": {
+        "kickingDevelopment": 75,
+        "returnGame": 78,
+        "coverage": 77
+      },
+      "management": {
+        "recruiting": 94,
+        "programBuilding": 96,
+        "discipline": 88,
+        "motivation": 93,
+        "gameManagement": 90,
+        "mediaRelations": 85
+      }
+    },
+
+    "careerStats": {
+      "headCoaching": {
+        "overallRecord": {"wins": 341, "losses": 82, "percentage": 0.806},
+        "leagueRecord": {"wins": 225, "losses": 36, "percentage": 0.862},
+        "playoffRecord": {"wins": 35, "losses": 12, "percentage": 0.745},
+        "stateChampionshipRecord": {"wins": 7, "losses": 6, "percentage": 0.538},
+        "leagueChampionships": 19,
+        "stateChampionships": 7
+      },
+
+      "legacyScore": 19131
+    },
+
+    "awards": {
+      "leagueCoachOfYear": [
+        {"year": 2028, "league": "Mid-American"},
+        {"year": 2031, "league": "Mid-American"},
+        {"year": 2032, "league": "Mid-American"},
+        {"year": 2036, "league": "Sun Belt"},
+        {"year": 2038, "league": "Sun Belt"},
+        {"year": 2047, "league": "Big 12"},
+        {"year": 2049, "league": "Big 12"},
+        {"year": 2050, "league": "Big 12"},
+        {"year": 2053, "league": "Big 12"}
+      ],
+      "stateCoachOfYear": [],
+      "nationalCoachOfYear": []
+    },
+
+    "playersDeveloped": {
+      "playerOfTheYear": 11,
+      "defensivePlayerOfTheYear": 6,
+      "freshmanOfTheYear": 5,
+      "allAmericans": 180,
+      "allConference": 499,
+      "collegeSignees": 184,
+      "d1Signees": 86,
+      "nflDraftPicks": 0,
+      "firstRoundPicks": 0
+    },
+
+    "careerHistory": [
+      {
+        "year": 2054,
+        "age": 59,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": false, "leagueChampion": false, "playoffRound": null},
+        "record": {"overall": {"wins": 0, "losses": 0}, "league": {"wins": 0, "losses": 0}},
+        "stats": {"pointsPerGame": 0, "opposingPPG": 0},
+        "recruiting": {"classRank": null, "signees": 0},
+        "adExpectations": null,
+        "adOpinion": 100
+      },
+      {
+        "year": 2053,
+        "age": 58,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": true, "leagueChampion": true, "playoffRound": "P2"},
+        "record": {"overall": {"wins": 15, "losses": 1}, "league": {"wins": 8, "losses": 1}},
+        "stats": {"pointsPerGame": 49, "opposingPPG": 15},
+        "recruiting": {"classRank": 1, "signees": 9},
+        "adExpectations": "Greatly exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2052,
+        "age": 57,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": true, "leagueChampion": true, "playoffRound": "P1"},
+        "record": {"overall": {"wins": 16, "losses": 0}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 47, "opposingPPG": 15},
+        "recruiting": {"classRank": 1, "signees": 6},
+        "adExpectations": "Greatly exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2051,
+        "age": 56,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": true, "leagueChampion": true, "playoffRound": "P1"},
+        "record": {"overall": {"wins": 16, "losses": 0}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 43, "opposingPPG": 13},
+        "recruiting": {"classRank": 1, "signees": 3},
+        "adExpectations": "Greatly exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2050,
+        "age": 55,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": true, "leagueChampion": true, "playoffRound": "P1"},
+        "record": {"overall": {"wins": 15, "losses": 1}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 40, "opposingPPG": 15},
+        "recruiting": {"classRank": 1, "signees": 13},
+        "adExpectations": "Greatly exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2049,
+        "age": 54,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 2},
+        "achievements": {"stateChampion": false, "leagueChampion": true, "playoffRound": "P1", "specialAward": "NCL"},
+        "record": {"overall": {"wins": 15, "losses": 1}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 42, "opposingPPG": 12},
+        "recruiting": {"classRank": 1, "signees": 1},
+        "adExpectations": "Exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2048,
+        "age": 53,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 2},
+        "achievements": {"stateChampion": false, "leagueChampion": true, "playoffRound": "P1", "specialAward": "SFL"},
+        "record": {"overall": {"wins": 14, "losses": 1}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 43, "opposingPPG": 13},
+        "recruiting": {"classRank": 1, "signees": 3},
+        "adExpectations": "Exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2047,
+        "age": 52,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 1},
+        "achievements": {"stateChampion": true, "leagueChampion": true, "playoffRound": "P1"},
+        "record": {"overall": {"wins": 16, "losses": 0}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 43, "opposingPPG": 18},
+        "recruiting": {"classRank": 2, "signees": 12},
+        "adExpectations": "Greatly exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2046,
+        "age": 51,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 2},
+        "achievements": {"stateChampion": false, "leagueChampion": true, "playoffRound": "P1", "specialAward": "NCL"},
+        "record": {"overall": {"wins": 15, "losses": 1}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 43, "opposingPPG": 16},
+        "recruiting": {"classRank": 1, "signees": 9},
+        "adExpectations": "Exceeded",
+        "adOpinion": 100
+      },
+      {
+        "year": 2045,
+        "age": 50,
+        "role": "HC",
+        "team": {"schoolId": "ball_state", "schoolName": "Ball State", "nationalRank": 2},
+        "achievements": {"stateChampion": false, "leagueChampion": true, "playoffRound": "P2", "specialAward": "NCL"},
+        "record": {"overall": {"wins": 14, "losses": 2}, "league": {"wins": 9, "losses": 0}},
+        "stats": {"pointsPerGame": 40, "opposingPPG": 15},
+        "recruiting": {"classRank": 5, "signees": 7},
+        "adExpectations": "Exceeded",
+        "adOpinion": 100
+      }
+    ],
+
+    "coachingTree": [
+      {
+        "coachId": "coach_smith_john",
+        "coachName": "John Smith",
+        "yearsUnder": 5,
+        "roleUnder": "OC",
+        "currentRole": "HC",
+        "currentTeam": "Ohio State",
+        "careerWins": 45,
+        "championships": 1
+      },
+      {
+        "coachId": "coach_jones_mike",
+        "coachName": "Mike Jones",
+        "yearsUnder": 3,
+        "roleUnder": "DC",
+        "currentRole": "HC",
+        "currentTeam": "Michigan State",
+        "careerWins": 28,
+        "championships": 0
+      }
+    ],
+
+    "trophyRoom": {
+      "stateChampionships": [
+        {"year": 2053, "opponent": "Ohio State", "score": "35-21"},
+        {"year": 2052, "opponent": "Penn State", "score": "42-28"},
+        {"year": 2051, "opponent": "Michigan", "score": "31-17"},
+        {"year": 2050, "opponent": "USC", "score": "28-24"},
+        {"year": 2047, "opponent": "Alabama", "score": "38-35"},
+        {"year": 2038, "opponent": "Georgia", "score": "27-20"},
+        {"year": 2031, "opponent": "Clemson", "score": "21-14"}
+      ],
+      "leagueChampionships": 19
+    }
+  }
+}

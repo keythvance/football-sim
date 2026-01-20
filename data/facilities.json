@@ -1,0 +1,321 @@
+{
+  "description": "Stadium and campus facilities - upgradeable over time",
+
+  "stadium": {
+    "description": "Main football stadium - affects revenue, prestige, recruiting",
+    "tiers": [
+      {
+        "level": 1,
+        "name": "Practice Field",
+        "description": "Basic grass field with portable bleachers",
+        "capacity": 500,
+        "avgTicketPrice": 5,
+        "upgradeCost": 0,
+        "maintenanceCost": 2000,
+        "prestigeBonus": 0,
+        "recruitingBonus": 0,
+        "features": ["grass_field", "portable_bleachers"]
+      },
+      {
+        "level": 2,
+        "name": "Small Stadium",
+        "description": "Permanent bleachers, basic press box",
+        "capacity": 1500,
+        "avgTicketPrice": 7,
+        "upgradeCost": 150000,
+        "maintenanceCost": 8000,
+        "prestigeBonus": 3,
+        "recruitingBonus": 2,
+        "features": ["grass_field", "permanent_bleachers", "basic_pressbox", "pa_system"]
+      },
+      {
+        "level": 3,
+        "name": "Community Stadium",
+        "description": "Home side seating, visitor bleachers, scoreboard",
+        "capacity": 3500,
+        "avgTicketPrice": 10,
+        "upgradeCost": 500000,
+        "maintenanceCost": 20000,
+        "prestigeBonus": 8,
+        "recruitingBonus": 5,
+        "features": ["grass_field", "home_grandstand", "visitor_bleachers", "scoreboard", "concession_stand", "locker_rooms"]
+      },
+      {
+        "level": 4,
+        "name": "District Stadium",
+        "description": "Full seating both sides, turf field, lights",
+        "capacity": 6000,
+        "avgTicketPrice": 12,
+        "upgradeCost": 1500000,
+        "maintenanceCost": 45000,
+        "prestigeBonus": 15,
+        "recruitingBonus": 10,
+        "features": ["turf_field", "full_seating", "friday_night_lights", "video_scoreboard", "press_box", "concessions_multiple", "visiting_locker_room"]
+      },
+      {
+        "level": 5,
+        "name": "Regional Stadium",
+        "description": "Major venue, hosts playoff games",
+        "capacity": 10000,
+        "avgTicketPrice": 15,
+        "upgradeCost": 4000000,
+        "maintenanceCost": 100000,
+        "prestigeBonus": 25,
+        "recruitingBonus": 18,
+        "hostPlayoffGames": true,
+        "features": ["premium_turf", "bowl_seating", "hd_video_board", "luxury_pressbox", "club_seating", "pro_sound_system", "track_surrounding"]
+      },
+      {
+        "level": 6,
+        "name": "Showcase Stadium",
+        "description": "State-of-the-art facility, nationally recognized",
+        "capacity": 18000,
+        "avgTicketPrice": 20,
+        "upgradeCost": 12000000,
+        "maintenanceCost": 250000,
+        "prestigeBonus": 40,
+        "recruitingBonus": 30,
+        "hostPlayoffGames": true,
+        "hostStateFinals": true,
+        "features": ["premium_turf", "enclosed_bowl", "jumbotron", "luxury_suites", "premium_club", "broadcast_ready", "player_tunnel"]
+      },
+      {
+        "level": 7,
+        "name": "Elite Complex (Allen/Katy Style)",
+        "description": "NFL-caliber facility, national destination",
+        "capacity": 25000,
+        "avgTicketPrice": 25,
+        "upgradeCost": 60000000,
+        "maintenanceCost": 750000,
+        "prestigeBonus": 60,
+        "recruitingBonus": 50,
+        "hostPlayoffGames": true,
+        "hostStateFinals": true,
+        "nationalShowcase": true,
+        "features": ["premium_turf", "full_bowl", "dual_jumbotrons", "luxury_suites", "indoor_connection", "broadcast_booth", "recruit_lounge", "hall_of_fame"]
+      }
+    ]
+  },
+
+  "practiceComplex": {
+    "description": "Practice facilities - affects player development",
+    "tiers": [
+      {
+        "level": 1,
+        "name": "Shared Field",
+        "description": "Share field with other sports",
+        "upgradeCost": 0,
+        "maintenanceCost": 1000,
+        "developmentBonus": 0,
+        "features": []
+      },
+      {
+        "level": 2,
+        "name": "Dedicated Practice Field",
+        "description": "Own grass practice field",
+        "upgradeCost": 75000,
+        "maintenanceCost": 5000,
+        "developmentBonus": 3,
+        "features": ["dedicated_field", "basic_equipment"]
+      },
+      {
+        "level": 3,
+        "name": "Practice Complex",
+        "description": "Turf field, equipment shed",
+        "upgradeCost": 300000,
+        "maintenanceCost": 15000,
+        "developmentBonus": 8,
+        "features": ["turf_practice_field", "equipment_building", "film_tower"]
+      },
+      {
+        "level": 4,
+        "name": "Training Center",
+        "description": "Multiple fields, indoor area",
+        "upgradeCost": 1000000,
+        "maintenanceCost": 40000,
+        "developmentBonus": 15,
+        "features": ["multiple_fields", "half_indoor", "position_areas", "meeting_rooms"]
+      },
+      {
+        "level": 5,
+        "name": "Elite Training Facility",
+        "description": "College-level practice facility",
+        "upgradeCost": 5000000,
+        "maintenanceCost": 125000,
+        "developmentBonus": 25,
+        "features": ["indoor_field", "outdoor_turf", "position_specific_areas", "film_room", "nutrition_center"]
+      }
+    ]
+  },
+
+  "weightRoom": {
+    "description": "Strength and conditioning facility",
+    "tiers": [
+      {
+        "level": 1,
+        "name": "Basic Weights",
+        "description": "Shared school weight room",
+        "upgradeCost": 0,
+        "maintenanceCost": 500,
+        "strengthBonus": 0,
+        "injuryReduction": 0,
+        "features": ["basic_weights", "shared_space"]
+      },
+      {
+        "level": 2,
+        "name": "Team Weight Room",
+        "description": "Dedicated space with racks",
+        "upgradeCost": 50000,
+        "maintenanceCost": 3000,
+        "strengthBonus": 5,
+        "injuryReduction": 3,
+        "features": ["squat_racks", "bench_stations", "dumbbells"]
+      },
+      {
+        "level": 3,
+        "name": "Strength Center",
+        "description": "Full equipment, platforms",
+        "upgradeCost": 175000,
+        "maintenanceCost": 10000,
+        "strengthBonus": 12,
+        "injuryReduction": 7,
+        "features": ["olympic_platforms", "full_machines", "cardio_area", "stretching_zone"]
+      },
+      {
+        "level": 4,
+        "name": "Performance Center",
+        "description": "College-caliber facility",
+        "upgradeCost": 500000,
+        "maintenanceCost": 25000,
+        "strengthBonus": 20,
+        "injuryReduction": 12,
+        "features": ["premium_equipment", "turf_area", "speed_training", "recovery_room", "nutrition_bar"]
+      },
+      {
+        "level": 5,
+        "name": "Elite Performance Complex",
+        "description": "NFL-caliber strength facility",
+        "upgradeCost": 2000000,
+        "maintenanceCost": 75000,
+        "strengthBonus": 30,
+        "injuryReduction": 18,
+        "features": ["custom_equipment", "sports_science_lab", "hydrotherapy", "cryotherapy", "full_time_staff"]
+      }
+    ]
+  },
+
+  "lockerRoom": {
+    "description": "Team locker room - affects morale and recruiting",
+    "tiers": [
+      {
+        "level": 1,
+        "name": "Shared Lockers",
+        "description": "Use gym lockers",
+        "upgradeCost": 0,
+        "maintenanceCost": 200,
+        "moraleBonus": 0,
+        "recruitingBonus": 0
+      },
+      {
+        "level": 2,
+        "name": "Team Locker Room",
+        "description": "Dedicated space with lockers",
+        "upgradeCost": 30000,
+        "maintenanceCost": 2000,
+        "moraleBonus": 3,
+        "recruitingBonus": 2
+      },
+      {
+        "level": 3,
+        "name": "Updated Locker Room",
+        "description": "Full lockers, meeting area",
+        "upgradeCost": 100000,
+        "maintenanceCost": 6000,
+        "moraleBonus": 8,
+        "recruitingBonus": 5
+      },
+      {
+        "level": 4,
+        "name": "Premium Locker Room",
+        "description": "Individual lockers, lounge, TVs",
+        "upgradeCost": 350000,
+        "maintenanceCost": 15000,
+        "moraleBonus": 15,
+        "recruitingBonus": 12
+      },
+      {
+        "level": 5,
+        "name": "Elite Player Center",
+        "description": "College-caliber player facility",
+        "upgradeCost": 1500000,
+        "maintenanceCost": 40000,
+        "moraleBonus": 25,
+        "recruitingBonus": 22,
+        "features": ["custom_lockers", "player_lounge", "game_room", "barber_shop", "nutrition_station"]
+      }
+    ]
+  },
+
+  "filmRoom": {
+    "description": "Video analysis and team meetings",
+    "tiers": [
+      {
+        "level": 1,
+        "name": "Classroom",
+        "description": "Use regular classroom",
+        "upgradeCost": 0,
+        "maintenanceCost": 0,
+        "prepBonus": 0
+      },
+      {
+        "level": 2,
+        "name": "Team Room",
+        "description": "Dedicated room with projector",
+        "upgradeCost": 15000,
+        "maintenanceCost": 1000,
+        "prepBonus": 3
+      },
+      {
+        "level": 3,
+        "name": "Film Room",
+        "description": "Theater seating, large screen",
+        "upgradeCost": 60000,
+        "maintenanceCost": 3000,
+        "prepBonus": 8
+      },
+      {
+        "level": 4,
+        "name": "Analysis Center",
+        "description": "Multiple screens, position rooms",
+        "upgradeCost": 200000,
+        "maintenanceCost": 10000,
+        "prepBonus": 15
+      },
+      {
+        "level": 5,
+        "name": "Football Operations Center",
+        "description": "Full analytics suite",
+        "upgradeCost": 750000,
+        "maintenanceCost": 30000,
+        "prepBonus": 25,
+        "features": ["main_theater", "position_rooms", "coaches_offices", "analytics_lab"]
+      }
+    ]
+  },
+
+  "campusGrowth": {
+    "description": "School enrollment affects division placement",
+    "enrollmentGrowthFactors": [
+      {"factor": "winningRecord", "annualGrowth": 25, "description": "Winning attracts families"},
+      {"factor": "playoffAppearance", "annualGrowth": 50, "description": "Playoff success"},
+      {"factor": "stateTitleContender", "annualGrowth": 100, "description": "Deep playoff runs"},
+      {"factor": "stateChampion", "annualGrowth": 200, "description": "Championship brings growth"},
+      {"factor": "nationalRanking", "annualGrowth": 75, "description": "National recognition"},
+      {"factor": "eliteFacilities", "annualGrowth": 40, "description": "Facilities attract families"},
+      {"factor": "strongAcademics", "annualGrowth": 30, "description": "Academic reputation"}
+    ],
+    "baseGrowthRate": 0.02,
+    "maxGrowthRate": 0.08,
+    "divisionEvaluationCycle": 2
+  }
+}

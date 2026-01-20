@@ -1,0 +1,225 @@
+{
+  "description": "Sample League Schedule Generation - Trinity League Example",
+  "version": "1.0",
+
+  "leagueInfo": {
+    "name": "Trinity League",
+    "section": "CIF Southern Section",
+    "state": "California",
+    "tier": "elite",
+    "teams": 6
+  },
+
+  "leagueTeams": [
+    {
+      "id": "mater_dei",
+      "name": "Mater Dei",
+      "city": "Santa Ana",
+      "mascot": "Monarchs",
+      "colors": ["red", "white"],
+      "stadium": "Santa Ana Stadium",
+      "rating": 98
+    },
+    {
+      "id": "st_john_bosco",
+      "name": "St. John Bosco",
+      "city": "Bellflower",
+      "mascot": "Braves",
+      "colors": ["green", "gold"],
+      "stadium": "Panish Family Stadium",
+      "rating": 97
+    },
+    {
+      "id": "servite",
+      "name": "Servite",
+      "city": "Anaheim",
+      "mascot": "Friars",
+      "colors": ["red", "white"],
+      "stadium": "Servite Stadium",
+      "rating": 89
+    },
+    {
+      "id": "orange_lutheran",
+      "name": "Orange Lutheran",
+      "city": "Orange",
+      "mascot": "Lancers",
+      "colors": ["orange", "blue"],
+      "stadium": "Orange Lutheran Stadium",
+      "rating": 85
+    },
+    {
+      "id": "jserra",
+      "name": "JSerra Catholic",
+      "city": "San Juan Capistrano",
+      "mascot": "Lions",
+      "colors": ["blue", "gold"],
+      "stadium": "JSerra Stadium",
+      "rating": 86
+    },
+    {
+      "id": "santa_margarita",
+      "name": "Santa Margarita",
+      "city": "Rancho Santa Margarita",
+      "mascot": "Eagles",
+      "colors": ["blue", "white"],
+      "stadium": "Eagle Stadium",
+      "rating": 84
+    }
+  ],
+
+  "leagueRivalries": [
+    {
+      "team1": "mater_dei",
+      "team2": "st_john_bosco",
+      "name": "The Battle for SoCal",
+      "trophy": null,
+      "significance": "national championship implications",
+      "scheduledWeek": 10
+    },
+    {
+      "team1": "mater_dei",
+      "team2": "servite",
+      "name": "Orange County Catholic Rivalry",
+      "trophy": null,
+      "significance": "traditional rivalry",
+      "scheduledWeek": 8
+    },
+    {
+      "team1": "st_john_bosco",
+      "team2": "servite",
+      "name": null,
+      "trophy": null,
+      "significance": "league game",
+      "scheduledWeek": 6
+    }
+  ],
+
+  "generatedLeagueSchedule": {
+    "description": "Round robin - each team plays every other team once",
+    "leagueGames": 5,
+    "weeks": [4, 5, 6, 7, 8],
+
+    "week4": [
+      {"home": "mater_dei", "away": "santa_margarita"},
+      {"home": "st_john_bosco", "away": "jserra"},
+      {"home": "servite", "away": "orange_lutheran"}
+    ],
+    "week5": [
+      {"home": "jserra", "away": "mater_dei"},
+      {"home": "santa_margarita", "away": "servite"},
+      {"home": "orange_lutheran", "away": "st_john_bosco"}
+    ],
+    "week6": [
+      {"home": "mater_dei", "away": "orange_lutheran"},
+      {"home": "st_john_bosco", "away": "servite"},
+      {"home": "jserra", "away": "santa_margarita"}
+    ],
+    "week7": [
+      {"home": "servite", "away": "jserra"},
+      {"home": "orange_lutheran", "away": "santa_margarita"},
+      {"home": "st_john_bosco", "away": "mater_dei"}
+    ],
+    "week8": [
+      {"home": "mater_dei", "away": "servite"},
+      {"home": "santa_margarita", "away": "st_john_bosco"},
+      {"home": "jserra", "away": "orange_lutheran"}
+    ]
+  },
+
+  "fullSeasonSchedules": {
+    "mater_dei": {
+      "team": "Mater Dei Monarchs",
+      "season": 2024,
+      "schedule": [
+        {"week": 0, "opponent": "Bishop Gorman (NV)", "location": "neutral", "type": "nonLeague", "venue": "Allegiant Stadium"},
+        {"week": 1, "opponent": "De La Salle", "location": "home", "type": "nonLeague"},
+        {"week": 2, "opponent": "IMG Academy (FL)", "location": "away", "type": "nonLeague"},
+        {"week": 3, "opponent": "Centennial (Corona)", "location": "home", "type": "nonLeague"},
+        {"week": 4, "opponent": "Santa Margarita", "location": "home", "type": "league"},
+        {"week": 5, "opponent": "JSerra", "location": "away", "type": "league"},
+        {"week": 6, "opponent": "Orange Lutheran", "location": "home", "type": "league"},
+        {"week": 7, "opponent": "St. John Bosco", "location": "away", "type": "league"},
+        {"week": 8, "opponent": "Servite", "location": "home", "type": "league"},
+        {"week": 9, "opponent": "BYE", "location": "n/a", "type": "bye"},
+        {"week": 10, "opponent": "St. John Bosco", "location": "home", "type": "rivalry"}
+      ],
+      "homeGames": 6,
+      "awayGames": 4,
+      "leagueGames": 5,
+      "nonLeagueGames": 4
+    },
+
+    "st_john_bosco": {
+      "team": "St. John Bosco Braves",
+      "season": 2024,
+      "schedule": [
+        {"week": 0, "opponent": "Miami Central (FL)", "location": "home", "type": "nonLeague"},
+        {"week": 1, "opponent": "St. Frances Academy (MD)", "location": "neutral", "type": "nonLeague", "venue": "Panish Family Stadium"},
+        {"week": 2, "opponent": "Sierra Canyon", "location": "away", "type": "nonLeague"},
+        {"week": 3, "opponent": "Mission Viejo", "location": "home", "type": "nonLeague"},
+        {"week": 4, "opponent": "JSerra", "location": "home", "type": "league"},
+        {"week": 5, "opponent": "Orange Lutheran", "location": "away", "type": "league"},
+        {"week": 6, "opponent": "Servite", "location": "home", "type": "league"},
+        {"week": 7, "opponent": "Mater Dei", "location": "home", "type": "league"},
+        {"week": 8, "opponent": "Santa Margarita", "location": "away", "type": "league"},
+        {"week": 9, "opponent": "Corona Centennial", "location": "away", "type": "nonLeague"},
+        {"week": 10, "opponent": "Mater Dei", "location": "away", "type": "rivalry"}
+      ],
+      "homeGames": 5,
+      "awayGames": 5,
+      "leagueGames": 5,
+      "nonLeagueGames": 5
+    },
+
+    "servite": {
+      "team": "Servite Friars",
+      "season": 2024,
+      "schedule": [
+        {"week": 0, "opponent": "La Habra", "location": "home", "type": "nonLeague"},
+        {"week": 1, "opponent": "Rancho Verde", "location": "away", "type": "nonLeague"},
+        {"week": 2, "opponent": "Edison", "location": "home", "type": "nonLeague"},
+        {"week": 3, "opponent": "Corona del Mar", "location": "away", "type": "nonLeague"},
+        {"week": 4, "opponent": "Orange Lutheran", "location": "home", "type": "league"},
+        {"week": 5, "opponent": "Santa Margarita", "location": "away", "type": "league"},
+        {"week": 6, "opponent": "St. John Bosco", "location": "away", "type": "league"},
+        {"week": 7, "opponent": "JSerra", "location": "home", "type": "league"},
+        {"week": 8, "opponent": "Mater Dei", "location": "away", "type": "league"},
+        {"week": 9, "opponent": "Yorba Linda", "location": "home", "type": "nonLeague"},
+        {"week": 10, "opponent": "Esperanza", "location": "home", "type": "rivalry"}
+      ],
+      "homeGames": 5,
+      "awayGames": 5,
+      "leagueGames": 5,
+      "nonLeagueGames": 5
+    }
+  },
+
+  "playoffProjection": {
+    "description": "Based on schedule and ratings, projected playoff seeding",
+    "division": "Division 1",
+    "bracketSize": 8,
+    "projectedSeeds": [
+      {"seed": 1, "team": "Mater Dei", "projectedRecord": "10-0"},
+      {"seed": 2, "team": "St. John Bosco", "projectedRecord": "9-1"},
+      {"seed": 3, "team": "Servite", "projectedRecord": "7-3"},
+      {"seed": 4, "team": "Mission Viejo", "projectedRecord": "8-2"},
+      {"seed": 5, "team": "JSerra", "projectedRecord": "6-4"},
+      {"seed": 6, "team": "Orange Lutheran", "projectedRecord": "6-4"},
+      {"seed": 7, "team": "Corona del Mar", "projectedRecord": "8-2"},
+      {"seed": 8, "team": "Santa Margarita", "projectedRecord": "5-5"}
+    ]
+  },
+
+  "scheduleGenerationLog": {
+    "description": "How this schedule was generated",
+    "steps": [
+      {"step": 1, "action": "Generated round-robin league schedule for 6 teams"},
+      {"step": 2, "action": "Placed league games in weeks 4-8"},
+      {"step": 3, "action": "Identified Mater Dei vs St. John Bosco as primary rivalry"},
+      {"step": 4, "action": "Scheduled rivalry game for Week 10"},
+      {"step": 5, "action": "Filled non-league games based on competitive balance"},
+      {"step": 6, "action": "Balanced home/away to 5-5 or 6-4 for each team"},
+      {"step": 7, "action": "Validated no conflicts - schedule complete"}
+    ]
+  }
+}

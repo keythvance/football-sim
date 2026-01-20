@@ -1,0 +1,474 @@
+{
+  "description": "State-by-State Rules Variance - Different rules for different state associations",
+  "version": "1.0",
+
+  "overview": {
+    "note": "High school football isn't one ruleset - each state association has different rules",
+    "categories": [
+      "game_rules",
+      "overtime_format",
+      "playoff_qualification",
+      "transfer_eligibility",
+      "practice_limits",
+      "classification_cycles"
+    ]
+  },
+
+  "states": {
+    "TX": {
+      "association": "UIL",
+      "associationName": "University Interscholastic League",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 45,
+          "effect": "Running clock after halftime"
+        },
+        "maxGames": {
+          "regular": 10,
+          "plusPlayoffs": true
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "description": "Each team gets possession from 25. After 2 OTs, must go for 2.",
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "bracket",
+        "qualification": {
+          "automatic": "Top 4 in each district qualify",
+          "atLarge": false
+        },
+        "rounds": 5,
+        "hostingRule": "Higher seed hosts through semifinals",
+        "championshipSite": "AT&T Stadium (Arlington)"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days",
+        "bonafideMove": {
+          "description": "Family moves to new district",
+          "sitOut": "immediate eligibility",
+          "verification": "Required proof of new residence"
+        },
+        "athleticTransfer": {
+          "description": "Transfer without move",
+          "sitOut": "365 days or until next school year",
+          "varsityRestriction": true
+        },
+        "waiverProcess": "District committee review"
+      },
+
+      "practiceLimits": {
+        "preseason": {
+          "startDate": "Early August",
+          "contactDays": "5 days acclimation before full pads"
+        },
+        "inSeason": {
+          "maxContactDaysPerWeek": 2,
+          "maxContactMinutesPerDay": 90
+        },
+        "offseason": {
+          "springPractice": "Allowed",
+          "summerContact": "Limited 7-on-7"
+        }
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Enrollment",
+        "appealProcess": "Available for voluntary reclassification"
+      }
+    },
+
+    "CA": {
+      "association": "CIF",
+      "associationName": "California Interscholastic Federation",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35,
+          "effect": "Running clock in 4th quarter"
+        },
+        "maxGames": {
+          "regular": 10,
+          "plusPlayoffs": true
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "description": "Alternating possessions from 25",
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "section_then_regional_then_state",
+        "qualification": {
+          "automatic": "League champions",
+          "atLarge": "Committee selection based on record, SOS"
+        },
+        "openDivision": {
+          "description": "Elite teams opt into Open regardless of size",
+          "selection": "Top 8 by committee"
+        },
+        "stateChampionship": "Regional champions advance to state bowl games"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "30 school days",
+        "athleticMotivation": {
+          "description": "If transfer deemed athletic-motivated",
+          "sitOut": "365 days",
+          "determination": "Section committee"
+        },
+        "bonafideMove": "Immediate eligibility with proof",
+        "privateSchoolRule": {
+          "publicToPrivate": "May require 30-day sit",
+          "privateToPublic": "Usually immediate"
+        }
+      },
+
+      "practiceLimits": {
+        "preseason": {
+          "startDate": "Varies by section, typically early August",
+          "acclimation": "5 days before contact"
+        },
+        "inSeason": {
+          "maxContactDaysPerWeek": 2,
+          "maxContactMinutesPerDay": 90
+        },
+        "concussionProtocol": {
+          "mandatory": true,
+          "returnToPlay": "Licensed medical clearance required"
+        }
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Competitive equity formula (enrollment + success)"
+      }
+    },
+
+    "FL": {
+      "association": "FHSAA",
+      "associationName": "Florida High School Athletic Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35,
+          "timing": "Second half",
+          "effect": "Running clock"
+        },
+        "maxGames": {
+          "regular": 10,
+          "spring": "Spring game allowed"
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 10,
+        "description": "Shortened field - start at 10 yard line",
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "state_bracket",
+        "qualification": {
+          "automatic": "District champions",
+          "atLarge": "Wildcard selection"
+        },
+        "independents": {
+          "description": "IMG Academy and similar",
+          "playoff_eligible": false,
+          "note": "Play national schedules instead"
+        }
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days",
+        "bonafideMove": "Immediate with proof",
+        "athleticTransfer": {
+          "sitOut": "365 days",
+          "jvOption": "Can play JV immediately"
+        },
+        "hardshipWaiver": "Available for documented circumstances"
+      },
+
+      "practiceLimits": {
+        "preseason": {
+          "startDate": "Late July / Early August",
+          "heatAcclimation": "Mandatory 14-day period"
+        },
+        "inSeason": {
+          "maxContactDaysPerWeek": 2
+        }
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "FHSAA points system (enrollment weighted)"
+      }
+    },
+
+    "GA": {
+      "association": "GHSA",
+      "associationName": "Georgia High School Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35,
+          "effect": "Running clock second half"
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "bracket",
+        "qualification": {
+          "automatic": "Top 4 in region qualify",
+          "atLarge": false
+        },
+        "homeField": "Higher seed through semifinals",
+        "championship": "Mercedes-Benz Stadium"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days if varsity at previous school",
+        "firstTimeTransfer": "May be eligible immediately once per career",
+        "bonafideMove": "Immediate eligibility"
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Enrollment"
+      }
+    },
+
+    "OH": {
+      "association": "OHSAA",
+      "associationName": "Ohio High School Athletic Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 30,
+          "timing": "Second half",
+          "effect": "Running clock"
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 20,
+        "description": "Start closer at 20",
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "regional_bracket",
+        "qualification": {
+          "method": "Computer ratings (Harbin)",
+          "topTeams": "Top 8 or 16 per region qualify"
+        },
+        "seeding": "Based on computer rating"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "Half the maximum season (5 games)",
+        "bonafideMove": "Immediate",
+        "foreignExchange": "Eligible if through approved program"
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Enrollment"
+      }
+    },
+
+    "PA": {
+      "association": "PIAA",
+      "associationName": "Pennsylvania Interscholastic Athletic Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35,
+          "timing": "Second half"
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "district_then_state",
+        "districtPlayoffs": "Each district runs own bracket",
+        "statePlayoffs": "District champs advance to state bracket"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days",
+        "athleticTransfer": "Loses varsity eligibility for 1 year",
+        "bonafideMove": "Immediate eligibility"
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Enrollment"
+      }
+    },
+
+    "AL": {
+      "association": "AHSAA",
+      "associationName": "Alabama High School Athletic Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "twoPointRequired": 3
+      },
+
+      "playoffs": {
+        "format": "bracket",
+        "qualification": {
+          "automatic": "Top 4 in region",
+          "atLarge": false
+        },
+        "championship": "Bryant-Denny Stadium or Auburn"
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days",
+        "bonafideMove": "Immediate",
+        "note": "Strict enforcement - committee review all transfers"
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Average daily membership"
+      }
+    },
+
+    "LA": {
+      "association": "LHSAA",
+      "associationName": "Louisiana High School Athletic Association",
+
+      "gameRules": {
+        "quarterLength": 12,
+        "mercyRule": {
+          "enabled": true,
+          "threshold": 35
+        }
+      },
+
+      "overtime": {
+        "format": "possession",
+        "startYardline": 25,
+        "specialRule": "No kicking game in OT - must go for 2 or TD",
+        "twoPointRequired": 1
+      },
+
+      "playoffs": {
+        "format": "bracket",
+        "selectSchools": {
+          "description": "Private/select schools in separate bracket",
+          "divisions": ["Non-Select", "Select"]
+        }
+      },
+
+      "transferRules": {
+        "defaultSitOut": "365 days",
+        "bonafideMove": "Immediate",
+        "selectSchoolRule": "Transfer to select school = 365 day sit"
+      },
+
+      "classificationCycle": {
+        "years": 2,
+        "basedOn": "Enrollment"
+      }
+    }
+  },
+
+  "defaultRules": {
+    "description": "Default rules for states not explicitly defined",
+
+    "gameRules": {
+      "quarterLength": 12,
+      "mercyRule": {
+        "enabled": true,
+        "threshold": 35
+      }
+    },
+
+    "overtime": {
+      "format": "possession",
+      "startYardline": 25,
+      "twoPointRequired": 3
+    },
+
+    "transferRules": {
+      "defaultSitOut": "365 days",
+      "bonafideMove": "Immediate"
+    },
+
+    "classificationCycle": {
+      "years": 2,
+      "basedOn": "Enrollment"
+    }
+  },
+
+  "ruleImpactOnSimulation": {
+    "description": "How these rules affect the game simulation",
+
+    "overtimeSimulation": {
+      "shortField": "Affects scoring probability significantly",
+      "noKickingOT": "Louisiana rule changes strategy",
+      "twoPointRequired": "Changes late-OT decisions"
+    },
+
+    "transferImpact": {
+      "eligibilityTracking": "System tracks sit-out periods",
+      "waiverEvents": "Random events for waiver approvals",
+      "gameplayEffect": "Player available or not based on rules"
+    },
+
+    "playoffDifferences": {
+      "automaticVsAtLarge": "Changes strength of schedule importance",
+      "districtVsState": "Multi-level playoffs in some states",
+      "openDivision": "California's opt-in elite bracket"
+    }
+  }
+}

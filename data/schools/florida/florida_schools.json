@@ -1,0 +1,468 @@
+{
+    "name": "Florida High School Football",
+    "state": "FL",
+    "system": "FHSAA",
+    "startingYear": 2024,
+    "conferences": [
+        {
+            "name": "Class 8A",
+            "prestigeLevel": 10,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "STAQ", "name": "St. Thomas Aquinas", "mascot": "Raiders", "city": "Fort Lauderdale", "primaryColor": "#8B0000", "secondaryColor": "#FFFFFF", "zipcode": "33312", "attributes": {"prestige": 10, "facilities": 10, "stadium": 9}},
+                        {"abbreviation": "IMGA", "name": "IMG Academy", "mascot": "Ascenders", "city": "Bradenton", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "34210", "attributes": {"prestige": 10, "facilities": 10, "stadium": 8}},
+                        {"abbreviation": "APKA", "name": "Apopka", "mascot": "Blue Darters", "city": "Apopka", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "32703", "attributes": {"prestige": 8, "facilities": 8, "stadium": 8}},
+                        {"abbreviation": "EDGW", "name": "Edgewater", "mascot": "Eagles", "city": "Orlando", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32804", "attributes": {"prestige": 8, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "OSCP", "name": "Osceola (Kissimmee)", "mascot": "Kowboys", "city": "Kissimmee", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "34741", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "MICT", "name": "Miami Central", "mascot": "Rockets", "city": "Miami", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "33147", "attributes": {"prestige": 9, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "BTHC", "name": "Booker T. Washington", "mascot": "Tornadoes", "city": "Miami", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "33136", "attributes": {"prestige": 8, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "NRWD", "name": "Northwestern", "mascot": "Bulls", "city": "Miami", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33147", "attributes": {"prestige": 8, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "CLMB", "name": "Columbus", "mascot": "Explorers", "city": "Miami", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "33165", "attributes": {"prestige": 8, "facilities": 8, "stadium": 8}},
+                        {"abbreviation": "CRLL", "name": "Carol City", "mascot": "Chiefs", "city": "Miami Gardens", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33056", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "LTHR", "name": "Lakeland", "mascot": "Dreadnaughts", "city": "Lakeland", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "33801", "attributes": {"prestige": 8, "facilities": 7, "stadium": 8}},
+                        {"abbreviation": "PLNT", "name": "Plant", "mascot": "Panthers", "city": "Tampa", "primaryColor": "#000000", "secondaryColor": "#FFD700", "zipcode": "33629", "attributes": {"prestige": 8, "facilities": 8, "stadium": 8}},
+                        {"abbreviation": "ARMW", "name": "Armwood", "mascot": "Hawks", "city": "Seffner", "primaryColor": "#8B0000", "secondaryColor": "#C0C0C0", "zipcode": "33584", "attributes": {"prestige": 8, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "WHRN", "name": "Wharton", "mascot": "Wildcats", "city": "Tampa", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33625", "attributes": {"prestige": 7, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "JSSL", "name": "Jesuit", "mascot": "Tigers", "city": "Tampa", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33629", "attributes": {"prestige": 8, "facilities": 9, "stadium": 8}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "SNFR", "name": "Sanford Seminole", "mascot": "Seminoles", "city": "Sanford", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32771", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "LKBR", "name": "Lake Brantley", "mascot": "Patriots", "city": "Altamonte Springs", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32714", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "LKMY", "name": "Lake Mary", "mascot": "Rams", "city": "Lake Mary", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32746", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "OVDO", "name": "Oviedo", "mascot": "Lions", "city": "Oviedo", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "32765", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "WNTP", "name": "Winter Park", "mascot": "Wildcats", "city": "Winter Park", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "32789", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 7A",
+            "prestigeLevel": 9,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "BLKS", "name": "Bolles", "mascot": "Bulldogs", "city": "Jacksonville", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32217", "attributes": {"prestige": 8, "facilities": 9, "stadium": 8}},
+                        {"abbreviation": "TRNY", "name": "Trinity Christian", "mascot": "Conquerors", "city": "Jacksonville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32221", "attributes": {"prestige": 8, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "BRTY", "name": "Bartram Trail", "mascot": "Bears", "city": "St. Johns", "primaryColor": "#8B0000", "secondaryColor": "#C0C0C0", "zipcode": "32259", "attributes": {"prestige": 7, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "MNDV", "name": "Mandarin", "mascot": "Mustangs", "city": "Jacksonville", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32223", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "SNDD", "name": "Sandalwood", "mascot": "Saints", "city": "Jacksonville", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32246", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "PNSC", "name": "Pensacola", "mascot": "Tigers", "city": "Pensacola", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32503", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "CTHL", "name": "Catholic (Pensacola)", "mascot": "Crusaders", "city": "Pensacola", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32504", "attributes": {"prestige": 6, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "PCHG", "name": "Pine Forest", "mascot": "Eagles", "city": "Pensacola", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32526", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "WDHS", "name": "Woodham", "mascot": "Wildcats", "city": "Pensacola", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32505", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "ESCM", "name": "Escambia", "mascot": "Gators", "city": "Pensacola", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32505", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "TLHS", "name": "Tallahassee Lincoln", "mascot": "Trojans", "city": "Tallahassee", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32304", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "GDBY", "name": "Godby", "mascot": "Cougars", "city": "Tallahassee", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32303", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "LNFR", "name": "Leon", "mascot": "Lions", "city": "Tallahassee", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "32308", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "CHRP", "name": "Chiles", "mascot": "Timberwolves", "city": "Tallahassee", "primaryColor": "#006400", "secondaryColor": "#C0C0C0", "zipcode": "32312", "attributes": {"prestige": 5, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "RKRD", "name": "Rickards", "mascot": "Raiders", "city": "Tallahassee", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32301", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "GNVL", "name": "Gainesville", "mascot": "Hurricanes", "city": "Gainesville", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "32601", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "BCHE", "name": "Buchholz", "mascot": "Bobcats", "city": "Gainesville", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "32606", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "EAST", "name": "Eastside", "mascot": "Rams", "city": "Gainesville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32641", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "SNTF", "name": "Santa Fe", "mascot": "Raiders", "city": "Alachua", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32615", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "OCLA", "name": "Ocala Forest", "mascot": "Wildcats", "city": "Ocala", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "34470", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 6A",
+            "prestigeLevel": 8,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "VBCH", "name": "Venice", "mascot": "Indians", "city": "Venice", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34285", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "SRST", "name": "Sarasota", "mascot": "Sailors", "city": "Sarasota", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "34236", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "RVVW", "name": "Riverview", "mascot": "Sharks", "city": "Sarasota", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "34231", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "BRDTN", "name": "Braden River", "mascot": "Pirates", "city": "Bradenton", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34212", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "MNTE", "name": "Manatee", "mascot": "Hurricanes", "city": "Bradenton", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "34205", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "BCCR", "name": "Boca Raton", "mascot": "Bobcats", "city": "Boca Raton", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33431", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "PBCH", "name": "Palm Beach Central", "mascot": "Broncos", "city": "Wellington", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33414", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "WLTN", "name": "Wellington", "mascot": "Wolverines", "city": "Wellington", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33414", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "DLRY", "name": "Atlantic (Delray)", "mascot": "Eagles", "city": "Delray Beach", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33445", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "SNRS", "name": "Suncoast", "mascot": "Chargers", "city": "Riviera Beach", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "33404", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "FLRD", "name": "Florida State University", "mascot": "Seminoles", "city": "Tallahassee", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32306", "attributes": {"prestige": 6, "facilities": 8, "stadium": 6}},
+                        {"abbreviation": "NFLR", "name": "North Florida Christian", "mascot": "Eagles", "city": "Tallahassee", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32309", "attributes": {"prestige": 6, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "MCLY", "name": "Maclay", "mascot": "Marauders", "city": "Tallahassee", "primaryColor": "#8B0000", "secondaryColor": "#C0C0C0", "zipcode": "32312", "attributes": {"prestige": 5, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "FLHI", "name": "Florida High", "mascot": "Seminoles", "city": "Tallahassee", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32311", "attributes": {"prestige": 6, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "MNRS", "name": "Marianna", "mascot": "Bulldogs", "city": "Marianna", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32446", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "DPRF", "name": "Deerfield Beach", "mascot": "Bucks", "city": "Deerfield Beach", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33441", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "BLWD", "name": "Blanche Ely", "mascot": "Tigers", "city": "Pompano Beach", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "33060", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "HLWD", "name": "Hollywood Hills", "mascot": "Spartans", "city": "Hollywood", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33021", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "SBTH", "name": "South Broward", "mascot": "Bulldogs", "city": "Hollywood", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33020", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CPRL", "name": "Coral Springs", "mascot": "Colts", "city": "Coral Springs", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33071", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 5A",
+            "prestigeLevel": 7,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "CRDL", "name": "Cardinal Gibbons", "mascot": "Chiefs", "city": "Fort Lauderdale", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33309", "attributes": {"prestige": 7, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "AMRC", "name": "American Heritage", "mascot": "Patriots", "city": "Plantation", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33324", "attributes": {"prestige": 8, "facilities": 9, "stadium": 7}},
+                        {"abbreviation": "CHMC", "name": "Chaminade-Madonna", "mascot": "Lions", "city": "Hollywood", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33021", "attributes": {"prestige": 8, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "MSCN", "name": "Monsignor Pace", "mascot": "Spartans", "city": "Miami Gardens", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33054", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "LSLL", "name": "La Salle", "mascot": "Royal Lions", "city": "Miami", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33145", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "BYSH", "name": "Bay Shore", "mascot": "Dolphins", "city": "Bradenton", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "34207", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "SEST", "name": "Southeast", "mascot": "Seminoles", "city": "Bradenton", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "34208", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "PLMV", "name": "Palmetto", "mascot": "Tigers", "city": "Palmetto", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "34221", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CHRL", "name": "Charlotte", "mascot": "Tarpons", "city": "Punta Gorda", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33950", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "NPTM", "name": "North Port", "mascot": "Bobcats", "city": "North Port", "primaryColor": "#8B0000", "secondaryColor": "#C0C0C0", "zipcode": "34287", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "BRKL", "name": "Berkeley Prep", "mascot": "Buccaneers", "city": "Tampa", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33629", "attributes": {"prestige": 7, "facilities": 9, "stadium": 7}},
+                        {"abbreviation": "CMBR", "name": "Cambridge Christian", "mascot": "Lancers", "city": "Tampa", "primaryColor": "#CC0000", "secondaryColor": "#FFFFFF", "zipcode": "33629", "attributes": {"prestige": 5, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "SPDT", "name": "Sickles", "mascot": "Gryphons", "city": "Tampa", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33618", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "ALNS", "name": "Alonso", "mascot": "Ravens", "city": "Tampa", "primaryColor": "#000000", "secondaryColor": "#CC0000", "zipcode": "33625", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "GBNK", "name": "Gaither", "mascot": "Cowboys", "city": "Tampa", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33625", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "VRGB", "name": "Vero Beach", "mascot": "Fighting Indians", "city": "Vero Beach", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32960", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "MRLB", "name": "Melbourne", "mascot": "Bulldogs", "city": "Melbourne", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32901", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "PLMB", "name": "Palm Bay", "mascot": "Pirates", "city": "Melbourne", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32905", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "RCLD", "name": "Rockledge", "mascot": "Raiders", "city": "Rockledge", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "32955", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "CCBH", "name": "Cocoa Beach", "mascot": "Minutemen", "city": "Cocoa Beach", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32931", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 4A",
+            "prestigeLevel": 6,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "CCOA", "name": "Cocoa", "mascot": "Tigers", "city": "Cocoa", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32922", "attributes": {"prestige": 8, "facilities": 7, "stadium": 7}},
+                        {"abbreviation": "TTUS", "name": "Titusville", "mascot": "Terriers", "city": "Titusville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32796", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "HRTG", "name": "Heritage", "mascot": "Panthers", "city": "Palm Bay", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32907", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "MELB", "name": "Melbourne Central Catholic", "mascot": "Hustlers", "city": "Melbourne", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32901", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "HOSP", "name": "Holy Trinity", "mascot": "Tigers", "city": "Melbourne", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32940", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "BKRD", "name": "Baker County", "mascot": "Wildcats", "city": "Glen St. Mary", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32040", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CLMT", "name": "Columbia", "mascot": "Tigers", "city": "Lake City", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32025", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "SWNN", "name": "Suwannee", "mascot": "Bulldogs", "city": "Live Oak", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32064", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "MDNC", "name": "Madison County", "mascot": "Cowboys", "city": "Madison", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32340", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "HMLC", "name": "Hamilton County", "mascot": "Trojans", "city": "Jasper", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32052", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "PKWD", "name": "Parkwood Heights", "mascot": "Tigers", "city": "Jacksonville", "primaryColor": "FF8C00", "secondaryColor": "#000000", "zipcode": "32254", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "FRNN", "name": "Fernandina Beach", "mascot": "Pirates", "city": "Fernandina Beach", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32034", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "WYCK", "name": "West Nassau", "mascot": "Warriors", "city": "Callahan", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32011", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "YBCH", "name": "Yulee", "mascot": "Hornets", "city": "Yulee", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "32097", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "HLRD", "name": "Hilliard", "mascot": "Red Flashes", "city": "Hilliard", "primaryColor": "#CC0000", "secondaryColor": "#FFFFFF", "zipcode": "32046", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "JNSS", "name": "Jones", "mascot": "Fighting Tigers", "city": "Orlando", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32805", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "EVNS", "name": "Evans", "mascot": "Trojans", "city": "Orlando", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32808", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "OAKR", "name": "Oak Ridge", "mascot": "Pioneers", "city": "Orlando", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32809", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "COLN", "name": "Colonial", "mascot": "Grenadiers", "city": "Orlando", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "32803", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "WEKV", "name": "Wekiva", "mascot": "Mustangs", "city": "Apopka", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32712", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 3A",
+            "prestigeLevel": 5,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "BISH", "name": "Bishop Verot", "mascot": "Vikings", "city": "Fort Myers", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33919", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "FTMR", "name": "Fort Myers", "mascot": "Green Wave", "city": "Fort Myers", "primaryColor": "#006400", "secondaryColor": "#FFFFFF", "zipcode": "33901", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "DNBR", "name": "Dunbar", "mascot": "Tigers", "city": "Fort Myers", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "33916", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "ISLN", "name": "Island Coast", "mascot": "Gators", "city": "Cape Coral", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33991", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "LELY", "name": "Lely", "mascot": "Trojans", "city": "Naples", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34113", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "LKWD", "name": "Lakewood", "mascot": "Spartans", "city": "St. Petersburg", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33705", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "GIBS", "name": "Gibbs", "mascot": "Gladiators", "city": "St. Petersburg", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "33705", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "BOCA", "name": "Boca Ciega", "mascot": "Pirates", "city": "Gulfport", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33707", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "DXHS", "name": "Dixie Hollins", "mascot": "Rebels", "city": "St. Petersburg", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33710", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "NBHS", "name": "Northeast", "mascot": "Vikings", "city": "St. Petersburg", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33702", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "WGST", "name": "Wildwood", "mascot": "Wildcats", "city": "Wildwood", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34785", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "VLLG", "name": "The Villages", "mascot": "Buffalo", "city": "The Villages", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32162", "attributes": {"prestige": 5, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "SMLR", "name": "South Sumter", "mascot": "Raiders", "city": "Bushnell", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33513", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "TVRN", "name": "Tavares", "mascot": "Bulldogs", "city": "Tavares", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32778", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "EUST", "name": "Eustis", "mascot": "Panthers", "city": "Eustis", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32726", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "SBNG", "name": "Sebring", "mascot": "Blue Streaks", "city": "Sebring", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "33870", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "AVNP", "name": "Avon Park", "mascot": "Red Devils", "city": "Avon Park", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33825", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "LKPL", "name": "Lake Placid", "mascot": "Green Dragons", "city": "Lake Placid", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33852", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "OKCH", "name": "Okeechobee", "mascot": "Brahmans", "city": "Okeechobee", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "34972", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "GLSD", "name": "Glades Day", "mascot": "Gators", "city": "Belle Glade", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33430", "attributes": {"prestige": 5, "facilities": 5, "stadium": 4}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 2A",
+            "prestigeLevel": 4,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "HVNS", "name": "Hawthorne", "mascot": "Hornets", "city": "Hawthorne", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "32640", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "NTRS", "name": "Newberry", "mascot": "Panthers", "city": "Newberry", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32669", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CHRA", "name": "Chiefland", "mascot": "Indians", "city": "Chiefland", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32626", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "WLST", "name": "Williston", "mascot": "Red Devils", "city": "Williston", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32696", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "BRNS", "name": "Bronson", "mascot": "Eagles", "city": "Bronson", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32621", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "UNDC", "name": "Union County", "mascot": "Tigers", "city": "Lake Butler", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32054", "attributes": {"prestige": 7, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "BRFD", "name": "Bradford", "mascot": "Tornadoes", "city": "Starke", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32091", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "KLHS", "name": "Keystone Heights", "mascot": "Indians", "city": "Keystone Heights", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32656", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "INTE", "name": "Interlachen", "mascot": "Rams", "city": "Interlachen", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32148", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "CRES", "name": "Crescent City", "mascot": "Raiders", "city": "Crescent City", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "32112", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "PSCT", "name": "Pahokee", "mascot": "Blue Devils", "city": "Pahokee", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "33476", "attributes": {"prestige": 7, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "GLDS", "name": "Glades Central", "mascot": "Raiders", "city": "Belle Glade", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33430", "attributes": {"prestige": 7, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CLWN", "name": "Clewiston", "mascot": "Tigers", "city": "Clewiston", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "33440", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "LBLL", "name": "LaBelle", "mascot": "Cowboys", "city": "LaBelle", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33935", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "MRRV", "name": "Moore Haven", "mascot": "Terriers", "city": "Moore Haven", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33471", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "WLDW", "name": "Weeki Wachee", "mascot": "Hornets", "city": "Weeki Wachee", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "34607", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "SPRH", "name": "Spring Hill", "mascot": "Bears", "city": "Spring Hill", "primaryColor": "#8B4513", "secondaryColor": "#FFD700", "zipcode": "34608", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}},
+                        {"abbreviation": "CNTL", "name": "Central (Brooksville)", "mascot": "Bears", "city": "Brooksville", "primaryColor": "#8B4513", "secondaryColor": "#FFD700", "zipcode": "34601", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "HRND", "name": "Hernando", "mascot": "Leopards", "city": "Brooksville", "primaryColor": "#8B0000", "secondaryColor": "#000000", "zipcode": "34601", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "NTRC", "name": "Nature Coast Tech", "mascot": "Sharks", "city": "Brooksville", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "34614", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Class 1A",
+            "prestigeLevel": 3,
+            "divisions": [
+                {
+                    "name": "Region 1",
+                    "teams": [
+                        {"abbreviation": "JFFR", "name": "Jefferson County", "mascot": "Tigers", "city": "Monticello", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32344", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "MDCN", "name": "Madison", "mascot": "Cowboys", "city": "Madison", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32340", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "TYLR", "name": "Taylor County", "mascot": "Bulldogs", "city": "Perry", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32347", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "LAFX", "name": "Lafayette", "mascot": "Hornets", "city": "Mayo", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "32066", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "DXEC", "name": "Dixie County", "mascot": "Bears", "city": "Cross City", "primaryColor": "#8B4513", "secondaryColor": "#FFD700", "zipcode": "32628", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 2",
+                    "teams": [
+                        {"abbreviation": "BKRN", "name": "Blountstown", "mascot": "Tigers", "city": "Blountstown", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32424", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "WNHS", "name": "Wewahitchka", "mascot": "Gators", "city": "Wewahitchka", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32465", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "LBRH", "name": "Liberty County", "mascot": "Bulldogs", "city": "Bristol", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32321", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "FRHS", "name": "Franklin County", "mascot": "Seahawks", "city": "Eastpoint", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32328", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "PRTH", "name": "Port St. Joe", "mascot": "Sharks", "city": "Port St. Joe", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "32456", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}}
+                    ]
+                },
+                {
+                    "name": "Region 3",
+                    "teams": [
+                        {"abbreviation": "CHPL", "name": "Chipley", "mascot": "Tigers", "city": "Chipley", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32428", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "HMLB", "name": "Holmes County", "mascot": "Blue Devils", "city": "Bonifay", "primaryColor": "#000080", "secondaryColor": "#FFFFFF", "zipcode": "32425", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "GRCD", "name": "Graceville", "mascot": "Tigers", "city": "Graceville", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "32440", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "PNCE", "name": "Ponce de Leon", "mascot": "Pirates", "city": "Ponce de Leon", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32455", "attributes": {"prestige": 4, "facilities": 3, "stadium": 3}},
+                        {"abbreviation": "BTHM", "name": "Bethlehem", "mascot": "Wildcats", "city": "Bonifay", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32425", "attributes": {"prestige": 4, "facilities": 3, "stadium": 3}}
+                    ]
+                },
+                {
+                    "name": "Region 4",
+                    "teams": [
+                        {"abbreviation": "JYKM", "name": "Jay", "mascot": "Royals", "city": "Jay", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "32565", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "NRTH", "name": "Northview", "mascot": "Chiefs", "city": "Century", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32535", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "BKRH", "name": "Baker (FL)", "mascot": "Gators", "city": "Baker", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32531", "attributes": {"prestige": 5, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "CNTR", "name": "Central (Milton)", "mascot": "Jaguars", "city": "Milton", "primaryColor": "#000000", "secondaryColor": "#FFD700", "zipcode": "32570", "attributes": {"prestige": 4, "facilities": 4, "stadium": 4}},
+                        {"abbreviation": "LREL", "name": "Laurel Hill", "mascot": "Hoboes", "city": "Laurel Hill", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32567", "attributes": {"prestige": 3, "facilities": 3, "stadium": 3}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Independent/Private",
+            "prestigeLevel": 7,
+            "divisions": [
+                {
+                    "name": "South Florida",
+                    "teams": [
+                        {"abbreviation": "BLEN", "name": "Belen Jesuit", "mascot": "Wolverines", "city": "Miami", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33165", "attributes": {"prestige": 7, "facilities": 8, "stadium": 7}},
+                        {"abbreviation": "NMIA", "name": "Northwestern Miami", "mascot": "Bulls", "city": "Miami", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33147", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "ARCP", "name": "Archbishop Carroll", "mascot": "Bulldogs", "city": "Miami", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33161", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "KYWS", "name": "Key West", "mascot": "Conchs", "city": "Key West", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "33040", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "GCRD", "name": "Gulliver Prep", "mascot": "Raiders", "city": "Miami", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "33156", "attributes": {"prestige": 6, "facilities": 8, "stadium": 6}}
+                    ]
+                },
+                {
+                    "name": "Central Florida",
+                    "teams": [
+                        {"abbreviation": "BSMC", "name": "Bishop Moore", "mascot": "Hornets", "city": "Orlando", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "32803", "attributes": {"prestige": 7, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "FLCY", "name": "Florida Citrus", "mascot": "Hawks", "city": "Inverness", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "34450", "attributes": {"prestige": 4, "facilities": 5, "stadium": 4}},
+                        {"abbreviation": "MLND", "name": "Mainland", "mascot": "Buccaneers", "city": "Daytona Beach", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32114", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "SBRZ", "name": "Seabreeze", "mascot": "Sandcrabs", "city": "Daytona Beach", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32118", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "SPRK", "name": "Spruce Creek", "mascot": "Hawks", "city": "Port Orange", "primaryColor": "#8B0000", "secondaryColor": "#C0C0C0", "zipcode": "32127", "attributes": {"prestige": 7, "facilities": 7, "stadium": 7}}
+                    ]
+                },
+                {
+                    "name": "Tampa Bay",
+                    "teams": [
+                        {"abbreviation": "CLWT", "name": "Clearwater", "mascot": "Tornadoes", "city": "Clearwater", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "33756", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "PNLS", "name": "Pinellas Park", "mascot": "Patriots", "city": "Pinellas Park", "primaryColor": "#CC0000", "secondaryColor": "#000080", "zipcode": "33781", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "LRGO", "name": "Largo", "mascot": "Packers", "city": "Largo", "primaryColor": "#006400", "secondaryColor": "#FFD700", "zipcode": "33770", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "DUND", "name": "Dunedin", "mascot": "Falcons", "city": "Dunedin", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "34698", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "TRPN", "name": "Tarpon Springs", "mascot": "Spongers", "city": "Tarpon Springs", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "34689", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "North Florida",
+                    "teams": [
+                        {"abbreviation": "FLCR", "name": "First Coast", "mascot": "Buccaneers", "city": "Jacksonville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32218", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "RYNO", "name": "Raines", "mascot": "Vikings", "city": "Jacksonville", "primaryColor": "#800080", "secondaryColor": "#FFD700", "zipcode": "32209", "attributes": {"prestige": 7, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "RBRT", "name": "Robert E. Lee", "mascot": "Generals", "city": "Jacksonville", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "32205", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "WHTE", "name": "White", "mascot": "Commanders", "city": "Jacksonville", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32216", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "PRKY", "name": "Parker", "mascot": "Braves", "city": "Jacksonville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32211", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Rural/Metro",
+            "prestigeLevel": 5,
+            "divisions": [
+                {
+                    "name": "Gulf Coast",
+                    "teams": [
+                        {"abbreviation": "NMPC", "name": "Naples", "mascot": "Golden Eagles", "city": "Naples", "primaryColor": "#FFD700", "secondaryColor": "#000000", "zipcode": "34102", "attributes": {"prestige": 6, "facilities": 7, "stadium": 6}},
+                        {"abbreviation": "GLFI", "name": "Gulf Coast", "mascot": "Sharks", "city": "Naples", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "34119", "attributes": {"prestige": 5, "facilities": 7, "stadium": 5}},
+                        {"abbreviation": "IMLK", "name": "Immokalee", "mascot": "Indians", "city": "Immokalee", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "34142", "attributes": {"prestige": 6, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "LHGN", "name": "Lehigh Senior", "mascot": "Lightning", "city": "Lehigh Acres", "primaryColor": "#FFD700", "secondaryColor": "#000080", "zipcode": "33936", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "CPLC", "name": "Cape Coral", "mascot": "Seahawks", "city": "Cape Coral", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "33990", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Panhandle",
+                    "teams": [
+                        {"abbreviation": "PNMC", "name": "Panama City", "mascot": "Dolphins", "city": "Panama City", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "32401", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "MSLY", "name": "Mosley", "mascot": "Dolphins", "city": "Lynn Haven", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32444", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "ARSE", "name": "Arnold", "mascot": "Marlins", "city": "Panama City Beach", "primaryColor": "#000080", "secondaryColor": "#C0C0C0", "zipcode": "32413", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "BAYS", "name": "Bay (FL)", "mascot": "Tornadoes", "city": "Panama City", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32405", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "RTHR", "name": "Rutherford", "mascot": "Rams", "city": "Panama City", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32404", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Treasure Coast",
+                    "teams": [
+                        {"abbreviation": "STLC", "name": "St. Lucie West Centennial", "mascot": "Eagles", "city": "Port St. Lucie", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "34986", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "TLPS", "name": "Treasure Coast", "mascot": "Titans", "city": "Port St. Lucie", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34952", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "MRTN", "name": "Martin County", "mascot": "Tigers", "city": "Stuart", "primaryColor": "#FF8C00", "secondaryColor": "#000000", "zipcode": "34994", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "SNPT", "name": "South Fork", "mascot": "Bulldogs", "city": "Stuart", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "34997", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "INDV", "name": "Indian River", "mascot": "Braves", "city": "Vero Beach", "primaryColor": "#CC0000", "secondaryColor": "#FFD700", "zipcode": "32966", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                },
+                {
+                    "name": "Space Coast",
+                    "teams": [
+                        {"abbreviation": "TTVL", "name": "Titusville Astronaut", "mascot": "War Eagles", "city": "Titusville", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32780", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "BRVD", "name": "Brevard", "mascot": "Bulldogs", "city": "Cocoa", "primaryColor": "#CC0000", "secondaryColor": "#000000", "zipcode": "32926", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}},
+                        {"abbreviation": "STCL", "name": "Satellite", "mascot": "Scorpions", "city": "Satellite Beach", "primaryColor": "#8B0000", "secondaryColor": "#FFD700", "zipcode": "32937", "attributes": {"prestige": 5, "facilities": 6, "stadium": 5}},
+                        {"abbreviation": "MERE", "name": "Merritt Island", "mascot": "Mustangs", "city": "Merritt Island", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32952", "attributes": {"prestige": 6, "facilities": 6, "stadium": 6}},
+                        {"abbreviation": "EAUG", "name": "Eau Gallie", "mascot": "Commodores", "city": "Melbourne", "primaryColor": "#000080", "secondaryColor": "#FFD700", "zipcode": "32935", "attributes": {"prestige": 5, "facilities": 5, "stadium": 5}}
+                    ]
+                }
+            ]
+        }
+    ]
+}

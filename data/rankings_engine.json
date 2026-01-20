@@ -1,0 +1,336 @@
+{
+  "description": "Rankings & Playoffs Engine - Deterministic calculations for all rankings",
+  "version": "1.0",
+
+  "pollCalculations": {
+    "description": "How each poll calculates rankings",
+
+    "maxPreps": {
+      "id": "maxpreps",
+      "type": "computer",
+      "methodology": "Pure algorithm based on measurable factors",
+      "formula": {
+        "baseScore": "(WinPct * 30) + (SOS * 25) + (MOV_Adjusted * 20) + (CommonOpponents * 15) + (PlayerRatings * 10)",
+        "components": {
+          "winPct": {
+            "formula": "Wins / GamesPlayed * 100",
+            "max": 30
+          },
+          "strengthOfSchedule": {
+            "formula": "Average opponent win percentage * opponent SOS factor",
+            "calculation": "Sum of (OppWinPct * OppSOS) / NumGames",
+            "max": 25
+          },
+          "marginOfVictory": {
+            "formula": "Point differential capped at +/- 21 per game",
+            "cap": "No credit beyond 21-point wins (prevents running up score)",
+            "calculation": "Sum(min(21, margin)) / GamesPlayed",
+            "max": 20
+          },
+          "commonOpponents": {
+            "formula": "Head-to-head results against shared opponents",
+            "calculation": "Compare margins vs same teams, better result = points",
+            "max": 15
+          },
+          "playerRatings": {
+            "formula": "Average team overall rating",
+            "max": 10
+          }
+        }
+      },
+      "updateFrequency": "Weekly, after all games complete",
+      "biases": "None - purely mathematical"
+    },
+
+    "usaToday": {
+      "id": "usa_today",
+      "type": "human_voters",
+      "methodology": "Panel of media voters casting ballots",
+      "formula": {
+        "baseScore": "Sum of votes (25 for 1st, 24 for 2nd, ... 1 for 25th)",
+        "voterBehavior": {
+          "recencyBias": 0.15,
+          "description": "Recent results weighted more heavily"
+        },
+        "blueBloodBonus": {
+          "value": 0.05,
+          "description": "Historic programs get slight benefit of doubt",
+          "programs": ["mater_dei", "st_thomas_aquinas", "de_la_salle", "allen", "bishop_gorman"]
+        },
+        "regionalism": {
+          "enabled": true,
+          "description": "Voters slightly favor teams from their region"
+        }
+      },
+      "voterPool": {
+        "count": 25,
+        "composition": ["national_writers", "regional_writers", "analysts"],
+        "voterBallotSimulation": {
+          "formula": "MaxPrepsRank + random(-3, +3) + biasAdjustments",
+          "note": "Simulates human deviation from computer rankings"
+        }
+      },
+      "updateFrequency": "Weekly, released Tuesday"
+    },
+
+    "espn": {
+      "id": "espn",
+      "type": "editorial_hybrid",
+      "methodology": "Editorial board using metrics + eye test",
+      "formula": {
+        "baseScore": "(MaxPrepsScore * 0.6) + (EditorialAdjustment * 0.4)",
+        "editorialFactors": {
+          "brandValue": "National TV appearances, social media presence",
+          "narrativeStrength": "Compelling storylines boost ranking",
+          "eyeTest": "How dominant do they look on film"
+        }
+      },
+      "rankedTeams": 300,
+      "updateFrequency": "Weekly"
+    },
+
+    "on3": {
+      "id": "on3",
+      "type": "consensus",
+      "methodology": "Industry consensus aggregating multiple sources",
+      "formula": {
+        "baseScore": "(MaxPreps * 0.35) + (USAToday * 0.35) + (ESPN * 0.30)",
+        "normalizedRanks": "Convert ranks to 0-100 scale before averaging"
+      },
+      "recruitingIntegration": {
+        "enabled": true,
+        "bonus": "Teams with top recruiting classes get +2 to +5 points"
+      },
+      "rankedTeams": 50
+    }
+  },
+
+  "compositeRanking": {
+    "description": "Master ranking combining all polls",
+    "formula": {
+      "calculation": "Weighted average of inverse ranks",
+      "weights": {
+        "maxpreps": 0.30,
+        "usa_today": 0.30,
+        "espn": 0.20,
+        "on3": 0.20
+      },
+      "inverseFormula": "Score = sum((1 / PollRank) * PollWeight) for ranked teams",
+      "unrankedHandling": "If unranked in a poll, use rank 50 for calculation"
+    },
+    "tiebreaker": [
+      "Higher MaxPreps rank",
+      "Higher USA Today rank",
+      "Head-to-head if applicable",
+      "Strength of schedule"
+    ]
+  },
+
+  "stateRankings": {
+    "description": "Rankings within each state",
+
+    "overallStateRanking": {
+      "formula": "Same as MaxPreps but only considering in-state teams",
+      "additionalFactors": {
+        "statePlayoffSuccess": "+5 for returning state champ, +3 for runner-up",
+        "divisionAdjustment": "Higher divisions get baseline boost"
+      },
+      "rankedTeams": 25
+    },
+
+    "divisionRankings": {
+      "formula": "Same methodology within each classification",
+      "purpose": "Seed playoffs within division",
+      "rankedTeams": "All playoff-eligible teams"
+    }
+  },
+
+  "strengthOfSchedule": {
+    "description": "SOS calculation used across all rankings",
+
+    "formula": {
+      "level1": "Avg opponent win percentage",
+      "level2": "Avg opponent's opponents win percentage",
+      "combined": "(Level1 * 0.6) + (Level2 * 0.4)"
+    },
+
+    "calculation": {
+      "step1": "For each opponent, calculate their win percentage (excluding game vs you)",
+      "step2": "Average all opponent win percentages = Level1",
+      "step3": "For each opponent's schedule, calculate average win pct = Level2",
+      "step4": "Weight and combine"
+    },
+
+    "adjustments": {
+      "outOfStateBonus": "+0.02 for each out-of-state opponent",
+      "powerProgramBonus": "+0.01 for playing nationally ranked team",
+      "cupcakePenalty": "-0.03 for playing team 3+ divisions lower"
+    },
+
+    "displayScale": "0-100 scale for UI display"
+  },
+
+  "playoffSeeding": {
+    "description": "How playoff brackets are seeded",
+
+    "qualificationRules": {
+      "automatic": {
+        "leagueChampions": "Division/league champions auto-qualify",
+        "priority": "League champs seeded first"
+      },
+      "atLarge": {
+        "remaining": "Best remaining teams by state ranking",
+        "minRecord": "Varies by state, typically .500 or better"
+      }
+    },
+
+    "seedingFormula": {
+      "step1": "Rank all qualifiers by state division ranking",
+      "step2": "League champions get seeding priority in their section",
+      "step3": "At-large teams fill remaining seeds by ranking",
+      "tiebreakers": [
+        "Head-to-head",
+        "Common opponents",
+        "Point differential (capped)",
+        "Coin flip"
+      ]
+    },
+
+    "bracketConstruction": {
+      "format": "Single elimination",
+      "bracketing": {
+        "method": "1 vs lowest, 2 vs second-lowest, etc.",
+        "protection": "Same league teams on opposite sides when possible"
+      }
+    }
+  },
+
+  "playoffProgression": {
+    "description": "How playoffs advance each round",
+
+    "statePlayoffs": {
+      "rounds": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "State Championship"],
+      "teamCounts": {
+        "typical": [32, 16, 8, 4, 2],
+        "small_state": [16, 8, 4, 2],
+        "large_division": [64, 32, 16, 8, 4, 2]
+      }
+    },
+
+    "reseeding": {
+      "CA": false,
+      "TX": false,
+      "FL": false,
+      "note": "Most states use fixed bracket, no reseeding"
+    },
+
+    "hostingRules": {
+      "earlyRounds": "Higher seed hosts",
+      "semifinals": "Varies by state - higher seed or neutral",
+      "championship": "Neutral site (state capital, major stadium)"
+    }
+  },
+
+  "rankingUpdates": {
+    "description": "When and how rankings update",
+
+    "weeklyUpdate": {
+      "trigger": "All games for week completed",
+      "process": [
+        "Recalculate all component scores",
+        "Generate new rankings",
+        "Calculate movers (up/down)",
+        "Identify dropped teams",
+        "Generate receiving votes",
+        "Create news tags"
+      ]
+    },
+
+    "preseasonRankings": {
+      "timing": "Before Week 1",
+      "formula": {
+        "returningProduction": 0.40,
+        "incomingTalent": 0.20,
+        "previousYearFinish": 0.25,
+        "coachingStability": 0.15
+      }
+    },
+
+    "finalRankings": {
+      "timing": "After all championship games",
+      "adjustments": {
+        "championBonus": "+5 to +10 points for state champs",
+        "playoffRun": "Deep runs boost final ranking"
+      }
+    }
+  },
+
+  "outputFormat": {
+    "description": "How rankings are output for display",
+
+    "weeklyPoll": {
+      "format": "rankings_update.json contract",
+      "includes": [
+        "Poll name and metadata",
+        "Top 25 with rank, previous, change",
+        "Points and first-place votes",
+        "Last week result",
+        "Dropped out teams",
+        "Receiving votes",
+        "Biggest movers"
+      ]
+    },
+
+    "compositeView": {
+      "format": "Combined view of all polls",
+      "perTeam": {
+        "compositeRank": "number",
+        "compositeScore": "number",
+        "individualPollRanks": "object",
+        "highestRank": "number",
+        "lowestRank": "number",
+        "variance": "number"
+      }
+    },
+
+    "stateView": {
+      "format": "State-specific rankings",
+      "includes": [
+        "Overall state top 25",
+        "Division-specific rankings",
+        "Playoff picture"
+      ]
+    }
+  },
+
+  "exampleCalculation": {
+    "team": "St. Thomas Aquinas",
+    "week": 10,
+    "inputs": {
+      "record": "10-0",
+      "winPct": 1.0,
+      "pointsFor": 425,
+      "pointsAgainst": 98,
+      "marginAvg": 32.7,
+      "cappedMarginAvg": 21,
+      "sosRaw": 0.72,
+      "sosAdjusted": 78,
+      "teamOVR": 94
+    },
+    "maxPrepsCalculation": {
+      "winPctScore": "1.0 * 30 = 30",
+      "sosScore": "78 / 100 * 25 = 19.5",
+      "movScore": "21 / 30 * 20 = 14",
+      "commonOppScore": "12.5 (based on shared opponent results)",
+      "playerScore": "94 / 100 * 10 = 9.4",
+      "total": "30 + 19.5 + 14 + 12.5 + 9.4 = 85.4"
+    },
+    "result": {
+      "maxPrepsRank": 1,
+      "usaTodayRank": 1,
+      "espnRank": 2,
+      "on3Rank": 1,
+      "compositeRank": 1
+    }
+  }
+}

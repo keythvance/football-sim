@@ -1,0 +1,389 @@
+{
+  "description": "Track players after graduation - college careers, NFL, and giving back",
+
+  "collegePathways": {
+    "levels": [
+      {
+        "id": "d1_fbs",
+        "name": "Division I FBS",
+        "description": "Power 4 + Group of 5 football",
+        "requiredOverall": 85,
+        "scholarshipValue": 75000,
+        "nflChance": 0.02,
+        "prestige": 100
+      },
+      {
+        "id": "d1_fcs",
+        "name": "Division I FCS",
+        "description": "Championship subdivision",
+        "requiredOverall": 78,
+        "scholarshipValue": 50000,
+        "nflChance": 0.005,
+        "prestige": 70
+      },
+      {
+        "id": "d2",
+        "name": "Division II",
+        "description": "NCAA Division II",
+        "requiredOverall": 72,
+        "scholarshipValue": 25000,
+        "nflChance": 0.001,
+        "prestige": 50
+      },
+      {
+        "id": "d3",
+        "name": "Division III",
+        "description": "NCAA Division III (no athletic scholarships)",
+        "requiredOverall": 65,
+        "scholarshipValue": 0,
+        "academicAidChance": 0.60,
+        "nflChance": 0.0005,
+        "prestige": 40
+      },
+      {
+        "id": "naia",
+        "name": "NAIA",
+        "description": "NAIA football",
+        "requiredOverall": 60,
+        "scholarshipValue": 15000,
+        "nflChance": 0.0002,
+        "prestige": 30
+      },
+      {
+        "id": "juco",
+        "name": "Junior College",
+        "description": "JUCO - 2 year pathway",
+        "requiredOverall": 55,
+        "scholarshipValue": 5000,
+        "transferUpChance": 0.30,
+        "prestige": 20
+      },
+      {
+        "id": "walk_on",
+        "name": "Walk-On",
+        "description": "Non-scholarship roster spot",
+        "requiredOverall": 50,
+        "scholarshipValue": 0,
+        "earnScholarshipChance": 0.15,
+        "prestige": 25
+      },
+      {
+        "id": "no_football",
+        "name": "No College Football",
+        "description": "Ends football career",
+        "requiredOverall": 0,
+        "prestige": 0
+      }
+    ],
+
+    "placementFactors": {
+      "overall": 0.40,
+      "production": 0.25,
+      "measurables": 0.15,
+      "programPrestige": 0.10,
+      "recruitingExposure": 0.10
+    },
+
+    "conferences": {
+      "power4": ["SEC", "Big Ten", "Big 12", "ACC"],
+      "group5": ["AAC", "Mountain West", "MAC", "Sun Belt", "Conference USA"],
+      "fcs": ["Big Sky", "Missouri Valley", "CAA", "Southland"],
+      "d2": ["GLIAC", "Lone Star", "GNAC", "Gulf South"],
+      "d3": ["WIAC", "OAC", "ODAC", "Centennial"]
+    }
+  },
+
+  "collegeCareerTracking": {
+    "description": "Follow your alumni through college",
+    "trackingData": {
+      "freshman": {
+        "redshirt": 0.40,
+        "scout_team": 0.30,
+        "rotation": 0.20,
+        "starter": 0.10
+      },
+      "sophomore": {
+        "rotation": 0.40,
+        "starter": 0.35,
+        "backup": 0.25
+      },
+      "junior": {
+        "starter": 0.50,
+        "rotation": 0.30,
+        "backup": 0.20
+      },
+      "senior": {
+        "starter": 0.55,
+        "rotation": 0.25,
+        "captain": 0.20
+      }
+    },
+    "awards": [
+      {"name": "All-American", "chance": 0.02, "prestigeBonus": 10},
+      {"name": "All-Conference", "chance": 0.10, "prestigeBonus": 5},
+      {"name": "Conference POY", "chance": 0.01, "prestigeBonus": 8},
+      {"name": "Heisman Finalist", "chance": 0.001, "prestigeBonus": 20},
+      {"name": "National Champion", "chance": 0.03, "prestigeBonus": 15}
+    ],
+    "transfers": {
+      "transferPortalChance": 0.25,
+      "reasons": ["playing_time", "scheme_fit", "closer_to_home", "coaching_change"]
+    }
+  },
+
+  "nflPipeline": {
+    "description": "Track players who make it to the NFL",
+
+    "draftProcess": {
+      "combineInvite": {
+        "chance": 0.10,
+        "formerHSOverall": 88,
+        "collegeProduction": "top 10% at position"
+      },
+      "rounds": [
+        {"round": 1, "chance": 0.005, "signingBonus": 15000000, "fame": 100},
+        {"round": 2, "chance": 0.008, "signingBonus": 5000000, "fame": 80},
+        {"round": 3, "chance": 0.012, "signingBonus": 2500000, "fame": 60},
+        {"round": 4, "chance": 0.015, "signingBonus": 1200000, "fame": 45},
+        {"round": 5, "chance": 0.018, "signingBonus": 700000, "fame": 35},
+        {"round": 6, "chance": 0.020, "signingBonus": 400000, "fame": 25},
+        {"round": 7, "chance": 0.025, "signingBonus": 200000, "fame": 20}
+      ],
+      "undrafted": {
+        "chance": 0.05,
+        "signingBonus": 20000,
+        "makeRosterChance": 0.20
+      }
+    },
+
+    "nflCareer": {
+      "averageLength": {
+        "overall": 3.3,
+        "byRound": {
+          "1": 6.5,
+          "2": 5.2,
+          "3": 4.5,
+          "4": 3.8,
+          "5": 3.2,
+          "6": 2.8,
+          "7": 2.5,
+          "udfa": 1.8
+        }
+      },
+      "milestones": [
+        {"years": 1, "event": "Rookie Season"},
+        {"years": 3, "event": "Vested Veteran"},
+        {"years": 4, "event": "Second Contract Eligible"},
+        {"years": 10, "event": "NFL Veteran"},
+        {"years": 15, "event": "Potential HOF Candidate"}
+      ],
+      "achievements": [
+        {"name": "Pro Bowl", "chance": 0.10, "perSeason": true},
+        {"name": "All-Pro", "chance": 0.03, "perSeason": true},
+        {"name": "Super Bowl Champion", "chance": 0.06, "perSeason": true},
+        {"name": "Super Bowl MVP", "chance": 0.002, "perSeason": true},
+        {"name": "NFL MVP", "chance": 0.001, "perSeason": true},
+        {"name": "Hall of Fame", "chance": 0.005, "postCareer": true}
+      ],
+      "earnings": {
+        "byRound": {
+          "1": {"rookie": 5000000, "peak": 35000000},
+          "2": {"rookie": 2000000, "peak": 20000000},
+          "3": {"rookie": 1000000, "peak": 15000000},
+          "4": {"rookie": 800000, "peak": 10000000},
+          "5": {"rookie": 700000, "peak": 7000000},
+          "6": {"rookie": 600000, "peak": 5000000},
+          "7": {"rookie": 500000, "peak": 4000000},
+          "udfa": {"rookie": 400000, "peak": 3000000}
+        }
+      }
+    }
+  },
+
+  "alumniDonations": {
+    "description": "Successful alumni give back to their high school",
+
+    "donationTiming": {
+      "collegeGraduation": {
+        "yearsAfterHS": 4,
+        "chance": 0.05,
+        "amountRange": [100, 1000]
+      },
+      "firstNFLContract": {
+        "timing": "Upon signing",
+        "chance": 0.25,
+        "amountRange": [5000, 50000]
+      },
+      "secondNFLContract": {
+        "timing": "4 years post-draft",
+        "chance": 0.40,
+        "amountRange": [25000, 500000]
+      },
+      "nflVeteran": {
+        "timing": "Ongoing annually",
+        "chance": 0.50,
+        "amountRange": [10000, 100000]
+      },
+      "postCareer": {
+        "timing": "After retirement",
+        "chance": 0.60,
+        "amountRange": [50000, 5000000]
+      }
+    },
+
+    "donationFactors": {
+      "programLoyalty": {
+        "description": "How connected they feel to the program",
+        "influences": [
+          {"factor": "yearsStarted", "bonus": 0.05},
+          {"factor": "championshipTeam", "bonus": 0.20},
+          {"factor": "coachStillThere", "bonus": 0.15},
+          {"factor": "brotherOnTeam", "bonus": 0.10},
+          {"factor": "homeTown", "bonus": 0.15}
+        ]
+      },
+      "currentSuccess": {
+        "description": "Winning programs get more donations",
+        "winningBonus": 0.10,
+        "playoffBonus": 0.15,
+        "championshipBonus": 0.25
+      },
+      "facilityNeeds": {
+        "description": "Targeted donations for specific projects",
+        "chance": 0.30,
+        "examples": [
+          "New weight room",
+          "Stadium renovation",
+          "Locker room upgrade",
+          "Scholarship fund"
+        ]
+      }
+    },
+
+    "namingOpportunities": {
+      "majorDonations": [
+        {"item": "Stadium", "minAmount": 2000000, "fame": "highest"},
+        {"item": "Field", "minAmount": 1000000, "fame": "very high"},
+        {"item": "Fieldhouse", "minAmount": 500000, "fame": "high"},
+        {"item": "Weight Room", "minAmount": 250000, "fame": "medium"},
+        {"item": "Locker Room", "minAmount": 150000, "fame": "medium"},
+        {"item": "Position Room", "minAmount": 50000, "fame": "low"},
+        {"item": "Scholarship", "minAmount": 25000, "fame": "annual recognition"}
+      ]
+    },
+
+    "alumniEvents": {
+      "events": [
+        {
+          "name": "Alumni Game Weekend",
+          "frequency": "annual",
+          "donationBoost": 1.5,
+          "attendees": "former players"
+        },
+        {
+          "name": "Ring of Honor Induction",
+          "frequency": "annual",
+          "donationBoost": 2.0,
+          "requirement": "10+ years post-graduation"
+        },
+        {
+          "name": "Jersey Retirement",
+          "frequency": "rare",
+          "donationBoost": 3.0,
+          "requirement": "NFL success or extraordinary contribution"
+        },
+        {
+          "name": "Hall of Fame Weekend",
+          "frequency": "annual",
+          "donationBoost": 2.5
+        }
+      ]
+    }
+  },
+
+  "alumniNetwork": {
+    "description": "Track all alumni and their status",
+
+    "categories": [
+      {"status": "Current NFL", "icon": "🏈", "prestige": 50},
+      {"status": "Former NFL", "icon": "⭐", "prestige": 30},
+      {"status": "College Starter", "icon": "🎓", "prestige": 10},
+      {"status": "College Player", "icon": "📚", "prestige": 5},
+      {"status": "Pro in Other League", "icon": "🌍", "prestige": 15},
+      {"status": "Coach", "icon": "📋", "prestige": 20},
+      {"status": "Business Success", "icon": "💼", "prestige": 15},
+      {"status": "Community Leader", "icon": "🏆", "prestige": 10}
+    ],
+
+    "networkBenefits": {
+      "recruiting": {
+        "description": "NFL alumni attract recruits",
+        "perNFLPlayer": 3,
+        "perProBowler": 5,
+        "perAllPro": 8
+      },
+      "prestige": {
+        "description": "Alumni success builds program prestige",
+        "perD1Signee": 1,
+        "perNFLDraft": 5,
+        "perProBowl": 3
+      },
+      "donations": {
+        "description": "More successful alumni = more money",
+        "networkSize": 0.01
+      }
+    },
+
+    "alumniDatabase": {
+      "tracked": [
+        "name",
+        "graduationYear",
+        "position",
+        "hsOverall",
+        "collegeDestination",
+        "collegeMajor",
+        "nflTeam",
+        "nflYears",
+        "currentOccupation",
+        "donationHistory",
+        "contactStatus"
+      ],
+      "display": "Alumni Wall of Fame"
+    }
+  },
+
+  "successBreedsSuccess": {
+    "description": "Pipeline success improves future recruiting and program prestige",
+
+    "compoundingEffects": {
+      "d1Signees": {
+        "effect": "+2 recruiting rating per D1 signee in last 3 years",
+        "max": 15
+      },
+      "nflDrafts": {
+        "effect": "+5 prestige per NFL draft pick in last 5 years",
+        "max": 25
+      },
+      "proBowlers": {
+        "effect": "+3 national recruiting visibility",
+        "effect2": "Higher rated recruits consider your school"
+      },
+      "localHeroes": {
+        "description": "Players from your area who make it big",
+        "effect": "Youth attendance up 25%",
+        "effect2": "Youth camp revenue doubles"
+      }
+    },
+
+    "pipelineReputation": {
+      "tiers": [
+        {"name": "Unknown", "d1Signees5yr": 0, "nflDrafts10yr": 0, "bonus": 0},
+        {"name": "Emerging", "d1Signees5yr": 3, "nflDrafts10yr": 1, "bonus": 5},
+        {"name": "Developing", "d1Signees5yr": 8, "nflDrafts10yr": 2, "bonus": 10},
+        {"name": "Established", "d1Signees5yr": 15, "nflDrafts10yr": 4, "bonus": 18},
+        {"name": "Pipeline School", "d1Signees5yr": 25, "nflDrafts10yr": 6, "bonus": 25},
+        {"name": "Factory", "d1Signees5yr": 40, "nflDrafts10yr": 10, "bonus": 35}
+      ]
+    }
+  }
+}

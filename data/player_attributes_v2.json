@@ -1,0 +1,345 @@
+{
+  "description": "Complete player attribute system matching Football Coach style",
+
+  "playerCard": {
+    "header": {
+      "position": "string",
+      "name": "string",
+      "class": ["Fr", "So", "Jr", "Sr", "RS Fr", "RS So", "RS Jr", "RS Sr"],
+      "height": "string (e.g., 6'4\")",
+      "weight": "number (lbs)",
+      "archetype": "string",
+      "stars": [1, 2, 3, 4, 5],
+      "hometown": "string",
+      "personalityTrait": "string"
+    },
+    "keyRatings": {
+      "overall": {"min": 1, "max": 120, "display": "number"},
+      "potential": {"grades": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"]},
+      "durability": {"grades": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"]}
+    },
+    "tabs": ["Stats", "Game Log", "Attributes"]
+  },
+
+  "archetypes": {
+    "QB": [
+      {"id": "gunslinger", "name": "Gunslinger", "boost": {"armStrength": 5, "accuracy": -2}},
+      {"id": "field_general", "name": "Field General", "boost": {"quarterbackIQ": 5, "accuracy": 3}},
+      {"id": "scrambler", "name": "Scrambler", "boost": {"speed": 5, "evasion": 5}},
+      {"id": "game_manager", "name": "Game Manager", "boost": {"ballSecurity": 5, "accuracy": 3}},
+      {"id": "balanced_qb", "name": "Balanced", "boost": {}}
+    ],
+    "RB": [
+      {"id": "elusive_back", "name": "Elusive Back", "boost": {"evasion": 5, "speed": 3}},
+      {"id": "power_back", "name": "Power Back", "boost": {"strength": 5, "breakTackle": 5}},
+      {"id": "receiving_back", "name": "Receiving Back", "boost": {"catching": 5, "routeRunning": 5}},
+      {"id": "all_purpose", "name": "All-Purpose", "boost": {"ballCarrierVision": 3, "catching": 3}},
+      {"id": "balanced_rb", "name": "Balanced", "boost": {}}
+    ],
+    "WR": [
+      {"id": "deep_threat", "name": "Deep Threat", "boost": {"speed": 5, "catching": 3}},
+      {"id": "possession", "name": "Possession", "boost": {"catching": 5, "routeRunning": 5}},
+      {"id": "slot", "name": "Slot Receiver", "boost": {"evasion": 3, "routeRunning": 3}},
+      {"id": "red_zone", "name": "Red Zone Threat", "boost": {"catching": 5, "strength": 3}},
+      {"id": "balanced_wr", "name": "Balanced", "boost": {}}
+    ],
+    "TE": [
+      {"id": "blocking_te", "name": "Blocking TE", "boost": {"runBlocking": 5, "passBlocking": 5}},
+      {"id": "receiving_te", "name": "Receiving TE", "boost": {"catching": 5, "routeRunning": 3}},
+      {"id": "versatile_te", "name": "Versatile", "boost": {"catching": 3, "runBlocking": 3}},
+      {"id": "balanced_te", "name": "Balanced", "boost": {}}
+    ],
+    "OL": [
+      {"id": "mauler", "name": "Mauler", "boost": {"runBlocking": 5, "strength": 5}},
+      {"id": "pass_protector", "name": "Pass Protector", "boost": {"passBlocking": 5, "evasion": 3}},
+      {"id": "agile", "name": "Agile", "boost": {"evasion": 5, "speed": 3}},
+      {"id": "balanced_ol", "name": "Balanced", "boost": {}}
+    ],
+    "DL": [
+      {"id": "speed_rusher", "name": "Speed Rusher", "boost": {"speed": 5, "evasion": 3}},
+      {"id": "power_rusher", "name": "Power Rusher", "boost": {"strength": 5, "blockShedding": 5}},
+      {"id": "run_stuffer", "name": "Run Stuffer", "boost": {"tackling": 5, "strength": 3}},
+      {"id": "balanced_dl", "name": "Balanced", "boost": {}}
+    ],
+    "LB": [
+      {"id": "pass_rusher_lb", "name": "Pass Rusher", "boost": {"speed": 5, "pursuit": 5}},
+      {"id": "coverage_lb", "name": "Coverage LB", "boost": {"manCoverage": 5, "zoneCoverage": 5}},
+      {"id": "run_stopper_lb", "name": "Run Stopper", "boost": {"tackling": 5, "blockShedding": 5}},
+      {"id": "balanced_lb", "name": "Balanced", "boost": {}}
+    ],
+    "CB": [
+      {"id": "man_corner", "name": "Man Corner", "boost": {"manCoverage": 5, "speed": 3}},
+      {"id": "zone_corner", "name": "Zone Corner", "boost": {"zoneCoverage": 5, "defensiveIQ": 3}},
+      {"id": "physical_corner", "name": "Physical Corner", "boost": {"tackling": 5, "strength": 3}},
+      {"id": "balanced_cb", "name": "Balanced", "boost": {}}
+    ],
+    "S": [
+      {"id": "ball_hawk", "name": "Ball Hawk", "boost": {"catching": 5, "zoneCoverage": 5}},
+      {"id": "big_hitter", "name": "Big Hitter", "boost": {"tackling": 5, "strength": 5}},
+      {"id": "hybrid_safety", "name": "Hybrid", "boost": {"manCoverage": 3, "tackling": 3}},
+      {"id": "balanced_s", "name": "Balanced", "boost": {}}
+    ],
+    "K": [
+      {"id": "accurate_kicker", "name": "Accurate", "boost": {"kickAccuracy": 5}},
+      {"id": "power_kicker", "name": "Power Leg", "boost": {"kickPower": 5}},
+      {"id": "balanced_k", "name": "Balanced", "boost": {}}
+    ],
+    "P": [
+      {"id": "hangtime", "name": "Hangtime", "boost": {"puntAccuracy": 5}},
+      {"id": "booming", "name": "Booming", "boost": {"puntPower": 5}},
+      {"id": "balanced_p", "name": "Balanced", "boost": {}}
+    ]
+  },
+
+  "attributes": {
+    "athleticism": {
+      "category": "physical",
+      "attributes": [
+        {"id": "height", "name": "Height", "type": "measurement", "unit": "inches"},
+        {"id": "weight", "name": "Weight", "type": "measurement", "unit": "lbs"},
+        {"id": "speed", "name": "Speed", "min": 1, "max": 120},
+        {"id": "evasion", "name": "Evasion", "min": 1, "max": 120},
+        {"id": "strength", "name": "Strength", "min": 1, "max": 120}
+      ]
+    },
+    "ballSkills": {
+      "category": "skill",
+      "attributes": [
+        {"id": "ballCarrierVision", "name": "Ball Carrier Vision", "min": 1, "max": 120},
+        {"id": "ballSecurity", "name": "Ball Security", "min": 1, "max": 120},
+        {"id": "catching", "name": "Catching", "min": 1, "max": 120},
+        {"id": "routeRunning", "name": "Route Running", "min": 1, "max": 120}
+      ]
+    },
+    "passing": {
+      "category": "skill",
+      "attributes": [
+        {"id": "armStrength", "name": "Arm Strength", "min": 1, "max": 120},
+        {"id": "accuracy", "name": "Accuracy", "min": 1, "max": 120},
+        {"id": "quarterbackIQ", "name": "Quarterback IQ", "min": 1, "max": 120}
+      ]
+    },
+    "defense": {
+      "category": "skill",
+      "attributes": [
+        {"id": "tackling", "name": "Tackling", "min": 1, "max": 120},
+        {"id": "blockShedding", "name": "Block Shedding", "min": 1, "max": 120},
+        {"id": "pursuit", "name": "Pursuit", "min": 1, "max": 120},
+        {"id": "manCoverage", "name": "Man Coverage", "min": 1, "max": 120},
+        {"id": "zoneCoverage", "name": "Zone Coverage", "min": 1, "max": 120},
+        {"id": "defensiveIQ", "name": "Defensive IQ", "min": 1, "max": 120}
+      ]
+    },
+    "blocking": {
+      "category": "skill",
+      "attributes": [
+        {"id": "runBlocking", "name": "Run Blocking", "min": 1, "max": 120},
+        {"id": "passBlocking", "name": "Pass Blocking", "min": 1, "max": 120}
+      ]
+    },
+    "kickingPunting": {
+      "category": "special",
+      "attributes": [
+        {"id": "kickPower", "name": "Kick Power", "min": 1, "max": 120},
+        {"id": "kickAccuracy", "name": "Kick Accuracy", "min": 1, "max": 120},
+        {"id": "puntPower", "name": "Punt Power", "min": 1, "max": 120},
+        {"id": "puntAccuracy", "name": "Punt Accuracy", "min": 1, "max": 120}
+      ]
+    }
+  },
+
+  "overallCalculation": {
+    "byPosition": {
+      "QB": {
+        "weights": {
+          "armStrength": 0.20,
+          "accuracy": 0.25,
+          "quarterbackIQ": 0.20,
+          "speed": 0.10,
+          "evasion": 0.10,
+          "ballSecurity": 0.10,
+          "strength": 0.05
+        }
+      },
+      "RB": {
+        "weights": {
+          "speed": 0.20,
+          "evasion": 0.20,
+          "ballCarrierVision": 0.20,
+          "ballSecurity": 0.15,
+          "strength": 0.10,
+          "catching": 0.10,
+          "passBlocking": 0.05
+        }
+      },
+      "WR": {
+        "weights": {
+          "speed": 0.20,
+          "catching": 0.25,
+          "routeRunning": 0.25,
+          "evasion": 0.15,
+          "ballSecurity": 0.10,
+          "strength": 0.05
+        }
+      },
+      "TE": {
+        "weights": {
+          "catching": 0.20,
+          "routeRunning": 0.15,
+          "runBlocking": 0.20,
+          "passBlocking": 0.15,
+          "speed": 0.10,
+          "strength": 0.15,
+          "evasion": 0.05
+        }
+      },
+      "OL": {
+        "weights": {
+          "runBlocking": 0.30,
+          "passBlocking": 0.30,
+          "strength": 0.25,
+          "evasion": 0.10,
+          "speed": 0.05
+        }
+      },
+      "DL": {
+        "weights": {
+          "tackling": 0.15,
+          "blockShedding": 0.25,
+          "pursuit": 0.15,
+          "strength": 0.25,
+          "speed": 0.15,
+          "evasion": 0.05
+        }
+      },
+      "LB": {
+        "weights": {
+          "tackling": 0.20,
+          "blockShedding": 0.15,
+          "pursuit": 0.15,
+          "manCoverage": 0.15,
+          "zoneCoverage": 0.15,
+          "speed": 0.10,
+          "strength": 0.10
+        }
+      },
+      "CB": {
+        "weights": {
+          "manCoverage": 0.25,
+          "zoneCoverage": 0.20,
+          "speed": 0.20,
+          "tackling": 0.10,
+          "catching": 0.10,
+          "evasion": 0.10,
+          "defensiveIQ": 0.05
+        }
+      },
+      "S": {
+        "weights": {
+          "zoneCoverage": 0.20,
+          "manCoverage": 0.15,
+          "tackling": 0.20,
+          "speed": 0.15,
+          "catching": 0.10,
+          "pursuit": 0.10,
+          "defensiveIQ": 0.10
+        }
+      },
+      "K": {
+        "weights": {
+          "kickPower": 0.45,
+          "kickAccuracy": 0.55
+        }
+      },
+      "P": {
+        "weights": {
+          "puntPower": 0.45,
+          "puntAccuracy": 0.55
+        }
+      }
+    }
+  },
+
+  "personalityTraits": [
+    {"id": "wants_star", "name": "Wants to be a star", "effect": "Needs playing time or morale drops"},
+    {"id": "team_player", "name": "Team player", "effect": "Accepts role, boosts team chemistry"},
+    {"id": "leader", "name": "Natural leader", "effect": "Boosts nearby players performance"},
+    {"id": "competitor", "name": "Fierce competitor", "effect": "+5 in rivalry games"},
+    {"id": "film_junkie", "name": "Film junkie", "effect": "+10% mental attribute growth"},
+    {"id": "gym_rat", "name": "Gym rat", "effect": "+10% physical attribute growth"},
+    {"id": "laid_back", "name": "Laid back", "effect": "Slower development, good chemistry"},
+    {"id": "hot_head", "name": "Hot head", "effect": "More penalties, +5 aggression"},
+    {"id": "clutch", "name": "Clutch performer", "effect": "+10 in 4th quarter"},
+    {"id": "injury_prone", "name": "Injury prone", "effect": "2x injury chance"},
+    {"id": "iron_man", "name": "Iron man", "effect": "0.5x injury chance"}
+  ],
+
+  "development": {
+    "progressionByClass": {
+      "Fr": {"baseGrowth": 8, "potentialMultiplier": 1.0},
+      "So": {"baseGrowth": 6, "potentialMultiplier": 0.9},
+      "Jr": {"baseGrowth": 4, "potentialMultiplier": 0.75},
+      "Sr": {"baseGrowth": 2, "potentialMultiplier": 0.5}
+    },
+    "potentialGrowthModifier": {
+      "A+": 1.5,
+      "A": 1.3,
+      "A-": 1.2,
+      "B+": 1.1,
+      "B": 1.0,
+      "B-": 0.9,
+      "C+": 0.8,
+      "C": 0.7,
+      "C-": 0.6,
+      "D+": 0.5,
+      "D": 0.4,
+      "D-": 0.3,
+      "F": 0.2
+    },
+    "attributesOverTime": {
+      "trackYears": ["HS", "Fr", "So", "Jr", "Sr"],
+      "displayTable": true,
+      "showProgression": true
+    }
+  },
+
+  "overallByPosition": {
+    "description": "Shows what OVR the player would be at each position",
+    "positions": ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "CB", "S", "K", "P", "RS"],
+    "RS": {
+      "description": "Return Specialist",
+      "weights": {
+        "speed": 0.35,
+        "evasion": 0.30,
+        "ballSecurity": 0.20,
+        "catching": 0.15
+      }
+    }
+  },
+
+  "radarChart": {
+    "description": "Visual representation of all attributes",
+    "displayAttributes": [
+      "speed", "evasion", "strength", "ballCarrierVision", "ballSecurity",
+      "catching", "routeRunning", "armStrength", "accuracy", "quarterbackIQ",
+      "tackling", "blockShedding", "pursuit", "manCoverage", "zoneCoverage",
+      "defensiveIQ", "runBlocking", "passBlocking", "kickPower", "kickAccuracy",
+      "puntPower", "puntAccuracy"
+    ],
+    "chartType": "polygon",
+    "fillColor": "rgba(200, 162, 39, 0.6)",
+    "strokeColor": "#c9a227"
+  },
+
+  "starRating": {
+    "calculation": {
+      "5star": {"minOverall": 90, "minPotential": "A"},
+      "4star": {"minOverall": 80, "minPotential": "B+"},
+      "3star": {"minOverall": 70, "minPotential": "B-"},
+      "2star": {"minOverall": 60, "minPotential": "C"},
+      "1star": {"minOverall": 0, "minPotential": "any"}
+    },
+    "displayAsStars": true,
+    "goldStarColor": "#ecc94b"
+  }
+}

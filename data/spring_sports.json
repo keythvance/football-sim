@@ -1,0 +1,335 @@
+{
+  "description": "Spring Sports System - Multi-sport athletes, conflicts, benefits and tradeoffs",
+  "version": "1.0",
+
+  "overview": {
+    "reality": "Many of your best football players are multi-sport athletes. This is GOOD for development but creates scheduling headaches.",
+    "conflict": "Spring football overlaps with track, baseball, lacrosse seasons",
+    "yourRole": "Manage relationships with other coaches, balance player development vs burnout"
+  },
+
+  "sportsCalendar": {
+    "fall": {
+      "football": {"start": "August", "end": "November/December"},
+      "crossCountry": {"conflict": "minimal"},
+      "volleyball": {"conflict": "none for boys"}
+    },
+    "winter": {
+      "basketball": {"start": "November", "end": "February/March"},
+      "wrestling": {"start": "November", "end": "February"},
+      "soccer": {"start": "November", "end": "February", "note": "Some states"}
+    },
+    "spring": {
+      "track": {"start": "February", "end": "May"},
+      "baseball": {"start": "February", "end": "May"},
+      "lacrosse": {"start": "February", "end": "May"},
+      "springFootball": {"start": "April", "end": "May", "duration": "15-20 practices + spring game"}
+    }
+  },
+
+  "springSportsConflicts": {
+    "description": "How spring sports conflict with spring football",
+
+    "track": {
+      "commonPositions": ["WR", "RB", "DB", "KR/PR"],
+      "conflictLevel": "high",
+      "benefits": {
+        "speed": "+15% development",
+        "acceleration": "+12% development",
+        "conditioning": "+20%",
+        "explosiveness": "+10%"
+      },
+      "drawbacks": {
+        "springFootballMissed": "All or most",
+        "weightRoom": "-50% time",
+        "schemeInstall": "Misses new playbook install"
+      },
+      "managementOptions": {
+        "let_run_track": {
+          "description": "Player does track full time",
+          "springFootball": 0,
+          "speedDevelopment": "+15%",
+          "schemeFamiliarity": "-20%",
+          "trackCoachRelationship": "+10"
+        },
+        "split_time": {
+          "description": "Player does both (limited)",
+          "springFootball": "50%",
+          "speedDevelopment": "+8%",
+          "schemeFamiliarity": "-10%",
+          "fatigueRisk": "+25%",
+          "bothCoachesUnhappy": true
+        },
+        "football_only": {
+          "description": "Player skips track for spring ball",
+          "springFootball": "100%",
+          "speedDevelopment": "+5% (just workouts)",
+          "schemeFamiliarity": "Full",
+          "trackCoachRelationship": "-15",
+          "playerMorale": "-10 if they wanted track"
+        }
+      }
+    },
+
+    "baseball": {
+      "commonPositions": ["QB", "WR", "DB", "ATH"],
+      "conflictLevel": "high",
+      "benefits": {
+        "handEyeCoordination": "+10%",
+        "armStrength": "+8% (for QBs)",
+        "fieldAwareness": "+5%"
+      },
+      "drawbacks": {
+        "springFootballMissed": "All",
+        "armOveruse": "+15% arm injury risk for QBs",
+        "weightRoom": "-60% time"
+      },
+      "managementOptions": {
+        "let_play_baseball": {
+          "description": "Player does baseball full time",
+          "springFootball": 0,
+          "coordination": "+10%",
+          "schemeFamiliarity": "-25%",
+          "baseballCoachRelationship": "+10"
+        },
+        "football_only": {
+          "description": "Player skips baseball",
+          "springFootball": "100%",
+          "baseballCoachRelationship": "-20",
+          "note": "Baseball coaches REALLY don't like this"
+        }
+      },
+      "specialCase": {
+        "twoSportQB": {
+          "description": "QB who pitches",
+          "risk": "Arm fatigue and injury",
+          "benefit": "Elite arm development",
+          "recommendation": "Monitor pitch counts carefully"
+        }
+      }
+    },
+
+    "lacrosse": {
+      "commonPositions": ["ATH", "WR", "DB", "LB"],
+      "conflictLevel": "medium",
+      "benefits": {
+        "agility": "+10%",
+        "handEye": "+8%",
+        "toughness": "+5%"
+      },
+      "drawbacks": {
+        "springFootballMissed": "Significant",
+        "injuryRisk": "+10%"
+      },
+      "regional": "More common in East Coast, growing elsewhere"
+    }
+  },
+
+  "springFootballPractice": {
+    "description": "Your spring practice period",
+
+    "structure": {
+      "duration": "15-20 practices over 4-6 weeks",
+      "timing": "April - early May",
+      "culmination": "Spring game (intrasquad scrimmage)"
+    },
+
+    "purposes": {
+      "schemeInstall": "Teach new plays, concepts",
+      "positionBattles": "Evaluate depth chart for fall",
+      "youngPlayerDevelopment": "Get reps for underclassmen",
+      "conditioning": "Build base for summer"
+    },
+
+    "attendance": {
+      "full": {
+        "players": "Football-only players, non-spring sport athletes",
+        "benefit": "Full development, scheme mastery"
+      },
+      "partial": {
+        "players": "Split-time multi-sport athletes",
+        "benefit": "Some exposure",
+        "drawback": "Inconsistent, may fall behind"
+      },
+      "none": {
+        "players": "Full-time spring sport athletes",
+        "consequence": "Must catch up in summer/fall camp"
+      }
+    },
+
+    "injuries": {
+      "risk": "Lower than fall (no games)",
+      "concern": "Losing player to injury before season even starts",
+      "contactLimits": "Most states limit full contact in spring"
+    }
+  },
+
+  "coachRelationships": {
+    "description": "Managing relationships with other sport coaches",
+
+    "trackCoach": {
+      "wants": "Your fast players for relays and sprints",
+      "leverage": "Track helps develop speed",
+      "conflict": "Overlaps completely with spring football",
+      "relationship": {
+        "min": -50,
+        "max": 50,
+        "effects": {
+          "positive": "Willing to share athletes, flexible scheduling",
+          "negative": "Demands exclusive commitment, poisons players against football"
+        }
+      }
+    },
+
+    "baseballCoach": {
+      "wants": "Your athletes, especially QBs and outfielders",
+      "leverage": "Baseball scouts look at multi-sport athletes",
+      "conflict": "Daily practices and games",
+      "relationship": {
+        "specialNote": "Baseball coaches are notoriously territorial",
+        "effects": {
+          "positive": "Works with your schedule",
+          "negative": "Tells players they have to choose"
+        }
+      }
+    },
+
+    "basketballCoach": {
+      "wants": "Your tall athletes (TEs, WRs)",
+      "leverage": "Basketball develops footwork, agility",
+      "conflict": "Winter, less overlap with spring ball",
+      "relationship": {
+        "effect": "Mainly affects offseason weightlifting in winter"
+      }
+    },
+
+    "relationshipManagement": {
+      "buildingGoodwill": [
+        "Attend their games",
+        "Publicly praise multi-sport athletes",
+        "Don't badmouth other sports",
+        "Communicate early about shared players"
+      ],
+      "damagingRelationship": [
+        "Demanding players skip other sports",
+        "Scheduling conflicts intentionally",
+        "Talking negatively about other programs",
+        "Going to players behind coach's back"
+      ]
+    }
+  },
+
+  "multiSportBenefits": {
+    "description": "Why multi-sport athletes are often better",
+
+    "physicalBenefits": {
+      "track": {
+        "speed": "+10-15%",
+        "explosiveness": "+10%",
+        "conditioning": "+15%"
+      },
+      "basketball": {
+        "footwork": "+12%",
+        "jumping": "+10%",
+        "courtVision": "+8%"
+      },
+      "wrestling": {
+        "strength": "+10%",
+        "balance": "+15%",
+        "toughness": "+12%"
+      },
+      "baseball": {
+        "handEye": "+10%",
+        "armStrength": "+8%"
+      }
+    },
+
+    "mentalBenefits": {
+      "competitiveness": "+5%",
+      "coachability": "+3%",
+      "stressManagement": "Better (used to pressure)",
+      "burnoutPrevention": "Much lower burnout rate"
+    },
+
+    "recruitingBenefits": {
+      "collegeInterest": "+10% for multi-sport athletes",
+      "athleticismVerified": "Colleges love verified athletes",
+      "characterIndicator": "Shows discipline and time management"
+    }
+  },
+
+  "burnoutPrevention": {
+    "description": "Multi-sport helps prevent football burnout",
+
+    "footballOnlyRisks": {
+      "burnout": "+25% chance by senior year",
+      "overuseInjury": "+20% risk",
+      "mentalFatigue": "Higher",
+      "quitRate": "+15% chance of quitting"
+    },
+
+    "multiSportBenefits": {
+      "freshPerspective": "Coming back to football excited",
+      "differentMovements": "Reduces repetitive stress",
+      "socialCircles": "More friends, better mental health"
+    }
+  },
+
+  "playerDecisions": {
+    "description": "How players decide about spring sports",
+
+    "factors": {
+      "sportPassion": "How much they love each sport",
+      "collegeProspects": "Which sport offers best scholarship chance",
+      "parentInfluence": "What parents want",
+      "peerInfluence": "What friends are doing",
+      "coachInfluence": "Your relationship and persuasion"
+    },
+
+    "interventionOptions": {
+      "let_player_choose": {
+        "description": "Hands off, player decides",
+        "risk": "May lose to other sport",
+        "benefit": "Player happy, relationship intact"
+      },
+      "encourage_football": {
+        "description": "Make case for spring football",
+        "method": "Talk about development, scheme, depth chart",
+        "risk": "Player may resent pressure"
+      },
+      "meet_with_parents": {
+        "description": "Involve family in decision",
+        "benefit": "Often sways toward football if you pitch college opportunity",
+        "risk": "Can backfire if parents prefer other sport"
+      },
+      "demand_football": {
+        "description": "Tell player it's football or bench",
+        "risk": "Player transfers, quits, or resents you",
+        "when": "Desperate times only"
+      }
+    }
+  },
+
+  "specialScenarios": {
+    "stateTrackMeet": {
+      "description": "Your star WR qualified for state track meet",
+      "timing": "Same weekend as spring game",
+      "decision": "Let him run or require spring game?",
+      "recommendation": "Let him run - goodwill is worth more"
+    },
+
+    "baseballPlayoffs": {
+      "description": "Your QB's baseball team making playoff run",
+      "timing": "Overlaps with spring football",
+      "decision": "How much spring ball does he miss?",
+      "recommendation": "Work around it - he'll be more bought in"
+    },
+
+    "recruitingShowcase": {
+      "description": "Track showcase with college scouts",
+      "opportunity": "Player could get track scholarship",
+      "conflict": "Same day as important spring practice",
+      "recommendation": "Always let them attend showcases"
+    }
+  }
+}

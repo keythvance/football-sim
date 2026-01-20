@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "name": "Send Tape System",
+    "description": "Coaches Locker Room feature to send player film to colleges",
+    "location": "Coaches Locker Room > Send Tape",
+    "version": "1.0"
+  },
+
+  "feature_overview": {
+    "purpose": "Help underrecruited players get exposure to college coaches",
+    "who_can_use": "Head Coach (you)",
+    "when_available": "Year-round, but most effective during evaluation periods",
+    "cooldown": "Once per month per player"
+  },
+
+  "eligible_players": {
+    "grade_requirements": ["Junior", "Senior"],
+    "overall_minimum": 60,
+    "must_have": "At least one highlight-worthy game (2+ TDs, 150+ yards, 10+ tackles, etc.)"
+  },
+
+  "send_options": [
+    {
+      "id": "local",
+      "name": "Send to Local Schools",
+      "icon": "map-pin",
+      "description": "Target colleges within 100 miles of your school",
+      "schools_contacted": 5,
+      "effectiveness": "HIGH",
+      "success_modifier": 1.25,
+      "best_for": "2-3 star players who want to stay close to home",
+      "note": "Personal touch - coaches more likely to respond"
+    },
+    {
+      "id": "regional",
+      "name": "Send to Regional Schools",
+      "icon": "map",
+      "description": "Target colleges in your state and bordering states",
+      "schools_contacted": 15,
+      "effectiveness": "MEDIUM-HIGH",
+      "success_modifier": 1.15,
+      "best_for": "3-star players looking for D1 opportunities"
+    },
+    {
+      "id": "conference",
+      "name": "Send to Specific Conference",
+      "icon": "shield",
+      "description": "Target all schools in a chosen conference",
+      "schools_contacted": 20,
+      "effectiveness": "MEDIUM",
+      "success_modifier": 1.10,
+      "conferences": [
+        "SEC (Power 4 - 20 schools)",
+        "Big Ten (Power 4 - 20 schools)",
+        "Big 12 (Power 4 - 20 schools)",
+        "ACC (Power 4 - 20 schools)",
+        "Pac-12 (Group of 5 - 20 schools)",
+        "Mountain West (Group of 5 - 20 schools)",
+        "AAC (Group of 5 - 20 schools)",
+        "Mid-American (Group of 5 - 20 schools)",
+        "Ivy League (FCS - 20 schools)",
+        "Sun Belt (FCS - 20 schools)"
+      ],
+      "best_for": "Targeting specific competition level"
+    },
+    {
+      "id": "position_coach_network",
+      "name": "Send to Position Coach Network",
+      "icon": "users",
+      "description": "Your coaching tree connections at various colleges",
+      "schools_contacted": "Variable (based on your coaching tree)",
+      "effectiveness": "VERY HIGH",
+      "success_modifier": 1.50,
+      "requirements": "Must have former assistants now at colleges",
+      "best_for": "Using your connections to help players"
+    },
+    {
+      "id": "national_blast",
+      "name": "National Blast",
+      "icon": "globe",
+      "description": "Send to ALL 200 colleges at once",
+      "schools_contacted": 200,
+      "effectiveness": "LOW per school",
+      "success_modifier": 0.75,
+      "warning": "Mass emails often get ignored - quality over quantity",
+      "best_for": "Desperation plays for talented players with no offers"
+    }
+  ],
+
+  "what_colleges_receive": {
+    "player_profile": {
+      "name": "string",
+      "position": "string",
+      "height_weight": "string",
+      "forty_time": "number (if tracked)",
+      "gpa": "number",
+      "test_scores": "number (optional)"
+    },
+    "highlight_package": {
+      "season_stats": "Full stat line",
+      "career_stats": "Cumulative stats",
+      "notable_games": [
+        "Best statistical game",
+        "Playoff performances",
+        "Rivalry game performances"
+      ],
+      "awards": ["All-District", "All-State", etc.]
+    },
+    "coach_recommendation": {
+      "text": "Auto-generated based on player traits",
+      "examples": [
+        "High motor player who never takes a play off",
+        "Natural leader in the locker room",
+        "Explosive athlete with room to grow",
+        "Technically sound with great football IQ"
+      ]
+    },
+    "school_info": {
+      "school_prestige": "number",
+      "recent_success": "Last 3 years record",
+      "playoff_appearances": "number",
+      "championships": "number",
+      "previous_d1_players": "Alumni who went D1"
+    }
+  },
+
+  "response_system": {
+    "timing": "1-4 weeks after sending",
+    "possible_responses": [
+      {
+        "response": "No Response",
+        "probability": "60-90% depending on player rating",
+        "effect": "Nothing happens"
+      },
+      {
+        "response": "Added to Watch List",
+        "probability": "5-20%",
+        "effect": "College will scout player's next few games",
+        "news": "{college} has added {player} to their recruiting watch list"
+      },
+      {
+        "response": "Camp Invite",
+        "probability": "3-10%",
+        "effect": "Player invited to college's summer camp",
+        "news": "{player} receives camp invite from {college}!"
+      },
+      {
+        "response": "Official Interest",
+        "probability": "2-8%",
+        "effect": "College coach will attend a game in person",
+        "news": "{college} coaches will be in attendance to scout {player}"
+      },
+      {
+        "response": "Scholarship Offer",
+        "probability": "0.5-5%",
+        "effect": "Immediate offer extended!",
+        "news": "OFFER! {player} receives scholarship offer from {college}!"
+      }
+    ],
+    "factors_affecting_response": [
+      "Player overall rating",
+      "Player star rating",
+      "Player stats",
+      "School prestige (better schools = more credibility)",
+      "Previous D1 players from your school",
+      "Coach's reputation (your prestige/wins)",
+      "Timing (better during evaluation periods)",
+      "College's position needs"
+    ]
+  },
+
+  "ui_flow": {
+    "step_1_select_player": {
+      "screen": "Player Selection",
+      "displays": "Grid of eligible players (Juniors/Seniors, 60+ OVR)",
+      "shows_per_player": [
+        "Name, Position, Overall",
+        "Current offers count",
+        "Star rating",
+        "Last tape sent date"
+      ],
+      "filter_options": ["Juniors", "Seniors", "No Offers", "Position"],
+      "action": "Click player to select"
+    },
+    "step_2_player_preview": {
+      "screen": "Player Film Preview",
+      "displays": [
+        "Full player card",
+        "Season stats",
+        "Highlight reel summary",
+        "Current recruiting status"
+      ],
+      "shows_tape_quality": {
+        "excellent": "Multiple highlight games, strong stats",
+        "good": "Solid stats, some big moments",
+        "average": "Decent film but nothing eye-popping",
+        "weak": "Limited highlights available"
+      },
+      "action": "Continue to Send Options"
+    },
+    "step_3_choose_target": {
+      "screen": "Choose Where to Send",
+      "displays": [
+        "5 sending options as cards/buttons",
+        "Each shows: name, schools contacted, effectiveness rating"
+      ],
+      "conference_selector": "If 'Send to Conference' chosen, dropdown appears",
+      "action": "Select target and confirm"
+    },
+    "step_4_confirmation": {
+      "screen": "Confirm Send",
+      "displays": [
+        "Player being promoted",
+        "Target audience",
+        "Expected reach",
+        "Disclaimer: Results vary based on player quality and college needs"
+      ],
+      "buttons": ["Send Tape", "Cancel"],
+      "action": "Send triggers the system"
+    },
+    "step_5_sent_confirmation": {
+      "screen": "Tape Sent!",
+      "displays": [
+        "Film package sent to {X} schools",
+        "Check back in 1-4 weeks for responses",
+        "Player's next send available: {date}"
+      ],
+      "button": "Back to Locker Room"
+    }
+  },
+
+  "results_notification": {
+    "where_shown": "News feed, Inbox, Player Profile",
+    "timing": "1-4 weeks after sending",
+    "notification_types": [
+      {
+        "type": "no_bites",
+        "message": "Your film for {player} didn't generate college interest this time. Keep developing!",
+        "when": "No responses after waiting period"
+      },
+      {
+        "type": "watch_list",
+        "message": "{college} has added {player} to their recruiting board!",
+        "when": "College shows preliminary interest"
+      },
+      {
+        "type": "camp_invite",
+        "message": "{player} invited to {college} summer camp!",
+        "when": "Camp invitation received"
+      },
+      {
+        "type": "game_visit",
+        "message": "Heads up: {college} scouts will be at Friday's game to watch {player}",
+        "when": "College sending evaluators"
+      },
+      {
+        "type": "offer",
+        "message": "OFFER ALERT! {college} has offered {player} a scholarship!",
+        "when": "Scholarship extended",
+        "celebration": true
+      }
+    ]
+  },
+
+  "strategy_tips": {
+    "for_5_stars": "They don't need much help - offers come automatically",
+    "for_4_stars": "Regional and conference sends work well",
+    "for_3_stars": "Local schools most likely to respond - build relationships",
+    "for_2_stars": "Focus on FCS, Ivy League, or use coaching connections",
+    "timing": "Send during spring evaluation period for best results",
+    "reputation_matters": "As your program succeeds, colleges pay more attention to your tape"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "description": "College Recruiting Inbox - Letters, visits, scouting exposure system",
+  "version": "1.0",
+
+  "overview": {
+    "concept": "College coaches are constantly evaluating your players. You receive letters, emails, and visit requests. This helps you know who's being recruited and why.",
+    "yourRole": "Facilitate recruiting by featuring players, hosting visits, and building relationships with college coaches",
+    "benefit": "Knowing which players are wanted helps you make playing time decisions and builds program prestige"
+  },
+
+  "inboxMessages": {
+    "description": "Types of messages you receive from colleges",
+
+    "introLetter": {
+      "type": "intro_letter",
+      "sender": "College recruiting coordinator",
+      "timing": "Junior year primarily, some sophomore",
+      "content": {
+        "template": "We've been impressed with {player_name}'s film and would like to introduce our program...",
+        "includes": ["school_info", "program_pitch", "next_steps"]
+      },
+      "meaning": "Initial interest - player is on their radar",
+      "frequency": "Common for 75+ OVR juniors"
+    },
+
+    "campInvite": {
+      "type": "camp_invite",
+      "sender": "Position coach or recruiting coordinator",
+      "timing": "Spring/Summer before junior and senior year",
+      "content": {
+        "template": "We would like to invite {player_name} to our summer prospect camp on {date}...",
+        "includes": ["camp_details", "what_they_evaluate", "cost_or_free"]
+      },
+      "meaning": "Want to evaluate in person",
+      "action": "Player can attend - costs money but good exposure",
+      "frequency": "Common for 70+ OVR"
+    },
+
+    "officialVisitOffer": {
+      "type": "official_visit",
+      "sender": "Head coach or recruiting coordinator",
+      "timing": "Junior spring through senior fall",
+      "content": {
+        "template": "We would like to offer {player_name} an official visit to our campus...",
+        "includes": ["visit_dates", "itinerary", "host_info"]
+      },
+      "meaning": "Serious interest - they're ready to close",
+      "limit": "Players get 5 official visits",
+      "frequency": "85+ OVR players get multiple"
+    },
+
+    "scholarshipOffer": {
+      "type": "scholarship_offer",
+      "sender": "Head coach",
+      "timing": "Can come anytime, usually after evaluation",
+      "content": {
+        "template": "It is my pleasure to offer {player_name} a full athletic scholarship to play football at {school}...",
+        "includes": ["scholarship_details", "position_vision", "deadline_if_any"]
+      },
+      "meaning": "Official offer - can commit",
+      "variations": {
+        "committable": "Can commit immediately",
+        "soft": "Offer may be pulled if they wait too long",
+        "preferred_walk_on": "No scholarship but roster spot"
+      },
+      "frequency": "80+ OVR get D1 offers, 90+ get P5"
+    },
+
+    "recruitingUpdate": {
+      "type": "recruiting_update",
+      "sender": "Position coach",
+      "timing": "Throughout process",
+      "content": {
+        "template": "Just wanted to check in on {player_name}. Where are we in his recruitment?",
+        "purpose": "Gauge interest, maintain relationship"
+      },
+      "meaning": "Still interested, want to know their standing"
+    },
+
+    "gameAttendanceNotice": {
+      "type": "scout_attendance",
+      "sender": "Recruiting service or coach notification",
+      "timing": "Before games",
+      "content": {
+        "template": "The following college coaches will be in attendance at your game vs {opponent}...",
+        "includes": ["coach_names", "schools", "players_they_want_to_see"]
+      },
+      "meaning": "Opportunity to impress",
+      "action": "Feature those players, hope they perform"
+    }
+  },
+
+  "scoutingSystem": {
+    "description": "How college coaches discover and evaluate your players",
+
+    "discoveryMethods": {
+      "gameFilm": {
+        "description": "Coaches watch game film",
+        "requirement": "Film must be available (facilities investment)",
+        "exposure": "Base exposure method"
+      },
+      "liveEvaluation": {
+        "description": "Coaches attend games in person",
+        "triggers": ["opponent_has_recruit", "your_player_has_interest", "regional_scout"],
+        "benefit": "Much higher evaluation accuracy",
+        "bonus": "Good performance = immediate offer sometimes"
+      },
+      "camps": {
+        "description": "Player attends college camps",
+        "benefit": "Direct evaluation, coaching interaction",
+        "types": ["prospect_camp", "elite_camp", "invite_only"]
+      },
+      "combines": {
+        "description": "Regional combines with measurables",
+        "benefit": "Verified 40 time, vertical, etc.",
+        "national": "Elite 11, The Opening, etc."
+      },
+      "7on7": {
+        "description": "Summer 7-on-7 tournaments",
+        "benefit": "Skill player exposure",
+        "positions": ["QB", "WR", "RB", "TE", "DB", "LB"]
+      }
+    },
+
+    "exposureRating": {
+      "description": "How visible your players are to colleges",
+      "scale": {"min": 0, "max": 100},
+      "factors": {
+        "programPrestige": "+0.3 per prestige point",
+        "mediaMarket": "+10-20 for large markets",
+        "filmQuality": "+10-20 for good film setup",
+        "socialMedia": "+5-15 for program social presence",
+        "recentCollegePlayers": "+5-10 per recent college player",
+        "coachConnections": "+5-15 based on coach network"
+      },
+      "effects": {
+        "highExposure": "Colleges find your players earlier, more interest",
+        "lowExposure": "Hidden gems stay hidden, must self-promote"
+      }
+    }
+  },
+
+  "collegeCoachVisits": {
+    "description": "College coaches visiting your school",
+
+    "visitTypes": {
+      "evaluation": {
+        "timing": "Spring evaluation period",
+        "purpose": "Watch practice, meet player",
+        "duration": "Few hours",
+        "frequency": "Common for prospects"
+      },
+      "gameDay": {
+        "timing": "During season",
+        "purpose": "Watch player compete",
+        "value": "Highest evaluation weight",
+        "note": "Coach may be there for opponent's player too"
+      },
+      "homeVisit": {
+        "timing": "After offer, before commitment",
+        "purpose": "Meet family, close the deal",
+        "attendees": ["head_coach", "position_coach", "parents", "player"]
+      }
+    },
+
+    "yourActions": {
+      "facilitateVisits": {
+        "description": "Make it easy for coaches to visit",
+        "investments": ["good_film", "updated_roster", "coach_contact_info"]
+      },
+      "hostCoaches": {
+        "description": "When coaches visit campus",
+        "effects": {
+          "goodExperience": "+relationship, +player_interest",
+          "poorExperience": "-relationship, may stop visiting"
+        }
+      },
+      "recommend_players": {
+        "description": "Proactively send film to coaches",
+        "effect": "Increase exposure for specific players"
+      }
+    }
+  },
+
+  "playerExposureActions": {
+    "description": "Things you can do to get players noticed",
+
+    "sendFilmToColleges": {
+      "cost": "Time investment",
+      "effect": "+10-20 exposure for that player",
+      "bestFor": "Underrecruited players with good film"
+    },
+
+    "hostProspectDay": {
+      "cost": 2000,
+      "effect": "Invite college coaches to watch practice",
+      "when": "Spring",
+      "benefit": "All players get exposure boost"
+    },
+
+    "attendCamps": {
+      "cost": "200-500 per camp per player",
+      "effect": "Direct exposure to that school",
+      "risk": "Bad performance = lost interest"
+    },
+
+    "enter7on7Circuit": {
+      "cost": 1500,
+      "effect": "Skill players get summer exposure",
+      "benefit": "+15 exposure for skill players"
+    },
+
+    "socialMediaProgram": {
+      "cost": 500,
+      "costPer": "year",
+      "effect": "Highlights posted, players get noticed",
+      "modernEra": "More important post-2010"
+    },
+
+    "coachNetworking": {
+      "cost": "AD time investment",
+      "effect": "Build relationships with college coaches",
+      "benefit": "They trust your evaluations, visit more"
+    }
+  },
+
+  "recruitingServiceRankings": {
+    "description": "How players get ranked nationally",
+
+    "services": {
+      "rivals": {"weight": 0.25, "startYear": 2002},
+      "247sports": {"weight": 0.30, "startYear": 2010},
+      "espn": {"weight": 0.25, "startYear": 2006},
+      "on3": {"weight": 0.20, "startYear": 2021}
+    },
+
+    "rankingFactors": {
+      "onFieldProduction": 0.30,
+      "measurables": 0.25,
+      "campPerformance": 0.20,
+      "filmEvaluation": 0.15,
+      "projectability": 0.10
+    },
+
+    "starRatings": {
+      "5star": "Top 32 at position nationally",
+      "4star": "Top 300 overall",
+      "3star": "Top 1500 overall",
+      "2star": "Ranked but lower tier",
+      "unranked": "Not in database"
+    },
+
+    "ratingBumps": {
+      "juniorToSenior": "Ratings often change significantly",
+      "campSeason": "Summer camps can boost rating",
+      "seniorFilm": "Strong senior film = late bump"
+    }
+  },
+
+  "inboxUI": {
+    "description": "How inbox appears in game",
+
+    "categories": {
+      "all": "All messages",
+      "offers": "Scholarship offers only",
+      "visits": "Visit requests",
+      "letters": "Intro letters and updates",
+      "scouting": "Game attendance notices"
+    },
+
+    "perPlayer": {
+      "recruitingBoard": "See all interest for one player",
+      "offerList": "Schools that have offered",
+      "visitSchedule": "Upcoming and completed visits"
+    },
+
+    "notifications": {
+      "newOffer": "Alert when player gets new offer",
+      "commitment": "Alert when player commits",
+      "scoutAttending": "Alert before games with scouts"
+    }
+  },
+
+  "collegeLevels": {
+    "description": "College levels that recruit",
+
+    "P5": {
+      "name": "Power 5",
+      "conferences": ["SEC", "Big Ten", "Big 12", "ACC", "Pac-12"],
+      "minOVR": 85,
+      "scholarships": 85,
+      "prestige": "Highest"
+    },
+    "G5": {
+      "name": "Group of 5",
+      "conferences": ["AAC", "Mountain West", "Sun Belt", "MAC", "C-USA"],
+      "minOVR": 78,
+      "scholarships": 85
+    },
+    "FCS": {
+      "name": "FCS",
+      "examples": ["Montana", "North Dakota State", "James Madison"],
+      "minOVR": 72,
+      "scholarships": 63
+    },
+    "D2": {
+      "name": "Division II",
+      "minOVR": 68,
+      "scholarships": 36,
+      "partialScholarships": true
+    },
+    "D3": {
+      "name": "Division III",
+      "minOVR": 62,
+      "scholarships": 0,
+      "note": "Academic/financial aid only"
+    },
+    "NAIA": {
+      "name": "NAIA",
+      "minOVR": 60,
+      "scholarships": "Varies"
+    },
+    "JUCO": {
+      "name": "Junior College",
+      "minOVR": 55,
+      "purpose": "Development, academic recovery"
+    }
+  }
+}

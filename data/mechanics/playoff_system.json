@@ -1,0 +1,384 @@
+{
+  "description": "Playoff Bracket and Seeding System - State championship tournament structure",
+  "version": "1.0",
+
+  "playoffOverview": {
+    "description": "High school football playoff format varies by state",
+    "structure": {
+      "divisions": "teams grouped by enrollment/classification",
+      "qualifiers": "typically top 8, 16, or 32 teams per division",
+      "format": "single elimination bracket",
+      "rounds": "3-5 rounds depending on bracket size",
+      "championship": "division state champion crowned"
+    }
+  },
+
+  "divisionClassifications": {
+    "description": "How teams are divided into competitive divisions",
+
+    "enrollmentBased": {
+      "description": "Most common method - based on school enrollment",
+      "example_california": {
+        "division1": {"enrollment": "2200+", "description": "Largest schools"},
+        "division2": {"enrollment": "1800-2199"},
+        "division3": {"enrollment": "1400-1799"},
+        "division4": {"enrollment": "1000-1399"},
+        "division5": {"enrollment": "700-999"},
+        "division6": {"enrollment": "400-699"},
+        "division7": {"enrollment": "under 400", "description": "Smallest schools"}
+      }
+    },
+
+    "competitiveEquity": {
+      "description": "Some states use competitive success factors",
+      "factors": [
+        "recent playoff success",
+        "win percentage over 4 years",
+        "strength of schedule",
+        "returning starters"
+      ],
+      "purpose": "prevent dominant small schools from beating up on weak competition"
+    },
+
+    "privateSchoolRules": {
+      "description": "Some states have special rules for private schools",
+      "options": [
+        "multiplier applied to enrollment (1.5x)",
+        "separate private school division",
+        "compete based on actual enrollment"
+      ]
+    }
+  },
+
+  "playoffQualification": {
+    "description": "How teams qualify for playoffs",
+
+    "automaticQualifiers": {
+      "leagueChampion": {
+        "description": "Winner of each league gets automatic bid",
+        "seeding": "typically seeded 1-4 based on rating"
+      },
+      "leagueRunnerUp": {
+        "description": "Some leagues get 2 automatic bids",
+        "condition": "if league is strong enough"
+      }
+    },
+
+    "atLargeBids": {
+      "description": "Additional teams selected to fill bracket",
+      "criteria": [
+        "overall record",
+        "strength of schedule",
+        "quality wins",
+        "computer rating",
+        "head-to-head vs other bubble teams"
+      ],
+      "selectionCommittee": "section or state committee"
+    },
+
+    "minimumRequirements": {
+      "record": "must be .500 or better (some states)",
+      "leagueRecord": "varies by section",
+      "gamesPlayed": "minimum 8-10 games"
+    }
+  },
+
+  "bracketFormats": {
+    "description": "Different bracket sizes and structures",
+
+    "bracket8": {
+      "teams": 8,
+      "rounds": 3,
+      "roundNames": ["Quarterfinals", "Semifinals", "Championship"],
+      "gamesPerRound": [4, 2, 1],
+      "totalGames": 7
+    },
+
+    "bracket16": {
+      "teams": 16,
+      "rounds": 4,
+      "roundNames": ["First Round", "Quarterfinals", "Semifinals", "Championship"],
+      "gamesPerRound": [8, 4, 2, 1],
+      "totalGames": 15
+    },
+
+    "bracket32": {
+      "teams": 32,
+      "rounds": 5,
+      "roundNames": ["First Round", "Second Round", "Quarterfinals", "Semifinals", "Championship"],
+      "gamesPerRound": [16, 8, 4, 2, 1],
+      "totalGames": 31
+    },
+
+    "openDivision": {
+      "description": "Elite bracket for best teams regardless of size",
+      "teams": 8,
+      "selection": "top 8 teams across all divisions by ranking",
+      "purpose": "crown true state champion",
+      "states": ["California", "Arizona"]
+    }
+  },
+
+  "seedingSystem": {
+    "description": "How playoff seeds are determined",
+
+    "seedingFactors": {
+      "overallRecord": {
+        "weight": 0.25,
+        "description": "Win-loss record"
+      },
+      "leagueRecord": {
+        "weight": 0.20,
+        "description": "Record in league play"
+      },
+      "strengthOfSchedule": {
+        "weight": 0.20,
+        "description": "Quality of opponents faced"
+      },
+      "computerRating": {
+        "weight": 0.20,
+        "description": "MaxPreps/CalPreps type rating"
+      },
+      "qualityWins": {
+        "weight": 0.10,
+        "description": "Wins over ranked opponents"
+      },
+      "recentForm": {
+        "weight": 0.05,
+        "description": "Performance in final weeks"
+      }
+    },
+
+    "seedingRules": {
+      "leagueChampionFloor": "League champs seeded no lower than 4",
+      "headToHead": "If teams tied, head-to-head wins tiebreaker",
+      "geographicConsiderations": "avoid rematches in early rounds when possible"
+    },
+
+    "bracketPlacement": {
+      "seed1vs8": "1 plays 8, 4 plays 5 in same half",
+      "seed2vs7": "2 plays 7, 3 plays 6 in same half",
+      "semifinalMatchups": "1/8 winner vs 4/5 winner, 2/7 winner vs 3/6 winner",
+      "reseeding": "some brackets reseed after each round"
+    }
+  },
+
+  "playoffScheduling": {
+    "description": "When and where playoff games are played",
+
+    "hostingSites": {
+      "higherSeed": {
+        "description": "Higher seed hosts in most rounds",
+        "exceptions": ["championship game at neutral site"]
+      },
+      "neutralSite": {
+        "usage": ["championship game", "semifinal sometimes"],
+        "venues": "large stadiums, college facilities"
+      }
+    },
+
+    "playoffDates": {
+      "firstRound": "Week 11 (second week of November)",
+      "secondRound": "Week 12",
+      "quarterfinals": "Week 13 (Thanksgiving week)",
+      "semifinals": "Week 14 (first week of December)",
+      "championship": "Week 15 (second week of December)"
+    },
+
+    "gameTimes": {
+      "friday": "7:00 PM (most common)",
+      "saturday": "1:00 PM or 7:00 PM",
+      "championship": "varies by division, staggered times"
+    }
+  },
+
+  "playoffProgression": {
+    "description": "How teams advance through playoffs",
+
+    "advancementRules": {
+      "standard": "winner advances, loser eliminated",
+      "overtimeRules": {
+        "format": "Kansas/college OT rules",
+        "startYardLine": 25,
+        "possessions": "each team gets possession",
+        "twoPointRequired": "after 2nd OT"
+      }
+    },
+
+    "forfeitRules": {
+      "causes": ["ineligible player discovered", "rule violation", "team cannot field roster"],
+      "result": "opponent advances without playing"
+    }
+  },
+
+  "championshipGame": {
+    "description": "State championship game details",
+
+    "venue": {
+      "selection": "predetermined neutral site",
+      "examples": [
+        "AT&T Stadium (Texas)",
+        "Rose Bowl (California)",
+        "Camping World Stadium (Florida)",
+        "Mercedes-Benz Stadium (Georgia)"
+      ],
+      "capacity": "varies by division"
+    },
+
+    "championship_weekend": {
+      "format": "Multiple divisions play same weekend",
+      "schedule": "staggered throughout Friday/Saturday",
+      "example": {
+        "friday_afternoon": "Division 7 Championship",
+        "friday_evening": "Division 6 Championship",
+        "saturday_morning": "Division 5 Championship",
+        "saturday_afternoon": "Division 4 Championship",
+        "saturday_evening": "Division 3 Championship",
+        "saturday_night": "Division 2 Championship",
+        "saturday_prime": "Division 1 Championship"
+      }
+    },
+
+    "awards": {
+      "teamAwards": [
+        {"award": "State Championship Trophy", "recipient": "winning team"},
+        {"award": "Runner-Up Trophy", "recipient": "losing team"}
+      ],
+      "individualAwards": [
+        {"award": "Championship Game MVP", "recipient": "best player in game"},
+        {"award": "Offensive MVP", "recipient": "best offensive player"},
+        {"award": "Defensive MVP", "recipient": "best defensive player"}
+      ]
+    }
+  },
+
+  "playoffBracketGeneration": {
+    "description": "Algorithm for generating playoff brackets",
+
+    "step1_determineQualifiers": {
+      "process": [
+        "Identify league champions (automatic qualifiers)",
+        "Rank remaining teams by selection criteria",
+        "Select at-large teams to fill bracket",
+        "Verify minimum requirements met"
+      ]
+    },
+
+    "step2_seedTeams": {
+      "process": [
+        "Calculate composite seeding score for each qualifier",
+        "Rank teams 1 through bracket size",
+        "Apply league champion floor rules",
+        "Break ties using tiebreaker criteria"
+      ]
+    },
+
+    "step3_buildBracket": {
+      "process": [
+        "Place seeds in standard bracket positions",
+        "1 vs (bracket size) in first game",
+        "Ensure 1 and 2 seeds in opposite halves",
+        "Check for early-round rematches, adjust if possible"
+      ]
+    },
+
+    "step4_assignVenues": {
+      "process": [
+        "Higher seed hosts through semifinals",
+        "Assign neutral site for championship",
+        "Verify venue availability",
+        "Handle any conflicts"
+      ]
+    }
+  },
+
+  "sampleBracket": {
+    "description": "Example 8-team bracket",
+    "division": "Division 1",
+    "teams": [
+      {"seed": 1, "team": "Mater Dei", "record": "10-0", "rating": 98.5},
+      {"seed": 2, "team": "St. John Bosco", "record": "9-1", "rating": 97.2},
+      {"seed": 3, "team": "De La Salle", "record": "10-0", "rating": 95.8},
+      {"seed": 4, "team": "Serra", "record": "9-1", "rating": 94.1},
+      {"seed": 5, "team": "Mission Viejo", "record": "8-2", "rating": 92.5},
+      {"seed": 6, "team": "Centennial", "record": "8-2", "rating": 91.8},
+      {"seed": 7, "team": "Corona del Mar", "record": "9-1", "rating": 90.2},
+      {"seed": 8, "team": "Santa Margarita", "record": "7-3", "rating": 88.9}
+    ],
+    "quarterfinals": [
+      {"game": 1, "matchup": "1 Mater Dei vs 8 Santa Margarita", "site": "Mater Dei"},
+      {"game": 2, "matchup": "4 Serra vs 5 Mission Viejo", "site": "Serra"},
+      {"game": 3, "matchup": "2 St. John Bosco vs 7 Corona del Mar", "site": "St. John Bosco"},
+      {"game": 4, "matchup": "3 De La Salle vs 6 Centennial", "site": "De La Salle"}
+    ],
+    "semifinals": [
+      {"game": 5, "matchup": "Game 1 winner vs Game 2 winner", "site": "higher seed"},
+      {"game": 6, "matchup": "Game 3 winner vs Game 4 winner", "site": "higher seed"}
+    ],
+    "championship": {
+      "game": 7,
+      "matchup": "Game 5 winner vs Game 6 winner",
+      "site": "Neutral (Rose Bowl)"
+    }
+  },
+
+  "stateByStateVariations": {
+    "description": "Key differences in state playoff systems",
+
+    "texas": {
+      "divisions": 6,
+      "bracketSize": 32,
+      "uniqueFeatures": ["bi-district round", "area round", "regional round", "state quarterfinals", "state semifinals", "state championship"]
+    },
+
+    "california": {
+      "divisions": 7,
+      "bracketSize": "varies (8-16)",
+      "uniqueFeatures": ["section playoffs", "then regional bowl games", "open division for elite teams"]
+    },
+
+    "florida": {
+      "divisions": 8,
+      "bracketSize": 16,
+      "uniqueFeatures": ["rural/urban classification", "metro vs non-metro"]
+    },
+
+    "georgia": {
+      "divisions": 8,
+      "bracketSize": 32,
+      "uniqueFeatures": ["region champion hosting", "state championship weekend in Atlanta"]
+    },
+
+    "ohio": {
+      "divisions": 7,
+      "bracketSize": 16,
+      "uniqueFeatures": ["computer ranking system", "regional brackets"]
+    }
+  },
+
+  "dynastyModePlayoffs": {
+    "description": "How playoffs work in dynasty mode",
+
+    "tracking": {
+      "playoffAppearances": "total times made playoffs",
+      "playoffWins": "total playoff game wins",
+      "championshipAppearances": "times in championship game",
+      "championships": "titles won",
+      "playoffStreak": "consecutive playoff appearances"
+    },
+
+    "rewards": {
+      "playoffWin": {"xp": 100, "prestige": 5},
+      "semifinalWin": {"xp": 200, "prestige": 10},
+      "championshipAppearance": {"xp": 300, "prestige": 15},
+      "championshipWin": {"xp": 500, "prestige": 25, "trophy": "state championship"}
+    },
+
+    "records": {
+      "mostPlayoffWins": "career record",
+      "mostChampionships": "career record",
+      "longestPlayoffStreak": "career record",
+      "undefeatedChampion": "special achievement"
+    }
+  }
+}
