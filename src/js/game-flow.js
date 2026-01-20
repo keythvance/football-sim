@@ -870,7 +870,8 @@ async function startGame() {
     if (window.GameState) {
         window.GameState.selectedSchoolId = GameFlow.selectedSchoolId;
         window.GameState.ad = {
-            name: GameFlow.staff.ad.name
+            name: GameFlow.staff.ad.name,
+            photoId: GameFlow.staff.ad.photoId
         };
         window.GameState.coach = {
             name: GameFlow.staff.headCoach.name,

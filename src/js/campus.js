@@ -310,6 +310,9 @@ function getTotalMaintenanceBudget() {
 function initCampus() {
     console.log('Campus: Initializing...');
 
+    // Set team logo background
+    updateCampusTeamLogo();
+
     renderHotspots();
     renderBadges();
     updateHUD();
@@ -319,6 +322,25 @@ function initCampus() {
     applyConditionEffects();
 
     console.log('Campus: Initialization complete');
+}
+
+/**
+ * Update the team logo background on the campus
+ */
+function updateCampusTeamLogo() {
+    const logoImg = document.getElementById('campus-team-logo');
+    if (!logoImg) return;
+
+    // Get logo URL from GameState
+    if (window.GameState && window.GameState.team && window.GameState.team.logoUrl) {
+        logoImg.src = window.GameState.team.logoUrl;
+        logoImg.style.display = 'block';
+        console.log('[Campus] Team logo set:', window.GameState.team.logoUrl);
+    } else {
+        // Hide the logo if none available
+        logoImg.style.display = 'none';
+        console.log('[Campus] No team logo available');
+    }
 }
 
 /**
@@ -1409,6 +1431,7 @@ function formatCurrency(amount) {
 window.CampusManifest = CampusManifest;
 window.CampusState = CampusState;
 window.initCampus = initCampus;
+window.updateCampusTeamLogo = updateCampusTeamLogo;
 window.selectFacility = selectFacility;
 window.deselectFacility = deselectFacility;
 window.toggleDebugMode = toggleDebugMode;

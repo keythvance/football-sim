@@ -117,6 +117,26 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
+/* Team Logo Background Layer */
+.campus-logo-background {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.08;
+}
+
+.campus-logo-background img {
+    width: 60%;
+    height: auto;
+    max-height: 80%;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(0.8);
+}
+
 /* Layer Styles */
 .campus-layer {
     position: absolute;

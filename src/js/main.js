@@ -61,6 +61,9 @@ const GameState = {
  */
 function initializeTeamData(schoolId) {
     const school = window.getSchoolById ? window.getSchoolById(schoolId) : null;
+    console.log('[initializeTeamData] School ID:', schoolId);
+    console.log('[initializeTeamData] School data:', school);
+    console.log('[initializeTeamData] Logo URL:', school?.logoUrl);
 
     if (school) {
         GameState.selectedSchoolId = schoolId;
@@ -247,17 +250,27 @@ function navigateTo(page) {
 
 function updateDashboard() {
     if (!GameState.team) return;
+    console.log('[updateDashboard] Team logoUrl:', GameState.team.logoUrl);
 
     // Update team logo (large)
     const teamLogoLarge = document.querySelector('.team-logo-large');
-    if (teamLogoLarge && GameState.team.logoUrl) {
-        teamLogoLarge.innerHTML = `<img src="${GameState.team.logoUrl}" alt="${GameState.team.mascot}" style="width: 64px; height: 64px; object-fit: contain;">`;
+    if (teamLogoLarge) {
+        if (GameState.team.logoUrl) {
+            teamLogoLarge.innerHTML = `<img src="${GameState.team.logoUrl}" alt="${GameState.team.mascot}" style="width: 64px; height: 64px; object-fit: contain;">`;
+        } else {
+            // Fallback if no logo URL - show emoji
+            console.warn('[updateDashboard] No logoUrl found for team');
+        }
     }
 
     // Update sidebar team logo
     const sidebarLogo = document.getElementById('sidebar-team-logo');
-    if (sidebarLogo && GameState.team.logoUrl) {
-        sidebarLogo.innerHTML = `<img src="${GameState.team.logoUrl}" alt="${GameState.team.mascot}" style="width: 40px; height: 40px; object-fit: contain;">`;
+    if (sidebarLogo) {
+        if (GameState.team.logoUrl) {
+            sidebarLogo.innerHTML = `<img src="${GameState.team.logoUrl}" alt="${GameState.team.mascot}" style="width: 40px; height: 40px; object-fit: contain;">`;
+        } else {
+            console.warn('[updateDashboard] No logoUrl for sidebar');
+        }
     }
 
     // Update sidebar team info
