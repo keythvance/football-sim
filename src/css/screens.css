@@ -1295,6 +1295,11 @@
     color: var(--accent-green);
 }
 
+.staff-icon.dc-icon {
+    background: linear-gradient(135deg, rgba(66, 153, 225, 0.2), rgba(49, 130, 206, 0.3));
+    color: var(--accent-blue);
+}
+
 .staff-section-title h3 {
     font-size: 18px;
     font-weight: 600;

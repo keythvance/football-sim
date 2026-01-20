@@ -170,49 +170,49 @@ const CampusState = {
     debugMode: false,
     facilities: {
         stadium: {
-            level: 4,
-            condition: 72,
+            level: 1,           // All facilities start at Level 1 (Tier 1)
+            condition: 75,
             underConstruction: false,
             maintenanceLevel: 1, // 0=deferred, 1=standard, 2=aggressive
             custom: {
                 fieldSurface: "grass",
-                crowdLevel: 2,
+                crowdLevel: 1,
                 bandLevel: 1
             }
         },
         practice_fields: {
-            level: 3,
-            condition: 85,
+            level: 1,
+            condition: 75,
             underConstruction: false,
             maintenanceLevel: 1
         },
         weight_room: {
-            level: 5,
-            condition: 45,
+            level: 1,
+            condition: 75,
             underConstruction: false,
-            maintenanceLevel: 0
+            maintenanceLevel: 1
         },
         locker_room: {
-            level: 3,
-            condition: 68,
+            level: 1,
+            condition: 75,
             underConstruction: false,
             maintenanceLevel: 1
         },
         film_room: {
-            level: 2,
-            condition: 90,
+            level: 1,
+            condition: 75,
             underConstruction: false,
-            maintenanceLevel: 2
+            maintenanceLevel: 1
         },
         track_recovery: {
-            level: 2,
-            condition: 55,
+            level: 1,
+            condition: 75,
             underConstruction: false,
             maintenanceLevel: 1
         },
         campus_general: {
-            level: 4,
-            condition: 78,
+            level: 1,
+            condition: 75,
             underConstruction: false,
             maintenanceLevel: 1
         }

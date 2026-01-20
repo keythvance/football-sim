@@ -54,8 +54,8 @@ const GameFlow = {
     staff: {
         ad: { name: '', photoId: 1 },
         headCoach: { name: '', photoId: 1, attributes: {} },
-        assistantCoach: { name: '', photoId: 2, attributes: {} },
-        offensiveCoordinator: { name: '', photoId: 3, attributes: {} }
+        offensiveCoordinator: { name: '', photoId: 2, attributes: {} },
+        defensiveCoordinator: { name: '', photoId: 3, attributes: {} }
     }
 };
 
@@ -506,13 +506,13 @@ function goToStaffSetup() {
     GameFlow.staff.headCoach.photoId = Math.floor(Math.random() * 12) + 1;
     GameFlow.staff.headCoach.attributes = generateCoachAttributes('headCoach');
 
-    GameFlow.staff.assistantCoach.name = generateRandomCoachName();
-    GameFlow.staff.assistantCoach.photoId = Math.floor(Math.random() * 12) + 1;
-    GameFlow.staff.assistantCoach.attributes = generateCoachAttributes('assistant');
-
     GameFlow.staff.offensiveCoordinator.name = generateRandomCoachName();
     GameFlow.staff.offensiveCoordinator.photoId = Math.floor(Math.random() * 12) + 1;
     GameFlow.staff.offensiveCoordinator.attributes = generateCoachAttributes('coordinator');
+
+    GameFlow.staff.defensiveCoordinator.name = generateRandomCoachName();
+    GameFlow.staff.defensiveCoordinator.photoId = Math.floor(Math.random() * 12) + 1;
+    GameFlow.staff.defensiveCoordinator.attributes = generateCoachAttributes('coordinator');
 
     // Update staff setup screen with values
     updateStaffSetupScreen();
@@ -540,14 +540,6 @@ function updateStaffSetupScreen() {
     updatePhotoPreview('hc');
     updateCoachAttributesDisplay('hc', GameFlow.staff.headCoach.attributes);
 
-    // Assistant Coach
-    const assistantNameInput = document.getElementById('setup-ac-name');
-    if (assistantNameInput) {
-        assistantNameInput.value = GameFlow.staff.assistantCoach.name;
-    }
-    updatePhotoPreview('ac');
-    updateCoachAttributesDisplay('ac', GameFlow.staff.assistantCoach.attributes);
-
     // Offensive Coordinator
     const ocNameInput = document.getElementById('setup-oc-name');
     if (ocNameInput) {
@@ -555,6 +547,14 @@ function updateStaffSetupScreen() {
     }
     updatePhotoPreview('oc');
     updateCoachAttributesDisplay('oc', GameFlow.staff.offensiveCoordinator.attributes);
+
+    // Defensive Coordinator
+    const dcNameInput = document.getElementById('setup-dc-name');
+    if (dcNameInput) {
+        dcNameInput.value = GameFlow.staff.defensiveCoordinator.name;
+    }
+    updatePhotoPreview('dc');
+    updateCoachAttributesDisplay('dc', GameFlow.staff.defensiveCoordinator.attributes);
 }
 
 /**
@@ -661,11 +661,11 @@ function updatePhotoPreview(staffType) {
         case 'hc':
             photoId = GameFlow.staff.headCoach.photoId;
             break;
-        case 'ac':
-            photoId = GameFlow.staff.assistantCoach.photoId;
-            break;
         case 'oc':
             photoId = GameFlow.staff.offensiveCoordinator.photoId;
+            break;
+        case 'dc':
+            photoId = GameFlow.staff.defensiveCoordinator.photoId;
             break;
     }
 
@@ -695,11 +695,11 @@ function openPhotoModal(staffType) {
         case 'hc':
             currentPhotoId = GameFlow.staff.headCoach.photoId;
             break;
-        case 'ac':
-            currentPhotoId = GameFlow.staff.assistantCoach.photoId;
-            break;
         case 'oc':
             currentPhotoId = GameFlow.staff.offensiveCoordinator.photoId;
+            break;
+        case 'dc':
+            currentPhotoId = GameFlow.staff.defensiveCoordinator.photoId;
             break;
     }
 
@@ -747,11 +747,11 @@ function selectPhotoFromModal(photoId) {
         case 'hc':
             GameFlow.staff.headCoach.photoId = photoId;
             break;
-        case 'ac':
-            GameFlow.staff.assistantCoach.photoId = photoId;
-            break;
         case 'oc':
             GameFlow.staff.offensiveCoordinator.photoId = photoId;
+            break;
+        case 'dc':
+            GameFlow.staff.defensiveCoordinator.photoId = photoId;
             break;
     }
 
@@ -778,13 +778,13 @@ function randomizeCoachName(coachType) {
             GameFlow.staff.headCoach.name = newName;
             document.getElementById('setup-hc-name').value = newName;
             break;
-        case 'ac':
-            GameFlow.staff.assistantCoach.name = newName;
-            document.getElementById('setup-ac-name').value = newName;
-            break;
         case 'oc':
             GameFlow.staff.offensiveCoordinator.name = newName;
             document.getElementById('setup-oc-name').value = newName;
+            break;
+        case 'dc':
+            GameFlow.staff.defensiveCoordinator.name = newName;
+            document.getElementById('setup-dc-name').value = newName;
             break;
     }
 }
@@ -803,13 +803,13 @@ function saveStaffName(coachType) {
             inputElement = document.getElementById('setup-hc-name');
             if (inputElement) GameFlow.staff.headCoach.name = inputElement.value;
             break;
-        case 'ac':
-            inputElement = document.getElementById('setup-ac-name');
-            if (inputElement) GameFlow.staff.assistantCoach.name = inputElement.value;
-            break;
         case 'oc':
             inputElement = document.getElementById('setup-oc-name');
             if (inputElement) GameFlow.staff.offensiveCoordinator.name = inputElement.value;
+            break;
+        case 'dc':
+            inputElement = document.getElementById('setup-dc-name');
+            if (inputElement) GameFlow.staff.defensiveCoordinator.name = inputElement.value;
             break;
     }
 }
@@ -821,8 +821,8 @@ async function completeStaffSetup() {
     // Save all current input values
     saveStaffName('ad');
     saveStaffName('hc');
-    saveStaffName('ac');
     saveStaffName('oc');
+    saveStaffName('dc');
 
     // Validate names aren't empty
     if (!GameFlow.staff.ad.name || !GameFlow.staff.ad.name.trim()) {
@@ -857,18 +857,17 @@ async function startGame() {
         return;
     }
 
-    // Find the database school ID FIRST before setting anywhere
+    // Store the FRONTEND ID for UI purposes (logos, display)
+    const frontendSchoolId = GameFlow.selectedSchoolId;
+
+    // Find the database school ID for roster/API calls
     const dbSchoolId = await findDatabaseSchoolId(GameFlow.selectedSchoolId);
-    console.log('Mapped', GameFlow.selectedSchoolId, '->', dbSchoolId);
+    console.log('Mapped', frontendSchoolId, '->', dbSchoolId);
 
-    // Store the DATABASE ID (not frontend ID) for consistent use
-    if (dbSchoolId) {
-        GameFlow.selectedSchoolId = dbSchoolId;
-    }
-
-    // Update GameState with the DATABASE school ID and staff info
+    // Update GameState with BOTH IDs
     if (window.GameState) {
-        window.GameState.selectedSchoolId = GameFlow.selectedSchoolId;
+        window.GameState.selectedSchoolId = frontendSchoolId;  // Frontend ID for UI
+        window.GameState.databaseSchoolId = dbSchoolId;        // Database ID for API
         window.GameState.ad = {
             name: GameFlow.staff.ad.name,
             photoId: GameFlow.staff.ad.photoId
@@ -876,13 +875,13 @@ async function startGame() {
         window.GameState.coach = {
             name: GameFlow.staff.headCoach.name,
             photoId: GameFlow.staff.headCoach.photoId,
-            assistantCoach: {
-                name: GameFlow.staff.assistantCoach.name,
-                photoId: GameFlow.staff.assistantCoach.photoId
-            },
             offensiveCoordinator: {
                 name: GameFlow.staff.offensiveCoordinator.name,
                 photoId: GameFlow.staff.offensiveCoordinator.photoId
+            },
+            defensiveCoordinator: {
+                name: GameFlow.staff.defensiveCoordinator.name,
+                photoId: GameFlow.staff.defensiveCoordinator.photoId
             }
         };
     }
@@ -890,13 +889,13 @@ async function startGame() {
     // Show game container and hide selection screens
     showScreen('game');
 
-    // Initialize the game with the database ID
+    // Initialize the game with the FRONTEND ID (for logos/display)
     if (window.initializeTeamData) {
-        window.initializeTeamData(GameFlow.selectedSchoolId);
+        window.initializeTeamData(frontendSchoolId);
     }
 
-    // Load roster from database API (now using database ID directly)
-    await loadRosterFromDatabase(GameFlow.selectedSchoolId);
+    // Load roster from database API using DATABASE ID
+    await loadRosterFromDatabase(dbSchoolId);
 
     if (window.updateDashboard) {
         window.updateDashboard();
@@ -1547,14 +1546,19 @@ function initGameFlow() {
         randomHcBtn.addEventListener('click', () => randomizeCoachName('hc'));
     }
 
-    const randomAcBtn = document.getElementById('btn-random-ac-name');
-    if (randomAcBtn) {
-        randomAcBtn.addEventListener('click', () => randomizeCoachName('ac'));
-    }
-
     const randomOcBtn = document.getElementById('btn-random-oc-name');
     if (randomOcBtn) {
         randomOcBtn.addEventListener('click', () => randomizeCoachName('oc'));
+    }
+
+    const randomDcBtn = document.getElementById('btn-random-dc-name');
+    if (randomDcBtn) {
+        randomDcBtn.addEventListener('click', () => randomizeCoachName('dc'));
+    }
+
+    const randomAcBtn = document.getElementById('btn-random-ac-name');
+    if (randomAcBtn) {
+        randomAcBtn.addEventListener('click', () => randomizeCoachName('ac'));
     }
 
     // State dropdown
