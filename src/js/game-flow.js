@@ -7,7 +7,7 @@
 // GAME VERSION
 // =============================================
 
-const GAME_VERSION = '2.2';
+const GAME_VERSION = '2.3';
 const VERSION_DATE = '2026-01-20';
 
 // =============================================
@@ -52,10 +52,10 @@ const GameFlow = {
 
     // Staff setup data
     staff: {
-        ad: { name: '' },
+        ad: { name: '', photoId: 1 },
         headCoach: { name: '', photoId: 1, attributes: {} },
-        assistantCoach: { name: '', photoId: 1, attributes: {} },
-        offensiveCoordinator: { name: '', photoId: 1, attributes: {} }
+        assistantCoach: { name: '', photoId: 2, attributes: {} },
+        offensiveCoordinator: { name: '', photoId: 3, attributes: {} }
     }
 };
 
@@ -63,8 +63,11 @@ const GameFlow = {
 const COACH_PHOTO_PATH = 'assets/faces/Caras FoF9/random-faces/coaches/';
 const TOTAL_COACH_PHOTOS = 2000;
 
-// Pre-selected coach photo IDs for the 8 selectable options (spread across the pool for variety)
-const COACH_PHOTO_OPTIONS = [1, 250, 500, 750, 1000, 1250, 1500, 1750];
+// Pre-selected coach photo IDs for the 12 selectable options (spread across the pool for variety)
+const COACH_PHOTO_OPTIONS = [1, 167, 333, 500, 667, 833, 1000, 1167, 1333, 1500, 1667, 1833];
+
+// Track which staff member's photo is being selected
+let currentPhotoSelectType = null;
 
 /**
  * Get the full path for a coach photo
@@ -497,17 +500,18 @@ function goToStaffSetup() {
     // Initialize staff with names, photos, and attributes
     // AD defaults to Keith Morton (can be changed by user)
     GameFlow.staff.ad.name = 'Keith Morton';
+    GameFlow.staff.ad.photoId = Math.floor(Math.random() * 12) + 1;
 
     GameFlow.staff.headCoach.name = generateRandomCoachName();
-    GameFlow.staff.headCoach.photoId = Math.floor(Math.random() * 8) + 1;
+    GameFlow.staff.headCoach.photoId = Math.floor(Math.random() * 12) + 1;
     GameFlow.staff.headCoach.attributes = generateCoachAttributes('headCoach');
 
     GameFlow.staff.assistantCoach.name = generateRandomCoachName();
-    GameFlow.staff.assistantCoach.photoId = Math.floor(Math.random() * 8) + 1;
+    GameFlow.staff.assistantCoach.photoId = Math.floor(Math.random() * 12) + 1;
     GameFlow.staff.assistantCoach.attributes = generateCoachAttributes('assistant');
 
     GameFlow.staff.offensiveCoordinator.name = generateRandomCoachName();
-    GameFlow.staff.offensiveCoordinator.photoId = Math.floor(Math.random() * 8) + 1;
+    GameFlow.staff.offensiveCoordinator.photoId = Math.floor(Math.random() * 12) + 1;
     GameFlow.staff.offensiveCoordinator.attributes = generateCoachAttributes('coordinator');
 
     // Update staff setup screen with values
@@ -521,18 +525,19 @@ function goToStaffSetup() {
  * Update the staff setup screen with current staff data
  */
 function updateStaffSetupScreen() {
-    // AD Name (no photo)
+    // AD Name and Photo
     const adNameInput = document.getElementById('setup-ad-name');
     if (adNameInput) {
         adNameInput.value = GameFlow.staff.ad.name;
     }
+    updatePhotoPreview('ad');
 
     // Head Coach
     const headCoachNameInput = document.getElementById('setup-hc-name');
     if (headCoachNameInput) {
         headCoachNameInput.value = GameFlow.staff.headCoach.name;
     }
-    updateCoachPhotoSelection('hc', GameFlow.staff.headCoach.photoId);
+    updatePhotoPreview('hc');
     updateCoachAttributesDisplay('hc', GameFlow.staff.headCoach.attributes);
 
     // Assistant Coach
@@ -540,7 +545,7 @@ function updateStaffSetupScreen() {
     if (assistantNameInput) {
         assistantNameInput.value = GameFlow.staff.assistantCoach.name;
     }
-    updateCoachPhotoSelection('ac', GameFlow.staff.assistantCoach.photoId);
+    updatePhotoPreview('ac');
     updateCoachAttributesDisplay('ac', GameFlow.staff.assistantCoach.attributes);
 
     // Offensive Coordinator
@@ -548,7 +553,7 @@ function updateStaffSetupScreen() {
     if (ocNameInput) {
         ocNameInput.value = GameFlow.staff.offensiveCoordinator.name;
     }
-    updateCoachPhotoSelection('oc', GameFlow.staff.offensiveCoordinator.photoId);
+    updatePhotoPreview('oc');
     updateCoachAttributesDisplay('oc', GameFlow.staff.offensiveCoordinator.attributes);
 }
 
@@ -642,35 +647,103 @@ function getAttrColorClass(value) {
 }
 
 /**
- * Update the coach photo selection display
+ * Update the single photo preview for a staff member
  */
-function updateCoachPhotoSelection(coachType, selectedPhotoId) {
-    const photoGrid = document.getElementById(`${coachType}-photo-grid`);
-    if (!photoGrid) return;
+function updatePhotoPreview(staffType) {
+    const previewImg = document.getElementById(`${staffType}-photo-preview`);
+    if (!previewImg) return;
 
-    // Generate photo options (8 coach photos from our pool)
-    let photosHtml = '';
-    for (let i = 1; i <= 8; i++) {
-        const isSelected = i === selectedPhotoId;
-        const photoPath = getCoachPhotoPath(i);
-        photosHtml += `
-            <div class="staff-photo-option ${isSelected ? 'selected' : ''}"
-                 onclick="selectCoachPhoto('${coachType}', ${i})">
-                <img src="${photoPath}" alt="Coach ${i}"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <span class="photo-fallback" style="display:none;">${i}</span>
-            </div>
-        `;
+    let photoId;
+    switch(staffType) {
+        case 'ad':
+            photoId = GameFlow.staff.ad.photoId;
+            break;
+        case 'hc':
+            photoId = GameFlow.staff.headCoach.photoId;
+            break;
+        case 'ac':
+            photoId = GameFlow.staff.assistantCoach.photoId;
+            break;
+        case 'oc':
+            photoId = GameFlow.staff.offensiveCoordinator.photoId;
+            break;
     }
-    photoGrid.innerHTML = photosHtml;
+
+    const photoPath = getCoachPhotoPath(photoId);
+    previewImg.src = photoPath;
+    previewImg.onerror = function() {
+        this.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232d3748'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='24' font-family='Arial'%3E${staffType.toUpperCase()}%3C/text%3E%3C/svg%3E`;
+    };
 }
 
 /**
- * Select a coach photo
+ * Open the photo selection modal
  */
-function selectCoachPhoto(coachType, photoId) {
-    // Update GameFlow staff based on coach type
-    switch(coachType) {
+function openPhotoModal(staffType) {
+    currentPhotoSelectType = staffType;
+    const modal = document.getElementById('photo-modal-overlay');
+    const grid = document.getElementById('photo-modal-grid');
+
+    if (!modal || !grid) return;
+
+    // Get current selection
+    let currentPhotoId;
+    switch(staffType) {
+        case 'ad':
+            currentPhotoId = GameFlow.staff.ad.photoId;
+            break;
+        case 'hc':
+            currentPhotoId = GameFlow.staff.headCoach.photoId;
+            break;
+        case 'ac':
+            currentPhotoId = GameFlow.staff.assistantCoach.photoId;
+            break;
+        case 'oc':
+            currentPhotoId = GameFlow.staff.offensiveCoordinator.photoId;
+            break;
+    }
+
+    // Generate photo options (12 coach photos from our pool)
+    let photosHtml = '';
+    for (let i = 1; i <= 12; i++) {
+        const isSelected = i === currentPhotoId;
+        const photoPath = getCoachPhotoPath(i);
+        photosHtml += `
+            <div class="photo-modal-option ${isSelected ? 'selected' : ''}"
+                 onclick="selectPhotoFromModal(${i})">
+                <img src="${photoPath}" alt="Photo ${i}"
+                     onerror="this.parentElement.style.display='none';">
+            </div>
+        `;
+    }
+    grid.innerHTML = photosHtml;
+
+    // Show modal
+    modal.classList.add('active');
+}
+
+/**
+ * Close the photo selection modal
+ */
+function closePhotoModal() {
+    const modal = document.getElementById('photo-modal-overlay');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+    currentPhotoSelectType = null;
+}
+
+/**
+ * Select a photo from the modal
+ */
+function selectPhotoFromModal(photoId) {
+    if (!currentPhotoSelectType) return;
+
+    // Update GameFlow staff based on type
+    switch(currentPhotoSelectType) {
+        case 'ad':
+            GameFlow.staff.ad.photoId = photoId;
+            break;
         case 'hc':
             GameFlow.staff.headCoach.photoId = photoId;
             break;
@@ -682,8 +755,11 @@ function selectCoachPhoto(coachType, photoId) {
             break;
     }
 
-    // Update UI
-    updateCoachPhotoSelection(coachType, photoId);
+    // Update the preview
+    updatePhotoPreview(currentPhotoSelectType);
+
+    // Close modal
+    closePhotoModal();
 }
 
 /**
@@ -1460,6 +1536,11 @@ function initGameFlow() {
     }
 
     // Staff setup - Random name buttons
+    const randomAdBtn = document.getElementById('btn-random-ad-name');
+    if (randomAdBtn) {
+        randomAdBtn.addEventListener('click', () => randomizeCoachName('ad'));
+    }
+
     const randomHcBtn = document.getElementById('btn-random-hc-name');
     if (randomHcBtn) {
         randomHcBtn.addEventListener('click', () => randomizeCoachName('hc'));
@@ -1882,7 +1963,10 @@ window.saveToSlot = saveToSlot;
 window.showSaveConfirmation = showSaveConfirmation;
 // Staff setup exports
 window.updateStaffSetupScreen = updateStaffSetupScreen;
-window.selectCoachPhoto = selectCoachPhoto;
+window.openPhotoModal = openPhotoModal;
+window.closePhotoModal = closePhotoModal;
+window.selectPhotoFromModal = selectPhotoFromModal;
+window.updatePhotoPreview = updatePhotoPreview;
 window.randomizeCoachName = randomizeCoachName;
 window.saveStaffName = saveStaffName;
 window.completeStaffSetup = completeStaffSetup;

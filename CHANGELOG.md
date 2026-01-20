@@ -4,6 +4,34 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [v2.3] - January 20, 2026
+
+### Added - Track/Recovery & Practice Fields Integration
+
+**New Facility Configs**
+- `track-recovery-config.js` - Track and training room facility
+  - Affects: Injury recovery, fatigue recovery, speed development, player availability
+  - 5 tiers with visual assets and gameplay bonuses
+- `practice-fields-config.js` - Practice fields facility
+  - Affects: Player development, practice efficiency, scheme installation, injury prevention
+  - 5 tiers with visual assets and gameplay bonuses
+
+**Campus Inspector Updates**
+- Added visual preview sections for Track/Recovery facility
+- Added visual preview sections for Practice Fields facility
+- Both show tier images and bonus breakdowns
+
+**Assets Added**
+- `assets/track-recovery/track-recovery-tier{1-5}.png`
+- `assets/practice-fields/practice-fields-tier{1-5}.png`
+
+**API Updates**
+- Renamed `training_room` → `track_recovery` in facilities API
+- Renamed `practice_field` → `practice_fields` in facilities API
+- Added `speed_development` combined bonus calculation
+
+---
+
 ## [v2.2] - January 20, 2026
 
 ### Added - Economic System & Facilities Integration

@@ -30,7 +30,7 @@ const GameConfig = {
     // VERSION INFO
     // =========================================================================
     version: {
-        game: '2.2',
+        game: '2.3',
         config: CONFIG_VERSION,
         lastUpdated: '2026-01'
     },

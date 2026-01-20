@@ -1464,6 +1464,174 @@
     color: var(--text-muted);
 }
 
+/* Single Photo Selector - Compact version */
+.photo-select-single {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--bg-tertiary);
+    position: relative;
+}
+
+.photo-select-single:hover {
+    border-color: var(--accent-blue);
+    transform: scale(1.05);
+}
+
+.photo-select-single img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-change-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    color: white;
+    gap: 4px;
+}
+
+.photo-select-single:hover .photo-change-overlay {
+    opacity: 1;
+}
+
+.photo-change-overlay i {
+    font-size: 20px;
+}
+
+.photo-change-overlay span {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Photo Selection Modal */
+.photo-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: modalFadeIn 0.2s ease;
+}
+
+.photo-modal-overlay.active {
+    display: flex;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.photo-modal {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.2s ease;
+}
+
+@keyframes modalSlideIn {
+    from { transform: scale(0.95) translateY(20px); }
+    to { transform: scale(1) translateY(0); }
+}
+
+.photo-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.photo-modal-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.photo-modal-header h3 i {
+    color: var(--accent-blue);
+}
+
+.photo-modal-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-modal-close:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.photo-modal-body {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.photo-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.photo-modal-option {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--bg-tertiary);
+}
+
+.photo-modal-option:hover {
+    border-color: var(--border-light);
+    transform: scale(1.05);
+}
+
+.photo-modal-option.selected {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.3);
+}
+
+.photo-modal-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 /* Staff Overall Badge */
 .staff-overall-badge {
     display: flex;
